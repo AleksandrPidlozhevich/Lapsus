@@ -35,7 +35,9 @@
             <Setter Property="Width" Value="12" />
             <Setter Property="Template">
                 <ControlTemplate>
-                    <Border Background="{TemplateBinding Background}">
+                    <Panel Background="{TemplateBinding Background}">
+                        <Border Width="6" CornerRadius="3" HorizontalAlignment="Center"
+                                Background="{DynamicResource LapsusScrollTrackBrush}" />
                         <Track Name="PART_Track"
                                Orientation="Vertical"
                                IsDirectionReversed="True"
@@ -60,7 +62,7 @@
                                        HorizontalAlignment="Center" />
                             </Track.Thumb>
                         </Track>
-                    </Border>
+                    </Panel>
                 </ControlTemplate>
             </Setter>
         </Style>

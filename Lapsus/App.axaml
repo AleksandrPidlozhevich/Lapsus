@@ -25,8 +25,9 @@
 
                     <SolidColorBrush x:Key="LapsusNoticeInkBrush" Color="#1a1916" />
                     <SolidColorBrush x:Key="LapsusNoticeSurfaceBrush" Color="#f7e7de" />
-                    <SolidColorBrush x:Key="LapsusScrollThumbBrush" Color="#c4bcac" />
-                    <SolidColorBrush x:Key="LapsusScrollThumbHoverBrush" Color="#9c9382" />
+                    <SolidColorBrush x:Key="LapsusScrollThumbBrush" Color="#a89f8d" />
+                    <SolidColorBrush x:Key="LapsusScrollThumbHoverBrush" Color="#857c6b" />
+                    <SolidColorBrush x:Key="LapsusScrollTrackBrush" Color="#e6e0d3" />
                     <SolidColorBrush x:Key="SystemControlBackgroundAltHighBrush" Color="#f4f1ea" />
                     <SolidColorBrush x:Key="SystemControlBackgroundListLowBrush" Color="#f4f1ea" />
                     <SolidColorBrush x:Key="SystemControlBackgroundChromeLowBrush" Color="#f4f1ea" />
@@ -49,8 +50,9 @@
 
                     <SolidColorBrush x:Key="LapsusNoticeInkBrush" Color="#1a1916" />
                     <SolidColorBrush x:Key="LapsusNoticeSurfaceBrush" Color="#2f2119" />
-                    <SolidColorBrush x:Key="LapsusScrollThumbBrush" Color="#46433c" />
-                    <SolidColorBrush x:Key="LapsusScrollThumbHoverBrush" Color="#6b6559" />
+                    <SolidColorBrush x:Key="LapsusScrollThumbBrush" Color="#7a7366" />
+                    <SolidColorBrush x:Key="LapsusScrollThumbHoverBrush" Color="#9c9484" />
+                    <SolidColorBrush x:Key="LapsusScrollTrackBrush" Color="#2c2a26" />
                     <SolidColorBrush x:Key="SystemControlBackgroundAltHighBrush" Color="#1a1916" />
                     <SolidColorBrush x:Key="SystemControlBackgroundListLowBrush" Color="#1a1916" />
                     <SolidColorBrush x:Key="SystemControlBackgroundChromeLowBrush" Color="#1a1916" />

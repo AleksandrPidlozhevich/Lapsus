@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>Վերագործարկեք սկուտեղի պատկերակի ընտրացանկից, կամ թարմացումը կտեղադրվի Lapsus-ի հաջորդ գործարկման ժամանակ։</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>Վերագործարկեք այս թարմացումը տեղադրելու համար</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>Ստուգել թարմացումները</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>Վիճակագրություն</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>Պահուստ</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>Տերմինները նույնպես չեն փոփոխվում, երբ դրանք մուտքագրում եք. այստեղ ավելացված անունը երբեք «չի ուղղվում»։</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>Լսվում է որպես (ըստ ցանկության)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>Տեսք</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Թեմա</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>Ինտերֆեյսի չափը</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Մեծացնում կամ փոքրացնում է Lapsus-ի բոլոր պատուհանները։</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>Ուղղում</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>Ստեղնաշարի դասավորություն</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>Համակարգ</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Լրացուցիչ</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Վերագործարկել և թարմացնել</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Թարմացումների ստուգում…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ Վերջին տարբերակ</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>Նոր տարբերակ</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Թարմացնել հիմա</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Ինչն է նոր</value>
   </data>
 </root>

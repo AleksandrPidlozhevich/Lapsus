@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>Uruchom ponownie z menu ikony, w przeciwnym razie aktualizacja zainstaluje się przy następnym uruchomieniu Lapsus.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>Uruchom ponownie, aby zainstalować tę aktualizację</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>Sprawdź aktualizacje</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>Statystyki</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>Kopia</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>Terminy nie są też poprawiane, gdy je wpisujesz: nazwa dodana tutaj nigdy nie jest „poprawiana”.</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>Brzmi jak (opcjonalnie)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>Wygląd</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Motyw</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>Rozmiar interfejsu</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Powiększa lub pomniejsza wszystkie okna Lapsus.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>Poprawianie</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>Układ klawiatury</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Zaawansowane</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Uruchom ponownie i zaktualizuj</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Szukanie aktualizacji…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ Najnowsza wersja</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>Nowa wersja</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Zaktualizuj teraz</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Co nowego</value>
   </data>
 </root>

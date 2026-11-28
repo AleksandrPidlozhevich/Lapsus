@@ -120,6 +120,7 @@ public partial class App : Application
             var supported = InputBackendFactory.IsSupported(_backend);
 
             ThemeApplier.Apply(this, settings.ThemePreference);
+            UiScale.Set(settings.UiScale);
             Localizer.Instance.SetLanguage(settings.InterfaceLanguage);
             _indicator = new LayoutIndicator(_excludedApps);
 

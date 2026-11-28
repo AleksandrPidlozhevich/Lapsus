@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>Simgenin menüsünden yeniden başlatın; aksi halde güncelleme Lapsus bir sonraki açılışında kurulur.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>Bu güncellemeyi kurmak için yeniden başlat</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>Güncellemeleri denetle</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>İstatistik</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>Yedek</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>Terimler yazarken de bırakılır: buraya eklenen bir ad asla “düzeltilmez”.</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>Şöyle duyulur (isteğe bağlı)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>Arayüz boyutu</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Tüm Lapsus pencerelerini büyütür veya küçültür.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>Düzeltme</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>Klavye düzeni</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Gelişmiş</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Yeniden başlat ve güncelle</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Güncellemeler denetleniyor…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ En son sürüm</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>Yeni sürüm</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Şimdi güncelle</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Yenilikler</value>
   </data>
 </root>

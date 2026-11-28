@@ -1,6 +1,7 @@
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Lapsus.Licensing;
 using Lapsus.Localization;
 using Lapsus.Updates;
 using System;
@@ -28,24 +29,44 @@ public sealed partial class UpdatesViewModel : ObservableObject
 
     public bool CanSelfUpdate => AppUpdater.CanSelfUpdate;
 
-    [ObservableProperty] private bool _updateAvailable;
-    [ObservableProperty] private string? _updateVersion;
-    [ObservableProperty] private bool _isCheckingForUpdate;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowBanner), nameof(BannerText), nameof(ShowCheckLink))]
+    private bool _updateAvailable;
 
-    public string UpdateButtonGlyph => IsCheckingForUpdate ? "…" : UpdateAvailable ? "↓" : "↻";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BannerText))]
+    private string? _updateVersion;
 
-    public string UpdateButtonTooltip => UpdateAvailable ? L["Update_Tooltip"] : L["Update_CheckTooltip"];
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UpdateLabel))]
+    private bool _isCheckingForUpdate;
 
-    partial void OnUpdateAvailableChanged(bool value)
-    {
-        OnPropertyChanged(nameof(UpdateButtonGlyph));
-        OnPropertyChanged(nameof(UpdateButtonTooltip));
-    }
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UpdateLabel))]
+    private bool _upToDate;
 
-    partial void OnIsCheckingForUpdateChanged(bool value)
-    {
-        OnPropertyChanged(nameof(UpdateButtonGlyph));
-    }
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowBanner))]
+    private bool _bannerDismissed;
+
+    public string UpdateLabel =>
+        IsCheckingForUpdate ? L["Update_Checking"]
+        : UpToDate ? L["Update_UpToDate"]
+        : L["Update_CheckTooltip"];
+
+    public bool ShowCheckLink => CanSelfUpdate && !UpdateAvailable;
+
+    public bool ShowBanner => UpdateAvailable && !BannerDismissed;
+
+    public string BannerText => L.Format("Notify_UpdateReadyTitle", UpdateVersion ?? "");
+
+    [RelayCommand]
+    private void DismissBanner() => BannerDismissed = true;
+
+    [RelayCommand]
+    private void OpenReleaseNotes() => LicenseViewModel.OpenLink(UpdateVersion is { } version
+        ? $"{LicenseLinks.Repo}/releases/tag/v{version}"
+        : $"{LicenseLinks.Repo}/releases/latest");
 
     [RelayCommand]
     private async Task CheckOrInstallUpdateAsync()
@@ -65,6 +86,7 @@ public sealed partial class UpdatesViewModel : ObservableObject
             switch (await _updater.CheckNowAsync().ConfigureAwait(true))
             {
                 case UpdateCheckResult.UpToDate:
+                    UpToDate = true;
                     _report(L["Status_UpToDate"]);
                     break;
                 case UpdateCheckResult.NotSupported:
@@ -85,6 +107,7 @@ public sealed partial class UpdatesViewModel : ObservableObject
 
     public void RefreshLabels()
     {
-        OnPropertyChanged(nameof(UpdateButtonTooltip));
+        OnPropertyChanged(nameof(UpdateLabel));
+        OnPropertyChanged(nameof(BannerText));
     }
 }

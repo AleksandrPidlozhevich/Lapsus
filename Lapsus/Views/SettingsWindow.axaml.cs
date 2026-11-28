@@ -28,7 +28,7 @@ public partial class SettingsWindow : Window
         PinToViewport(AiScroll, AiList);
         PinToViewport(VoiceScroll, VoiceList);
         PinToViewport(StatsScroll, StatsList);
-        PinToViewport(BackupScroll, BackupList);
+        PinToViewport(AppearanceScroll, AppearanceList);
         PinToViewport(LicenseScroll, LicenseList);
 
         KeyDown += (_, e) =>
@@ -45,8 +45,11 @@ public partial class SettingsWindow : Window
         if (Application.Current is { } app)
             app.ActualThemeVariantChanged += OnThemeChanged;
         Localizer.Instance.LanguageChanged += OnLanguageChanged;
+        UiScale.Changed += OnScaleChanged;
+        SizeChanged += (_, _) => KeepOnScreen();
         Closed += (_, _) =>
         {
+            UiScale.Changed -= OnScaleChanged;
             if (Application.Current is { } application)
                 application.ActualThemeVariantChanged -= OnThemeChanged;
             Localizer.Instance.LanguageChanged -= OnLanguageChanged;
@@ -59,31 +62,42 @@ public partial class SettingsWindow : Window
     private readonly double _designWidth;
     private readonly double _designMinHeight;
 
-    private const double MinScale = 0.7;
-
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
+        ApplyScale();
+        ViewModel?.OnWindowReopened();
+    }
 
+    private void ApplyScale()
+    {
+        var scale = UiScale.Current;
+        var usableHeight = double.PositiveInfinity;
         if ((Screens.ScreenFromWindow(this) ?? Screens.Primary) is { } screen)
         {
-
-            var usableHeight = screen.WorkingArea.Height / screen.Scaling - 64;
-            var usableWidth = screen.WorkingArea.Width / screen.Scaling - 48;
-
-            var applied = (Root.LayoutTransform as ScaleTransform)?.ScaleY ?? 1;
-            var natural = Bounds.Height > 0 ? Bounds.Height / applied : _designMinHeight;
-
-            var scale = Math.Clamp(
-                Math.Min(usableHeight / natural, usableWidth / _designWidth), MinScale, 1);
-
-            Root.LayoutTransform = scale < 1 ? new ScaleTransform(scale, scale) : null;
-            Width = _designWidth * scale;
-            MinHeight = _designMinHeight * scale;
-            MaxHeight = Math.Max(MinHeight, usableHeight);
+            usableHeight = screen.WorkingArea.Height / screen.Scaling - 64;
+            scale = Math.Min(scale, (screen.WorkingArea.Width / screen.Scaling - 48) / _designWidth);
         }
 
-        ViewModel?.OnWindowReopened();
+        Root.LayoutTransform = UiScale.Transform(scale);
+        Width = _designWidth * scale;
+        MinHeight = Math.Min(_designMinHeight * scale, usableHeight);
+        MaxHeight = usableHeight;
+    }
+
+    private void KeepOnScreen()
+    {
+        if ((Screens.ScreenFromWindow(this) ?? Screens.Primary) is not { } screen)
+            return;
+
+        var area = screen.WorkingArea;
+        var frame = FrameSize ?? Bounds.Size;
+        var width = (int)Math.Ceiling(frame.Width * screen.Scaling);
+        var height = (int)Math.Ceiling(frame.Height * screen.Scaling);
+        var x = Math.Clamp(Position.X, area.X, Math.Max(area.X, area.Right - width));
+        var y = Math.Clamp(Position.Y, area.Y, Math.Max(area.Y, area.Bottom - height));
+        if (x != Position.X || y != Position.Y)
+            Position = new PixelPoint(x, y);
     }
 
     public void ShowLicensePage()
@@ -163,7 +177,32 @@ public partial class SettingsWindow : Window
             if (double.IsNaN(content.Width) || Math.Abs(content.Width - width) > 0.5)
                 content.Width = width;
         };
+        FadeWhileMoreBelow(scroll);
     }
+
+    private const double FadeHeight = 48;
+
+    private static void FadeWhileMoreBelow(ScrollViewer scroll)
+    {
+        void Update()
+        {
+            var height = scroll.Bounds.Height;
+            var more = scroll.Extent.Height - scroll.Viewport.Height - scroll.Offset.Y > 1;
+            scroll.OpacityMask = more && height > FadeHeight * 2
+                ? new LinearGradientBrush
+                {
+                    StartPoint = new RelativePoint(0, height - FadeHeight, RelativeUnit.Absolute),
+                    EndPoint = new RelativePoint(0, height, RelativeUnit.Absolute),
+                    GradientStops = { new GradientStop(Colors.Black, 0), new GradientStop(Color.FromArgb(24, 0, 0, 0), 1) }
+                }
+                : null;
+        }
+
+        scroll.ScrollChanged += (_, _) => Update();
+        scroll.SizeChanged += (_, _) => Update();
+    }
+
+    private void OnScaleChanged(object? sender, EventArgs e) => ApplyScale();
 
     private void OnThemeChanged(object? sender, EventArgs e)
     {

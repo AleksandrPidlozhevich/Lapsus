@@ -88,6 +88,7 @@ public sealed class SettingsStore
         // These describe this computer, not the user's choices: the evaluation clock above all.
         incoming.OrganizationDetectedOn = current.OrganizationDetectedOn;
         incoming.OnboardingDone = current.OnboardingDone;
+        incoming.UiScale = current.UiScale;
         incoming.AnnouncedUpdateVersion = current.AnnouncedUpdateVersion;
         incoming.MicrophoneName = current.MicrophoneName;
         incoming.SuggestedDictionaries = current.SuggestedDictionaries;

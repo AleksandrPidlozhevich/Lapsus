@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>Znova zaženite iz menija ikone, sicer se bo posodobitev namestila ob naslednjem zagonu programa Lapsus.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>Znova zaženi in namesti to posodobitev</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>Preveri posodobitve</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>Statistika</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>Kopija</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>Izrazov se prav tako ne popravlja, ko jih tipkate: ime, dodano tukaj, se nikoli ne »popravi«.</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>Se sliši kot (neobvezno)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>Videz</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>Velikost vmesnika</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Poveča ali pomanjša vsa okna Lapsus.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>Popravljanje</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>Razporeditev tipkovnice</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Napredno</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Znova zaženi in posodobi</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Iskanje posodobitev…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ Najnovejša različica</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>Nova različica</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Posodobi zdaj</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Kaj je novega</value>
   </data>
 </root>

@@ -22,6 +22,7 @@ public sealed partial class AppearanceViewModel : ObservableObject
         _selectedInterfaceLanguage = Languages.FirstOrDefault(l => l.Code == settings.InterfaceLanguage)
                                      ?? Languages[0];
         _themePreference = settings.ThemePreference;
+        _selectedScale = ScaleOptions.First(o => o.Value == UiScale.Snap(settings.UiScale));
         if (Application.Current is { } app)
         {
             _uiThemeVariant = app.ActualThemeVariant;
@@ -34,6 +35,11 @@ public sealed partial class AppearanceViewModel : ObservableObject
     [ObservableProperty] private LanguageOption _selectedInterfaceLanguage;
 
     [ObservableProperty] private AppThemePreference _themePreference;
+
+    public IReadOnlyList<ScaleOption> ScaleOptions { get; } =
+        [.. UiScale.Steps.Select(step => new ScaleOption(step, $"{step * 100:0}%"))];
+
+    [ObservableProperty] private ScaleOption _selectedScale;
 
     private ThemeVariant _uiThemeVariant = ThemeVariant.Dark;
 
@@ -68,6 +74,13 @@ public sealed partial class AppearanceViewModel : ObservableObject
         Localizer.Instance.SetLanguage(value.Code);
     }
 
+    partial void OnSelectedScaleChanged(ScaleOption value)
+    {
+        _settings.UiScale = value.Value;
+        _store.Save(_settings);
+        UiScale.Set(value.Value);
+    }
+
     partial void OnThemePreferenceChanged(AppThemePreference value)
     {
         _settings.ThemePreference = value;
@@ -90,4 +103,9 @@ public sealed partial class AppearanceViewModel : ObservableObject
         OnPropertyChanged(nameof(SystemIconPath));
         OnPropertyChanged(nameof(TrashIconPath));
     }
+}
+
+public sealed record ScaleOption(double Value, string Label)
+{
+    public override string ToString() => Label;
 }
