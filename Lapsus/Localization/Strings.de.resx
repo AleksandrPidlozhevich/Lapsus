@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Gespeichert werden nur die Zahlen, auf diesem Computer.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Korrekturen</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Wörter</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Diktate</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>In diesem Zeitraum wurde noch nichts korrigiert.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>In diesem Zeitraum wurde noch nicht diktiert.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Sie beginnen einen Satz im falschen Tastaturlayout, drücken eine Taste, und er wird an Ort und Stelle berichtigt – ohne neu zu tippen. Tippfehler werden genauso korrigiert.</value>
   </data>

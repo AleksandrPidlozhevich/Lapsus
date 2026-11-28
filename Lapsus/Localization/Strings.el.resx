@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Φυλάσσονται μόνο οι αριθμοί, σε αυτόν τον υπολογιστή.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Διορθώσεις</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Λέξεις</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Υπαγορεύσεις</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Δεν έχει διορθωθεί τίποτα ακόμη σε αυτή την περίοδο.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Δεν υπάρχει ακόμη φωνητική πληκτρολόγηση σε αυτή την περίοδο.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Ξεκινάτε μια πρόταση με λάθος διάταξη πληκτρολογίου, πατάτε ένα πλήκτρο και διορθώνεται επιτόπου, χωρίς να την ξαναγράψετε. Τα τυπογραφικά διορθώνονται με τον ίδιο τρόπο.</value>
   </data>

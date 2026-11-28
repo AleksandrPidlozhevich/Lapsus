@@ -16,15 +16,23 @@ public sealed class UsageCounts
     public int TotalLayout { get; set; }
 
     public int TotalTypos { get; set; }
+
+    public Dictionary<string, int> Dictations { get; set; } = [];
+
+    public Dictionary<string, int> Words { get; set; } = [];
+
+    public int TotalDictations { get; set; }
+
+    public int TotalWords { get; set; }
 }
 
 // One day's corrections. The chart reads this; the file still stores only the counts.
-public readonly record struct DayCount(DateOnly Date, int Layout, int Typos);
+public readonly record struct DayCount(DateOnly Date, int Layout, int Typos, int Dictations = 0, int Words = 0);
 
 // Counts of corrections, for the chart in Settings. Kept beside the settings and never sent anywhere.
 public sealed class UsageStats
 {
-    private const int DaysKept = 60;
+    private const int DaysKept = 366;
 
     private readonly string _path;
     private readonly Func<DateOnly> _today;
@@ -48,6 +56,22 @@ public sealed class UsageStats
     private UsageCounts Counts => _counts ??= Load();
 
     public int Total => Counts.TotalLayout + Counts.TotalTypos;
+
+    public DayCount AllTime => new(default, Counts.TotalLayout, Counts.TotalTypos, Counts.TotalDictations, Counts.TotalWords);
+
+    public void NoteDictation(string text)
+    {
+        var words = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+        if (words == 0)
+            return;
+
+        var counts = Counts;
+        Bump(counts.Dictations, 1);
+        Bump(counts.Words, words);
+        counts.TotalDictations++;
+        counts.TotalWords += words;
+        Save(counts);
+    }
 
     public void Note(bool switchedLayout)
     {
@@ -88,7 +112,28 @@ public sealed class UsageStats
         {
             var date = today.AddDays(-i);
             var key = Key(date);
-            list.Add(new DayCount(date, counts.Layout.GetValueOrDefault(key), counts.Typos.GetValueOrDefault(key)));
+            list.Add(new DayCount(date, counts.Layout.GetValueOrDefault(key), counts.Typos.GetValueOrDefault(key),
+                counts.Dictations.GetValueOrDefault(key), counts.Words.GetValueOrDefault(key)));
+        }
+
+        return list;
+    }
+
+    public IReadOnlyList<DayCount> Months(int months)
+    {
+        var today = _today();
+        var first = new DateOnly(today.Year, today.Month, 1).AddMonths(1 - months);
+        var list = new List<DayCount>(months);
+        foreach (var day in Days(today.DayNumber - first.DayNumber + 1))
+        {
+            var month = new DateOnly(day.Date.Year, day.Date.Month, 1);
+            var sum = list.Count > 0 && list[^1].Date == month ? list[^1] : new DayCount(month, 0, 0);
+            sum = new DayCount(month, sum.Layout + day.Layout, sum.Typos + day.Typos,
+                sum.Dictations + day.Dictations, sum.Words + day.Words);
+            if (list.Count > 0 && list[^1].Date == month)
+                list[^1] = sum;
+            else
+                list.Add(sum);
         }
 
         return list;
@@ -97,17 +142,19 @@ public sealed class UsageStats
     private void Add(bool layout, int by)
     {
         var counts = Counts;
-        var days = layout ? counts.Layout : counts.Typos;
-        var day = Key(_today());
-        days[day] = Math.Max(0, days.GetValueOrDefault(day) + by);
+        Bump(layout ? counts.Layout : counts.Typos, by);
         if (layout)
             counts.TotalLayout = Math.Max(0, counts.TotalLayout + by);
         else
             counts.TotalTypos = Math.Max(0, counts.TotalTypos + by);
 
-        Prune(counts.Layout);
-        Prune(counts.Typos);
         Save(counts);
+    }
+
+    private void Bump(Dictionary<string, int> days, int by)
+    {
+        var day = Key(_today());
+        days[day] = Math.Max(0, days.GetValueOrDefault(day) + by);
     }
 
     private void Prune(Dictionary<string, int> days)
@@ -142,6 +189,10 @@ public sealed class UsageStats
 
     private void Save(UsageCounts counts)
     {
+        Prune(counts.Layout);
+        Prune(counts.Typos);
+        Prune(counts.Dictations);
+        Prune(counts.Words);
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);

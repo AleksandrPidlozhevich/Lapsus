@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Yalnızca sayılar saklanır, bu bilgisayarda.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Düzeltmeler</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Kelimeler</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dikteler</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Bu dönemde henüz bir şey düzeltilmedi.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Bu dönemde henüz sesle yazma yapılmadı.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Bir cümleye yanlış klavye düzeninde başlarsınız, tek bir tuşa basarsınız ve yeniden yazmadan yerinde düzeltilir. Yazım hataları da aynı şekilde düzeltilir.</value>
   </data>

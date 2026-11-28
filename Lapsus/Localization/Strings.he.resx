@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>נשמרים רק המספרים, במחשב הזה.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>תיקונים</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>מילים</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>הכתבות</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>עדיין לא תוקן דבר בתקופה הזו.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>עדיין אין הקלדה קולית בתקופה הזו.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>אתם מתחילים משפט בפריסת המקלדת הלא נכונה, לוחצים על מקש אחד והוא מתוקן במקומו, בלי להקליד שוב. שגיאות הקלדה מתוקנות באותה דרך.</value>
   </data>

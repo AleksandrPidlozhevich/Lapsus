@@ -54,6 +54,7 @@ public partial class SettingsViewModel : ViewModelBase
         _indicator = indicator;
         _store = store;
         _settings = settings;
+        Stats = new StatsViewModel(settings, () => _store.Save(_settings), () => Voice is { IsSupported: true });
         _supported = supported;
         _rebuildBrain = rebuildBrain;
         _startup = StartupRegistrationFactory.CreateForCurrentPlatform();
@@ -197,7 +198,7 @@ public partial class SettingsViewModel : ViewModelBase
 
     public BackupViewModel Backup { get; }
 
-    public StatsViewModel Stats { get; } = new();
+    public StatsViewModel Stats { get; }
 
     public PauseViewModel Pausing { get; }
 
@@ -215,6 +216,7 @@ public partial class SettingsViewModel : ViewModelBase
                     Permissions.Refresh();
             };
         Permissions.Refresh();
+        Stats.Refresh();
     }
 
     public DictionariesViewModel Dictionaries { get; }

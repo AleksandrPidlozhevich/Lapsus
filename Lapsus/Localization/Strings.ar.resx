@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>تُحفظ الأرقام فقط، على هذا الحاسوب.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>التصحيحات</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>الكلمات</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>الإملاءات</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>لم يُصحَّح شيء في هذه الفترة بعد.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>لا توجد كتابة صوتية في هذه الفترة بعد.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>تبدأ جملة بتخطيط لوحة مفاتيح خاطئ، فتضغط مفتاحًا واحدًا لتُصحَّح في مكانها دون إعادة كتابتها. وتُصحَّح أخطاء الطباعة بالطريقة نفسها.</value>
   </data>

@@ -45,6 +45,10 @@ public sealed class AppSettings
     // The badge flashes at the caret when a word is fixed after Space.
     public bool AutoFixSignal { get; set; } = true;
 
+    public bool StatsShowVoice { get; set; }
+
+    public bool StatsAllTime { get; set; }
+
     public string InterfaceLanguage { get; set; } = "en";
 
     public AppThemePreference ThemePreference { get; set; } = AppThemePreference.Dark;

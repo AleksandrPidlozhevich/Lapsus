@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>횟수만 이 컴퓨터에 보관합니다.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>수정</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>단어</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>받아쓰기</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>이 기간에는 아직 수정된 내용이 없습니다.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>이 기간에는 아직 음성 입력이 없습니다.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>잘못된 키보드 레이아웃으로 문장을 시작한 뒤 키 하나를 누르면 그자리에서 바로잡힙니다 — 다시 칠 필요 없습니다. 오타도 같은 방식으로 고칩니다.</value>
   </data>

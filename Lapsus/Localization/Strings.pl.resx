@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Zapisywane są tylko liczby, na tym komputerze.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Poprawki</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Słowa</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dyktowania</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>W tym okresie nic jeszcze nie poprawiono.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>W tym okresie nie było jeszcze pisania głosem.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Zaczynasz zdanie w złym układzie klawiatury, naciskasz jeden klawisz i zostaje poprawione na miejscu, bez przepisywania. Tak samo poprawiane są literówki.</value>
   </data>

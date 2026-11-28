@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Alleen de aantallen worden bewaard, op deze computer.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Correcties</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Woorden</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dictaten</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>In deze periode is nog niets verbeterd.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>In deze periode is nog niet gedicteerd.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Je begint een zin in de verkeerde toetsenbordindeling, drukt op één toets en hij wordt ter plekke verbeterd, zonder opnieuw te typen. Typefouten worden op dezelfde manier verbeterd.</value>
   </data>

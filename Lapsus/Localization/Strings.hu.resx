@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Csak a számok tárolódnak, ezen a számítógépen.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Javítások</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Szavak</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Diktálások</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Ebben az időszakban még nem volt javítás.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Ebben az időszakban még nem volt diktálás.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Rossz billentyűzetkiosztással kezd el egy mondatot, megnyom egy billentyűt, és az a helyén kijavul, újragépelés nélkül. Az elütések ugyanígy javulnak.</value>
   </data>

@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Only the counts are kept, on this computer.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Fixes</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Words</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dictations</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Nothing fixed in this period yet.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>No voice typing in this period yet.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>You start a sentence on the wrong keyboard layout, press one key, and it is put right where it stands — no retyping. It fixes typos the same way.</value>
   </data>
