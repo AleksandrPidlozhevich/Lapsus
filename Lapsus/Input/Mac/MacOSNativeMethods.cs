@@ -37,6 +37,7 @@ internal static class MacOSNativeMethods
         AxSelectedTextAttribute = CreateCFString("AXSelectedText");
         AxChildrenAttribute = CreateCFString("AXChildren");
         AxBoundsForRangeParameterizedAttribute = CreateCFString("AXBoundsForRange");
+        AxFrameAttribute = CreateCFString("AXFrame");
     }
 
     private static IntPtr ReadGlobalConstant(IntPtr library, string symbolName)
@@ -79,6 +80,8 @@ internal static class MacOSNativeMethods
     public static IntPtr AxSelectedTextAttribute { get; }
 
     public static IntPtr AxChildrenAttribute { get; }
+
+    public static IntPtr AxFrameAttribute { get; }
 
     public static IntPtr AxBoundsForRangeParameterizedAttribute { get; }
 

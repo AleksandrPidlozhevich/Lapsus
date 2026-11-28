@@ -228,8 +228,23 @@ public sealed class LayoutIndicator : IDisposable
             return;
         }
 
-        Apply(ForegroundProcessName(), ReadCaret());
+        var caret = ReadCaret(out var field);
+        if (OperatingSystem.IsWindows())
+        {
+            var owner = NativeMethods.GetForegroundWindow();
+            _uia ??= new WindowsUiAutomation.Sampler();
+            if (_uia.For(owner) is { } uia)
+            {
+                caret = CaretBadgePlacement.Pick(caret, uia.Caret);
+                if (CaretBadgePlacement.Holds(uia.Field, caret))
+                    field = uia.Field;
+            }
+            _uia.Request(owner);
+        }
+        Apply(ForegroundProcessName(), caret, field);
     }
+
+    private WindowsUiAutomation.Sampler? _uia;
 
     // Accessibility calls can block for up to their timeout when the target app is busy, so on macOS
     // they run on a worker and the UI thread only applies the result. One sample is in flight at a time.
@@ -240,16 +255,16 @@ public sealed class LayoutIndicator : IDisposable
             return;
 
         _macSampleInFlight = true;
-        _ = Task.Run(() => new MacSample(MacCaretProbe.ForegroundProcessName(), MacCaretProbe.Read()))
+        _ = Task.Run(() => new MacSample(MacCaretProbe.ForegroundProcessName(), MacCaretProbe.Read(out var field), field))
             .ContinueWith(t => Dispatcher.UIThread.Post(() =>
             {
                 _macSampleInFlight = false;
                 if ((_enabled || _flashing) && t.IsCompletedSuccessfully)
-                    Apply(t.Result.ProcessName, t.Result.Caret);
+                    Apply(t.Result.ProcessName, t.Result.Caret, t.Result.Field);
             }), TaskScheduler.Default);
     }
 
-    private void Apply(string? processName, CaretBounds caret)
+    private void Apply(string? processName, CaretBounds caret, CaretBounds field)
     {
         if (_suspended)
             return;
@@ -286,7 +301,7 @@ public sealed class LayoutIndicator : IDisposable
             return;
         }
 
-        Show(text, caret);
+        Show(text, caret, field);
     }
 
     private PointerBadgeClock _pointerBadge;
@@ -309,7 +324,7 @@ public sealed class LayoutIndicator : IDisposable
             _timer.Interval = MacIdleInterval;
     }
 
-    private readonly record struct MacSample(string? ProcessName, CaretBounds Caret);
+    private readonly record struct MacSample(string? ProcessName, CaretBounds Caret, CaretBounds Field);
 
     private string? ForegroundProcessName()
     {
@@ -322,12 +337,13 @@ public sealed class LayoutIndicator : IDisposable
         return OperatingSystem.IsMacOS() ? MacCaretProbe.ForegroundProcessName() : null;
     }
 
-    private static CaretBounds ReadCaret()
+    private static CaretBounds ReadCaret(out CaretBounds field)
     {
+        field = default;
         if (OperatingSystem.IsWindows())
-            return WindowsCaretProbe.Read();
+            return WindowsCaretProbe.Read(out field);
 
-        return OperatingSystem.IsMacOS() ? MacCaretProbe.Read() : default;
+        return OperatingSystem.IsMacOS() ? MacCaretProbe.Read(out field) : default;
     }
 
     private static string? LayoutCode()
@@ -367,7 +383,7 @@ public sealed class LayoutIndicator : IDisposable
         return code is { Length: 2 } and not "iv" ? code.ToUpperInvariant() : null;
     }
 
-    private void Show(string text, CaretBounds caret)
+    private void Show(string text, CaretBounds caret, CaretBounds field = default)
     {
         var window = _window ??= new CaretIndicatorWindow();
         window.Text = text;
@@ -376,7 +392,7 @@ public sealed class LayoutIndicator : IDisposable
         var screen = ScreenAt(window, caret);
         var scale = screen?.Scaling ?? 1;
         var workArea = screen?.WorkingArea ?? default;
-        var position = CaretBadgePlacement.For(caret, PixelSizeOf(window, scale), workArea, scale);
+        var position = CaretBadgePlacement.For(caret, PixelSizeOf(window, scale), workArea, scale, field);
 
         if (_shownText == text && window.IsVisible && window.NativePosition == position)
             return;
@@ -389,7 +405,7 @@ public sealed class LayoutIndicator : IDisposable
 
         window.Show();
 
-        window.MoveTo(CaretBadgePlacement.For(caret, PixelSizeOf(window, scale), workArea, scale));
+        window.MoveTo(CaretBadgePlacement.For(caret, PixelSizeOf(window, scale), workArea, scale, field));
     }
 
     private static Screen? ScreenAt(Window window, CaretBounds caret)

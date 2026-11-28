@@ -9,17 +9,31 @@ namespace Lapsus.Input;
 [SupportedOSPlatform("windows")]
 internal static class WindowsCaretProbe
 {
-    public static CaretBounds Read()
+    public static CaretBounds Read() => Read(out _);
+    public static CaretBounds Read(out CaretBounds field)
     {
         var previousDpi = SetThreadDpiAwarenessContext(DpiAwarenessContextPerMonitorAwareV2);
         try
         {
-            return ReadCore();
+            var caret = ReadCore();
+            field = caret.IsEmpty ? default : FocusBounds();
+            return caret;
         }
         finally
         {
             SetThreadDpiAwarenessContext(previousDpi);
         }
+    }
+
+    private static CaretBounds FocusBounds()
+    {
+        var info = new GUITHREADINFO { cbSize = (uint)Marshal.SizeOf<GUITHREADINFO>() };
+        if (!GetGUIThreadInfo(0, ref info))
+            return default;
+        var focus = info.hwndFocus != IntPtr.Zero ? info.hwndFocus : info.hwndCaret;
+        return focus != IntPtr.Zero && GetWindowRect(focus, out var rect)
+            ? new CaretBounds(rect.left, rect.top, rect.right, rect.bottom)
+            : default;
     }
 
     private static CaretBounds ReadCore()

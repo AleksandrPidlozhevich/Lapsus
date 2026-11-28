@@ -8,7 +8,6 @@ internal interface IDictationIndicator
     // Loudness 0..1 of what the microphone hears now.
     void SetLevel(float level);
 
-    // While listening: what was recognised but is not typed yet (the hotkey is still held).
     void ShowHeard(string text);
 
     void ShowWorking();

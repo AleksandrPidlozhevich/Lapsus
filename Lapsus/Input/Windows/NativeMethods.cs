@@ -223,6 +223,9 @@ internal static class NativeMethods
     // QUERY_USER_NOTIFICATION_STATE: a Direct3D application owns the whole screen.
     internal const int QUNS_RUNNING_D3D_FULL_SCREEN = 3;
 
+    // QUERY_USER_NOTIFICATION_STATE: Presentation Settings are on (a slide show is running).
+    internal const int QUNS_PRESENTATION_MODE = 4;
+
     [DllImport("shell32.dll")]
     internal static extern int SHQueryUserNotificationState(out int state);
 
