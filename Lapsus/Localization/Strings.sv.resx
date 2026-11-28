@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Bara antalen sparas, på den här datorn.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Rättelser</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Ord</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dikteringar</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Inget har rättats under den här perioden än.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Ingen röstinmatning under den här perioden än.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Du börjar en mening i fel tangentbordslayout, trycker på en tangent och den rättas på plats utan att du skriver om den. Skrivfel rättas på samma sätt.</value>
   </data>

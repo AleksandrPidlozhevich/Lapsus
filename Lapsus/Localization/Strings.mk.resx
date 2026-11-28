@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Се чуваат само бројките, на овој компјутер.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Поправки</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Зборови</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Диктирања</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Во овој период сè уште ништо не е поправено.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Во овој период сè уште нема гласовно внесување.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Почнувате реченица со погрешен распоред на тастатурата, притискате едно копче и таа се поправа на место, без повторно пишување. Така се поправаат и печатните грешки.</value>
   </data>

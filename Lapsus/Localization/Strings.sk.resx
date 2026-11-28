@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Ukladajú sa iba počty, v tomto počítači.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Opravy</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Slová</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Diktovania</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>V tomto období zatiaľ nič neopravené.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>V tomto období zatiaľ žiadne diktovanie.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Začnete vetu v nesprávnom rozložení klávesnice, stlačíte jeden kláves a opraví sa na mieste, bez opätovného písania. Rovnako sa opravujú preklepy.</value>
   </data>

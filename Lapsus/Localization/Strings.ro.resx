@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Se păstrează doar numerele, pe acest computer.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Corecturi</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Cuvinte</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dictări</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Încă nu s-a corectat nimic în această perioadă.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Încă nu a fost dictare vocală în această perioadă.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Începeți o propoziție cu aranjamentul de tastatură greșit, apăsați o tastă și ea este corectată pe loc, fără a o rescrie. Greșelile de tastare se corectează la fel.</value>
   </data>

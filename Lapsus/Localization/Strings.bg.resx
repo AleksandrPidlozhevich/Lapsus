@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Пазят се само числата, на този компютър.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Поправки</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Думи</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Диктовки</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>За този период още нищо не е поправено.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>За този период още няма гласово въвеждане.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Започвате изречение с грешната клавиатурна подредба, натискате един клавиш и то се поправя на място, без повторно писане. Така се поправят и печатните грешки.</value>
   </data>

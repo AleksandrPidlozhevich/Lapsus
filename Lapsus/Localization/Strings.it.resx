@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Vengono salvati solo i numeri, su questo computer.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Correzioni</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Parole</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dettature</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Nessuna correzione ancora in questo periodo.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Nessuna dettatura ancora in questo periodo.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Inizi una frase con il layout di tastiera sbagliato, premi un tasto e viene corretta sul posto, senza riscriverla. I refusi si correggono allo stesso modo.</value>
   </data>

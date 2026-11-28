@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Só os números são guardados, neste computador.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Correções</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Palavras</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Ditados</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Ainda nada foi corrigido neste período.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Ainda não houve ditado por voz neste período.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Começa uma frase no esquema de teclado errado, prime uma tecla e ela é corrigida no lugar, sem voltar a escrever. As gralhas são corrigidas da mesma forma.</value>
   </data>

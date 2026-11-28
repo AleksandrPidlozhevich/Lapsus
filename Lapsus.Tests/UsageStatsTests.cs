@@ -81,11 +81,48 @@ public sealed class UsageStatsTests : IDisposable
         var stats = Stats();
         stats.Note(true);
 
-        _today = _today.AddDays(100);
+        _today = _today.AddDays(400);
         stats.Note(true);
 
         Assert.DoesNotContain("2026-11-14", File.ReadAllText(_path));
         Assert.Equal(2, Stats().Total);
+    }
+
+    [Fact]
+    public void Dictations_count_their_words_but_never_keep_the_text()
+    {
+        var stats = Stats();
+        stats.NoteDictation("Привіт,  як справи?");
+        stats.NoteDictation("   ");
+        stats.NoteDictation("ok");
+
+        var today = Stats().Days(1)[0];
+        Assert.Equal((2, 4), (today.Dictations, today.Words));
+        Assert.Equal((2, 4), (Stats().AllTime.Dictations, Stats().AllTime.Words));
+        Assert.Equal(0, Stats().Total);
+        Assert.DoesNotContain("справи", File.ReadAllText(_path));
+    }
+
+    [Fact]
+    public void Months_add_up_their_days_and_the_all_time_numbers_outlive_the_kept_days()
+    {
+        var stats = Stats();
+        stats.Note(true);
+        stats.NoteDictation("one two");
+
+        _today = new DateOnly(2026, 12, 31);
+        stats.Note(false);
+        stats.Note(false);
+
+        Assert.Equal(
+        [
+            new DayCount(new DateOnly(2026, 10, 1), 0, 0),
+            new DayCount(new DateOnly(2026, 11, 1), 1, 0, 1, 2),
+            new DayCount(new DateOnly(2026, 12, 1), 0, 2),
+        ], stats.Months(3));
+
+        _today = _today.AddYears(2);
+        Assert.Equal(new DayCount(default, 1, 2, 1, 2), Stats().AllTime);
     }
 
     [Fact]

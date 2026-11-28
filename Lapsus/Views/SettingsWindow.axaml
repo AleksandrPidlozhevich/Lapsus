@@ -131,6 +131,29 @@
             <Setter Property="FontSize" Value="22" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
+        <Style Selector="TextBlock.statHero">
+            <Setter Property="FontSize" Value="30" />
+        </Style>
+        <Style Selector="StackPanel.statLegend">
+            <Setter Property="Orientation" Value="Horizontal" />
+            <Setter Property="Spacing" Value="6" />
+        </Style>
+        <Style Selector="StackPanel.statLegend > Ellipse">
+            <Setter Property="Width" Value="8" />
+            <Setter Property="Height" Value="8" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="StackPanel.statLegend > TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="StackPanel.statLegend > TextBlock:not(.hint)">
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="ToggleButton.segment.small">
+            <Setter Property="Padding" Value="9,3" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
         <Style Selector="TextBlock.hint.statDay.today">
             <Setter Property="Foreground" Value="{DynamicResource LapsusAccentBrush}" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -1297,30 +1320,72 @@
                     <StackPanel x:Name="StatsList" Spacing="12" Margin="0,12">
                         <Border Classes="card">
                             <StackPanel Spacing="14">
-                                <TextBlock Classes="sectionTitle" Text="{Binding L[Stats_Label]}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Classes="sectionTitle" VerticalAlignment="Center"
+                                               Text="{Binding L[Stats_Label]}"
+                                               IsVisible="{Binding !Voice.IsSupported, FallbackValue=True}" />
+                                    <Border Background="{DynamicResource LapsusRowBrush}" CornerRadius="6" Padding="2"
+                                            HorizontalAlignment="Left"
+                                            IsVisible="{Binding Voice.IsSupported, FallbackValue=False}">
+                                        <StackPanel Orientation="Horizontal" Spacing="2">
+                                            <ToggleButton Classes="segment" Padding="12,5"
+                                                          IsChecked="{Binding Stats.ShowFixes, Mode=OneWay}"
+                                                          Command="{Binding Stats.ShowSectionCommand}" CommandParameter="Fixes"
+                                                          Content="{Binding L[Stats_Fixes]}" />
+                                            <ToggleButton Classes="segment" Padding="12,5"
+                                                          IsChecked="{Binding Stats.ShowVoice, Mode=OneWay}"
+                                                          Command="{Binding Stats.ShowSectionCommand}" CommandParameter="Voice"
+                                                          Content="{Binding L[Tab_Voice]}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="1" Background="{DynamicResource LapsusRowBrush}" CornerRadius="6"
+                                            Padding="2" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="2">
+                                            <ToggleButton Classes="segment small"
+                                                          IsChecked="{Binding Stats.ThisWeek, Mode=OneWay}"
+                                                          Command="{Binding Stats.ShowPeriodCommand}" CommandParameter="Week"
+                                                          Content="{Binding L[Stats_Week]}" />
+                                            <ToggleButton Classes="segment small"
+                                                          IsChecked="{Binding Stats.AllTime, Mode=OneWay}"
+                                                          Command="{Binding Stats.ShowPeriodCommand}" CommandParameter="All"
+                                                          Content="{Binding L[Stats_Since]}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
 
-                                <UniformGrid Columns="4">
-                                    <StackPanel Spacing="2" Margin="0,0,8,0">
-                                        <TextBlock Classes="statValue" Text="{Binding Stats.WeekTotal}" />
-                                        <TextBlock Classes="hint" Text="{Binding L[Stats_Week]}" />
+                                <!-- One headline number; the legend beside it names the chart's colours. -->
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="28" IsVisible="{Binding Stats.ShowFixes}">
+                                    <StackPanel>
+                                        <TextBlock Classes="statValue statHero" Text="{Binding Stats.ShownFixes}" />
+                                        <TextBlock Classes="hint" Text="{Binding L[Stats_Fixes]}" />
                                     </StackPanel>
-                                    <StackPanel Spacing="2" Margin="0,0,8,0">
-                                        <TextBlock Classes="statValue" Foreground="{DynamicResource LapsusAccentBrush}"
-                                                   Text="{Binding Stats.WeekLayout}" />
-                                        <TextBlock Classes="hint" Text="{Binding L[Stats_Layout]}" />
+                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                        <StackPanel Classes="statLegend">
+                                            <Ellipse Fill="{DynamicResource LapsusAccentBrush}" />
+                                            <TextBlock Classes="hint" Text="{Binding L[Stats_Layout]}" />
+                                            <TextBlock Text="{Binding Stats.Shown.Layout}" />
+                                        </StackPanel>
+                                        <StackPanel Classes="statLegend">
+                                            <Ellipse Fill="{DynamicResource LapsusSelectionBrush}" />
+                                            <TextBlock Classes="hint" Text="{Binding L[Stats_Typos]}" />
+                                            <TextBlock Text="{Binding Stats.Shown.Typos}" />
+                                        </StackPanel>
                                     </StackPanel>
-                                    <StackPanel Spacing="2" Margin="0,0,8,0">
-                                        <TextBlock Classes="statValue" Foreground="{DynamicResource LapsusSelectionBrush}"
-                                                   Text="{Binding Stats.WeekTypos}" />
-                                        <TextBlock Classes="hint" Text="{Binding L[Stats_Typos]}" />
-                                    </StackPanel>
-                                    <StackPanel Spacing="2">
-                                        <TextBlock Classes="statValue" Text="{Binding Stats.TotalFixes}" />
-                                        <TextBlock Classes="hint" Text="{Binding L[Stats_Since]}" />
-                                    </StackPanel>
-                                </UniformGrid>
+                                </Grid>
 
-                                <ItemsControl ItemsSource="{Binding Stats.WeekDays}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="28" IsVisible="{Binding Stats.ShowVoice}">
+                                    <StackPanel>
+                                        <TextBlock Classes="statValue statHero" Text="{Binding Stats.Shown.Words}" />
+                                        <TextBlock Classes="hint" Text="{Binding L[Stats_Words]}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Classes="statLegend" VerticalAlignment="Center">
+                                        <TextBlock Classes="hint" Text="{Binding L[Stats_Dictations]}" />
+                                        <TextBlock Text="{Binding Stats.Shown.Dictations}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Panel>
+                                <ItemsControl ItemsSource="{Binding Stats.Bars}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
                                             <UniformGrid Rows="1" />
@@ -1328,12 +1393,11 @@
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate x:DataType="vm:StatBar">
-                                            <StackPanel Spacing="4" ToolTip.Tip="{Binding Tip}">
-                                                <TextBlock Classes="hint" FontSize="10" Height="12"
+                                            <!-- Transparent so the whole column, not only the bar, shows the tip. -->
+                                            <StackPanel Background="Transparent" ToolTip.Tip="{Binding Tip}">
+                                                <TextBlock Classes="hint" FontSize="10" Height="12" Margin="0,0,0,4"
                                                            HorizontalAlignment="Center" Text="{Binding CountText}" />
-                                                <Border Height="{x:Static vm:StatBar.Plot}" Margin="4,0"
-                                                        CornerRadius="4" ClipToBounds="True"
-                                                        Background="{DynamicResource LapsusRowBrush}">
+                                                <Panel Height="{x:Static vm:StatBar.Plot}" Width="22">
                                                     <StackPanel VerticalAlignment="Bottom">
                                                         <Border Height="{Binding TypoHeight}"
                                                                 CornerRadius="{Binding TypoRadius}"
@@ -1344,14 +1408,20 @@
                                                                 Background="{DynamicResource LapsusAccentBrush}"
                                                                 IsVisible="{Binding HasLayout}" />
                                                     </StackPanel>
-                                                </Border>
-                                                <TextBlock Classes="hint statDay" Classes.today="{Binding IsToday}"
+                                                </Panel>
+                                                <Border Height="1" Background="{DynamicResource LapsusBorderBrush}" />
+                                                <TextBlock Classes="hint statDay" Classes.today="{Binding IsToday}" Margin="0,4,0,0"
                                                            HorizontalAlignment="Center" TextAlignment="Center"
                                                            TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
+                                    <!-- Over the plot, above the day names, so the empty chart keeps its shape. -->
+                                    <TextBlock Classes="hint" Margin="0,0,0,22" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               TextAlignment="Center" Text="{Binding Stats.EmptyText}"
+                                               IsVisible="{Binding Stats.IsEmpty}" />
+                                </Panel>
 
                                 <TextBlock Classes="hint" Text="{Binding L[Stats_Privacy]}" />
                             </StackPanel>

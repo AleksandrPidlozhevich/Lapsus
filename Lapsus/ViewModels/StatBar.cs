@@ -5,8 +5,10 @@ using System.Globalization;
 
 namespace Lapsus.ViewModels;
 
-// One column of the week chart. Heights are pixels; zero stays empty so a quiet day is just its name.
-public sealed class StatBar(DateOnly date, int layout, int typos, double layoutHeight, double typoHeight, bool isToday)
+// One column of the chart: a day, or a month on the all-time chart. Heights are pixels; zero stays empty so a quiet day is just its name.
+// On the voice chart Layout holds the day's dictated words and Typos stays zero.
+public sealed class StatBar(DateOnly date, int layout, int typos, double layoutHeight, double typoHeight, bool isToday,
+    bool voice = false, bool month = false)
 {
     public const double Plot = 72;
     public int Layout { get; } = layout;
@@ -29,12 +31,17 @@ public sealed class StatBar(DateOnly date, int layout, int typos, double layoutH
 
     public CornerRadius TypoRadius => HasLayout ? new(4, 4, 0, 0) : new(4);
 
-    public string Label => date.ToString("ddd", Culture);
+    public string Label => date.ToString(month ? "MMM" : "ddd", Culture);
 
-    public string Tip => string.Format(
+    private string When => date.ToString(month ? "Y" : "d", Culture);
+
+    public string Tip => voice
+        ? string.Format(Culture, "{0}: {1} {2}", When, Layout,
+            Localizer.Instance["Stats_Words"])
+        : string.Format(
         Culture,
         "{0}: {1} {2}, {3} {4}",
-        date.ToString("d", Culture),
+        When,
         Layout,
         Localizer.Instance["Stats_Layout"],
         Typos,

@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Shranjujejo se samo številke, v tem računalniku.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Popravki</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Besede</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Nareki</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>V tem obdobju še ni bilo nič popravljeno.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>V tem obdobju še ni bilo glasovnega vnosa.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Stavek začnete v napačnem razporedu tipkovnice, pritisnete eno tipko in popravi se na mestu, brez ponovnega tipkanja. Enako se popravijo tipkarske napake.</value>
   </data>

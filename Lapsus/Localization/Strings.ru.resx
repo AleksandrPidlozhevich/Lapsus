@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Хранятся только числа, на этом компьютере.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Исправления</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Слова</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Диктовки</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>За этот период ещё ничего не исправлено.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>За этот период ещё не было голосового ввода.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Вы начинаете фразу не в той раскладке, нажимаете одну клавишу — и она исправляется на месте, без повторного набора. Так же исправляются опечатки.</value>
   </data>

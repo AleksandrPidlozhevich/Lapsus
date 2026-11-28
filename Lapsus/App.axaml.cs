@@ -223,6 +223,10 @@ public partial class App : Application
             () => _settingsViewModel.SettingsSnapshot().DictationEnabled);
         _dictationIndicator.ButtonClicked = _dictation.Toggle;
 
+        var history = _dictation.History;
+        var stats = _settingsViewModel.Stats;
+        history.Changed += () => stats.NoteDictation(history.Recent()[0]);
+
         void UpdateButton() => _dictationIndicator?.SetButton(
             supported && OperatingSystem.IsWindows() && settings.DictationEnabled && settings.DictationShowButton
             && !_settingsViewModel.NeuralLocked,

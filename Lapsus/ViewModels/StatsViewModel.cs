@@ -1,48 +1,101 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Lapsus.Localization;
 using Lapsus.Settings;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lapsus.ViewModels;
 
-// The Statistics tab: the last week's fixes as numbers and a chart, and the total since installing.
-public sealed class StatsViewModel : ObservableObject
+// The Statistics tab: fixes or dictated words, this week by day or since installing by month.
+public sealed partial class StatsViewModel(AppSettings settings, Action save, Func<bool> hasVoice) : ObservableObject
 {
     private readonly UsageStats _stats = new();
 
-    public int WeekLayout => _stats.LastDays(7).Layout;
+    public bool ShowVoice => settings.StatsShowVoice && hasVoice();
 
-    public int WeekTypos => _stats.LastDays(7).Typos;
+    public bool ShowFixes => !ShowVoice;
 
-    public int WeekTotal => WeekLayout + WeekTypos;
+    public bool AllTime { get; private set; } = settings.StatsAllTime;
 
-    public int TotalFixes => _stats.Total;
+    public bool ThisWeek => !AllTime;
 
-    public IReadOnlyList<StatBar> WeekDays
+    public DayCount Shown
     {
         get
         {
-            var days = _stats.Days(7);
+            if (AllTime)
+                return _stats.AllTime;
+
+            DayCount sum = default;
+            foreach (var d in _stats.Days(7))
+                sum = new DayCount(default, sum.Layout + d.Layout, sum.Typos + d.Typos,
+                    sum.Dictations + d.Dictations, sum.Words + d.Words);
+            return sum;
+        }
+    }
+
+    public int ShownFixes => Shown.Layout + Shown.Typos;
+
+    public bool IsEmpty => (ShowVoice ? Shown.Words : ShownFixes) == 0;
+
+    public string EmptyText => Localizer.Instance[ShowVoice ? "Stats_EmptyVoice" : "Stats_EmptyFixes"];
+
+    public IReadOnlyList<StatBar> Bars
+    {
+        get
+        {
+            IReadOnlyList<DayCount> days = AllTime ? _stats.Months(12) : _stats.Days(7);
+            var skip = 0;
+            while (AllTime && days.Count - skip > 6 && Count(days[skip]) == 0)
+                skip++;
+            days = days.Skip(skip).ToList();
             var peak = 1;
             foreach (var day in days)
-                peak = Math.Max(peak, day.Layout + day.Typos);
+                peak = Math.Max(peak, Count(day));
 
-            var today = days[^1].Date;
+            var current = days[^1].Date;
             var bars = new StatBar[days.Count];
             for (var i = 0; i < days.Count; i++)
             {
                 var day = days[i];
-                bars[i] = new StatBar(day.Date, day.Layout, day.Typos,
-                    BarHeight(day.Layout, peak), BarHeight(day.Typos, peak), day.Date == today);
+                var lower = ShowVoice ? day.Words : day.Layout;
+                var upper = ShowVoice ? 0 : day.Typos;
+                bars[i] = new StatBar(day.Date, lower, upper,
+                    BarHeight(lower, peak), BarHeight(upper, peak), day.Date == current, ShowVoice, AllTime);
             }
 
             return bars;
         }
     }
 
-    // A single fix still draws a bar; the fullest day fills the plot.
+    private int Count(DayCount day) => ShowVoice ? day.Words : day.Layout + day.Typos;
+
     private static double BarHeight(int count, int peak) =>
         count == 0 ? 0 : Math.Max(4, count * StatBar.Plot / peak);
+
+    [RelayCommand]
+    private void ShowSection(string section)
+    {
+        settings.StatsShowVoice = section == "Voice";
+        save();
+        Refresh();
+    }
+
+    [RelayCommand]
+    private void ShowPeriod(string period)
+    {
+        AllTime = settings.StatsAllTime = period == "All";
+        save();
+        Refresh();
+    }
+
+    public void NoteDictation(string text)
+    {
+        _stats.NoteDictation(text);
+        Refresh();
+    }
 
     public void Note(bool switchedLayout)
     {
@@ -59,10 +112,11 @@ public sealed class StatsViewModel : ObservableObject
 
     public void Refresh()
     {
-        OnPropertyChanged(nameof(WeekTotal));
-        OnPropertyChanged(nameof(WeekLayout));
-        OnPropertyChanged(nameof(WeekTypos));
-        OnPropertyChanged(nameof(TotalFixes));
-        OnPropertyChanged(nameof(WeekDays));
+        foreach (var name in new[]
+                 {
+                     nameof(ShowVoice), nameof(ShowFixes), nameof(AllTime), nameof(ThisWeek),
+                     nameof(Shown), nameof(ShownFixes), nameof(Bars), nameof(IsEmpty), nameof(EmptyText),
+                 })
+            OnPropertyChanged(name);
     }
 }

@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>ინახება მხოლოდ რიცხვები, ამ კომპიუტერზე.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>შესწორებები</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>სიტყვები</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>კარნახები</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>ამ პერიოდში ჯერ არაფერი გასწორებულა.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>ამ პერიოდში ხმოვანი შეყვანა ჯერ არ ყოფილა.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>წინადადებას კლავიატურის არასწორ განლაგებაში იწყებთ, ერთ ღილაკს აჭერთ და ის ადგილზევე სწორდება, თავიდან აკრეფის გარეშე. ბეჭდვის შეცდომებიც ასევე სწორდება.</value>
   </data>

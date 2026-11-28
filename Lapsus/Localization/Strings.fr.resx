@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Seuls les nombres sont conservés, sur cet ordinateur.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Corrections</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Mots</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dictées</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Rien n’a encore été corrigé sur cette période.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Aucune saisie vocale sur cette période pour l’instant.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Vous commencez une phrase dans la mauvaise disposition de clavier, vous appuyez sur une touche et elle est corrigée sur place, sans la retaper. Les fautes de frappe sont corrigées de la même façon.</value>
   </data>

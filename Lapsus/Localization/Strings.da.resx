@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Kun tallene gemmes, på denne computer.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Rettelser</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Ord</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dikteringer</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Intet er rettet i denne periode endnu.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Ingen stemmeindtastning i denne periode endnu.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Du begynder en sætning i det forkerte tastaturlayout, trykker på én tast, og den rettes på stedet uden at skrive den igen. Tastefejl rettes på samme måde.</value>
   </data>

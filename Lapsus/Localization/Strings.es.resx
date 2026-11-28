@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Solo se guardan los números, en este ordenador.</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Correcciones</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Palabras</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Dictados</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Todavía no se ha corregido nada en este periodo.</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Todavía no hay dictado por voz en este periodo.</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Empiezas una frase con la distribución de teclado equivocada, pulsas una tecla y se corrige en su sitio, sin volver a escribirla. Las erratas se corrigen igual.</value>
   </data>

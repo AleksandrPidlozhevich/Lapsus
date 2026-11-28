@@ -928,6 +928,21 @@
   <data name="Stats_Privacy" xml:space="preserve">
     <value>Պահվում են միայն հաշվիչները՝ այս համակարգչում։</value>
   </data>
+  <data name="Stats_Fixes" xml:space="preserve">
+    <value>Ուղղումներ</value>
+  </data>
+  <data name="Stats_Words" xml:space="preserve">
+    <value>Բառեր</value>
+  </data>
+  <data name="Stats_Dictations" xml:space="preserve">
+    <value>Թելադրություններ</value>
+  </data>
+  <data name="Stats_EmptyFixes" xml:space="preserve">
+    <value>Այս ժամանակահատվածում դեռ ոչինչ չի ուղղվել։</value>
+  </data>
+  <data name="Stats_EmptyVoice" xml:space="preserve">
+    <value>Այս ժամանակահատվածում դեռ ձայնային մուտքագրում չի եղել։</value>
+  </data>
   <data name="Onb_What" xml:space="preserve">
     <value>Սկսում եք նախադասություն սխալ ստեղնաշարի դասավորությամբ, սեղմում եք մեկ ստեղն, և այն ուղղվում է տեղում — առանց նորից մուտքագրելու։ Նույն կերպ ուղղում է տպագրական սխալները։</value>
   </data>
