@@ -30,12 +30,16 @@ internal sealed class DictationSession : IDisposable
     private const float PauseBelowPeak = 0.2f;
     private const float PeakDecay = 0.993f;
 
+    private const int SpeechReports = 3;
+
+    private static readonly TimeSpan KeptAfterSpeech = TimeSpan.FromMilliseconds(400);
+
     private const int SampleRate = 16000;
 
     // A long dictation is typed part by part while it goes on: once this much has been said since the last
     // part, the next pause this long ends a part, which is recognised and typed while the user keeps talking.
     public static readonly TimeSpan PartAfter = TimeSpan.FromSeconds(2);
-    public static readonly TimeSpan PauseEndsPart = TimeSpan.FromMilliseconds(700);
+    public static readonly TimeSpan PauseEndsPart = TimeSpan.FromMilliseconds(500);
 
     // Recognition of a part starts this far into the pause, so that its text is ready (~0.4 s on a GPU) by the
     // time the pause is long enough to end it. Speech that resumes sooner throws that work away, never the audio.
@@ -70,6 +74,8 @@ internal sealed class DictationSession : IDisposable
     private long _lastLoudTicks;
     private float _peak;
     private float _recentPeak;
+    private int _loudReports;
+    private bool _spokeSinceCut;
     private (object Target, string Text, DateTime At)? _previous;
 
     // This dictation: Esc cancels it whole; what was already typed stays.
@@ -233,10 +239,11 @@ internal sealed class DictationSession : IDisposable
             }
 
             // Only on new speech: a pause has nothing to add, and an early part already holds the audio.
-            // On a slow processor a recognition can outlast StreamEvery; it is then followed by as long a rest, so
-            // live words take at most half the processor instead of running back to back.
+            // On a slow processor a recognition can outlast StreamEvery; the next then follows it at once. Each
+            // word waits for two of them, so a rest between them (it was as long as the recognition) doubled that.
+            // The recognizer keeps to its own threads (half the cores), the rest of the machine stays free.
             if (_early is null && _stream.IsCompleted && lastLoud > _lastCut && lastLoud > _streamedAt
-                && now - _streamedAt >= (StreamEvery > 2 * _streamTook ? StreamEvery : 2 * _streamTook)
+                && now - _streamedAt >= (StreamEvery > _streamTook ? StreamEvery : _streamTook)
                 && _engine.CanStream)
                 Stream(now);
         }
@@ -306,6 +313,7 @@ internal sealed class DictationSession : IDisposable
     private void CutPart(DateTime now)
     {
         _lastCut = now;
+        _spokeSinceCut = false;
         var before = _parts;
         if (_early is { } early)
         {
@@ -476,20 +484,20 @@ internal sealed class DictationSession : IDisposable
         Interlocked.Exchange(ref _lastLoudTicks, _startedAt.Ticks);
         _peak = 0;
         _recentPeak = 0;
+        _loudReports = 0;
+        _spokeSinceCut = false;
         Current = State.Listening;
         _indicator.ShowListening();
     }
 
     private async Task StopAsync()
     {
-        DropEarlyIfSpeechResumed(new DateTime(Interlocked.Read(ref _lastLoudTicks), DateTimeKind.Utc));
+        var lastLoud = new DateTime(Interlocked.Read(ref _lastLoudTicks), DateTimeKind.Utc);
+        DropEarlyIfSpeechResumed(lastLoud);
         var early = _early;
         _early = null;
         var pcm = TakeAudio(_audio.Stop());
         var streamed = _live.Take();
-        // After an early part only the pause is left, unless a soft word hides in it.
-        if (early is not null && Loudest(pcm) < SpeechLevel)
-            pcm = [];
         Current = State.Transcribing;
         _indicator.ShowWorking();
 
@@ -501,6 +509,12 @@ internal sealed class DictationSession : IDisposable
             Fail(Localizer.Instance["Diag_MicSilent"]);
             return;
         }
+
+        if (early is not null ? Loudest(pcm) < SpeechLevel : !_spokeSinceCut)
+            pcm = [];
+        var tail = (int)((_now() - lastLoud - KeptAfterSpeech).TotalSeconds * SampleRate);
+        if (tail > 0 && pcm.Length > 0)
+            pcm = pcm[..Math.Max(pcm.Length - tail, 0)];
 
         var target = _target!;
         var cancel = _dictation!.Token;
@@ -586,8 +600,12 @@ internal sealed class DictationSession : IDisposable
         if (level > _peak)
             _peak = level;
         _recentPeak = Math.Max(level, _recentPeak * PeakDecay);
-        if (level >= Math.Max(SpeechLevel, _recentPeak * PauseBelowPeak))
+        _loudReports = level >= Math.Max(SpeechLevel, _recentPeak * PauseBelowPeak) ? _loudReports + 1 : 0;
+        if (_loudReports >= SpeechReports)
+        {
             Interlocked.Exchange(ref _lastLoudTicks, _now().Ticks);
+            _spokeSinceCut = true;
+        }
         _indicator.SetLevel(level);
     }
 

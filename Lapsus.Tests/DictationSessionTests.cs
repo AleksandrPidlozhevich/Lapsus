@@ -92,7 +92,13 @@ public class DictationSessionTests
             return Recorded;
         }
 
-        public void Hear(float level) => Level?.Invoke(level);
+        public void Hear(float level)
+        {
+            for (var i = 0; i < 3; i++)
+                Level?.Invoke(level);
+        }
+
+        public void Report(float level) => Level?.Invoke(level);
 
         public void Dispose()
         {
@@ -305,7 +311,7 @@ public class DictationSessionTests
     }
 
     [Fact]
-    public void A_slow_live_recognition_is_followed_by_as_long_a_rest()
+    public void A_slow_live_recognition_is_followed_by_the_next_once_it_is_done()
     {
         var rig = new Rig();
         rig.Engine.CanStream = true;
@@ -317,11 +323,11 @@ public class DictationSessionTests
         rig.Engine.Recognising = null;
 
         rig.Mic.Hear(0.1f);
-        rig.Now = started + TimeSpan.FromMilliseconds(900);
+        rig.Now = started + TimeSpan.FromMilliseconds(450);
         rig.Session.Tick();
         Assert.Single(rig.Engine.Requests);
 
-        rig.Now = started + TimeSpan.FromMilliseconds(1000);
+        rig.Now = started + TimeSpan.FromMilliseconds(500);
         rig.Session.Tick();
         Assert.Equal(2, rig.Engine.Requests.Count);
     }
@@ -533,7 +539,7 @@ public class DictationSessionTests
         for (var i = 0; i < 16; i++)
         {
             rig.Now += TimeSpan.FromMilliseconds(50);
-            rig.Mic.Hear(0.03f);
+            rig.Mic.Report(0.03f);
         }
         rig.Session.Tick();
         await rig.Session.Pending!;
@@ -601,6 +607,7 @@ public class DictationSessionTests
         Assert.Empty(rig.Host.Typed);
         Assert.Equal("Первая часть.", rig.Badge.Heard);
 
+        rig.Mic.Hear(0.1f);
         rig.Host.LetGo();
         await rig.Session.Pending!;
 
@@ -866,10 +873,48 @@ public class DictationSessionTests
     }
 
     [Fact]
+    public async Task A_click_after_a_part_is_not_sent_to_the_model()
+    {
+        var rig = new Rig();
+        rig.Engine.Answers.Enqueue("Первая часть.");
+        rig.Engine.Answers.Enqueue("Thank you.");
+
+        rig.Host.PressHotkey();
+        await SayAPartAsync(rig);
+        rig.Mic.Report(0f);
+        rig.Mic.Report(0.3f);
+        rig.Mic.Report(0f);
+        rig.Now += TimeSpan.FromSeconds(1);
+        rig.Host.PressHotkey();
+        await rig.Session.Pending!;
+
+        Assert.Equal(["Первая часть."], rig.Host.Typed);
+        Assert.Single(rig.Engine.Requests);
+    }
+
+    [Fact]
+    public async Task The_quiet_after_the_last_word_is_cut_off_before_recognition()
+    {
+        var rig = new Rig();
+        rig.Mic.Recorded = Speech(3);
+
+        rig.Host.HoldHotkey();
+        rig.Mic.Hear(0.1f);
+        rig.Now += TimeSpan.FromSeconds(1);
+        rig.Mic.Hear(0.1f);
+        rig.Now += TimeSpan.FromSeconds(2);
+        rig.Host.LetGo();
+        await rig.Session.Pending!;
+
+        Assert.Equal([16000 * 3 - 16000 * 16 / 10], rig.Engine.PcmLengths);
+    }
+
+    [Fact]
     public async Task Long_silence_stops_the_recording_by_itself()
     {
         var rig = new Rig();
 
+        rig.Mic.Recorded = Speech(61);
         rig.Host.PressHotkey();
         rig.Mic.Hear(0.1f);
         rig.Now += DictationSession.MaxSilence - TimeSpan.FromSeconds(1);
