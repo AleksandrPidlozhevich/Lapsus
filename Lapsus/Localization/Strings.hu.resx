@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>Indítsa újra az ikon menüjéből, különben a frissítés a Lapsus következő indításakor települ.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>Újraindítás a frissítés telepítéséhez</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>Frissítések keresése</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>Statisztika</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>Mentés</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>A kifejezéseket gépeléskor sem javítja ki: az itt felvett nevet soha nem „javítja”.</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>Így hangzik (opcionális)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>Megjelenés</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>Felület mérete</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Nagyobbra vagy kisebbre állítja a Lapsus összes ablakát.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>Javítás</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>Billentyűzetkiosztás</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>Rendszer</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Speciális</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Újraindítás és frissítés</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Frissítések keresése…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ Legújabb verzió</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>Új verzió</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Frissítés most</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Újdonságok</value>
   </data>
 </root>

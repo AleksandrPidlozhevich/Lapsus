@@ -13,7 +13,7 @@
         x:DataType="vm:SettingsViewModel"
         Title="{Binding L[Window_Title]}"
         FlowDirection="{Binding FlowDirection}"
-        Width="640"
+        Width="780"
         MinHeight="360"
         SizeToContent="Height"
         CanResize="False"
@@ -32,7 +32,7 @@
 
         <StreamGeometry x:Key="TabIconVoice">M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z</StreamGeometry>
         <StreamGeometry x:Key="TabIconStats">M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z</StreamGeometry>
-        <StreamGeometry x:Key="TabIconBackup">M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z</StreamGeometry>
+        <StreamGeometry x:Key="TabIconAppearance">M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z</StreamGeometry>
         <StreamGeometry x:Key="TabIconPlus">M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z</StreamGeometry>
         <StreamGeometry x:Key="TabIconLicense">M12.65 10A5.99 5.99 0 0 0 7 6a6 6 0 0 0 0 12 5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z</StreamGeometry>
 
@@ -217,15 +217,22 @@
         </Style>
 
         <Style Selector="TabControl.settings">
+            <!-- The page scroll bar sits in the control's right margin (PinToViewport); Fluent's clip would cut it off. -->
+            <Setter Property="ClipToBounds" Value="False" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <DockPanel LastChildFill="True">
-                        <Border DockPanel.Dock="Top"
+                        <Border DockPanel.Dock="Left" Width="176" Margin="0,12,16,12"
+                                VerticalAlignment="Top"
                                 Background="{DynamicResource LapsusCardBrush}"
                                 BorderBrush="{DynamicResource LapsusBorderBrush}"
                                 BorderThickness="1" CornerRadius="8" Padding="4">
-                            <ItemsPresenter Name="PART_ItemsPresenter"
-                                            ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            <StackPanel>
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
+                                <ContentPresenter Content="{TemplateBinding Tag}" />
+                            </StackPanel>
                         </Border>
                         <ContentPresenter Name="PART_SelectedContentHost"
                                           Content="{TemplateBinding SelectedContent}"
@@ -236,9 +243,9 @@
         </Style>
 
         <Style Selector="TabControl.settings > TabItem">
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Padding" Value="2,8" />
+            <Setter Property="Padding" Value="10,8" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <Border Background="{TemplateBinding Background}"
@@ -261,6 +268,7 @@
         </Style>
         <Style Selector="TabControl.settings > TabItem:selected">
             <Setter Property="Opacity" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource LapsusRowBrush}" />
         </Style>
 
         <Style Selector="TabControl.settings > TabItem:selected PathIcon.tabIcon">
@@ -268,8 +276,7 @@
         </Style>
 
         <Style Selector="TextBlock.tabLabel">
-            <Setter Property="HorizontalAlignment" Value="Stretch" />
-            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
         <Style Selector="TabControl.settings > TabItem:selected TextBlock.tabLabel">
@@ -277,8 +284,119 @@
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
 
-        <Style Selector="ComboBox.langPicker /template/ Popup#PART_Popup">
-            <Setter Property="Placement" Value="BottomEdgeAlignedRight" />
+        <Style Selector="Button.link">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="6,3" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Foreground" Value="{DynamicResource LapsusHintBrush}" />
+        </Style>
+        <Style Selector="Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource LapsusRowBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+        </Style>
+        <Style Selector="Button.link:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource LapsusRowBrush}" />
+        </Style>
+        <!-- A waiting update gets a card of its own: warm gradient, a light sweep now and then. -->
+        <Style Selector="Border.updateCard">
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="Margin" Value="0,4,0,0" />
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Offset="0" Color="#df5338" />
+                    <GradientStop Offset="1" Color="#f0913a" />
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <Style Selector="Border.updateCard TextBlock">
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Border.shine">
+            <Setter Property="Width" Value="56" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="RenderTransform">
+                <TranslateTransform X="-80" />
+            </Setter>
+            <!-- Diagonal so the sweep reads as light passing over, not a box sliding by. -->
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Offset="0.2" Color="#00FFFFFF" />
+                    <GradientStop Offset="0.5" Color="#40FFFFFF" />
+                    <GradientStop Offset="0.8" Color="#00FFFFFF" />
+                </LinearGradientBrush>
+            </Setter>
+            <Style.Animations>
+                <Animation Duration="0:0:5" IterationCount="INFINITE">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="TranslateTransform.X" Value="-80" />
+                    </KeyFrame>
+                    <KeyFrame Cue="30%">
+                        <Setter Property="TranslateTransform.X" Value="260" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="TranslateTransform.X" Value="260" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+        <Style Selector="Button.updateNow">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.updateNow /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#c2410c" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+        <Style Selector="Button.updateNow:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#fff1e8" />
+            <Setter Property="Foreground" Value="#c2410c" />
+        </Style>
+        <Style Selector="Button.updateNow:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#ffe2d1" />
+            <Setter Property="Foreground" Value="#c2410c" />
+        </Style>
+        <Style Selector="Button.link.onAccent">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.link.onAccent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#26FFFFFF" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.link.onAccent:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#33FFFFFF" />
+        </Style>
+
+        <!-- A quiet "show more" switch: rarely needed settings stay folded under it. -->
+        <Style Selector="ToggleButton.disclosure">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Opacity" Value="0.75" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Background="Transparent">
+                        <PathIcon Name="chevron" Width="10" Height="10" VerticalAlignment="Center"
+                                  Data="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z" />
+                        <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ToggleButton.disclosure:pointerover, ToggleButton.disclosure:checked">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="ToggleButton.disclosure:checked /template/ PathIcon#chevron">
+            <Setter Property="RenderTransform" Value="rotate(90deg)" />
         </Style>
 
         <Style Selector="ScrollViewer">
@@ -343,28 +461,7 @@
     <LayoutTransformControl x:Name="Root">
     <DockPanel LastChildFill="True">
 
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6"
-                    HorizontalAlignment="Right" Margin="20,8,20,0">
-            <TextBlock Text="{Binding AppVersion, StringFormat=v{0}}"
-                       Classes="hint" VerticalAlignment="Center" />
-
-            <Button Classes="icon" Width="20" Height="20"
-                    Click="OnAboutClick"
-                    ToolTip.Tip="{Binding L[About_Tooltip]}">
-                <TextBlock Text="&#x24D8;" FontSize="13"
-                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Button>
-            <Button Classes="icon" Width="20" Height="20"
-                    Command="{Binding Updates.CheckOrInstallUpdateCommand}"
-                    IsEnabled="{Binding !Updates.IsCheckingForUpdate}"
-                    IsVisible="{Binding Updates.CanSelfUpdate}"
-                    ToolTip.Tip="{Binding Updates.UpdateButtonTooltip}">
-                <TextBlock Text="{Binding Updates.UpdateButtonGlyph}" FontSize="12"
-                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Button>
-        </StackPanel>
-
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="20,10,20,12">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="20,14,20,12">
             <Viewbox Grid.Column="0" Stretch="Uniform" MaxHeight="52"
                      HorizontalAlignment="Left" VerticalAlignment="Center">
                 <Svg x:Name="AppLogo" Width="320" Height="124" Path="/Assets/theme-dark.svg" />
@@ -372,52 +469,6 @@
 
             <TextBlock Grid.Column="1" Classes="hint" Text="{Binding L[Subtitle]}"
                        Margin="16,0" VerticalAlignment="Center" />
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6"
-                        HorizontalAlignment="Right" VerticalAlignment="Center">
-
-                <Border Background="{DynamicResource LapsusRowBrush}" CornerRadius="6" Padding="2">
-                    <StackPanel Orientation="Horizontal" Spacing="2">
-                        <ToggleButton Classes="segment"
-                                      IsChecked="{Binding Appearance.IsLightTheme, Mode=OneWay}"
-                                      Command="{Binding Appearance.SetThemeCommand}" CommandParameter="Light"
-                                      ToolTip.Tip="{Binding L[Theme_Light]}">
-                            <Svg Path="{Binding Appearance.SunIconPath}" Width="16" Height="16" />
-                        </ToggleButton>
-                        <ToggleButton Classes="segment"
-                                      IsChecked="{Binding Appearance.IsDarkTheme, Mode=OneWay}"
-                                      Command="{Binding Appearance.SetThemeCommand}" CommandParameter="Dark"
-                                      ToolTip.Tip="{Binding L[Theme_Dark]}">
-                            <Svg Path="{Binding Appearance.MoonIconPath}" Width="16" Height="16" />
-                        </ToggleButton>
-                        <ToggleButton Classes="segment"
-                                      IsChecked="{Binding Appearance.IsSystemTheme, Mode=OneWay}"
-                                      Command="{Binding Appearance.SetThemeCommand}" CommandParameter="System"
-                                      ToolTip.Tip="{Binding L[Theme_System]}">
-                            <Svg Path="{Binding Appearance.SystemIconPath}" Width="16" Height="16" />
-                        </ToggleButton>
-                    </StackPanel>
-                </Border>
-
-                <ComboBox Classes="langPicker" MinWidth="0" Padding="8,4"
-                          ItemsSource="{Binding Appearance.Languages}"
-                          SelectedItem="{Binding Appearance.SelectedInterfaceLanguage}"
-                          ToolTip.Tip="{Binding L[Lang_Label]}">
-                    <ComboBox.SelectionBoxItemTemplate>
-                        <DataTemplate x:DataType="loc:LanguageOption">
-                            <TextBlock Text="{Binding Abbreviation}" />
-                        </DataTemplate>
-                    </ComboBox.SelectionBoxItemTemplate>
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate x:DataType="loc:LanguageOption">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="{Binding Abbreviation}" MinWidth="24"
-                                           Foreground="{DynamicResource LapsusHintBrush}" />
-                                <TextBlock Text="{Binding NativeName}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-            </StackPanel>
         </Grid>
 
         <Border DockPanel.Dock="Bottom"
@@ -432,6 +483,23 @@
                            ToolTip.Tip="{Binding StatusText}"
                            FontSize="11" Opacity="0.8" VerticalAlignment="Center"
                            TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom"
+                IsVisible="{Binding Updates.ShowBanner}"
+                Background="{DynamicResource LapsusNoticeSurfaceBrush}"
+                BorderBrush="{DynamicResource LapsusAccentBrush}" BorderThickness="0,2,0,0"
+                Padding="20,10">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock Grid.Column="0" Text="{Binding Updates.BannerText}" FontSize="12"
+                           FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button Classes="notice" Content="{Binding L[Update_Install]}"
+                            Command="{Binding Updates.CheckOrInstallUpdateCommand}" />
+                    <Button Content="{Binding L[LicRem_Later]}"
+                            Command="{Binding Updates.DismissBannerCommand}" />
+                </StackPanel>
             </Grid>
         </Border>
 
@@ -466,17 +534,55 @@
         </Border>
 
         <TabControl x:Name="Tabs" Classes="settings" Margin="20,0,20,0">
+            <TabControl.Tag>
+                <StackPanel Spacing="2">
+                    <Separator Margin="6,6" Background="{DynamicResource LapsusBorderBrush}" />
+                    <Button Classes="link" Click="OnAboutClick" ToolTip.Tip="{Binding L[About_Tooltip]}"
+                            Content="{Binding AppVersion, StringFormat=Lapsus {0}}" />
+                    <Button Classes="link"
+                            IsVisible="{Binding Updates.ShowCheckLink}"
+                            IsEnabled="{Binding !Updates.IsCheckingForUpdate}"
+                            Command="{Binding Updates.CheckOrInstallUpdateCommand}">
+                        <TextBlock Text="{Binding Updates.UpdateLabel}" TextWrapping="Wrap" />
+                    </Button>
+                    <Border Classes="updateCard" IsVisible="{Binding Updates.UpdateAvailable}">
+                        <Panel>
+                            <Border Classes="shine" />
+                            <StackPanel Spacing="8" Margin="12,10,12,8">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <Ellipse Classes="pulse" Fill="White" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding L[Update_NewVersion]}" FontSize="11"
+                                               FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <!-- Version numbers read left to right in every language, and so does the arrow. -->
+                                <StackPanel Orientation="Horizontal" Spacing="8" FlowDirection="LeftToRight">
+                                    <TextBlock Text="{Binding AppVersion}" Opacity="0.75" FontSize="13"
+                                               TextDecorations="Strikethrough" VerticalAlignment="Center" />
+                                    <TextBlock Text="&#x2192;" FontSize="13" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Updates.UpdateVersion}" FontSize="17"
+                                               FontWeight="Bold" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <Button Classes="updateNow" Content="{Binding L[Update_Now]}"
+                                        ToolTip.Tip="{Binding L[Update_Install]}"
+                                        Command="{Binding Updates.CheckOrInstallUpdateCommand}" />
+                                <Button Classes="link onAccent" Content="{Binding L[Update_WhatsNew]}"
+                                        Command="{Binding Updates.OpenReleaseNotesCommand}" />
+                            </StackPanel>
+                        </Panel>
+                    </Border>
+                </StackPanel>
+            </TabControl.Tag>
             <TabControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <UniformGrid Rows="1" />
+                    <StackPanel Spacing="2" />
                 </ItemsPanelTemplate>
             </TabControl.ItemsPanel>
 
             <TabItem IsSelected="True">
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconGeneral}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconGeneral}" Width="18" Height="18"
+                                  VerticalAlignment="Center" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_General]}" />
                     </StackPanel>
                 </TabItem.Header>
@@ -487,20 +593,18 @@
                     <StackPanel x:Name="GeneralList" Spacing="12" Margin="0,12">
 
                         <Border Classes="card">
-                            <StackPanel Spacing="4">
-
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="sectionTitle" Text="{Binding L[Section_Correction]}" />
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
                                     <TextBlock Grid.Column="0" Text="{Binding CaptureLabel}"
                                                VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
                                     <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding Enabled}" />
                                 </Grid>
-
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding AutoModeSwitchEnabled}">
                                     <TextBlock Grid.Column="0" Text="{Binding L[AutoCorrect]}"
                                                VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
                                     <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding AutoMode}" />
                                 </Grid>
-
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding AutoFixTyposSwitchEnabled}">
                                     <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[AutoFixTypos]}"
@@ -509,7 +613,6 @@
                                     </StackPanel>
                                     <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding AutoFixTypos}" />
                                 </Grid>
-
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding AutoModeSwitchEnabled}"
                                       IsVisible="{Binding IsLayoutIndicatorSupported}">
                                     <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
@@ -519,19 +622,8 @@
                                     </StackPanel>
                                     <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding AutoFixSignal}" />
                                 </Grid>
-
-                                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Pausing.IsGameSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
-                                        <TextBlock Text="{Binding L[PauseInGames]}"
-                                                   VerticalAlignment="Center" TextWrapping="Wrap" />
-                                        <TextBlock Classes="hint" Text="{Binding L[PauseInGames_Hint]}" />
-                                    </StackPanel>
-                                    <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding Pausing.InGames}" />
-                                </Grid>
-
                                 <TextBlock Classes="hint" Text="{Binding AutoModeBlockedHint}"
                                            IsVisible="{Binding AutoModeBlockedHint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
                                     <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[PlainSwitch]}"
@@ -541,7 +633,12 @@
                                     <ToggleSwitch Grid.Column="1" Classes="bare"
                                                   IsChecked="{Binding PlainLayoutSwitch}" />
                                 </Grid>
+                            </StackPanel>
+                        </Border>
 
+                        <Border Classes="card">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="sectionTitle" Text="{Binding L[Section_Layout]}" />
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
                                     <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[SwitchLayout]}"
@@ -551,7 +648,6 @@
                                     <ToggleSwitch Grid.Column="1" Classes="bare"
                                                   IsChecked="{Binding SwitchSystemLayout}" />
                                 </Grid>
-
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
                                     <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[HotkeyCyclesLayout]}"
@@ -561,18 +657,6 @@
                                     <ToggleSwitch Grid.Column="1" Classes="bare"
                                                   IsChecked="{Binding HotkeyCyclesLayout}" />
                                 </Grid>
-
-                                <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
-                                        <TextBlock Text="{Binding L[SkipPasswords]}"
-                                                   VerticalAlignment="Center" TextWrapping="Wrap" />
-                                        <TextBlock Classes="hint" Text="{Binding L[SkipPasswords_Hint]}"
-                                                   IsVisible="{Binding ShowSkipPasswordsHint}" />
-                                    </StackPanel>
-                                    <ToggleSwitch Grid.Column="1" Classes="bare"
-                                                  IsChecked="{Binding SkipPasswordFields}" />
-                                </Grid>
-
                                 <Grid ColumnDefinitions="*,Auto"
                                       IsVisible="{Binding IsLayoutIndicatorSupported}">
                                     <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
@@ -583,14 +667,28 @@
                                     <ToggleSwitch Grid.Column="1" Classes="bare"
                                                   IsChecked="{Binding ShowLayoutIndicator}" />
                                 </Grid>
+                            </StackPanel>
+                        </Border>
 
+                        <Border Classes="card">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="sectionTitle" Text="{Binding L[Section_System]}" />
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsStartupSupported}">
                                     <TextBlock Grid.Column="0" Text="{Binding L[StartAtLogin]}"
                                                VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
                                     <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding RunAtStartup}" />
                                 </Grid>
-
-                                <Button Content="{Binding L[Onb_Again]}" HorizontalAlignment="Left"
+                                <StackPanel Spacing="6" Margin="0,4,0,0" IsVisible="{Binding Backup.IsSupported}">
+                                    <TextBlock Text="{Binding L[Backup_Label]}" />
+                                    <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding L[Backup_Hint]}" />
+                                    <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+                                        <Button Content="{Binding L[Backup_Export]}" Click="OnExportSettingsClick" />
+                                        <Button Content="{Binding L[Backup_Import]}" Click="OnImportSettingsClick" />
+                                    </WrapPanel>
+                                    <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding Backup.Status}"
+                                               IsVisible="{Binding Backup.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                </StackPanel>
+                                <Button Content="{Binding L[Onb_Again]}" HorizontalAlignment="Left" Margin="0,4,0,0"
                                         Click="OnShowIntroductionClick" />
                             </StackPanel>
                         </Border>
@@ -601,9 +699,9 @@
 
             <TabItem>
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconHotkeys}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconHotkeys}" Width="18" Height="18"
+                                  VerticalAlignment="Center" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Hotkeys]}" />
                     </StackPanel>
                 </TabItem.Header>
@@ -654,15 +752,37 @@
 
             <TabItem>
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconApps}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconApps}" Width="18" Height="18"
+                                  VerticalAlignment="Center" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Apps]}" />
                     </StackPanel>
                 </TabItem.Header>
                 <ScrollViewer x:Name="AppsScroll"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel x:Name="AppsList" Spacing="12" Margin="0,12">
+                        <Border Classes="card">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
+                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding L[SkipPasswords]}"
+                                                   VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        <TextBlock Classes="hint" Text="{Binding L[SkipPasswords_Hint]}"
+                                                   IsVisible="{Binding ShowSkipPasswordsHint}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" Classes="bare"
+                                                  IsChecked="{Binding SkipPasswordFields}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Pausing.IsGameSupported}">
+                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding L[PauseInGames]}"
+                                                   VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        <TextBlock Classes="hint" Text="{Binding L[PauseInGames_Hint]}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding Pausing.InGames}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
                         <Border Classes="card">
                             <StackPanel Spacing="8">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[ExcludedApps_Label]}" />
@@ -744,9 +864,9 @@
 
             <TabItem>
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconLibrary}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconLibrary}" Width="18" Height="18"
+                                  VerticalAlignment="Center" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Library]}" />
                     </StackPanel>
                 </TabItem.Header>
@@ -909,9 +1029,9 @@
 
             <TabItem IsVisible="{Binding HasPaidModules}">
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconAi}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconAi}" Width="18" Height="18"
+                                  VerticalAlignment="Center" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Ai]}" />
                     </StackPanel>
                 </TabItem.Header>
@@ -939,112 +1059,106 @@
                                             Command="{Binding License.OpenLicenseSettingsCommand}" />
                                 </WrapPanel>
 
-                                <Grid IsVisible="{Binding NeuralCorrectionEnabled}"
-                                      IsEnabled="{Binding IsSupported}"
-                                      ColumnDefinitions="*,Auto" ColumnSpacing="8"
-                                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-
-                                    <Separator Grid.Row="0" Grid.ColumnSpan="2" Margin="0,2,0,10"
-                                               Background="{DynamicResource LapsusBorderBrush}" />
-
-                                    <TextBlock Grid.Row="1" Grid.Column="0" Classes="rowTitle"
-                                               VerticalAlignment="Center" Margin="0,0,0,8"
-                                               Text="{Binding L[Model_DeviceLabel]}" />
-                                    <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" MinWidth="160"
-                                              ItemsSource="{Binding Models.DeviceOptions}"
-                                              SelectedItem="{Binding Models.SelectedDevice}"
-                                              IsEnabled="{Binding !Models.Busy}">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate x:DataType="vm:ComputeDeviceOption">
-                                                <TextBlock Text="{Binding Name}" />
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
-                                    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,10"
-                                               Text="{Binding Models.DeviceHint}" />
-
-                                    <ComboBox Grid.Row="3" Grid.Column="0" Margin="0,0,0,8"
-                                              ItemsSource="{Binding Models.Available}"
-                                              SelectedItem="{Binding Models.SelectedAvailable}"
-                                              PlaceholderText="{Binding L[Model_AddPlaceholder]}"
-                                              HorizontalAlignment="Stretch"
-                                              IsEnabled="{Binding !Models.Busy}">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate x:DataType="models:ModelDescriptor">
-                                                <TextBlock Text="{Binding Title}" />
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
-                                    <Button Grid.Row="3" Grid.Column="1" Content="{Binding L[Model_AddLabel]}"
-                                            Margin="0,0,0,8"
-                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                            Command="{Binding Models.AddCommand}"
-                                            ToolTip.Tip="{Binding L[Model_AddTooltip]}" />
-
-                                    <TextBox Grid.Row="4" Grid.Column="0" Margin="0,0,0,8"
-                                             IsVisible="{Binding Models.HubSearchOffered}"
-                                             Text="{Binding Models.SearchQuery}"
-                                             PlaceholderText="{Binding L[Model_SearchPlaceholder]}"
-                                             HorizontalAlignment="Stretch"
-                                             IsEnabled="{Binding !Models.Busy}" />
-                                    <Button Grid.Row="4" Grid.Column="1" Content="{Binding L[Model_SearchLabel]}"
-                                            Margin="0,0,0,8"
-                                            IsVisible="{Binding Models.HubSearchOffered}"
-                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                            Command="{Binding Models.SearchCommand}"
-                                            ToolTip.Tip="{Binding L[Model_SearchTooltip]}" />
-
-                                    <ComboBox Grid.Row="5" Grid.Column="0" Margin="0,0,0,8"
-                                              ItemsSource="{Binding Models.Found}"
-                                              SelectedItem="{Binding Models.SelectedFound}"
-                                              PlaceholderText="{Binding L[Model_FoundPlaceholder]}"
-                                              HorizontalAlignment="Stretch"
-                                              IsVisible="{Binding Models.HasFound}"
-                                              IsEnabled="{Binding !Models.Busy}">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate x:DataType="models:ModelDescriptor">
-                                                <TextBlock Text="{Binding Title}" />
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
-                                    <Button Grid.Row="5" Grid.Column="1" Content="{Binding L[Action_Download]}"
-                                            Margin="0,0,0,8"
-                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                            IsVisible="{Binding Models.HasFound}"
-                                            Command="{Binding Models.AddFoundCommand}" />
-
-                                    <TextBlock Grid.Row="6" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
-                                               IsVisible="{Binding Models.HubSearchOffered}"
-                                               Text="{Binding L[Model_CustomHint]}" />
-
-                                    <ProgressBar Grid.Row="7" Grid.ColumnSpan="2" Height="3" Margin="0,0,0,8"
+                                <StackPanel Spacing="8" IsVisible="{Binding NeuralCorrectionEnabled}" IsEnabled="{Binding IsSupported}">
+                                    <Separator Margin="0,2,0,2" Background="{DynamicResource LapsusBorderBrush}" />
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <ComboBox Grid.Column="0"
+                                                  ItemsSource="{Binding Models.Installed}"
+                                                  SelectedItem="{Binding Models.SelectedInstalled}"
+                                                  PlaceholderText="{Binding L[Model_SelectPlaceholder]}"
+                                                  HorizontalAlignment="Stretch"
+                                                  IsEnabled="{Binding !Models.Busy}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="models:ModelDescriptor">
+                                                    <TextBlock Text="{Binding Title}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <Button Grid.Column="1" Classes="icon"
+                                                HorizontalAlignment="Right"
+                                                ToolTip.Tip="{Binding L[Model_RemoveTooltip]}"
+                                                Command="{Binding Models.RemoveCommand}">
+                                            <Svg Path="{Binding Appearance.TrashIconPath}" Width="16" Height="16" />
+                                        </Button>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <ComboBox Grid.Column="0"
+                                                  ItemsSource="{Binding Models.Available}"
+                                                  SelectedItem="{Binding Models.SelectedAvailable}"
+                                                  PlaceholderText="{Binding L[Model_AddPlaceholder]}"
+                                                  HorizontalAlignment="Stretch"
+                                                  IsEnabled="{Binding !Models.Busy}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="models:ModelDescriptor">
+                                                    <TextBlock Text="{Binding Title}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <Button Grid.Column="1" Content="{Binding L[Model_AddLabel]}"
+                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                Command="{Binding Models.AddCommand}"
+                                                ToolTip.Tip="{Binding L[Model_AddTooltip]}" />
+                                    </Grid>
+                                    <ProgressBar Height="3"
                                                  Minimum="0" Maximum="1"
                                                  Value="{Binding Models.DownloadProgress}"
                                                  IsVisible="{Binding Models.Busy}" />
-
-                                    <ComboBox Grid.Row="8" Grid.Column="0"
-                                              ItemsSource="{Binding Models.Installed}"
-                                              SelectedItem="{Binding Models.SelectedInstalled}"
-                                              PlaceholderText="{Binding L[Model_SelectPlaceholder]}"
-                                              HorizontalAlignment="Stretch"
-                                              IsEnabled="{Binding !Models.Busy}">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate x:DataType="models:ModelDescriptor">
-                                                <TextBlock Text="{Binding Title}" />
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
-                                    <Button Grid.Row="8" Grid.Column="1" Classes="icon"
-                                            HorizontalAlignment="Right"
-                                            ToolTip.Tip="{Binding L[Model_RemoveTooltip]}"
-                                            Command="{Binding Models.RemoveCommand}">
-                                        <Svg Path="{Binding Appearance.TrashIconPath}" Width="16" Height="16" />
-                                    </Button>
-
-                                    <TextBlock Grid.Row="9" Grid.ColumnSpan="2" Classes="status"
+                                    <TextBlock Classes="status"
                                                Text="{Binding Models.Status}"
                                                IsVisible="{Binding Models.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                </Grid>
+                                    <ToggleButton x:Name="AiAdvancedToggle" Classes="disclosure" Margin="0,4,0,0"
+                                                  Content="{Binding L[Settings_Advanced]}" />
+                                    <StackPanel Spacing="8" IsVisible="{Binding #AiAdvancedToggle.IsChecked}">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <TextBlock Grid.Column="0" Classes="rowTitle"
+                                                       VerticalAlignment="Center" TextWrapping="Wrap"
+                                                       Text="{Binding L[Model_DeviceLabel]}" />
+                                            <ComboBox Grid.Column="1" MinWidth="160"
+                                                      ItemsSource="{Binding Models.DeviceOptions}"
+                                                      SelectedItem="{Binding Models.SelectedDevice}"
+                                                      IsEnabled="{Binding !Models.Busy}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:ComputeDeviceOption">
+                                                        <TextBlock Text="{Binding Name}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </Grid>
+                                        <TextBlock Classes="hint"
+                                                   Text="{Binding Models.DeviceHint}" />
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding Models.HubSearchOffered}">
+                                            <TextBox Grid.Column="0"
+                                                     Text="{Binding Models.SearchQuery}"
+                                                     PlaceholderText="{Binding L[Model_SearchPlaceholder]}"
+                                                     HorizontalAlignment="Stretch"
+                                                     IsEnabled="{Binding !Models.Busy}" />
+                                            <Button Grid.Column="1" Content="{Binding L[Model_SearchLabel]}"
+                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                    Command="{Binding Models.SearchCommand}"
+                                                    ToolTip.Tip="{Binding L[Model_SearchTooltip]}" />
+                                        </Grid>
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding Models.HasFound}">
+                                            <ComboBox Grid.Column="0"
+                                                      ItemsSource="{Binding Models.Found}"
+                                                      SelectedItem="{Binding Models.SelectedFound}"
+                                                      PlaceholderText="{Binding L[Model_FoundPlaceholder]}"
+                                                      HorizontalAlignment="Stretch"
+                                                      IsEnabled="{Binding !Models.Busy}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="models:ModelDescriptor">
+                                                        <TextBlock Text="{Binding Title}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                            <Button Grid.Column="1" Content="{Binding L[Action_Download]}"
+                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                    Command="{Binding Models.AddFoundCommand}" />
+                                        </Grid>
+                                        <TextBlock Classes="hint"
+                                                   IsVisible="{Binding Models.HubSearchOffered}"
+                                                   Text="{Binding L[Model_CustomHint]}" />
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
 
@@ -1054,9 +1168,9 @@
 
             <TabItem IsVisible="{Binding Voice.IsSupported, FallbackValue=False}">
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconVoice}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconVoice}" Width="18" Height="18"
+                                  VerticalAlignment="Center" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Voice]}" />
                     </StackPanel>
                 </TabItem.Header>
@@ -1095,6 +1209,10 @@
                                                           IsChecked="{Binding Voice.ShowRecognition, Mode=OneWay}"
                                                           Command="{Binding Voice.ShowSectionCommand}" CommandParameter="Recognition"
                                                           Content="{Binding L[Voice_SectionRecognition]}" />
+                                            <ToggleButton Classes="segment" Padding="12,5"
+                                                          IsChecked="{Binding Voice.ShowGlossary, Mode=OneWay}"
+                                                          Command="{Binding Voice.ShowSectionCommand}" CommandParameter="Glossary"
+                                                          Content="{Binding L[Voice_GlossaryLabel]}" />
                                         </StackPanel>
                                     </Border>
 
@@ -1149,132 +1267,128 @@
                                                    IsVisible="{Binding Voice.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                                     </Grid>
 
-                                    <Grid IsVisible="{Binding Voice.ShowRecognition, FallbackValue=False}"
-                                          ColumnDefinitions="*,Auto" ColumnSpacing="8"
-                                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-                                        <TextBlock Grid.Row="0" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
-                                                   Margin="0,4,0,4" Text="{Binding L[Voice_LanguageLabel]}" />
-                                        <ComboBox Grid.Row="0" Grid.Column="1" MinWidth="200" Margin="0,4,0,4"
-                                                  ItemsSource="{Binding Voice.LanguageOptions}"
-                                                  SelectedItem="{Binding Voice.SelectedLanguage}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate x:DataType="vm:VoiceLanguageOption">
-                                                    <TextBlock Text="{Binding Name}" />
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                        </ComboBox>
-                                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
-                                                   Text="{Binding L[Voice_LanguageHint]}" />
-
-                                        <TextBlock Grid.Row="2" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
-                                                   Margin="0,0,0,8" Text="{Binding L[Voice_MicLabel]}" />
-                                        <ComboBox Grid.Row="2" Grid.Column="1" MinWidth="200" Margin="0,0,0,8"
-                                                  ItemsSource="{Binding Voice.MicrophoneOptions}"
-                                                  SelectedItem="{Binding Voice.SelectedMicrophone}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate x:DataType="vm:MicrophoneOption">
-                                                    <TextBlock Text="{Binding Name}" />
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                        </ComboBox>
-
-                                        <TextBlock Grid.Row="3" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
-                                                   Margin="0,0,0,4" Text="{Binding L[Voice_UnloadLabel]}" />
-                                        <ComboBox Grid.Row="3" Grid.Column="1" MinWidth="200" Margin="0,0,0,4"
-                                                  ItemsSource="{Binding Voice.UnloadOptions}"
-                                                  SelectedItem="{Binding Voice.SelectedUnload}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate x:DataType="vm:UnloadOption">
-                                                    <TextBlock Text="{Binding Name}" />
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                        </ComboBox>
-                                        <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
-                                                   Text="{Binding Voice.UnloadHint}" />
-
-                                        <TextBlock Grid.Row="5" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
-                                                   Margin="0,0,0,4" Text="{Binding L[Model_DeviceLabel]}" />
-                                        <ComboBox Grid.Row="5" Grid.Column="1" MinWidth="200" Margin="0,0,0,4"
-                                                  ItemsSource="{Binding Voice.DeviceOptions}"
-                                                  SelectedItem="{Binding Voice.SelectedDevice}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate x:DataType="vm:VoiceDeviceOption">
-                                                    <TextBlock Text="{Binding Name}" />
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                        </ComboBox>
-                                        <TextBlock Grid.Row="6" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
-                                                   Text="{Binding Voice.DeviceNow}"
-                                                   IsVisible="{Binding Voice.DeviceNow, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-
-                                        <TextBlock Grid.Row="7" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
-                                                   TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding L[Voice_KeepLatin]}" />
-                                        <ToggleSwitch Grid.Row="7" Grid.Column="1" Classes="bare" HorizontalAlignment="Right"
-                                                      Margin="0,0,0,4"
-                                                      IsChecked="{Binding Voice.KeepEnglishTermsLatin, FallbackValue=True}" />
-                                        <TextBlock Grid.Row="8" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
-                                                   Text="{Binding L[Voice_KeepLatinHint]}" />
-
-                                        <TextBlock Grid.Row="9" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
-                                                   TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding L[Voice_SpokenPunctuation]}" />
-                                        <ToggleSwitch Grid.Row="9" Grid.Column="1" Classes="bare" HorizontalAlignment="Right"
-                                                      Margin="0,0,0,4"
-                                                      IsChecked="{Binding Voice.SpokenPunctuation, FallbackValue=True}" />
-                                        <TextBlock Grid.Row="10" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
-                                                   Text="{Binding L[Voice_SpokenPunctuationHint]}" />
-
-                                        <TextBlock Grid.Row="11" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
-                                                   TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding L[Voice_RemoveFillers]}" />
-                                        <ToggleSwitch Grid.Row="11" Grid.Column="1" Classes="bare" HorizontalAlignment="Right"
-                                                      Margin="0,0,0,4"
-                                                      IsChecked="{Binding Voice.RemoveFillers, FallbackValue=False}" />
-                                        <TextBlock Grid.Row="12" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
-                                                   Text="{Binding L[Voice_RemoveFillersHint]}" />
-
-                                        <TextBlock Grid.Row="13" Grid.ColumnSpan="2" Classes="rowTitle" Margin="0,0,0,4"
-                                                   Text="{Binding L[Voice_GlossaryLabel]}" />
-                                        <StackPanel Grid.Row="14" Grid.ColumnSpan="2" Spacing="6">
-                                            <TextBlock Classes="hint" Text="{Binding L[Voice_GlossaryHint]}" />
-                                            <ItemsControl ItemsSource="{Binding Voice.GlossaryEntries}">
-                                                <ItemsControl.ItemTemplate>
-                                                    <DataTemplate x:DataType="vm:GlossaryEntry">
-                                                        <Border Classes="row" Margin="0,2">
-                                                            <Grid ColumnDefinitions="*,Auto">
-                                                                <StackPanel Grid.Column="0" Spacing="0" VerticalAlignment="Center">
-                                                                    <TextBlock Text="{Binding Term}" TextTrimming="CharacterEllipsis" />
-                                                                    <TextBlock Text="{Binding Heard}" Classes="hint"
-                                                                               IsVisible="{Binding Heard, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                                                </StackPanel>
-                                                                <Button Grid.Column="1" Classes="icon"
-                                                                        ToolTip.Tip="{Binding ((vm:SettingsViewModel)DataContext).L[Voice_GlossaryRemove],
-                                                                             RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                                        Command="{Binding ((vm:SettingsViewModel)DataContext).Voice.RemoveGlossaryEntryCommand,
-                                                                          RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                                        CommandParameter="{Binding}">
-                                                                    <Svg
-                                                                        Path="{Binding ((vm:SettingsViewModel)DataContext).Appearance.TrashIconPath,
-                                                                           RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                                        Width="16" Height="16" />
-                                                                </Button>
-                                                            </Grid>
-                                                        </Border>
+                                    <StackPanel Spacing="0" IsVisible="{Binding Voice.ShowRecognition, FallbackValue=False}">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                       Margin="0,4,0,4" Text="{Binding L[Voice_LanguageLabel]}" />
+                                            <ComboBox Grid.Row="0" Grid.Column="1" Width="280" Margin="0,4,0,4"
+                                                      ItemsSource="{Binding Voice.LanguageOptions}"
+                                                      SelectedItem="{Binding Voice.SelectedLanguage}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:VoiceLanguageOption">
+                                                        <TextBlock Text="{Binding Name}" />
                                                     </DataTemplate>
-                                                </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
-                                            <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
-                                                <TextBox Grid.Column="0"
-                                                         PlaceholderText="{Binding L[Voice_GlossaryTermPlaceholder]}"
-                                                         Text="{Binding Voice.DraftTerm}" />
-                                                <TextBox Grid.Column="1"
-                                                         PlaceholderText="{Binding L[Voice_GlossaryHeardPlaceholder]}"
-                                                         Text="{Binding Voice.DraftHeard}" />
-                                                <Button Grid.Column="2"
-                                                        Content="{Binding L[Voice_GlossaryAdd]}"
-                                                        Command="{Binding Voice.AddDraftGlossaryTermCommand}" />
-                                            </Grid>
-                                            <TextBlock Classes="hint" Text="{Binding L[Voice_GlossaryAlsoLeftAlone]}" />
-                                        </StackPanel>
-                                    </Grid>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
+                                                       Text="{Binding L[Voice_LanguageHint]}" />
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                       Margin="0,0,0,8" Text="{Binding L[Voice_MicLabel]}" />
+                                            <ComboBox Grid.Row="2" Grid.Column="1" Width="280" Margin="0,0,0,8"
+                                                      ItemsSource="{Binding Voice.MicrophoneOptions}"
+                                                      SelectedItem="{Binding Voice.SelectedMicrophone}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:MicrophoneOption">
+                                                        <TextBlock Text="{Binding Name}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                       TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding L[Voice_KeepLatin]}" />
+                                            <ToggleSwitch Grid.Row="3" Grid.Column="1" Classes="bare" HorizontalAlignment="Right"
+                                                          Margin="0,0,0,4"
+                                                          IsChecked="{Binding Voice.KeepEnglishTermsLatin, FallbackValue=True}" />
+                                            <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
+                                                       Text="{Binding L[Voice_KeepLatinHint]}" />
+                                            <TextBlock Grid.Row="5" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                       TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding L[Voice_SpokenPunctuation]}" />
+                                            <ToggleSwitch Grid.Row="5" Grid.Column="1" Classes="bare" HorizontalAlignment="Right"
+                                                          Margin="0,0,0,4"
+                                                          IsChecked="{Binding Voice.SpokenPunctuation, FallbackValue=True}" />
+                                            <TextBlock Grid.Row="6" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
+                                                       Text="{Binding L[Voice_SpokenPunctuationHint]}" />
+                                            <TextBlock Grid.Row="7" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                       TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding L[Voice_RemoveFillers]}" />
+                                            <ToggleSwitch Grid.Row="7" Grid.Column="1" Classes="bare" HorizontalAlignment="Right"
+                                                          Margin="0,0,0,4"
+                                                          IsChecked="{Binding Voice.RemoveFillers, FallbackValue=False}" />
+                                            <TextBlock Grid.Row="8" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
+                                                       Text="{Binding L[Voice_RemoveFillersHint]}" />
+                                        </Grid>
+                                        <ToggleButton x:Name="VoiceAdvancedToggle" Classes="disclosure" Margin="0,4,0,8"
+                                                      Content="{Binding L[Settings_Advanced]}" />
+                                        <Grid IsVisible="{Binding #VoiceAdvancedToggle.IsChecked}" ColumnDefinitions="*,Auto" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto">
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                       Margin="0,0,0,4" Text="{Binding L[Voice_UnloadLabel]}" />
+                                            <ComboBox Grid.Row="0" Grid.Column="1" Width="280" Margin="0,0,0,4"
+                                                      ItemsSource="{Binding Voice.UnloadOptions}"
+                                                      SelectedItem="{Binding Voice.SelectedUnload}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:UnloadOption">
+                                                        <TextBlock Text="{Binding Name}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
+                                                       Text="{Binding Voice.UnloadHint}" />
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                       Margin="0,0,0,4" Text="{Binding L[Model_DeviceLabel]}" />
+                                            <ComboBox Grid.Row="2" Grid.Column="1" Width="280" Margin="0,0,0,4"
+                                                      ItemsSource="{Binding Voice.DeviceOptions}"
+                                                      SelectedItem="{Binding Voice.SelectedDevice}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:VoiceDeviceOption">
+                                                        <TextBlock Text="{Binding Name}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                            <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,8"
+                                                       Text="{Binding Voice.DeviceNow}"
+                                                       IsVisible="{Binding Voice.DeviceNow, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Spacing="6" Margin="0,4,0,0"
+                                                IsVisible="{Binding Voice.ShowGlossary, FallbackValue=False}">
+                                        <TextBlock Classes="hint" Text="{Binding L[Voice_GlossaryHint]}" />
+                                        <ItemsControl ItemsSource="{Binding Voice.GlossaryEntries}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:GlossaryEntry">
+                                                    <Border Classes="row" Margin="0,2">
+                                                        <Grid ColumnDefinitions="*,Auto">
+                                                            <StackPanel Grid.Column="0" Spacing="0" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Term}" TextTrimming="CharacterEllipsis" />
+                                                                <TextBlock Text="{Binding Heard}" Classes="hint"
+                                                                           IsVisible="{Binding Heard, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                            </StackPanel>
+                                                            <Button Grid.Column="1" Classes="icon"
+                                                                    ToolTip.Tip="{Binding ((vm:SettingsViewModel)DataContext).L[Voice_GlossaryRemove],
+                                                                         RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                    Command="{Binding ((vm:SettingsViewModel)DataContext).Voice.RemoveGlossaryEntryCommand,
+                                                                      RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                    CommandParameter="{Binding}">
+                                                                <Svg
+                                                                    Path="{Binding ((vm:SettingsViewModel)DataContext).Appearance.TrashIconPath,
+                                                                       RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                    Width="16" Height="16" />
+                                                            </Button>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
+                                            <TextBox Grid.Column="0"
+                                                     PlaceholderText="{Binding L[Voice_GlossaryTermPlaceholder]}"
+                                                     Text="{Binding Voice.DraftTerm}" />
+                                            <TextBox Grid.Column="1"
+                                                     PlaceholderText="{Binding L[Voice_GlossaryHeardPlaceholder]}"
+                                                     Text="{Binding Voice.DraftHeard}" />
+                                            <Button Grid.Column="2"
+                                                    Content="{Binding L[Voice_GlossaryAdd]}"
+                                                    Command="{Binding Voice.AddDraftGlossaryTermCommand}" />
+                                        </Grid>
+                                        <TextBlock Classes="hint" Text="{Binding L[Voice_GlossaryAlsoLeftAlone]}" />
+                                    </StackPanel>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -1309,9 +1423,9 @@
 
             <TabItem>
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconStats}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconStats}" Width="18" Height="18"
+                                  VerticalAlignment="Center" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Stats]}" />
                     </StackPanel>
                 </TabItem.Header>
@@ -1430,27 +1544,71 @@
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem IsVisible="{Binding Backup.IsSupported}">
+            <TabItem>
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconBackup}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" />
-                        <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Backup]}" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconAppearance}" Width="18" Height="18"
+                                  VerticalAlignment="Center" />
+                        <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Appearance]}" />
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer x:Name="BackupScroll"
+                <ScrollViewer x:Name="AppearanceScroll"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="BackupList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="AppearanceList" Spacing="12" Margin="0,12">
                         <Border Classes="card">
-                            <StackPanel Spacing="8" IsVisible="{Binding Backup.IsSupported}">
-                                <TextBlock Classes="sectionTitle" Text="{Binding L[Backup_Label]}" />
-                                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding L[Backup_Hint]}" />
-                                <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
-                                    <Button Content="{Binding L[Backup_Export]}" Click="OnExportSettingsClick" />
-                                    <Button Content="{Binding L[Backup_Import]}" Click="OnImportSettingsClick" />
-                                </WrapPanel>
-                                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding Backup.Status}"
-                                           IsVisible="{Binding Backup.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0" Text="{Binding L[Theme_Label]}"
+                                               VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                                    <Border Grid.Column="1" HorizontalAlignment="Right" Padding="2" CornerRadius="6"
+                                            Background="{DynamicResource LapsusRowBrush}">
+                                        <StackPanel Orientation="Horizontal" Spacing="2">
+                                            <ToggleButton Classes="segment"
+                                                          IsChecked="{Binding Appearance.IsLightTheme, Mode=OneWay}"
+                                                          Command="{Binding Appearance.SetThemeCommand}" CommandParameter="Light"
+                                                          ToolTip.Tip="{Binding L[Theme_Light]}">
+                                                <Svg Path="{Binding Appearance.SunIconPath}" Width="16" Height="16" />
+                                            </ToggleButton>
+                                            <ToggleButton Classes="segment"
+                                                          IsChecked="{Binding Appearance.IsDarkTheme, Mode=OneWay}"
+                                                          Command="{Binding Appearance.SetThemeCommand}" CommandParameter="Dark"
+                                                          ToolTip.Tip="{Binding L[Theme_Dark]}">
+                                                <Svg Path="{Binding Appearance.MoonIconPath}" Width="16" Height="16" />
+                                            </ToggleButton>
+                                            <ToggleButton Classes="segment"
+                                                          IsChecked="{Binding Appearance.IsSystemTheme, Mode=OneWay}"
+                                                          Command="{Binding Appearance.SetThemeCommand}" CommandParameter="System"
+                                                          ToolTip.Tip="{Binding L[Theme_System]}">
+                                                <Svg Path="{Binding Appearance.SystemIconPath}" Width="16" Height="16" />
+                                            </ToggleButton>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0" Text="{Binding L[Lang_Label]}"
+                                               VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                                    <ComboBox Grid.Column="1" Width="280"
+                                              ItemsSource="{Binding Appearance.Languages}"
+                                              SelectedItem="{Binding Appearance.SelectedInterfaceLanguage}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="loc:LanguageOption">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{Binding Abbreviation}" MinWidth="24"
+                                                               Foreground="{DynamicResource LapsusHintBrush}" />
+                                                    <TextBlock Text="{Binding NativeName}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0" Text="{Binding L[Scale_Label]}"
+                                               VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                                    <ComboBox Grid.Column="1" Width="280"
+                                              ItemsSource="{Binding Appearance.ScaleOptions}"
+                                              SelectedItem="{Binding Appearance.SelectedScale}" />
+                                </Grid>
+                                <TextBlock Classes="hint" Text="{Binding L[Scale_Hint]}" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -1459,11 +1617,11 @@
 
             <TabItem IsVisible="{Binding ShowLicenseTab}">
                 <TabItem.Header>
-                    <StackPanel Spacing="4">
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconLicense}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" IsVisible="{Binding !Store.IsStoreBuild}" />
-                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconPlus}" Width="20" Height="20"
-                                  HorizontalAlignment="Center" IsVisible="{Binding Store.IsStoreBuild}" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconLicense}" Width="18" Height="18"
+                                  VerticalAlignment="Center" IsVisible="{Binding !Store.IsStoreBuild}" />
+                        <PathIcon Classes="tabIcon" Data="{StaticResource TabIconPlus}" Width="18" Height="18"
+                                  VerticalAlignment="Center" IsVisible="{Binding Store.IsStoreBuild}" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_License]}"
                                    IsVisible="{Binding !Store.IsStoreBuild}" />
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Plus]}"

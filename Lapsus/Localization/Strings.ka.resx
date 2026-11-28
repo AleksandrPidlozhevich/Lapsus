@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>გადატვირთეთ ხატულის მენიუდან, ან განახლება დაყენდება Lapsus-ის შემდეგი გაშვებისას.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>გადატვირთეთ ამ განახლების დასაყენებლად</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>განახლებების შემოწმება</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>სტატისტიკა</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>ასლი</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>ტერმინები აკრეფისასაც არ იცვლება: აქ დამატებული სახელი არასდროს «სწორდება».</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>ისმის როგორც (არასავალდებულო)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>იერსახე</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>თემა</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>ინტერფეისის ზომა</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>ადიდებს ან ამცირებს Lapsus-ის ყველა ფანჯარას.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>შესწორება</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>კლავიატურის განლაგება</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>სისტემა</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>დამატებითი</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>გადატვირთვა და განახლება</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>განახლებების შემოწმება…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ უახლესი ვერსია</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>ახალი ვერსია</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>განახლება ახლავე</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>რა არის ახალი</value>
   </data>
 </root>

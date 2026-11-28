@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>Repornește din meniul pictogramei sau actualizarea se va instala la următoarea pornire a Lapsus.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>Repornește pentru a instala această actualizare</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>Caută actualizări</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>Statistici</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>Copie</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>Termenii sunt lăsați neschimbați și când îi tastați: un nume adăugat aici nu este niciodată „corectat”.</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>Se aude ca (opțional)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>Aspect</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Temă</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>Dimensiunea interfeței</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Mărește sau micșorează toate ferestrele Lapsus.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>Corectare</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>Aranjament tastatură</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Avansat</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Repornește și actualizează</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Se caută actualizări…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ Cea mai nouă versiune</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>Versiune nouă</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Actualizează acum</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Ce e nou</value>
   </data>
 </root>

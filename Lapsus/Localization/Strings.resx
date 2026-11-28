@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>Restart from the tray icon’s menu, or the update installs the next time Lapsus starts.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>Restart to install this update</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>Check for updates</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>Stats</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>Backup</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>The terms are also left alone when you type them: a name taught here is never “corrected”.</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>Sounds like (optional)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>Interface size</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Makes every Lapsus window larger or smaller.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>Correction</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>Keyboard layout</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Restart and update</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ Up to date</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>New version</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>What's new</value>
   </data>
 </root>

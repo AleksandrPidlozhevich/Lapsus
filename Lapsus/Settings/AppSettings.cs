@@ -53,6 +53,8 @@ public sealed class AppSettings
 
     public AppThemePreference ThemePreference { get; set; } = AppThemePreference.Dark;
 
+    public double UiScale { get; set; } = 1;
+
     public bool NeuralCorrectionEnabled { get; set; }
 
     public bool PlainLayoutSwitch { get; set; }

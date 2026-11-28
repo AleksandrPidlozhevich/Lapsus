@@ -106,21 +106,24 @@ public partial class VoiceViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(ShowDownload), nameof(ShowUsage))]
     private bool _enabled;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowMain), nameof(ShowUsage))]
-    private bool _showRecognition;
+    private string _section = "Main";
 
-    public bool ShowMain => !ShowRecognition;
+    public bool ShowMain => _section == "Main";
 
-    public bool ShowUsage => Enabled && !ShowRecognition;
+    public bool ShowRecognition => _section == "Recognition";
+
+    public bool ShowGlossary => _section == "Glossary";
+
+    public bool ShowUsage => Enabled && ShowMain;
 
     [RelayCommand]
     private void ShowSection(string section)
     {
-        ShowRecognition = section == "Recognition";
-        // A click on the section already shown unchecks its button; say again which one is on.
+        _section = section;
         OnPropertyChanged(nameof(ShowMain));
         OnPropertyChanged(nameof(ShowRecognition));
+        OnPropertyChanged(nameof(ShowGlossary));
+        OnPropertyChanged(nameof(ShowUsage));
     }
 
     [ObservableProperty]

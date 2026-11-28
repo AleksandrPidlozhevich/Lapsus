@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>הפעילו מחדש מתפריט הסמל, או שהעדכון יותקן בהפעלה הבאה של Lapsus.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>הפעלה מחדש להתקנת העדכון</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>בדיקת עדכונים</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>סטטיסטיקה</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>גיבוי</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>המונחים גם נשארים כמות שהם כשמקלידים אותם: שם שנוסף כאן לעולם לא «מתוקן».</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>נשמע כמו (אופציונלי)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>מראה</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>ערכת נושא</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>גודל הממשק</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>מגדיל או מקטין את כל החלונות של Lapsus.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>תיקון</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>פריסת מקלדת</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>מערכת</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>מתקדם</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>הפעלה מחדש ועדכון</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>מחפש עדכונים…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ הגרסה העדכנית</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>גרסה חדשה</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>עדכון עכשיו</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>מה חדש</value>
   </data>
 </root>

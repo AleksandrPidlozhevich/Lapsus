@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>트레이 아이콘 메뉴에서 다시 시작하거나, 다음에 Lapsus가 시작될 때 업데이트가 설치됩니다.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>다시 시작해 이 업데이트 설치</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>업데이트 확인</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>통계</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>백업</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>용어는 직접 입력할 때도 그대로 둡니다. 여기에 추가한 이름은 절대 "교정"되지 않습니다.</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>이렇게 들림 (선택)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>화면 크기</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Lapsus의 모든 창을 더 크거나 작게 표시합니다.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>교정</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>자판 배열</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>고급</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>다시 시작하여 업데이트</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>업데이트 확인 중…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ 최신 버전</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>새 버전</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>지금 업데이트</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>새로운 기능</value>
   </data>
 </root>

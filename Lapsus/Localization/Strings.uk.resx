@@ -241,9 +241,6 @@
   <data name="Notify_UpdateReadyBody" xml:space="preserve">
     <value>Перезапустіть через меню в треї — або оновлення встановиться під час наступного запуску Lapsus.</value>
   </data>
-  <data name="Update_Tooltip" xml:space="preserve">
-    <value>Перезапустити, щоб установити це оновлення</value>
-  </data>
   <data name="Update_CheckTooltip" xml:space="preserve">
     <value>Перевірити оновлення</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Tab_Stats" xml:space="preserve">
     <value>Статистика</value>
   </data>
-  <data name="Tab_Backup" xml:space="preserve">
-    <value>Копія</value>
-  </data>
   <data name="Voice_GlossaryAlsoLeftAlone" xml:space="preserve">
     <value>Терміни також не чіпаються, коли ви їх набираєте: назва, додана тут, ніколи не «виправляється».</value>
   </data>
@@ -1074,5 +1068,47 @@
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
     <value>Чується як (необовʼязково)</value>
+  </data>
+  <data name="Tab_Appearance" xml:space="preserve">
+    <value>Вигляд</value>
+  </data>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Scale_Label" xml:space="preserve">
+    <value>Масштаб інтерфейсу</value>
+  </data>
+  <data name="Scale_Hint" xml:space="preserve">
+    <value>Робить усі вікна Lapsus більшими або меншими.</value>
+  </data>
+  <data name="Section_Correction" xml:space="preserve">
+    <value>Виправлення</value>
+  </data>
+  <data name="Section_Layout" xml:space="preserve">
+    <value>Розкладка клавіатури</value>
+  </data>
+  <data name="Section_System" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Додатково</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Перезапустити й оновити</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Пошук оновлень…</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>✓ Остання версія</value>
+  </data>
+  <data name="Update_NewVersion" xml:space="preserve">
+    <value>Нова версія</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Оновити зараз</value>
+  </data>
+  <data name="Update_WhatsNew" xml:space="preserve">
+    <value>Що нового</value>
   </data>
 </root>
