@@ -24,8 +24,11 @@ internal static class MacCaretProbe
         return element;
     }
 
-    public static CaretBounds Read()
+    public static CaretBounds Read() => Read(out _);
+
+    public static CaretBounds Read(out CaretBounds field)
     {
+        field = default;
         if (!MacAccessibility.IsProcessTrusted())
             return default;
 
@@ -48,6 +51,8 @@ internal static class MacCaretProbe
             var caret = CaretOf(focused);
             if (caret.IsEmpty && chromium)
                 caret = CaretInTextDescendants(focused);
+            if (!caret.IsEmpty)
+                field = FrameOf(focused);
             return caret;
         }
         finally
@@ -203,6 +208,27 @@ internal static class MacCaretProbe
     {
         var focus = MacTypingFocusWatcher.ReadFocusUncached(out _);
         return focus.IsEmpty ? 0 : focus.Pid;
+    }
+
+    private static CaretBounds FrameOf(IntPtr element)
+    {
+        if (MacOSNativeMethods.AXUIElementCopyAttributeValue(
+                element, MacOSNativeMethods.AxFrameAttribute, out var value) != 0
+            || value == IntPtr.Zero)
+            return default;
+
+        try
+        {
+            if (!MacOSNativeMethods.AXValueGetCGRect(value, MacOSNativeMethods.AxValueTypeCgRect, out var rect))
+                return default;
+            return new CaretBounds(
+                (int)Math.Round(rect.Origin.X), (int)Math.Round(rect.Origin.Y),
+                (int)Math.Round(rect.Origin.X + rect.Size.Width), (int)Math.Round(rect.Origin.Y + rect.Size.Height));
+        }
+        finally
+        {
+            MacOSNativeMethods.CFRelease(value);
+        }
     }
 
     private static CaretBounds CaretOf(IntPtr focused)
