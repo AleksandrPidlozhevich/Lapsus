@@ -81,16 +81,16 @@ Updates come from the tray menu. Nothing else to install.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/settings-general.png" alt="General settings"></td>
-    <td width="50%"><img src="docs/images/settings-hotkeys.png" alt="Hotkeys"></td>
+    <td width="50%"><img src="docs/images/settings-general.png" alt="General settings (Windows)"></td>
+    <td width="50%"><img src="docs/images/settings-hotkeys.png" alt="Hotkeys (macOS)"></td>
   </tr>
   <tr>
-    <td><img src="docs/images/settings-apps.png" alt="Excluded applications"></td>
-    <td><img src="docs/images/settings-library.png" alt="Dictionaries"></td>
+    <td><img src="docs/images/settings-apps.png" alt="Excluded applications (Windows)"></td>
+    <td><img src="docs/images/settings-library.png" alt="Dictionaries (macOS)"></td>
   </tr>
   <tr>
-    <td><img src="docs/images/settings-ai.png" alt="Local models"></td>
-    <td><img src="docs/images/settings-voice.png" alt="Voice typing"></td>
+    <td><img src="docs/images/settings-ai.png" alt="Local models (Windows)"></td>
+    <td><img src="docs/images/settings-voice.png" alt="Voice typing (macOS)"></td>
   </tr>
 </table>
 
