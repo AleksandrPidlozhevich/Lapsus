@@ -19,7 +19,7 @@ public partial class SettingsWindow : Window
     {
         InitializeComponent();
         _designWidth = Width;
-        _designMinHeight = MinHeight;
+        _designHeight = Height;
         ApplyThemedAssets();
         PinToViewport(GeneralScroll, GeneralList);
         PinToViewport(HotkeysScroll, HotkeysList);
@@ -60,7 +60,7 @@ public partial class SettingsWindow : Window
     }
 
     private readonly double _designWidth;
-    private readonly double _designMinHeight;
+    private readonly double _designHeight;
 
     protected override void OnOpened(EventArgs e)
     {
@@ -81,8 +81,7 @@ public partial class SettingsWindow : Window
 
         Root.LayoutTransform = UiScale.Transform(scale);
         Width = _designWidth * scale;
-        MinHeight = Math.Min(_designMinHeight * scale, usableHeight);
-        MaxHeight = usableHeight;
+        Height = Math.Min(_designHeight * scale, usableHeight);
     }
 
     private void KeepOnScreen()

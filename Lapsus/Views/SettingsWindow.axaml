@@ -14,13 +14,12 @@
         Title="{Binding L[Window_Title]}"
         FlowDirection="{Binding FlowDirection}"
         Width="780"
-        MinHeight="360"
-        SizeToContent="Height"
+        Height="530"
         CanResize="False"
         ShowInTaskbar="True"
         WindowStartupLocation="CenterScreen">
 
-    <!-- CanResize="False" is what keeps SizeToContent working. -->
+    <!-- Fixed size, as tall as the shortest page; longer pages scroll. -->
 
     <Window.Resources>
 
