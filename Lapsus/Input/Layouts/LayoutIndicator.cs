@@ -235,7 +235,7 @@ public sealed class LayoutIndicator : IDisposable
             _uia ??= new WindowsUiAutomation.Sampler();
             if (_uia.For(owner) is { } uia)
             {
-                caret = CaretBadgePlacement.Pick(caret, uia.Caret);
+                caret = uia.ReadOnly ? default : CaretBadgePlacement.Pick(caret, uia.Caret);
                 if (CaretBadgePlacement.Holds(uia.Field, caret))
                     field = uia.Field;
             }

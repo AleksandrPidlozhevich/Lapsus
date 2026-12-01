@@ -485,7 +485,9 @@ public partial class VoiceViewModel : ViewModelBase
         {
             ModelOptions.Clear();
             foreach (var model in SpeechModelCatalog.Available)
-                ModelOptions.Add(new VoiceModelOption($"{model.DisplayName} — {model.SizeMb} MB", model));
+                ModelOptions.Add(new VoiceModelOption(model.Languages is { Count: 1 } only
+                    ? $"{model.DisplayName} ({Localizer.Instance.Format(model.WithoutGpu ? "Voice_ModelFastestFor" : "Voice_ModelBestFor", LanguageName(only.First()))}) — {model.SizeMb} MB"
+                    : $"{model.DisplayName} — {model.SizeMb} MB", model));
             SelectedModel = ModelOptions.FirstOrDefault(o => o.Model.Id == _settings.SpeechModelId) ?? ModelOptions[0];
 
             LanguageOptions.Clear();

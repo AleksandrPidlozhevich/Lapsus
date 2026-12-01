@@ -770,7 +770,13 @@
     <value>In base al layout di tastiera</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>La lingua del layout attivo, o un'altra delle lingue dei tuoi layout se si parla chiaramente in quella.</value>
+    <value>La lingua del layout attivo: cambia layout prima di parlare.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>il migliore per {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>il più veloce per {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Microfono</value>
@@ -848,7 +854,7 @@
     <value>Pulsante microfono sullo schermo</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Un piccolo pulsante in fondo allo schermo: un clic avvia o termina la registrazione, passandoci sopra vedi la scorciatoia.</value>
+    <value>Un piccolo pulsante in fondo allo schermo: un clic avvia o termina la registrazione, passandoci sopra vedi la scorciatoia. Trascinalo per metterlo in qualsiasi punto dello schermo.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Suono all’inizio e alla fine della registrazione</value>

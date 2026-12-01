@@ -770,7 +770,13 @@
     <value>Według układu klawiatury</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Język aktywnego układu albo inny z języków twoich układów, jeśli mowa wyraźnie jest w nim.</value>
+    <value>Język aktywnego układu: przełącz układ, zanim zaczniesz mówić.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>najlepszy dla: {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>najszybszy dla: {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Mikrofon</value>
@@ -848,7 +854,7 @@
     <value>Przycisk mikrofonu na ekranie</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Mały przycisk na dole ekranu: kliknięcie zaczyna i kończy nagrywanie, po najechaniu widać skrót.</value>
+    <value>Mały przycisk na dole ekranu: kliknięcie zaczyna i kończy nagrywanie, po najechaniu widać skrót. Przeciągnij go, aby umieścić go w dowolnym miejscu ekranu.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Dźwięk na początku i końcu nagrywania</value>

@@ -1,0 +1,9 @@
+{
+  "Model": "fastconformer-ar",
+  "Device": "cpu",
+  "Language": "ar",
+  "Phrases": 25,
+  "Wer": 13.9,
+  "Cer": 3.59,
+  "MsPerPhrase": 244
+}

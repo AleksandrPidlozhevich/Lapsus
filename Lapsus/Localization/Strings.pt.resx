@@ -770,7 +770,13 @@
     <value>Conforme o esquema de teclado</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>O idioma do esquema ativo, ou outro dos idiomas dos seus esquemas se a fala for claramente nele.</value>
+    <value>O idioma do esquema ativo: troque o esquema antes de falar.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>o melhor para {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>o mais rápido para {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Microfone</value>
@@ -848,7 +854,7 @@
     <value>Botão de microfone na tela</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Um pequeno botão na parte de baixo da tela: um clique inicia ou termina a gravação; ao passar o mouse, aparece o atalho.</value>
+    <value>Um pequeno botão na parte de baixo da tela: um clique inicia ou termina a gravação; ao passar o mouse, aparece o atalho. Arraste-o para colocá-lo em qualquer lugar da tela.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Som no início e no fim da gravação</value>

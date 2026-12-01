@@ -23,9 +23,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     private static readonly TimeSpan IdleCheck = TimeSpan.FromSeconds(10);
     private static readonly int MaxLoaded = Capacity(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes);
 
-    // Mean token probability below which a CPU decode is tried again in the user's next language.
-    private const float RetryBelow = 0.75f;
-
     private readonly WhisperRecognizer _recognizer = new();
     private readonly SpeechModelStore _store;
     private readonly Func<AppSettings> _settings;
@@ -230,7 +227,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     {
         Interlocked.Increment(ref _busy);
         var clock = System.Diagnostics.Stopwatch.StartNew();
-        long waited = 0, decoded = 0, retried = 0, restored = 0;
+        long waited = 0, decoded = 0, restored = 0;
         SpeechResult? first = null;
         SpeechModel? model = null;
         Slot? slot = null;
@@ -247,42 +244,20 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             waited = clock.ElapsedMilliseconds;
 
             var glossary = settings.DictationGlossary.Where(g => g.Trim().Length > 0).ToArray();
-            // A model that hears one language is read in it, whatever else the user writes in.
-            var fixedLanguage = model.Languages is { Count: 1 } only ? only.First() : settings.DictationLanguage;
-            var among = fixedLanguage is not null
-                ? [fixedLanguage]
-                : DictationLanguagePicker.Candidates(request.Language, request.Languages);
-            var language = fixedLanguage ?? request.Language;
 
-            // A NeMo model takes no prompt and picks the language itself; its text is taken to be in the main language,
-            // for spoken punctuation and the term restorer.
+            var language = model.Languages is { Count: 1 } only ? only.First()
+                : DictationLanguagePicker.Normalize(settings.DictationLanguage ?? request.Language);
+
             var nemo = slot.Nemo;
-            Task<SpeechResult> Recognize(string lang, IReadOnlyList<string> detectAmong) => nemo is not null
-                ? nemo.TranscribeAsync(pcm, new SpeechRequest(lang), cancellationToken)
+            var result = await (nemo is not null
+                ? nemo.TranscribeAsync(pcm, new SpeechRequest(language, Glossary: [.. glossary.Select(g => g.Split('|')[0])]), cancellationToken)
                 : _recognizer.TranscribeAsync(
                     pcm,
-                    new SpeechRequest(lang, SpeechPromptBuilder.Build(lang, glossary.Select(g => g.Split('|')[0]),
-                        request.PreviousText), detectAmong),
-                    cancellationToken);
-
-            var result = await Recognize(language, among).ConfigureAwait(false);
+                    new SpeechRequest(language, SpeechPromptBuilder.Build(language, glossary.Select(g => g.Split('|')[0]),
+                        request.PreviousText), [language]),
+                    cancellationToken)).ConfigureAwait(false);
             first = result;
             decoded = clock.ElapsedMilliseconds;
-
-            // Without a fast GPU language detection is skipped (a pass of its own, 5-10 s), so speech in another of the user's
-            // languages is decoded as the main one. Such a decode is unsure: ru speech read as en scored below
-            // RetryBelow in 5 of its 8 broken phrases, ru read as ru never did (22 phrases, stage 2 audio).
-            // A word or two scores low whatever the language, and a second pass doubles its wait (1.5 → 3 s on an
-            // M1) while it won 1 of 10 words, so a short one stays in the main language.
-            if (nemo is null && !_recognizer.FullWindowIsCheap && result.MeanTokenProbability < RetryBelow
-                && result.SpeechSeconds >= WhisperRecognizer.OneWord.TotalSeconds
-                && among.FirstOrDefault(l => l != result.Language) is { } other)
-            {
-                var second = await Recognize(other, [other]).ConfigureAwait(false);
-                if (second.MeanTokenProbability > result.MeanTokenProbability)
-                    result = second;
-                retried = clock.ElapsedMilliseconds - decoded;
-            }
 
             var text = HallucinationFilter.Clean(result.Text);
             if (text.Length > 0 && settings.DictationRemoveFillers)
@@ -310,8 +285,8 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             if (!request.Live)
                 CaptureLog.Write($"dictation: {model?.Id}, {DeviceLabel}, audio {pcm.Length / 16000.0:0.0} s, speech " +
                                  $"{first?.SpeechSeconds ?? 0:0.0} s, {first?.Language ?? "-"}; {load}, decode " +
-                                 $"{Math.Max(decoded - waited, 0)} ms, retry {retried} ms, terms " +
-                                 $"{Math.Max(restored - decoded - retried, 0)} ms, total {clock.ElapsedMilliseconds} ms");
+                                 $"{Math.Max(decoded - waited, 0)} ms, terms " +
+                                 $"{Math.Max(restored - decoded, 0)} ms, total {clock.ElapsedMilliseconds} ms");
             if (slot is not null)
                 Interlocked.Exchange(ref slot.LastUse, DateTime.UtcNow.Ticks);
             Interlocked.Decrement(ref _busy);

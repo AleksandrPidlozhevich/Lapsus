@@ -18,7 +18,7 @@ public sealed class NemoDecodingTests
         {
             seen.Add((t, last));
             return script.Dequeue();
-        }, () => accepted++);
+        }, _ => accepted++);
 
         Assert.Equal([1, 2], tokens);
         Assert.Equal([(0, Blank), (0, 1), (1, 1), (3, 2)], seen);
@@ -28,7 +28,7 @@ public sealed class NemoDecodingTests
     [Fact]
     public void AFrameThatNeverStopsEmittingMovesOnAfterTenTokens()
     {
-        var tokens = NemoModel.DecodeTdt(2, Blank, (_, _) => (5, 0), () => { });
+        var tokens = NemoModel.DecodeTdt(2, Blank, (_, _) => (5, 0), _ => { });
 
         Assert.Equal(20, tokens.Count);
     }
@@ -45,7 +45,10 @@ public sealed class NemoDecodingTests
     public void CtcKeepsATokenWhereItChangesAndIsNotBlank()
     {
         // A repeat is one token unless a blank splits it.
-        Assert.Equal([1, 1, 2, 2], NemoModel.DecodeCtc([1, 1, Blank, 1, 2, Blank, 2, 2], Blank));
+        int[] best = [1, 1, Blank, 1, 2, Blank, 2, 2];
+        var accepted = new List<int>();
+        Assert.Equal([1, 1, 2, 2], NemoModel.DecodeCtc(best.Length, Blank, t => best[t], accepted.Add));
+        Assert.Equal([1, 1, 2, 2], accepted);
     }
 
     [Theory]
@@ -63,5 +66,51 @@ public sealed class NemoDecodingTests
     public void SpeechIsAFewHopsInARowNotOneClick(float[] probabilities, bool speech)
     {
         Assert.Equal(speech, SileroVad.Speaks(probabilities));
+    }
+
+    [Fact]
+    public void PiecesOutsideTheLanguagesAlphabetAreLeftOut()
+    {
+        string[] vocab = ["▁при", "▁the", "ы", "і", "▁", ",", "<blk>"];
+
+        Assert.Equal([false, true, true, false, false, false, false], NemoModel.ForeignPieces(vocab, 6, "uk")!);
+        Assert.Equal([false, true, false, true, false, false, false], NemoModel.ForeignPieces(vocab, 6, "ru")!);
+        Assert.Equal([true, false, true, true, false, false, false], NemoModel.ForeignPieces(vocab, 6, "en")!);
+    }
+
+    [Theory]
+    [InlineData(0.9f, 2)]
+    [InlineData(7.0f, 1)]
+    public void AForeignPieceNeedsAMarginToBePicked(float foreign, int expected)
+    {
+        Assert.Equal(expected, NemoModel.ArgMax([0.1f, foreign, 0.5f], [false, true, false], NemoModel.ForeignPenalty));
+    }
+
+    [Fact]
+    public void AGlossaryWordIsBoostedPieceByPieceWhateverTheSplitAndSparedTheForeignPenalty()
+    {
+        string[] vocab = ["▁ku", "ber", "netes", "▁ку", "б", "▁k", "<blk>"];
+        bool[] foreign = [true, true, true, false, false, true, false];
+        var bias = new GlossaryBias(new GlossaryBias.Pieces(vocab), ["Kubernetes"]);
+
+        float[] Step()
+        {
+            var logits = new float[vocab.Length];
+            bias.Apply(logits, foreign, NemoModel.ForeignPenalty);
+            return logits;
+        }
+
+        var start = Step();
+        Assert.Equal(GlossaryBias.Bonus + NemoModel.ForeignPenalty, start[0]);
+        Assert.Equal(0, start[5]);
+        Assert.Equal(0, start[1]);
+        Assert.Equal(0, start[3]);
+
+        bias.Accept(0);
+        Assert.Equal(GlossaryBias.Bonus + NemoModel.ForeignPenalty, Step()[1]);
+        bias.Accept(1);
+        Assert.Equal(GlossaryBias.Bonus + NemoModel.ForeignPenalty, Step()[2]);
+        bias.Accept(3);
+        Assert.Equal(0, Step()[1]);
     }
 }

@@ -81,6 +81,9 @@ public sealed class AppSettings
     public bool DictationSounds { get; set; } = true;
 
     public bool DictationShowButton { get; set; } = true;
+    
+    public int? DictationButtonX { get; set; }
+    public int? DictationButtonY { get; set; }
 
     public string SpeechModelId { get; set; } = Speech.SpeechModelCatalog.DefaultId;
 

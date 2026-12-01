@@ -770,7 +770,13 @@
     <value>Според распоредот на тастатурата</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Јазикот на активниот распоред или друг од јазиците на вашите распореди, ако говорот очигледно е на него.</value>
+    <value>Јазикот на активниот распоред: сменете го распоредот пред да зборувате.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>најдобар за {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>најбрз за {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Микрофон</value>
@@ -848,7 +854,7 @@
     <value>Копче за микрофон на екранот</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Мало копче на дното на екранот: клик го започнува и завршува снимањето, при лебдење се гледа кратенката.</value>
+    <value>Мало копче на дното на екранот: клик го започнува и завршува снимањето, при лебдење се гледа кратенката. Повлечете го за да го ставите каде сакате на екранот.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Звук на почетокот и на крајот на снимањето</value>

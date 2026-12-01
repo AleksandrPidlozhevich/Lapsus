@@ -770,7 +770,13 @@
     <value>Podľa rozloženia klávesnice</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Jazyk aktívneho rozloženia alebo iný z jazykov vašich rozložení, ak je reč zjavne v ňom.</value>
+    <value>Jazyk aktívneho rozloženia: pred hovorením prepnite rozloženie.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>najlepší pre {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>najrýchlejší pre {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Mikrofón</value>
@@ -848,7 +854,7 @@
     <value>Tlačidlo mikrofónu na obrazovke</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Malé tlačidlo dole na obrazovke: kliknutie spustí a ukončí nahrávanie, po prejdení myšou uvidíte skratku.</value>
+    <value>Malé tlačidlo dole na obrazovke: kliknutie spustí a ukončí nahrávanie, po prejdení myšou uvidíte skratku. Potiahnutím ho umiestnite kamkoľvek na obrazovku.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Zvuk na začiatku a konci nahrávania</value>

@@ -1,4 +1,6 @@
 using System.Text;
+using Lapsus.Core.Speech;
+using Lapsus.Core.Spelling;
 using System.Text.RegularExpressions;
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
@@ -54,8 +56,10 @@ internal abstract partial class NemoModel : IDisposable
     // Without a VAD in the folder (the Parakeets, which write nothing over silence) everything is speech.
     public bool HearsSpeech(float[] pcm) => _vad?.HasSpeech(pcm) ?? true;
 
-    // Null once cancelled; the caller throws.
-    public string? Transcribe(float[] pcm, CancellationToken cancel)
+    private readonly Dictionary<string, bool[]?> _foreign = [];
+    private GlossaryBias.Pieces? _pieces;
+
+    public string? Transcribe(float[] pcm, string language, IReadOnlyList<string>? glossary, CancellationToken cancel)
     {
         using var featureOut = _features.Run(
         [
@@ -73,12 +77,38 @@ internal abstract partial class NemoModel : IDisposable
         if (cancel.IsCancellationRequested)
             return null;
 
-        var tokens = Decode(encoderOut, Output<long>(featureOut, "features_lens")[0], cancel);
+        var bias = glossary is { Count: > 0 } ? new GlossaryBias(_pieces ??= new GlossaryBias.Pieces(Vocab), glossary) : null;
+        var tokens = Decode(encoderOut, Output<long>(featureOut, "features_lens")[0], Foreign(language),
+            bias is { IsEmpty: false } ? bias : null, cancel);
         return tokens is null ? null : Detokenize(tokens.Select(t => Vocab[t]));
     }
 
+    private bool[]? Foreign(string language)
+    {
+        if (!_foreign.TryGetValue(language, out var foreign))
+            _foreign[language] = foreign = ForeignPieces(Vocab, Blank, language);
+        return foreign;
+    }
+
+    internal static bool[]? ForeignPieces(string[] vocab, int blank, string language)
+    {
+        if (DictationLanguagePicker.ScriptOf(language) is not { } script)
+            return null;
+        var foreign = new bool[vocab.Length];
+        var any = false;
+        for (var i = 0; i < vocab.Length; i++)
+        {
+            if (i == blank || !vocab[i].Any(char.IsLetter))
+                continue;
+            foreign[i] = !LanguageAlphabets.IsWordOf(vocab[i], script, language);
+            any |= foreign[i];
+        }
+        return any ? foreign : null;
+    }
+
     protected abstract List<int>? Decode(
-        IReadOnlyCollection<DisposableNamedOnnxValue> encoderOut, long featureFrames, CancellationToken cancel);
+        IReadOnlyCollection<DisposableNamedOnnxValue> encoderOut, long featureFrames, bool[]? foreign,
+        GlossaryBias? bias, CancellationToken cancel);
 
     protected static DenseTensor<float> Output(IReadOnlyCollection<DisposableNamedOnnxValue> values, string name) =>
         Output<float>(values, name);
@@ -93,8 +123,8 @@ internal abstract partial class NemoModel : IDisposable
 
     // Greedy TDT decoding as onnx-asr does it: a blank or a jump moves on, and a frame emits at most
     // MaxTokensPerFrame tokens so a confused joint cannot stall. joint(frame, lastToken) returns the token and the
-    // jump; accept() is called for each token kept, so the caller can advance the decoder state only then.
-    internal static List<int> DecodeTdt(int frames, int blank, Func<int, int, (int Token, int Skip)> joint, Action accept)
+    // jump; accept(token) is called for each token kept, so the caller can advance the decoder state only then.
+    internal static List<int> DecodeTdt(int frames, int blank, Func<int, int, (int Token, int Skip)> joint, Action<int> accept)
     {
         var tokens = new List<int>();
         int t = 0, emitted = 0;
@@ -103,7 +133,7 @@ internal abstract partial class NemoModel : IDisposable
             var (token, skip) = joint(t, tokens.Count > 0 ? tokens[^1] : blank);
             if (token != blank)
             {
-                accept();
+                accept(token);
                 tokens.Add(token);
                 emitted++;
             }
@@ -122,15 +152,20 @@ internal abstract partial class NemoModel : IDisposable
         return tokens;
     }
 
-    // Greedy CTC: a token counts where it differs from the frame before and is not blank.
-    internal static List<int> DecodeCtc(IEnumerable<int> best, int blank)
+    // Greedy CTC: pick(frame) is the frame's likeliest token; one counts where it differs from the frame before and
+    // is not blank, and accept(token) is told of it before the next frame is picked.
+    internal static List<int> DecodeCtc(int frames, int blank, Func<int, int> pick, Action<int> accept)
     {
         var tokens = new List<int>();
         var previous = blank;
-        foreach (var token in best)
+        for (var t = 0; t < frames; t++)
         {
+            var token = pick(t);
             if (token != blank && token != previous)
+            {
+                accept(token);
                 tokens.Add(token);
+            }
             previous = token;
         }
         return tokens;
@@ -146,12 +181,18 @@ internal abstract partial class NemoModel : IDisposable
     [GeneratedRegex(@"\A\s|\s\B|(\s)\b")]
     private static partial Regex SpaceRule();
 
-    internal static int ArgMax(ReadOnlySpan<float> values)
+    internal const float ForeignPenalty = 6;
+
+    internal static int ArgMax(ReadOnlySpan<float> values, bool[]? foreign = null, float penalty = float.PositiveInfinity)
     {
         var best = 0;
-        for (var i = 1; i < values.Length; i++)
-            if (values[i] > values[best])
-                best = i;
+        var bestScore = float.NegativeInfinity;
+        for (var i = 0; i < values.Length; i++)
+        {
+            var score = foreign is not null && foreign[i] ? values[i] - penalty : values[i];
+            if (score > bestScore)
+                (best, bestScore) = (i, score);
+        }
         return best;
     }
 
@@ -207,16 +248,21 @@ internal sealed class CtcModel(string dir, InferenceSession encoder, SessionOpti
 {
     // Log-probabilities [1, F, vocab]; frames = (features - 1) / 8 + 1, as onnx-asr counts them.
     protected override List<int>? Decode(
-        IReadOnlyCollection<DisposableNamedOnnxValue> encoderOut, long featureFrames, CancellationToken cancel)
+        IReadOnlyCollection<DisposableNamedOnnxValue> encoderOut, long featureFrames, bool[]? foreign,
+        GlossaryBias? bias, CancellationToken cancel)
     {
         var logprobs = Output(encoderOut, "logprobs");
         var frames = (int)Math.Min((featureFrames - 1) / 8 + 1, logprobs.Dimensions[1]);
         var width = logprobs.Dimensions[2];
         var values = logprobs.Buffer;
-        var best = new int[frames];
-        for (var t = 0; t < frames; t++)
-            best[t] = ArgMax(values.Span.Slice(t * width, width));
-        return DecodeCtc(best, Blank);
+        bias?.Reset();
+        int Pick(int t)
+        {
+            var frame = values.Span.Slice(t * width, width);
+            bias?.Apply(frame, foreign, ForeignPenalty);
+            return ArgMax(frame, foreign, ForeignPenalty);
+        }
+        return DecodeCtc(frames, Blank, Pick, token => bias?.Accept(token));
     }
 }
 
@@ -275,7 +321,8 @@ internal sealed class TdtModel : NemoModel
     }
 
     protected override List<int>? Decode(
-        IReadOnlyCollection<DisposableNamedOnnxValue> encoderOut, long featureFrames, CancellationToken cancel)
+        IReadOnlyCollection<DisposableNamedOnnxValue> encoderOut, long featureFrames, bool[]? foreign,
+        GlossaryBias? bias, CancellationToken cancel)
     {
         var encoded = Output(encoderOut, "outputs");
         var frames = (int)Math.Min(Output<long>(encoderOut, "encoded_lengths")[0], encoded.Dimensions[2]);
@@ -308,11 +355,17 @@ internal sealed class TdtModel : NemoModel
             _target32[0] = last;
             _joint.Run(_run, Inputs, swapped ? _swappedInputs : _inputs, Outputs, swapped ? _swappedOutputs : _outputs);
             var logits = _logits.AsSpan();
-            return (ArgMax(logits[..Vocab.Length]), ArgMax(logits[Vocab.Length..]));
+            bias?.Apply(logits[..Vocab.Length], foreign, ForeignPenalty);
+            return (ArgMax(logits[..Vocab.Length], foreign, ForeignPenalty), ArgMax(logits[Vocab.Length..]));
         }
 
         // A kept piece moves the decoder on: the state just written becomes the one read.
-        var tokens = DecodeTdt(frames, Blank, Joint, () => swapped = !swapped);
+        bias?.Reset();
+        var tokens = DecodeTdt(frames, Blank, Joint, token =>
+        {
+            swapped = !swapped;
+            bias?.Accept(token);
+        });
         return cancelled ? null : tokens;
     }
 

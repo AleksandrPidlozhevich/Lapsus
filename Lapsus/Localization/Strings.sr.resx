@@ -770,7 +770,13 @@
     <value>Prema rasporedu tastature</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Jezik aktivnog rasporeda ili neki drugi od jezika vaših rasporeda, ako je govor očigledno na njemu.</value>
+    <value>Jezik aktivnog rasporeda: promenite raspored pre nego što počnete da govorite.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>najbolji za {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>najbrži za {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Mikrofon</value>
@@ -848,7 +854,7 @@
     <value>Dugme mikrofona na ekranu</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Malo dugme na dnu ekrana: klik započinje i završava snimanje, kada pređete mišem vidi se prečica.</value>
+    <value>Malo dugme na dnu ekrana: klik započinje i završava snimanje, kada pređete mišem vidi se prečica. Prevucite ga da biste ga postavili bilo gde na ekranu.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Zvuk na početku i na kraju snimanja</value>

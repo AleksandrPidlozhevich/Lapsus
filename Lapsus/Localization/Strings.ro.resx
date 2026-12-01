@@ -770,7 +770,13 @@
     <value>După aranjamentul tastaturii</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Limba aranjamentului activ sau o altă limbă a aranjamentelor tale, dacă se vorbește clar în ea.</value>
+    <value>Limba aranjamentului activ: schimbă aranjamentul înainte să vorbești.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>cel mai bun pentru {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>cel mai rapid pentru {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Microfon</value>
@@ -848,7 +854,7 @@
     <value>Buton de microfon pe ecran</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Un buton mic în partea de jos a ecranului: un clic pornește sau oprește înregistrarea, la trecerea mouse-ului vedeți tasta rapidă.</value>
+    <value>Un buton mic în partea de jos a ecranului: un clic pornește sau oprește înregistrarea, la trecerea mouse-ului vedeți tasta rapidă. Trageți-l pentru a-l așeza oriunde pe ecran.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Sunet la începutul și la sfârșitul înregistrării</value>

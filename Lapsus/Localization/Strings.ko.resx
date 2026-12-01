@@ -770,7 +770,13 @@
     <value>키보드 레이아웃 기준</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>활성 레이아웃 언어, 또는 말이 분명히 그 언어일 때 다른 레이아웃의 언어.</value>
+    <value>활성 레이아웃의 언어: 말하기 전에 레이아웃을 바꾸세요.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>{0}에 가장 적합</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>{0}에 가장 빠름</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>마이크</value>
@@ -848,7 +854,7 @@
     <value>화면에 마이크 버튼</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>화면 아래 작은 버튼: 클릭해 녹음을 시작하거나 끝내고, 올리면 단축키가 보입니다.</value>
+    <value>화면 아래 작은 버튼: 클릭해 녹음을 시작하거나 끝내고, 올리면 단축키가 보입니다. 끌어서 화면 어디에든 둘 수 있습니다.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>녹음 시작·종료 소리</value>

@@ -770,7 +770,13 @@
     <value>Según la distribución del teclado</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>El idioma de la distribución activa, u otro de los idiomas de tus distribuciones si se habla claramente en él.</value>
+    <value>El idioma de la distribución activa: cambia la distribución antes de hablar.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>el mejor para {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>el más rápido para {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Micrófono</value>
@@ -848,7 +854,7 @@
     <value>Botón de micrófono en pantalla</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Un pequeño botón en la parte inferior de la pantalla: un clic empieza o termina la grabación; al pasar el ratón se ve el atajo.</value>
+    <value>Un pequeño botón en la parte inferior de la pantalla: un clic empieza o termina la grabación; al pasar el ratón se ve el atajo. Arrástrelo para colocarlo en cualquier parte de la pantalla.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Sonido al empezar y terminar la grabación</value>

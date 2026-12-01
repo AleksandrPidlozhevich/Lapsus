@@ -33,7 +33,11 @@ public sealed class VoiceSettingsTests : IDisposable
     [InlineData(false, "ru,uk,en", SpeechModelCatalog.ParakeetId)]
     [InlineData(true, "ru,uk,en", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "en,he", SpeechModelCatalog.DefaultId)]
-    [InlineData(false, "be,ru", SpeechModelCatalog.DefaultId)]
+    [InlineData(false, "be,ru", SpeechModelCatalog.BelarusianId)]
+    [InlineData(true, "be,ru", SpeechModelCatalog.BelarusianId)]
+    [InlineData(false, "ar,en", SpeechModelCatalog.ArabicId)]
+    [InlineData(true, "ar,en", SpeechModelCatalog.DefaultId)]
+    [InlineData(false, "en,ar", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "en", SpeechModelCatalog.ParakeetEnglishId)]
     [InlineData(true, "en", SpeechModelCatalog.DefaultId)]
@@ -58,6 +62,7 @@ public sealed class VoiceSettingsTests : IDisposable
     [InlineData("whisper-large-v3-turbo-q8", "ka", SpeechModelCatalog.GeorgianId, SpeechModelCatalog.GeorgianId)]
     [InlineData("whisper-large-v3-turbo-q8", "ru", SpeechModelCatalog.GeorgianId, "whisper-large-v3-turbo-q8")]
     [InlineData(SpeechModelCatalog.ParakeetId, "he", "whisper-large-v3-turbo-q8", "whisper-large-v3-turbo-q8")]
+    [InlineData(SpeechModelCatalog.ParakeetId, "be", SpeechModelCatalog.BelarusianId, SpeechModelCatalog.BelarusianId)]
     public void A_dictation_runs_on_the_downloaded_model_for_its_layout(
         string chosen, string language, string installed, string expected)
     {

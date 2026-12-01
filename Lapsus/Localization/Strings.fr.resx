@@ -770,7 +770,13 @@
     <value>Selon la disposition du clavier</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>La langue de la disposition active, ou une autre langue de vos dispositions si l'on parle clairement dans celle-ci.</value>
+    <value>La langue de la disposition active : changez de disposition avant de parler.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>le meilleur pour {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>le plus rapide pour {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Micro</value>
@@ -848,7 +854,7 @@
     <value>Bouton micro à l’écran</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Un petit bouton en bas de l’écran : un clic démarre ou termine l’enregistrement, survolez-le pour voir le raccourci.</value>
+    <value>Un petit bouton en bas de l’écran : un clic démarre ou termine l’enregistrement, survolez-le pour voir le raccourci. Faites-le glisser pour le placer n’importe où sur l’écran.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Son au début et à la fin de l’enregistrement</value>

@@ -770,7 +770,13 @@
     <value>לפי פריסת המקלדת</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>השפה של הפריסה הפעילה, או שפה אחרת מהפריסות שלכם כשהדיבור בבירור בה.</value>
+    <value>השפה של הפריסה הפעילה: החליפו פריסה לפני שאתם מדברים.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>הטוב ביותר עבור {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>המהיר ביותר עבור {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>מיקרופון</value>
@@ -848,7 +854,7 @@
     <value>כפתור מיקרופון על המסך</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>כפתור קטן בתחתית המסך: לחיצה מתחילה או מסיימת הקלטה, ובריחוף מעליו מוצג קיצור המקשים.</value>
+    <value>כפתור קטן בתחתית המסך: לחיצה מתחילה או מסיימת הקלטה, ובריחוף מעליו מוצג קיצור המקשים. גררו אותו כדי למקם אותו בכל מקום על המסך.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>צליל בתחילת ההקלטה ובסופה</value>

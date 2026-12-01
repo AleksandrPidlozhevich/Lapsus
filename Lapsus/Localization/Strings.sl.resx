@@ -770,7 +770,13 @@
     <value>Po razporeditvi tipkovnice</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Jezik dejavne razporeditve ali drug jezik vaših razporeditev, če je govor očitno v njem.</value>
+    <value>Jezik dejavne razporeditve: pred govorjenjem preklopite razporeditev.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>najboljši za {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>najhitrejši za {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Mikrofon</value>
@@ -848,7 +854,7 @@
     <value>Gumb mikrofona na zaslonu</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Majhen gumb na dnu zaslona: klik začne in konča snemanje, ob premiku miške nanj se prikaže bližnjica.</value>
+    <value>Majhen gumb na dnu zaslona: klik začne in konča snemanje, ob premiku miške nanj se prikaže bližnjica. Povlecite ga, da ga postavite kamor koli na zaslonu.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Zvok ob začetku in koncu snemanja</value>

@@ -16,6 +16,9 @@ internal static class WindowsUiAutomation
     private static readonly Guid CuiAutomation = new("ff48dba4-60ef-4201-aa87-54103eef594e");
 
     private const int BoundingRectanglePropertyId = 30001;
+    private const int ControlTypePropertyId = 30003;
+    private const int DocumentControlType = 50030;
+    private const int IsReadOnlyAttributeId = 40015;
     private const int TextPatternId = 10014;
     private const int TextUnitCharacter = 0;
     private const int TextUnitLine = 3;
@@ -25,7 +28,7 @@ internal static class WindowsUiAutomation
     private static IUIAutomation? _automation;
     private static bool _unavailable;
 
-    internal readonly record struct Focused(CaretBounds Field, CaretBounds Caret, bool TextBelow);
+    internal readonly record struct Focused(CaretBounds Field, CaretBounds Caret, bool TextBelow, bool ReadOnly = false);
 
     public static Focused? Read()
     {
@@ -53,6 +56,9 @@ internal static class WindowsUiAutomation
                 return new Focused(field, default, false);
 
             var range = selection.GetElement(0);
+            if (element.GetCurrentPropertyValue(ControlTypePropertyId) is DocumentControlType
+                && range.GetAttributeValue(IsReadOnlyAttributeId) is true)
+                return new Focused(field, default, false, ReadOnly: true);
             return new Focused(field, CaretOf(range), HasTextBelow(range));
         }
         catch (Exception)
@@ -242,7 +248,9 @@ internal static class WindowsUiAutomation
         void ExpandToEnclosingUnit(int textUnit);
         void FindAttribute();
         void FindText();
-        void GetAttributeValue();
+
+        [return: MarshalAs(UnmanagedType.Struct)]
+        object? GetAttributeValue(int attributeId);
 
         [return: MarshalAs(UnmanagedType.SafeArray, SafeArraySubType = VarEnum.VT_R8)]
         double[]? GetBoundingRectangles();
