@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ הגרסה העדכנית</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>גרסה חדשה</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>עדכון עכשיו</value>
   </data>

@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ 최신 버전</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>새 버전</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>지금 업데이트</value>
   </data>

@@ -23,6 +23,7 @@ public sealed partial class UpdatesViewModel : ObservableObject
             UpdateAvailable = true;
             UpdateVersion = _updater.PendingVersion;
         });
+        _updater.DownloadProgress += p => Dispatcher.UIThread.Post(() => DownloadPercent = p);
     }
 
     private static Localizer L => Localizer.Instance;
@@ -30,7 +31,7 @@ public sealed partial class UpdatesViewModel : ObservableObject
     public bool CanSelfUpdate => AppUpdater.CanSelfUpdate;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowBanner), nameof(BannerText), nameof(ShowCheckLink))]
+    [NotifyPropertyChangedFor(nameof(ShowBanner), nameof(ShowPill), nameof(BannerText), nameof(ShowCheckLink))]
     private bool _updateAvailable;
 
     [ObservableProperty]
@@ -46,17 +47,23 @@ public sealed partial class UpdatesViewModel : ObservableObject
     private bool _upToDate;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowBanner))]
+    [NotifyPropertyChangedFor(nameof(UpdateLabel))]
+    private int? _downloadPercent;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowBanner), nameof(ShowPill))]
     private bool _bannerDismissed;
 
     public string UpdateLabel =>
-        IsCheckingForUpdate ? L["Update_Checking"]
+        DownloadPercent is { } percent ? $"{L["Update_Checking"]} {percent}%"
+        : IsCheckingForUpdate ? L["Update_Checking"]
         : UpToDate ? L["Update_UpToDate"]
         : L["Update_CheckTooltip"];
 
     public bool ShowCheckLink => CanSelfUpdate && !UpdateAvailable;
 
     public bool ShowBanner => UpdateAvailable && !BannerDismissed;
+    public bool ShowPill => UpdateAvailable && BannerDismissed;
 
     public string BannerText => L.Format("Notify_UpdateReadyTitle", UpdateVersion ?? "");
 

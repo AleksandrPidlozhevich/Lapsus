@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ Τελευταία έκδοση</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>Νέα έκδοση</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>Ενημέρωση τώρα</value>
   </data>

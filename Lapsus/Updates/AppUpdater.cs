@@ -31,6 +31,12 @@ public sealed class AppUpdater
         remove { }
     }
 
+    public event Action<int?>? DownloadProgress
+    {
+        add { }
+        remove { }
+    }
+
     public string? PendingVersion => null;
 
     public Task CheckSilentlyAsync() => Task.CompletedTask;
@@ -85,7 +91,12 @@ public sealed class AppUpdater
         }
     }
 
-    public async Task<UpdateCheckResult> CheckNowAsync()
+    private Task<UpdateCheckResult>? _check;
+    public event Action<int?>? DownloadProgress;
+    public Task<UpdateCheckResult> CheckNowAsync() =>
+        _check is { IsCompleted: false } running ? running : _check = CheckCoreAsync();
+
+    private async Task<UpdateCheckResult> CheckCoreAsync()
     {
 
         if (_manager is not { IsInstalled: true } manager)
@@ -98,7 +109,14 @@ public sealed class AppUpdater
         if (update is null)
             return UpdateCheckResult.UpToDate;
 
-        await manager.DownloadUpdatesAsync(update).ConfigureAwait(true);
+        try
+        {
+            await manager.DownloadUpdatesAsync(update, p => DownloadProgress?.Invoke(p)).ConfigureAwait(true);
+        }
+        finally
+        {
+            DownloadProgress?.Invoke(null);
+        }
         _pending = update;
         UpdateReadyToInstall?.Invoke(this, EventArgs.Empty);
         return UpdateCheckResult.Ready;

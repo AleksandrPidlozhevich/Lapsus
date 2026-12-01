@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ Последна версия</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>Нова версия</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>Обнови сега</value>
   </data>

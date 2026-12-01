@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ Վերջին տարբերակ</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>Նոր տարբերակ</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>Թարմացնել հիմա</value>
   </data>

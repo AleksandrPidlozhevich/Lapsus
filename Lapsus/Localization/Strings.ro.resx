@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ Cea mai nouă versiune</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>Versiune nouă</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>Actualizează acum</value>
   </data>

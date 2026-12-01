@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ En son sürüm</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>Yeni sürüm</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>Şimdi güncelle</value>
   </data>

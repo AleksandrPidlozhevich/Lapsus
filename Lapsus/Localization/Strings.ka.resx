@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ უახლესი ვერსია</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>ახალი ვერსია</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>განახლება ახლავე</value>
   </data>

@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ Aktuálna verzia</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>Nová verzia</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>Aktualizovať teraz</value>
   </data>

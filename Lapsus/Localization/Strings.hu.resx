@@ -1108,9 +1108,6 @@
   <data name="Update_UpToDate" xml:space="preserve">
     <value>✓ Legújabb verzió</value>
   </data>
-  <data name="Update_NewVersion" xml:space="preserve">
-    <value>Új verzió</value>
-  </data>
   <data name="Update_Now" xml:space="preserve">
     <value>Frissítés most</value>
   </data>

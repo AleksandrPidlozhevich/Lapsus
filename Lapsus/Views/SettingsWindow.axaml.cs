@@ -30,6 +30,11 @@ public partial class SettingsWindow : Window
         PinToViewport(StatsScroll, StatsList);
         PinToViewport(AppearanceScroll, AppearanceList);
         PinToViewport(LicenseScroll, LicenseList);
+        Tabs.TemplateApplied += (_, e) =>
+        {
+            if (e.NameScope.Find<ScrollViewer>("PART_SidebarScroll") is { } sidebar)
+                FadeWhileMoreBelow(sidebar);
+        };
 
         KeyDown += (_, e) =>
         {

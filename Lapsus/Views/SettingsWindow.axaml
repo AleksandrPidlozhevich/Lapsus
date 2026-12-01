@@ -226,12 +226,16 @@
                                 Background="{DynamicResource LapsusCardBrush}"
                                 BorderBrush="{DynamicResource LapsusBorderBrush}"
                                 BorderThickness="1" CornerRadius="8" Padding="4">
-                            <StackPanel>
-                                <ItemsPresenter Name="PART_ItemsPresenter"
-                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
-                                <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
-                                <ContentPresenter Content="{TemplateBinding Tag}" />
-                            </StackPanel>
+                            <!-- Scrolls in a short window; without it the update card spills over the banners below. -->
+                            <ScrollViewer Name="PART_SidebarScroll"
+                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel>
+                                    <ItemsPresenter Name="PART_ItemsPresenter"
+                                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                    <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
+                                    <ContentPresenter Content="{TemplateBinding Tag}" />
+                                </StackPanel>
+                            </ScrollViewer>
                         </Border>
                         <ContentPresenter Name="PART_SelectedContentHost"
                                           Content="{TemplateBinding SelectedContent}"
@@ -300,11 +304,18 @@
         <Style Selector="Button.link:pressed /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource LapsusRowBrush}" />
         </Style>
-        <!-- A waiting update gets a card of its own: warm gradient, a light sweep now and then. -->
-        <Style Selector="Border.updateCard">
-            <Setter Property="CornerRadius" Value="8" />
+        <!-- An update put off with "Later" stays in reach as a pill in the status bar: warm gradient, a light sweep now and then. -->
+        <Style Selector="Button.updatePill">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="11" />
             <Setter Property="ClipToBounds" Value="True" />
-            <Setter Property="Margin" Value="0,4,0,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.updatePill /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="White" />
             <Setter Property="Background">
                 <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
                     <GradientStop Offset="0" Color="#df5338" />
@@ -312,8 +323,23 @@
                 </LinearGradientBrush>
             </Setter>
         </Style>
-        <Style Selector="Border.updateCard TextBlock">
+        <Style Selector="Button.updatePill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Offset="0" Color="#e8644a" />
+                    <GradientStop Offset="1" Color="#f5a04f" />
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <Style Selector="Button.updatePill:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Offset="0" Color="#c9452c" />
+                    <GradientStop Offset="1" Color="#dc7f2c" />
+                </LinearGradientBrush>
+            </Setter>
         </Style>
         <Style Selector="Border.shine">
             <Setter Property="Width" Value="56" />
@@ -343,38 +369,6 @@
                     </KeyFrame>
                 </Animation>
             </Style.Animations>
-        </Style>
-        <Style Selector="Button.updateNow">
-            <Setter Property="HorizontalAlignment" Value="Stretch" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Padding" Value="8,6" />
-            <Setter Property="Cursor" Value="Hand" />
-        </Style>
-        <Style Selector="Button.updateNow /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="White" />
-            <Setter Property="Foreground" Value="#c2410c" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="CornerRadius" Value="6" />
-        </Style>
-        <Style Selector="Button.updateNow:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#fff1e8" />
-            <Setter Property="Foreground" Value="#c2410c" />
-        </Style>
-        <Style Selector="Button.updateNow:pressed /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#ffe2d1" />
-            <Setter Property="Foreground" Value="#c2410c" />
-        </Style>
-        <Style Selector="Button.link.onAccent">
-            <Setter Property="Foreground" Value="White" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-        </Style>
-        <Style Selector="Button.link.onAccent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#26FFFFFF" />
-            <Setter Property="Foreground" Value="White" />
-        </Style>
-        <Style Selector="Button.link.onAccent:pressed /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#33FFFFFF" />
         </Style>
 
         <!-- A quiet "show more" switch: rarely needed settings stay folded under it. -->
@@ -474,7 +468,7 @@
                 Background="{DynamicResource LapsusRowBrush}"
                 BorderBrush="{DynamicResource LapsusBorderBrush}" BorderThickness="0,1,0,0"
                 Padding="20,10">
-            <Grid ColumnDefinitions="Auto,*">
+            <Grid ColumnDefinitions="Auto,*,Auto">
 
                 <Ellipse Grid.Column="0" Classes="statusDot" Classes.on="{Binding Enabled}"
                          Width="8" Height="8" Margin="0,0,10,0" VerticalAlignment="Center" />
@@ -482,6 +476,21 @@
                            ToolTip.Tip="{Binding StatusText}"
                            FontSize="11" Opacity="0.8" VerticalAlignment="Center"
                            TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                <Button Grid.Column="2" Classes="updatePill" Margin="12,0,0,0"
+                        IsVisible="{Binding Updates.ShowPill}"
+                        ToolTip.Tip="{Binding L[Update_Install]}"
+                        Command="{Binding Updates.CheckOrInstallUpdateCommand}">
+                    <Panel>
+                        <Border Classes="shine" />
+                        <!-- The version reads left to right in every language. -->
+                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,3,12,3">
+                            <Ellipse Classes="pulse" Fill="White" Width="7" Height="7" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Updates.UpdateVersion}" FontSize="12" FontWeight="Bold"
+                                       FlowDirection="LeftToRight" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding L[Update_Now]}" FontSize="12" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Panel>
+                </Button>
             </Grid>
         </Border>
 
@@ -493,7 +502,9 @@
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                 <TextBlock Grid.Column="0" Text="{Binding Updates.BannerText}" FontSize="12"
                            FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Classes="link" Content="{Binding L[Update_WhatsNew]}"
+                            Command="{Binding Updates.OpenReleaseNotesCommand}" />
                     <Button Classes="notice" Content="{Binding L[Update_Install]}"
                             Command="{Binding Updates.CheckOrInstallUpdateCommand}" />
                     <Button Content="{Binding L[LicRem_Later]}"
@@ -544,31 +555,6 @@
                             Command="{Binding Updates.CheckOrInstallUpdateCommand}">
                         <TextBlock Text="{Binding Updates.UpdateLabel}" TextWrapping="Wrap" />
                     </Button>
-                    <Border Classes="updateCard" IsVisible="{Binding Updates.UpdateAvailable}">
-                        <Panel>
-                            <Border Classes="shine" />
-                            <StackPanel Spacing="8" Margin="12,10,12,8">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <Ellipse Classes="pulse" Fill="White" VerticalAlignment="Center" />
-                                    <TextBlock Text="{Binding L[Update_NewVersion]}" FontSize="11"
-                                               FontWeight="SemiBold" VerticalAlignment="Center" />
-                                </StackPanel>
-                                <!-- Version numbers read left to right in every language, and so does the arrow. -->
-                                <StackPanel Orientation="Horizontal" Spacing="8" FlowDirection="LeftToRight">
-                                    <TextBlock Text="{Binding AppVersion}" Opacity="0.75" FontSize="13"
-                                               TextDecorations="Strikethrough" VerticalAlignment="Center" />
-                                    <TextBlock Text="&#x2192;" FontSize="13" VerticalAlignment="Center" />
-                                    <TextBlock Text="{Binding Updates.UpdateVersion}" FontSize="17"
-                                               FontWeight="Bold" VerticalAlignment="Center" />
-                                </StackPanel>
-                                <Button Classes="updateNow" Content="{Binding L[Update_Now]}"
-                                        ToolTip.Tip="{Binding L[Update_Install]}"
-                                        Command="{Binding Updates.CheckOrInstallUpdateCommand}" />
-                                <Button Classes="link onAccent" Content="{Binding L[Update_WhatsNew]}"
-                                        Command="{Binding Updates.OpenReleaseNotesCommand}" />
-                            </StackPanel>
-                        </Panel>
-                    </Border>
                 </StackPanel>
             </TabControl.Tag>
             <TabControl.ItemsPanel>
