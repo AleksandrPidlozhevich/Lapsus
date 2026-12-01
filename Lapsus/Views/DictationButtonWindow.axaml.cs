@@ -44,16 +44,25 @@ public partial class DictationButtonWindow : Window
             };
         }
 
-        SizeChanged += (_, _) => PlaceAtBottom();
+        SizeChanged += (_, _) => Place();
     }
 
     private const uint WmMouseActivate = 0x0021;
     private const uint WmLButtonDown = 0x0201;
     private const uint WmLButtonUp = 0x0202;
+    private const uint WmMouseMove = 0x0200;
+    private const uint WmCaptureChanged = 0x0215;
     private const int MaNoActivate = 3;
+    private const int DragThreshold = 4;
+
+    private bool _pressed;
+    private bool _dragging;
+    private POINT _pressCursor;
+    private PixelPoint _pressPosition;
 
     // WS_EX_NOACTIVATE alone is not enough: Avalonia focuses its window on a button press, which took focus away
     // from the field being dictated into (the desktop ended up active). The clicks are handled here instead.
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     private IntPtr WndProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
         switch (msg)
@@ -63,10 +72,40 @@ public partial class DictationButtonWindow : Window
                 return MaNoActivate;
             case WmLButtonDown:
                 handled = true;
+                if (GetCursorPos(out _pressCursor))
+                {
+                    _pressed = true;
+                    _dragging = false;
+                    _pressPosition = Position;
+                    SetCapture(hwnd);
+                }
+                return IntPtr.Zero;
+            case WmMouseMove when _pressed && GetCursorPos(out var cursor):
+                int dx = cursor.x - _pressCursor.x, dy = cursor.y - _pressCursor.y;
+                var threshold = DragThreshold * (Screens.ScreenFromWindow(this)?.Scaling ?? 1);
+                _dragging |= Math.Abs(dx) > threshold || Math.Abs(dy) > threshold;
+                if (_dragging)
+                    Position = new PixelPoint(_pressPosition.X + dx, _pressPosition.Y + dy);
                 return IntPtr.Zero;
             case WmLButtonUp:
                 handled = true;
-                Clicked?.Invoke();
+                var dragged = _dragging;
+                _pressed = _dragging = false;
+                ReleaseCapture();
+                if (!dragged)
+                {
+                    Clicked?.Invoke();
+                }
+                else if (Bounds.Width > 0)
+                {
+                    var size = PixelSize.FromSize(Bounds.Size, Scaling());
+                    Spot = new PixelPoint(Position.X + size.Width / 2, Position.Y + size.Height / 2);
+                    Place();
+                    Moved?.Invoke(Spot.Value);
+                }
+                return IntPtr.Zero;
+            case WmCaptureChanged when _pressed:
+                _pressed = _dragging = false;
                 return IntPtr.Zero;
             default:
                 return IntPtr.Zero;
@@ -74,6 +113,10 @@ public partial class DictationButtonWindow : Window
     }
 
     public event Action? Clicked;
+
+    public event Action<PixelPoint>? Moved;
+
+    public PixelPoint? Spot { get; set; }
 
     public void Describe(string hotkey, string tip)
     {
@@ -113,7 +156,7 @@ public partial class DictationButtonWindow : Window
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
-        PlaceAtBottom();
+        Place();
 
         if (!OperatingSystem.IsWindows() || TryGetPlatformHandle()?.Handle is not { } hwnd || hwnd == IntPtr.Zero)
             return;
@@ -125,15 +168,23 @@ public partial class DictationButtonWindow : Window
             SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
     }
 
-    private void PlaceAtBottom()
+    private double Scaling() => Screens.ScreenFromWindow(this)?.Scaling ?? Screens.Primary?.Scaling ?? 1;
+
+    private void Place()
     {
-        if (Screens.Primary is not { } screen || Bounds.Width <= 0)
+        if (_dragging || Bounds.Width <= 0)
+            return;
+        var screen = Spot is { } spot ? Screens.ScreenFromPoint(spot) ?? Screens.Primary : Screens.Primary;
+        if (screen is null)
             return;
 
         var area = screen.WorkingArea;
         var size = PixelSize.FromSize(Bounds.Size, screen.Scaling);
+        var gap = (int)(BottomGap * screen.Scaling);
+        var x = Spot?.X - size.Width / 2 ?? area.X + (area.Width - size.Width) / 2;
+        var y = Spot?.Y - size.Height / 2 ?? area.Bottom - size.Height - gap;
         Position = new PixelPoint(
-            area.X + (area.Width - size.Width) / 2,
-            area.Bottom - size.Height - (int)(BottomGap * screen.Scaling));
+            Math.Clamp(x, area.X, Math.Max(area.X, area.Right - size.Width)),
+            Math.Clamp(y, area.Y, Math.Max(area.Y, area.Bottom - size.Height)));
     }
 }

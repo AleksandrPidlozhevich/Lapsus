@@ -220,6 +220,13 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetCursorPos(out POINT lpPoint);
 
+    [DllImport("user32.dll")]
+    internal static extern IntPtr SetCapture(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool ReleaseCapture();
+
     // QUERY_USER_NOTIFICATION_STATE: a Direct3D application owns the whole screen.
     internal const int QUNS_RUNNING_D3D_FULL_SCREEN = 3;
 

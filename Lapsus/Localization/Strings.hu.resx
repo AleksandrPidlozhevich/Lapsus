@@ -770,7 +770,13 @@
     <value>A billentyűzetkiosztás szerint</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Az aktív kiosztás nyelve, vagy kiosztásai közül egy másik nyelv, ha egyértelműen azon beszél.</value>
+    <value>Az aktív kiosztás nyelve: beszéd előtt váltson kiosztást.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>legjobb ehhez: {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>leggyorsabb ehhez: {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Mikrofon</value>
@@ -848,7 +854,7 @@
     <value>Mikrofon gomb a képernyőn</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Kis gomb a képernyő alján: kattintással indítható és leállítható a felvétel, ha fölé viszi az egeret, látszik a billentyűparancs.</value>
+    <value>Kis gomb a képernyő alján: kattintással indítható és leállítható a felvétel, ha fölé viszi az egeret, látszik a billentyűparancs. Húzással a képernyő bármely pontjára áthelyezheti.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Hang a felvétel elején és végén</value>

@@ -770,7 +770,13 @@
     <value>حسب تخطيط لوحة المفاتيح</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>لغة التخطيط النشط، أو لغة أخرى من لغات تخطيطاتك إذا كان الكلام بها بوضوح.</value>
+    <value>لغة التخطيط النشط: بدّل التخطيط قبل أن تتكلم.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>الأفضل لـ{0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>الأسرع لـ{0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>الميكروفون</value>
@@ -848,7 +854,7 @@
     <value>زر الميكروفون على الشاشة</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>زر صغير أسفل الشاشة: النقر يبدأ التسجيل أو ينهيه، وعند تمرير المؤشر فوقه يظهر اختصار لوحة المفاتيح.</value>
+    <value>زر صغير أسفل الشاشة: النقر يبدأ التسجيل أو ينهيه، وعند تمرير المؤشر فوقه يظهر اختصار لوحة المفاتيح. اسحبه لوضعه في أي مكان على الشاشة.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>صوت عند بدء التسجيل وانتهائه</value>

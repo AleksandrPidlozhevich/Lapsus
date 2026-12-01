@@ -56,6 +56,8 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
 
     // Set once the session exists.
     public Action? ButtonClicked { get; set; }
+    public PixelPoint? ButtonSpot { get; set; }
+    public Action<PixelPoint>? ButtonMoved { get; set; }
 
     public void SetButton(bool visible, string hotkey, string tip)
     {
@@ -67,8 +69,9 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
 
         if (_button is null)
         {
-            _button = new DictationButtonWindow();
+            _button = new DictationButtonWindow { Spot = ButtonSpot };
             _button.Clicked += () => ButtonClicked?.Invoke();
+            _button.Moved += spot => ButtonMoved?.Invoke(spot);
         }
 
         _button.Describe(hotkey, tip);
@@ -295,7 +298,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
             _uia ??= new WindowsUiAutomation.Sampler();
             if (_uia.For(owner) is { } uia)
             {
-                caret = CaretBadgePlacement.Pick(caret, uia.Caret);
+                caret = uia.ReadOnly ? default : CaretBadgePlacement.Pick(caret, uia.Caret);
                 if (CaretBadgePlacement.Holds(uia.Field, caret))
                     (field, textBelow) = (uia.Field, uia.TextBelow);
             }

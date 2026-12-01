@@ -770,7 +770,13 @@
     <value>Според клавиатурната подредба</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Езикът на активната подредба или друг от езиците на вашите подредби, ако речта явно е на него.</value>
+    <value>Езикът на активната подредба: превключете подредбата, преди да говорите.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>най-добър за {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>най-бърз за {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Микрофон</value>
@@ -848,7 +854,7 @@
     <value>Бутон с микрофон на екрана</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Малък бутон в долната част на екрана: щракване започва и завършва записа, при посочване се вижда клавишната комбинация.</value>
+    <value>Малък бутон в долната част на екрана: щракване започва и завършва записа, при посочване се вижда клавишната комбинация. Плъзнете го, за да го поставите където искате на екрана.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Звук при начало и край на записа</value>

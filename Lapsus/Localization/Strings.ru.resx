@@ -770,7 +770,13 @@
     <value>По раскладке клавиатуры</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Язык активной раскладки или другой из ваших раскладок, если речь явно на нём.</value>
+    <value>Язык активной раскладки: переключите раскладку, прежде чем говорить.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>лучшая для: {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>самая быстрая для: {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Микрофон</value>
@@ -848,7 +854,7 @@
     <value>Кнопка микрофона на экране</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Небольшая кнопка внизу экрана: щелчок начинает и заканчивает запись, при наведении видна горячая клавиша.</value>
+    <value>Небольшая кнопка внизу экрана: щелчок начинает и заканчивает запись, при наведении видна горячая клавиша. Перетащите её, чтобы поставить в любое место экрана.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Звук в начале и в конце записи</value>

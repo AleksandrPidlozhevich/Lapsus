@@ -770,7 +770,13 @@
     <value>კლავიატურის განლაგების მიხედვით</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>აქტიური განლაგების ენა, ან თქვენი განლაგებების სხვა ენა, თუ მეტყველება აშკარად ამ ენაზეა.</value>
+    <value>აქტიური განლაგების ენა: ლაპარაკამდე გადართეთ განლაგება.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>საუკეთესო: {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>ყველაზე სწრაფი: {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>მიკროფონი</value>
@@ -848,7 +854,7 @@
     <value>მიკროფონის ღილაკი ეკრანზე</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>პატარა ღილაკი ეკრანის ქვედა ნაწილში: დაწკაპუნება იწყებს ან ამთავრებს ჩაწერას, მასზე მიტანისას ჩანს კლავიშთა კომბინაცია.</value>
+    <value>პატარა ღილაკი ეკრანის ქვედა ნაწილში: დაწკაპუნება იწყებს ან ამთავრებს ჩაწერას, მასზე მიტანისას ჩანს კლავიშთა კომბინაცია. გადაათრიეთ, რომ ეკრანზე ნებისმიერ ადგილას მოათავსოთ.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>ხმა ჩაწერის დაწყებისა და დასრულებისას</value>

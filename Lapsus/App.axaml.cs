@@ -223,6 +223,13 @@ public partial class App : Application
         _dictation = new DictationSession(host, audio, _dictationEngine, _dictationIndicator,
             () => _settingsViewModel.SettingsSnapshot().DictationEnabled);
         _dictationIndicator.ButtonClicked = _dictation.Toggle;
+        if (settings is { DictationButtonX: { } x, DictationButtonY: { } y })
+            _dictationIndicator.ButtonSpot = new PixelPoint(x, y);
+        _dictationIndicator.ButtonMoved = spot =>
+        {
+            (settings.DictationButtonX, settings.DictationButtonY) = (spot.X, spot.Y);
+            store.Save(settings);
+        };
 
         var history = _dictation.History;
         var stats = _settingsViewModel.Stats;

@@ -770,7 +770,13 @@
     <value>Από τη διάταξη πληκτρολογίου</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Η γλώσσα της ενεργής διάταξης ή άλλη από τις γλώσσες των διατάξεών σας, αν η ομιλία είναι σαφώς σε αυτήν.</value>
+    <value>Η γλώσσα της ενεργής διάταξης: αλλάξτε διάταξη πριν μιλήσετε.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>καλύτερο για {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>ταχύτερο για {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Μικρόφωνο</value>
@@ -848,7 +854,7 @@
     <value>Κουμπί μικροφώνου στην οθόνη</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Ένα μικρό κουμπί στο κάτω μέρος της οθόνης: ένα κλικ ξεκινά ή τερματίζει την ηχογράφηση, περνώντας το ποντίκι από πάνω βλέπετε τη συντόμευση.</value>
+    <value>Ένα μικρό κουμπί στο κάτω μέρος της οθόνης: ένα κλικ ξεκινά ή τερματίζει την ηχογράφηση, περνώντας το ποντίκι από πάνω βλέπετε τη συντόμευση. Σύρετέ το για να το τοποθετήσετε οπουδήποτε στην οθόνη.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Ήχος στην αρχή και στο τέλος της ηχογράφησης</value>

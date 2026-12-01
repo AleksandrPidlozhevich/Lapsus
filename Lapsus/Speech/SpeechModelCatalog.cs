@@ -11,10 +11,9 @@ public sealed record SpeechFile(string Repo, string Revision, string Path, long 
 // Nemo: NVIDIA NeMo models in onnx-asr's export, the TDT Parakeets and the one-language FastConformer CTCs.
 public enum SpeechEngine { Whisper, Nemo }
 
-// Languages: what the model can hear; null means every language Whisper knows.
 public sealed record SpeechModel(
     string Id, string DisplayName, IReadOnlyList<SpeechFile> Files, int RamMb, string License,
-    SpeechEngine Engine = SpeechEngine.Whisper, IReadOnlySet<string>? Languages = null)
+    SpeechEngine Engine = SpeechEngine.Whisper, IReadOnlySet<string>? Languages = null, bool WithoutGpu = false)
 {
     public int SizeMb => (int)(Files.Sum(f => f.Size) / (1024 * 1024));
 
@@ -52,6 +51,12 @@ public static class SpeechModelCatalog
     private const string ArmenianRepo = "OpenVoiceOS/stt_hy_fastconformer_hybrid_large_pc_onnx";
     private const string ArmenianRevision = "f7db1fad9af6bd8a7a9e08fca02068c403b35468";
     public const string ArmenianId = "fastconformer-hy";
+    private const string BelarusianRepo = "OpenVoiceOS/stt_be_fastconformer_hybrid_large_pc_onnx";
+    private const string BelarusianRevision = "3b8ee6e9287481a49c013ad5b09828b74f1b4c8c";
+    public const string BelarusianId = "fastconformer-be";
+    private const string ArabicRepo = "OpenVoiceOS/stt_ar_fastconformer_hybrid_large_pc_v1.0_onnx";
+    private const string ArabicRevision = "41ddc50c387c4b0f94cdc3c781f33f177fdf19ff";
+    public const string ArabicId = "fastconformer-ar";
 
     // Silero VAD 6.2 for the CTC models, which write words over silence (NemoRecognizer); each folder takes a copy.
     private static readonly SpeechFile OnnxVad = new(
@@ -62,11 +67,13 @@ public static class SpeechModelCatalog
     private static readonly HashSet<string> HebrewOnly = new(StringComparer.OrdinalIgnoreCase) { "he" };
     private static readonly HashSet<string> GeorgianOnly = new(StringComparer.OrdinalIgnoreCase) { "ka" };
     private static readonly HashSet<string> ArmenianOnly = new(StringComparer.OrdinalIgnoreCase) { "hy" };
+    private static readonly HashSet<string> BelarusianOnly = new(StringComparer.OrdinalIgnoreCase) { "be" };
+    private static readonly HashSet<string> ArabicOnly = new(StringComparer.OrdinalIgnoreCase) { "ar" };
 
     // Where the main layout is one of these, its own model is the suggestion, graphics card or not.
     private static readonly Dictionary<string, string> ForMainLanguage = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["he"] = HebrewId, ["ka"] = GeorgianId, ["hy"] = ArmenianId,
+        ["he"] = HebrewId, ["ka"] = GeorgianId, ["hy"] = ArmenianId, ["be"] = BelarusianId,
     };
 
     public static readonly SpeechFile Vad = new(
@@ -145,6 +152,24 @@ public static class SpeechModelCatalog
                 OnnxVad,
             ],
             RamMb: 700, License: "CC-BY-4.0", Engine: SpeechEngine.Nemo, Languages: ArmenianOnly),
+        new(BelarusianId, "NVIDIA FastConformer Belarusian",
+            [
+                new SpeechFile(BelarusianRepo, BelarusianRevision, "model.onnx", 458160971,
+                    "dc68a87c0f7baf0151b4313fdef5910d22dbc2a60c388db53067bb11833f4813"),
+                new SpeechFile(BelarusianRepo, BelarusianRevision, "vocab.txt", 14834,
+                    "4f269128aa00ae362a159a42e90c00dbb252ac4b35646bc056061eff255e0c54"),
+                OnnxVad,
+            ],
+            RamMb: 700, License: "CC-BY-4.0", Engine: SpeechEngine.Nemo, Languages: BelarusianOnly),
+        new(ArabicId, "NVIDIA FastConformer Arabic",
+            [
+                new SpeechFile(ArabicRepo, ArabicRevision, "model.onnx", 458160971,
+                    "8a8f9bf632e26dc9e19f44a253db3cc8bb25678e36a3535c73407bc4be5e2533"),
+                new SpeechFile(ArabicRepo, ArabicRevision, "vocab.txt", 12924,
+                    "b5d39b52143723e71d997ed5dd8a68aa5facbd0a7c84a47669f83b0033d33164"),
+                OnnxVad,
+            ],
+            RamMb: 700, License: "CC-BY-4.0", Engine: SpeechEngine.Nemo, Languages: ArabicOnly, WithoutGpu: true),
         new("whisper-large-v3-turbo-q5", "Whisper large-v3-turbo q5",
             [new SpeechFile(WhisperRepo, WhisperRevision, "ggml-large-v3-turbo-q5_0.bin", 574041195,
                 "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2")],
@@ -193,6 +218,8 @@ public static class SpeechModelCatalog
             return Find(own)!;
         if (hasGpu || languages.Count == 0)
             return Default;
+        if (Available.FirstOrDefault(m => m.WithoutGpu && m.Hears(languages.First())) is { } fast)
+            return fast;
         return new[] { Find(ParakeetEnglishId)!, Find(ParakeetId)! }.FirstOrDefault(m => languages.All(m.Hears)) ?? Default;
     }
 }

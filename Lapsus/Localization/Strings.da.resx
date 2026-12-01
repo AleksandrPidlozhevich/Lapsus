@@ -770,7 +770,13 @@
     <value>Efter tastaturlayoutet</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Det aktive layouts sprog eller et andet af dine layouts' sprog, når der tydeligt tales på det.</value>
+    <value>Det aktive layouts sprog: skift layout, før du taler.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>bedst til {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>hurtigst til {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Mikrofon</value>
@@ -848,7 +854,7 @@
     <value>Mikrofonknap på skærmen</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>En lille knap nederst på skærmen: et klik starter eller afslutter optagelsen, hold musen over den for at se genvejen.</value>
+    <value>En lille knap nederst på skærmen: et klik starter eller afslutter optagelsen, hold musen over den for at se genvejen. Træk den for at placere den hvor som helst på skærmen.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Lyd når optagelsen starter og stopper</value>

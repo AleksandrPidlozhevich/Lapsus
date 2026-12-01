@@ -770,7 +770,13 @@
     <value>Ստեղնաշարի դասավորությունից</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Ակտիվ դասավորության լեզուն, կամ ձեր այլ դասավորությունների լեզուներից մեկը, երբ խոսքը հստակ այդ լեզվով է։</value>
+    <value>Ակտիվ դասավորության լեզուն. խոսելուց առաջ փոխեք դասավորությունը։</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>լավագույնը՝ {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>ամենաարագը՝ {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Միկրոֆոն</value>
@@ -848,7 +854,7 @@
     <value>Միկրոֆոնի կոճակ էկրանին</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Փոքր կոճակ էկրանի ներքևում. սեղմեք՝ ձայնագրումը սկսելու կամ ավարտելու համար, մկնիկը պահեք՝ թեժ ստեղնը տեսնելու համար։</value>
+    <value>Փոքր կոճակ էկրանի ներքևում. սեղմեք՝ ձայնագրումը սկսելու կամ ավարտելու համար, մկնիկը պահեք՝ թեժ ստեղնը տեսնելու համար։ Քաշեք այն՝ էկրանի ցանկացած տեղում տեղադրելու համար։</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Ձայն ձայնագրման սկզբում և վերջում</value>

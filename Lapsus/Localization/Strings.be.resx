@@ -770,7 +770,13 @@
     <value>Па раскладцы клавіятуры</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Мова актыўнай раскладкі або іншая з вашых раскладак, калі маўленне відавочна на ёй.</value>
+    <value>Мова актыўнай раскладкі: пераключыце раскладку, перш чым гаварыць.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>лепшая для: {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>найхутчэйшая для: {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Мікрафон</value>
@@ -848,7 +854,7 @@
     <value>Кнопка мікрафона на экране</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Невялікая кнопка ўнізе экрана: пстрычка пачынае і заканчвае запіс, пры навядзенні відаць гарачая клавіша.</value>
+    <value>Невялікая кнопка ўнізе экрана: пстрычка пачынае і заканчвае запіс, пры навядзенні відаць гарачая клавіша. Перацягніце яе, каб паставіць у любым месцы экрана.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Гук у пачатку і ў канцы запісу</value>

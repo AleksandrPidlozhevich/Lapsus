@@ -770,7 +770,13 @@
     <value>Enligt tangentbordslayouten</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>Den aktiva layoutens språk, eller ett annat av dina layouters språk när talet tydligt är på det.</value>
+    <value>Den aktiva layoutens språk: byt layout innan du talar.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>bäst för {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>snabbast för {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Mikrofon</value>
@@ -848,7 +854,7 @@
     <value>Mikrofonknapp på skärmen</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>En liten knapp längst ned på skärmen: ett klick startar eller avslutar inspelningen, håll muspekaren över den för att se kortkommandot.</value>
+    <value>En liten knapp längst ned på skärmen: ett klick startar eller avslutar inspelningen, håll muspekaren över den för att se kortkommandot. Dra den för att placera den var som helst på skärmen.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Ljud när inspelningen startar och slutar</value>

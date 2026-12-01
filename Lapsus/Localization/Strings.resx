@@ -770,7 +770,13 @@
     <value>From the keyboard layout</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>The active layout's language, or another of your layouts' languages when the speech is clearly in it.</value>
+    <value>The active layout's language: switch the layout before you speak.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>best for {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>fastest for {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Microphone</value>
@@ -848,7 +854,7 @@
     <value>Microphone button on screen</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>A small button at the bottom of the screen: click it to start or finish a recording, hover over it to see the hotkey.</value>
+    <value>A small button at the bottom of the screen: click it to start or finish a recording, hover over it to see the hotkey. Drag it to put it anywhere on the screen.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Sound when recording starts and stops</value>

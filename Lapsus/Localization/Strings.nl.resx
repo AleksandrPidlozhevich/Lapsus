@@ -770,7 +770,13 @@
     <value>Volgens de toetsenbordindeling</value>
   </data>
   <data name="Voice_LanguageHint" xml:space="preserve">
-    <value>De taal van de actieve indeling, of een andere taal van je indelingen als er duidelijk in die taal wordt gesproken.</value>
+    <value>De taal van de actieve indeling: wissel van indeling voordat je spreekt.</value>
+  </data>
+  <data name="Voice_ModelBestFor" xml:space="preserve">
+    <value>het best voor {0}</value>
+  </data>
+  <data name="Voice_ModelFastestFor" xml:space="preserve">
+    <value>het snelst voor {0}</value>
   </data>
   <data name="Voice_MicLabel" xml:space="preserve">
     <value>Microfoon</value>
@@ -848,7 +854,7 @@
     <value>Microfoonknop op het scherm</value>
   </data>
   <data name="Voice_ShowButtonHint" xml:space="preserve">
-    <value>Een kleine knop onder aan het scherm: een klik start of beëindigt de opname, met de muis erboven ziet u de sneltoets.</value>
+    <value>Een kleine knop onder aan het scherm: een klik start of beëindigt de opname, met de muis erboven ziet u de sneltoets. Sleep de knop om hem ergens anders op het scherm te zetten.</value>
   </data>
   <data name="Voice_Sounds" xml:space="preserve">
     <value>Geluid bij begin en einde van de opname</value>

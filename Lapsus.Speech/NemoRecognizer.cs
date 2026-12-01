@@ -71,7 +71,7 @@ public sealed class NemoRecognizer : ISpeechRecognizer
 
             var samples = pcm.ToArray();
             var text = await Task.Run(
-                    () => checkSpeech && !model.HearsSpeech(samples) ? "" : model.Transcribe(samples, cancellationToken),
+                    () => checkSpeech && !model.HearsSpeech(samples) ? "" : model.Transcribe(samples, request.Language, request.Glossary, cancellationToken),
                     cancellationToken)
                 .ConfigureAwait(false);
             // Thrown here, not on the worker: a throw inside Task.Run's delegate stops the debugger as unhandled
