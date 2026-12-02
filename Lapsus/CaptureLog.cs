@@ -10,7 +10,7 @@ internal static class CaptureLog
 
     private static readonly object Gate = new();
 
-    private static readonly string LogPath = Path.Combine(
+    internal static string LogPath { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Lapsus", "capture.log");
 
     public static void Write(string message)

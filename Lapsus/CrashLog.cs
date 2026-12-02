@@ -5,7 +5,7 @@ namespace Lapsus;
 
 internal static class CrashLog
 {
-    private static readonly string LogPath = Path.Combine(
+    internal static string LogPath { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Lapsus", "crash.log");
 
     public static void Install()

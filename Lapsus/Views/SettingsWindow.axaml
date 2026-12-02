@@ -1229,7 +1229,7 @@
                                         <ProgressBar Grid.Row="4" Grid.ColumnSpan="2" Height="3" Margin="0,4,0,2"
                                                      Minimum="0" Maximum="1"
                                                      Value="{Binding Voice.Progress, FallbackValue=0}"
-                                                     IsVisible="{Binding Voice.Busy, FallbackValue=False}" />
+                                                     IsVisible="{Binding Voice.Downloading, FallbackValue=False}" />
                                         <TextBlock Grid.Row="5" Grid.ColumnSpan="2" Classes="status" Margin="0,4,0,0"
                                                    Text="{Binding Voice.Status}"
                                                    IsVisible="{Binding Voice.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />

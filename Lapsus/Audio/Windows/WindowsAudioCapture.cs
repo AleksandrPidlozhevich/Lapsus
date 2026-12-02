@@ -75,26 +75,38 @@ internal sealed class WindowsAudioCapture : IAudioCapture
                 return;
 
             _samples.Clear();
-            var input = new WaveInEvent
-            {
-                DeviceNumber = DeviceNumber(_device()),
-                WaveFormat = new WaveFormat(SampleRate, 16, 1),
-                BufferMilliseconds = 50,
-                NumberOfBuffers = 4
-            };
-            var stopped = new ManualResetEventSlim(false);
-            input.DataAvailable += OnData;
-            input.RecordingStopped += (_, _) => stopped.Set();
 
+            var uiContext = SynchronizationContext.Current;
+            SynchronizationContext.SetSynchronizationContext(null);
+            WaveInEvent input;
+            ManualResetEventSlim stopped;
             try
             {
-                input.StartRecording();
+                input = new WaveInEvent
+                {
+                    DeviceNumber = DeviceNumber(_device()),
+                    WaveFormat = new WaveFormat(SampleRate, 16, 1),
+                    BufferMilliseconds = 50,
+                    NumberOfBuffers = 4
+                };
+                stopped = new ManualResetEventSlim(false);
+                input.DataAvailable += OnData;
+                input.RecordingStopped += (_, _) => stopped.Set();
+
+                try
+                {
+                    input.StartRecording();
+                }
+                catch (Exception ex)
+                {
+                    input.Dispose();
+                    stopped.Dispose();
+                    throw new AudioCaptureException(ex.Message, ex);
+                }
             }
-            catch (Exception ex)
+            finally
             {
-                input.Dispose();
-                stopped.Dispose();
-                throw new AudioCaptureException(ex.Message, ex);
+                SynchronizationContext.SetSynchronizationContext(uiContext);
             }
 
             _input = input;

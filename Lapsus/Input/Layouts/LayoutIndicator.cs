@@ -45,7 +45,7 @@ public sealed class LayoutIndicator : IDisposable
         _excludedApps = excludedApps;
 
         _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = Interval };
-        _timer.Tick += (_, _) => Tick();
+        _timer.Tick += (_, _) => TimerTick();
         _refreshRetry = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(50) };
         _refreshRetry.Tick += OnRefreshRetry;
 
@@ -217,10 +217,36 @@ public sealed class LayoutIndicator : IDisposable
             Tick();
     }
 
+    internal static readonly TimeSpan ActiveAfterInput = TimeSpan.FromSeconds(2);
+    internal static readonly TimeSpan IdleResample = TimeSpan.FromSeconds(1);
+
+    private nint _sampledOwner;
+    private long _sampledAt;
+
+    internal static bool ShouldSample(uint msSinceInput, bool ownerChanged, bool hostMoving, long msSinceSample) =>
+        ownerChanged || hostMoving || msSinceInput < ActiveAfterInput.TotalMilliseconds
+        || msSinceSample >= IdleResample.TotalMilliseconds;
+
+    private void TimerTick()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            var owner = NativeMethods.GetForegroundWindow();
+            if (!ShouldSample(MillisecondsSinceInput(), owner != _sampledOwner, _hostIsMoving,
+                    Environment.TickCount64 - _sampledAt))
+                return;
+        }
+
+        Tick();
+    }
+
     private void Tick()
     {
         if (!IsSupported)
             return;
+
+        if (OperatingSystem.IsWindows())
+            (_sampledOwner, _sampledAt) = (NativeMethods.GetForegroundWindow(), Environment.TickCount64);
 
         if (OperatingSystem.IsMacOS())
         {

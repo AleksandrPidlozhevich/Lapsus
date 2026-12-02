@@ -221,7 +221,7 @@ public partial class App : Application
             () => Localizer.Instance.Format("Voice_ListeningHint", HotkeyName()),
             () => settings.DictationSounds);
         _dictation = new DictationSession(host, audio, _dictationEngine, _dictationIndicator,
-            () => _settingsViewModel.SettingsSnapshot().DictationEnabled);
+            () => _settingsViewModel.SettingsSnapshot().DictationEnabled && _settingsViewModel.Voice?.Removing != true);
         _dictationIndicator.ButtonClicked = _dictation.Toggle;
         if (settings is { DictationButtonX: { } x, DictationButtonY: { } y })
             _dictationIndicator.ButtonSpot = new PixelPoint(x, y);
@@ -263,10 +263,11 @@ public partial class App : Application
                 if (settings.SpeechUnloadAfter != SpeechUnloadAfter.Immediately)
                     _dictationEngine?.Prepare();
             },
+            // Cancel touches the UI; the unload waits for a running recognition or load, so it goes off the UI thread.
             releaseModel: () =>
             {
                 _dictation?.Cancel();
-                _dictationEngine?.Unload();
+                return _dictationEngine is { } engine ? Task.Run(engine.Unload) : Task.CompletedTask;
             },
             locked: () => _settingsViewModel.NeuralLocked,
             deviceLabel: () => _dictationEngine?.DeviceLabel ?? "",

@@ -49,12 +49,20 @@ public sealed class KoreanSelectionTests : IDisposable
         Assert.Empty(backend.Pasted);
     }
 
-    // Waited for on this thread, never awaited: the correction runs on the pool, and a test that came back on
-    // a pool thread would leave the UI dispatcher every later test shares belonging to the wrong one.
+
     private static void Correct(FakeInputBackend backend)
     {
         Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-        backend.RunSelectionAction(SelectionAction.Correct).GetAwaiter().GetResult();
+        var xunit = SynchronizationContext.Current;
+        SynchronizationContext.SetSynchronizationContext(null);
+        try
+        {
+            backend.RunSelectionAction(SelectionAction.Correct).GetAwaiter().GetResult();
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(xunit);
+        }
     }
 
     private FakeInputBackend Backend(InstalledLayout active)

@@ -57,7 +57,7 @@ Write-Host "==> Publishing ($Rid, v$Version)"
 # PublishSingleFile stays off: the ONNX Runtime GenAI DirectML package ships native DLLs that the
 # loader has to find on disk, and Velopack packs a folder anyway.
 dotnet publish (Join-Path $root 'Lapsus\Lapsus.csproj') -c Release -r $Rid --self-contained `
-    -p:PublishSingleFile=false -o $publishDir
+    -p:PublishSingleFile=false -p:PublishReadyToRun=true -o $publishDir
 if ($LASTEXITCODE -ne 0) { Write-Error "dotnet publish failed ($LASTEXITCODE)" }
 
 Write-Host '==> vpk pack'

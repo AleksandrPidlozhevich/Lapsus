@@ -123,7 +123,6 @@ internal sealed class DictationSession : IDisposable
         {
             _watchdog = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
             _watchdog.Tick += (_, _) => Tick();
-            _watchdog.Start();
         }
     }
 
@@ -138,6 +137,10 @@ internal sealed class DictationSession : IDisposable
         {
             _current = value;
             _host.DictationActive = value != State.Idle;
+            if (value == State.Listening)
+                _watchdog?.Start();
+            else
+                _watchdog?.Stop();
             if (value == State.Idle)
             {
                 _modelHold?.Dispose();
