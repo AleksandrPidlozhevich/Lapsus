@@ -31,11 +31,10 @@ public sealed partial class UpdatesViewModel : ObservableObject
     public bool CanSelfUpdate => AppUpdater.CanSelfUpdate;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowBanner), nameof(ShowPill), nameof(BannerText), nameof(ShowCheckLink))]
+    [NotifyPropertyChangedFor(nameof(ShowCheckLink))]
     private bool _updateAvailable;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(BannerText))]
     private string? _updateVersion;
 
     [ObservableProperty]
@@ -50,10 +49,6 @@ public sealed partial class UpdatesViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(UpdateLabel))]
     private int? _downloadPercent;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowBanner), nameof(ShowPill))]
-    private bool _bannerDismissed;
-
     public string UpdateLabel =>
         DownloadPercent is { } percent ? $"{L["Update_Checking"]} {percent}%"
         : IsCheckingForUpdate ? L["Update_Checking"]
@@ -61,14 +56,6 @@ public sealed partial class UpdatesViewModel : ObservableObject
         : L["Update_CheckTooltip"];
 
     public bool ShowCheckLink => CanSelfUpdate && !UpdateAvailable;
-
-    public bool ShowBanner => UpdateAvailable && !BannerDismissed;
-    public bool ShowPill => UpdateAvailable && BannerDismissed;
-
-    public string BannerText => L.Format("Notify_UpdateReadyTitle", UpdateVersion ?? "");
-
-    [RelayCommand]
-    private void DismissBanner() => BannerDismissed = true;
 
     [RelayCommand]
     private void OpenReleaseNotes() => LicenseViewModel.OpenLink(UpdateVersion is { } version
@@ -115,6 +102,5 @@ public sealed partial class UpdatesViewModel : ObservableObject
     public void RefreshLabels()
     {
         OnPropertyChanged(nameof(UpdateLabel));
-        OnPropertyChanged(nameof(BannerText));
     }
 }

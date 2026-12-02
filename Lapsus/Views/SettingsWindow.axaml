@@ -225,17 +225,15 @@
                                 VerticalAlignment="Top"
                                 Background="{DynamicResource LapsusCardBrush}"
                                 BorderBrush="{DynamicResource LapsusBorderBrush}"
-                                BorderThickness="1" CornerRadius="8" Padding="4">
-                            <!-- Scrolls in a short window; without it the update card spills over the banners below. -->
-                            <ScrollViewer Name="PART_SidebarScroll"
-                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                <StackPanel>
-                                    <ItemsPresenter Name="PART_ItemsPresenter"
-                                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
-                                    <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
-                                    <ContentPresenter Content="{TemplateBinding Tag}" />
-                                </StackPanel>
-                            </ScrollViewer>
+                                BorderThickness="1" CornerRadius="8" Padding="4"
+                                ClipToBounds="True">
+                            <!-- Fits the default window; the clip keeps a screen-capped, scaled-up window from spilling onto the status bar. -->
+                            <StackPanel>
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
+                                <ContentPresenter Content="{TemplateBinding Tag}" />
+                            </StackPanel>
                         </Border>
                         <ContentPresenter Name="PART_SelectedContentHost"
                                           Content="{TemplateBinding SelectedContent}"
@@ -304,7 +302,7 @@
         <Style Selector="Button.link:pressed /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource LapsusRowBrush}" />
         </Style>
-        <!-- An update put off with "Later" stays in reach as a pill in the status bar: warm gradient, a light sweep now and then. -->
+        <!-- A downloaded update shows as a pill in the status bar, so no banner shifts the layout: warm gradient, a light sweep now and then. -->
         <Style Selector="Button.updatePill">
             <Setter Property="Padding" Value="0" />
             <Setter Property="CornerRadius" Value="11" />
@@ -476,39 +474,24 @@
                            ToolTip.Tip="{Binding StatusText}"
                            FontSize="11" Opacity="0.8" VerticalAlignment="Center"
                            TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                <Button Grid.Column="2" Classes="updatePill" Margin="12,0,0,0"
-                        IsVisible="{Binding Updates.ShowPill}"
-                        ToolTip.Tip="{Binding L[Update_Install]}"
-                        Command="{Binding Updates.CheckOrInstallUpdateCommand}">
-                    <Panel>
-                        <Border Classes="shine" />
-                        <!-- The version reads left to right in every language. -->
-                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,3,12,3">
-                            <Ellipse Classes="pulse" Fill="White" Width="7" Height="7" VerticalAlignment="Center" />
-                            <TextBlock Text="{Binding Updates.UpdateVersion}" FontSize="12" FontWeight="Bold"
-                                       FlowDirection="LeftToRight" VerticalAlignment="Center" />
-                            <TextBlock Text="{Binding L[Update_Now]}" FontSize="12" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Panel>
-                </Button>
-            </Grid>
-        </Border>
-
-        <Border DockPanel.Dock="Bottom"
-                IsVisible="{Binding Updates.ShowBanner}"
-                Background="{DynamicResource LapsusNoticeSurfaceBrush}"
-                BorderBrush="{DynamicResource LapsusAccentBrush}" BorderThickness="0,2,0,0"
-                Padding="20,10">
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                <TextBlock Grid.Column="0" Text="{Binding Updates.BannerText}" FontSize="12"
-                           FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Button Classes="link" Content="{Binding L[Update_WhatsNew]}"
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" Margin="12,0,0,0"
+                            IsVisible="{Binding Updates.UpdateAvailable}">
+                    <Button Classes="link" Content="{Binding L[Update_WhatsNew]}" VerticalAlignment="Center"
                             Command="{Binding Updates.OpenReleaseNotesCommand}" />
-                    <Button Classes="notice" Content="{Binding L[Update_Install]}"
-                            Command="{Binding Updates.CheckOrInstallUpdateCommand}" />
-                    <Button Content="{Binding L[LicRem_Later]}"
-                            Command="{Binding Updates.DismissBannerCommand}" />
+                    <Button Classes="updatePill"
+                            ToolTip.Tip="{Binding L[Update_Install]}"
+                            Command="{Binding Updates.CheckOrInstallUpdateCommand}">
+                        <Panel>
+                            <Border Classes="shine" />
+                            <!-- The version reads left to right in every language. -->
+                            <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,3,12,3">
+                                <Ellipse Classes="pulse" Fill="White" Width="7" Height="7" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Updates.UpdateVersion}" FontSize="12" FontWeight="Bold"
+                                           FlowDirection="LeftToRight" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding L[Update_Now]}" FontSize="12" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Panel>
+                    </Button>
                 </StackPanel>
             </Grid>
         </Border>
