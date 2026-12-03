@@ -64,7 +64,7 @@ internal abstract partial class InputBackendBase<TFocus>
 
                 if (action != SelectionAction.Correct)
                 {
-                    ApplySelectionTransform(action, selection);
+                    await ApplySelectionTransformAsync(action, selection).ConfigureAwait(true);
                     return;
                 }
 
@@ -97,7 +97,7 @@ internal abstract partial class InputBackendBase<TFocus>
                     return;
                 }
 
-                if (!PasteText(result.Phrase.Corrected))
+                if (!await PasteTextAsync(result.Phrase.Corrected).ConfigureAwait(true))
                     return;
 
                 RaiseCorrected(Shorten(selection), Shorten(result.Phrase.Corrected),
@@ -128,7 +128,7 @@ internal abstract partial class InputBackendBase<TFocus>
         }
     }
 
-    private void ApplySelectionTransform(SelectionAction action, string selection)
+    private async Task ApplySelectionTransformAsync(SelectionAction action, string selection)
     {
 
         var (latinTarget, language) = action == SelectionAction.Transliterate
@@ -142,7 +142,7 @@ internal abstract partial class InputBackendBase<TFocus>
             return;
         }
 
-        if (!PasteText(transformed))
+        if (!await PasteTextAsync(transformed).ConfigureAwait(true))
             return;
 
         RaiseCorrected(Shorten(selection), Shorten(transformed), null, null);

@@ -565,9 +565,15 @@ internal sealed class DictationSession : IDisposable
         if (!_host.IsDictationTargetFocused(target))
         {
             var app = _host.DictationAppName();
-            Fail(_host.CopyDictatedText(_untyped)
+            var copied = await _host.CopyDictatedTextAsync(_untyped).ConfigureAwait(true);
+            var message = copied
                 ? Localizer.Instance.Format("Diag_DictationFocusChanged", app)
-                : Localizer.Instance.Format("Diag_FocusChanged", app));
+                : Localizer.Instance.Format("Diag_FocusChanged", app);
+
+            if (Current == State.Idle)
+                Fail(message);
+            else
+                _host.ReportDictation(message);
             return;
         }
 

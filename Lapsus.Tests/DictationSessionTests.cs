@@ -44,10 +44,12 @@ public class DictationSessionTests
             return true;
         }
 
-        public bool CopyDictatedText(string text)
+        public TaskCompletionSource<bool>? Copying;
+
+        public Task<bool> CopyDictatedTextAsync(string text)
         {
             Copied.Add(text);
-            return true;
+            return Copying?.Task ?? Task.FromResult(true);
         }
 
         public string? ActiveLanguage() => "ru";
@@ -765,6 +767,33 @@ public class DictationSessionTests
         Assert.Equal(["Закинул pull request."], rig.Host.Copied);
         Assert.Single(rig.Host.Reports);
         Assert.Equal("message", rig.Badge.State);
+    }
+
+    [Fact]
+    public async Task A_dictation_started_while_the_last_one_is_copied_keeps_its_own_state()
+    {
+        var rig = new Rig();
+        rig.Host.Copying = new TaskCompletionSource<bool>();
+
+        rig.Host.PressHotkey();
+        rig.Mic.Hear(0.1f);
+        rig.Host.Focused = "telegram";
+        rig.Host.PressHotkey();
+        var stopping = rig.Session.Pending!;
+        Assert.Equal(["Закинул pull request."], rig.Host.Copied);
+        Assert.False(stopping.IsCompleted);
+
+        rig.Host.Target = "telegram";
+        rig.Host.PressHotkey();
+        Assert.Equal(DictationSession.State.Listening, rig.Session.Current);
+
+        rig.Host.Copying.SetResult(true);
+        await stopping;
+
+        Assert.Equal(DictationSession.State.Listening, rig.Session.Current);
+        Assert.True(rig.Mic.IsRecording);
+        Assert.Equal("listening", rig.Badge.State);
+        Assert.Single(rig.Host.Reports);
     }
 
     [Fact]

@@ -182,7 +182,8 @@ internal sealed partial class MacOSInputBackend
             if (MacHotkeys.ModifierOf(keyCode) is { } modifier)
             {
                 var down = (flags & MacHotkeys.FlagMaskOf(modifier)) != 0;
-                PostFromTap(epoch, () => NoteModifierKey(modifier, down, defer: false));
+                var at = Environment.TickCount64;
+                PostFromTap(epoch, () => NoteModifierKey(modifier, down, defer: false, at));
             }
 
             return @event;

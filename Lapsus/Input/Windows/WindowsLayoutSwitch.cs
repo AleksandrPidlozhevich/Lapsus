@@ -94,6 +94,9 @@ internal static class WindowsLayoutSwitch
         if (ForegroundKeyboardLayout() == hkl)
             return;
 
+        if (hwnd != IntPtr.Zero && IsHungAppWindow(hwnd))
+            return;
+
         var attached = targetThread != 0 && targetThread != thisThread
                        && AttachThreadInput(thisThread, targetThread, true);
         try

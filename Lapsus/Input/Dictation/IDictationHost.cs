@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Lapsus.Input.Dictation;
 
@@ -38,7 +39,8 @@ internal interface IDictationHost
     bool InsertDictatedText(string text);
 
     // Where the text goes when its field lost focus before it was ready, so nothing said is lost.
-    bool CopyDictatedText(string text);
+    // Async: opening the clipboard can wait on another app.
+    Task<bool> CopyDictatedTextAsync(string text);
 
     string? ActiveLanguage();
 

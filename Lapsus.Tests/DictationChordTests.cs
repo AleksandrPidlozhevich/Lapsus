@@ -1,5 +1,6 @@
 using Avalonia.Threading;
 using Lapsus.Core.Input;
+using Lapsus.Input;
 using Lapsus.Settings;
 
 namespace Lapsus.Tests;
@@ -51,6 +52,18 @@ public class DictationChordTests
         backend.Modifiers(Ctrl, CtrlWin, CtrlWin | HotkeyModifiers.Shift, CtrlWin, Ctrl, None);
 
         Assert.Empty(events);
+    }
+
+    [Fact]
+    public void Completes_only_on_the_step_that_reaches_the_chord()
+    {
+        var hotkey = HotkeyCombo.Encode(0, CtrlWin);
+
+        Assert.True(DictationChordDetector.Completes(hotkey, Ctrl, CtrlWin));
+        Assert.False(DictationChordDetector.Completes(hotkey, CtrlWin, CtrlWin));
+        Assert.False(DictationChordDetector.Completes(hotkey, CtrlWin | HotkeyModifiers.Shift, CtrlWin));
+        Assert.False(DictationChordDetector.Completes(hotkey, None, Ctrl));
+        Assert.False(DictationChordDetector.Completes(HotkeyCombo.Encode(0x41, CtrlWin), Ctrl, CtrlWin));
     }
 
     [Fact]

@@ -189,10 +189,10 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
 
     public List<string> Pasted { get; } = [];
 
-    protected override bool PasteText(string text)
+    protected override Task<bool> PasteTextAsync(string text)
     {
         Pasted.Add(text);
-        return true;
+        return Task.FromResult(true);
     }
 
     protected override Task RestoreClipboardAsync()

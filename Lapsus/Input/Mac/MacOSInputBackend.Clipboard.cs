@@ -51,9 +51,9 @@ internal sealed partial class MacOSInputBackend
         return null;
     }
 
-    protected override bool PasteText(string text)
+    protected override Task<bool> PasteTextAsync(string text)
     {
-        return PasteInto(MacFrontmost.ProcessId(), text);
+        return Task.FromResult(PasteInto(MacFrontmost.ProcessId(), text));
     }
 
     // pid 0 sends the paste chord through the HID tap to the key window.
