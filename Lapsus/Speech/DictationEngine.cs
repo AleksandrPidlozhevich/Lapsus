@@ -6,6 +6,7 @@ using Lapsus.Input.Dictation;
 using Lapsus.Settings;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -35,7 +36,8 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     private readonly List<Slot> _slots = [];
     private volatile Slot? _current;
     private int _busy;
-    private (string Key, TermRestorer Restorer)? _restorer;
+    private sealed record CachedRestorer(string Key, TermRestorer Restorer);
+    private CachedRestorer? _restorer;
     private bool _disposed;
 
     public DictationEngine(
@@ -339,12 +341,13 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     private TermRestorer Restorer(string[] glossary)
     {
         var sources = _dictionaries();
-        var key = string.Join('\n', glossary) + "\0" + string.Join('|', sources.Select(s => s.Path));
+        var key = string.Join('\n', glossary) + "\0" + string.Join('|', sources.Select(s =>
+            $"{s.Path}@{File.GetLastWriteTimeUtc(s.Path).Ticks}@{(s.WordFormsPath is { } forms ? File.GetLastWriteTimeUtc(forms).Ticks : 0)}"));
         if (_restorer is { } cached && cached.Key == key)
             return cached.Restorer;
 
         var restorer = new TermRestorer(new SpellChecker(sources), glossary);
-        _restorer = (key, restorer);
+        _restorer = new CachedRestorer(key, restorer);
         return restorer;
     }
 

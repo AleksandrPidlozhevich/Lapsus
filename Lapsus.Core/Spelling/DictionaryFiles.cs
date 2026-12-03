@@ -146,12 +146,14 @@ internal static class DictionaryFiles
         // typo suggestion waits for it, so it is built after the load (SpellChecker starts it), not in it.
         var index = new Lazy<SymSpellEngine>(() =>
         {
-            var engine = new SymSpellEngine(Math.Min(counts.Count, suggestionIndexSize), SpellChecker.MaxEditDistance, 7);
+            var engine = new SymSpellEngine(Math.Min(counts.Count, suggestionIndexSize), SpellChecker.MaxEditDistance, 5);
+            var staging = new SymSpellEngine.SuggestionStage(16384);
             foreach (var (word, count) in counts
                          .OrderByDescending(e => e.Value)
                          .ThenBy(e => e.Key, StringComparer.Ordinal)
                          .Take(suggestionIndexSize))
-                engine.CreateDictionaryEntry(word, count);
+                engine.CreateDictionaryEntry(word, count, staging);
+            engine.CommitStaged(staging);
             return engine;
         });
 

@@ -19,9 +19,23 @@ using System.Threading.Tasks;
 
 namespace Lapsus.ViewModels;
 
-public sealed record VoiceModelOption(string Name, SpeechModel Model);
+public sealed class VoiceModelOption(Func<string> name, SpeechModel model)
+{
+    private string? _name;
 
-public sealed record VoiceLanguageOption(string Name, string? Code);
+    public string Name => _name ??= name();
+
+    public SpeechModel Model { get; } = model;
+}
+
+public sealed class VoiceLanguageOption(Func<string> name, string? code)
+{
+    private string? _name;
+
+    public string Name => _name ??= name();
+
+    public string? Code { get; } = code;
+}
 
 public sealed record MicrophoneOption(string Name, string? Device);
 
@@ -44,7 +58,7 @@ public partial class VoiceViewModel : ViewModelBase
     private readonly SpeechModelStore _speech;
     private readonly Action<bool> _applyEnabled;
     private readonly Action _modelReady;
-    private readonly Action _releaseModel;
+    private readonly Func<Task> _releaseModel;
     private readonly Func<bool> _locked;
     private readonly Func<string> _deviceLabel;
     private readonly Func<IReadOnlyList<string>> _layouts;
@@ -55,7 +69,7 @@ public partial class VoiceViewModel : ViewModelBase
 
     public VoiceViewModel(
         AppSettings settings, SettingsStore store, SpeechModelStore speech, bool supported,
-        Action<bool> applyEnabled, Action modelReady, Action releaseModel, Func<bool>? locked = null,
+        Action<bool> applyEnabled, Action modelReady, Func<Task> releaseModel, Func<bool>? locked = null,
         Func<string>? deviceLabel = null, Func<IReadOnlyList<string>>? layouts = null,
         Func<IReadOnlyList<string>, SpeechModel>? recommend = null)
     {
@@ -131,6 +145,10 @@ public partial class VoiceViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(DownloadCommand), nameof(RemoveCommand))]
     private bool _busy;
 
+    [ObservableProperty] private bool _downloading;
+
+    public bool Removing { get; private set; }
+
     [ObservableProperty] private double _progress;
 
     [ObservableProperty] private string? _status;
@@ -169,7 +187,18 @@ public partial class VoiceViewModel : ViewModelBase
 
     [ObservableProperty] private VoiceLanguageOption? _selectedLanguage;
 
-    public ObservableCollection<MicrophoneOption> MicrophoneOptions { get; } = [];
+    public ObservableCollection<MicrophoneOption> MicrophoneOptions
+    {
+        get
+        {
+            if (!_microphonesRead)
+                RefreshMicrophones();
+            return _microphones;
+        }
+    }
+
+    private readonly ObservableCollection<MicrophoneOption> _microphones = [];
+    private bool _microphonesRead;
 
     [ObservableProperty] private MicrophoneOption? _selectedMicrophone;
 
@@ -310,6 +339,7 @@ public partial class VoiceViewModel : ViewModelBase
         if (Busy)
             return;
         Busy = true;
+        Downloading = true;
         Status = null;
         Progress = 0;
         _download = new CancellationTokenSource();
@@ -332,22 +362,31 @@ public partial class VoiceViewModel : ViewModelBase
         {
             _download.Dispose();
             _download = null;
+            Downloading = false;
             Busy = false;
             RefreshLabels();
         }
     }
 
     [RelayCommand(CanExecute = nameof(CanChangeModel))]
-    private void Remove()
+    private async Task RemoveAsync()
     {
-        _releaseModel();
+        var model = Model;
+        Busy = true;
+        Removing = true;
         try
         {
-            _speech.Remove(Model);
+            await _releaseModel().ConfigureAwait(true);
+            _speech.Remove(model);
         }
         catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
         {
             Status = ex.Message;
+        }
+        finally
+        {
+            Removing = false;
+            Busy = false;
         }
         RefreshLabels();
     }
@@ -485,16 +524,17 @@ public partial class VoiceViewModel : ViewModelBase
         {
             ModelOptions.Clear();
             foreach (var model in SpeechModelCatalog.Available)
-                ModelOptions.Add(new VoiceModelOption(model.Languages is { Count: 1 } only
+                ModelOptions.Add(new VoiceModelOption(() => model.Languages is { Count: 1 } only
                     ? $"{model.DisplayName} ({Localizer.Instance.Format(model.WithoutGpu ? "Voice_ModelFastestFor" : "Voice_ModelBestFor", LanguageName(only.First()))}) — {model.SizeMb} MB"
                     : $"{model.DisplayName} — {model.SizeMb} MB", model));
             SelectedModel = ModelOptions.FirstOrDefault(o => o.Model.Id == _settings.SpeechModelId) ?? ModelOptions[0];
 
             LanguageOptions.Clear();
-            LanguageOptions.Add(new VoiceLanguageOption(Localizer.Instance["Voice_LanguageAuto"], null));
+            var auto = Localizer.Instance["Voice_LanguageAuto"];
+            LanguageOptions.Add(new VoiceLanguageOption(() => auto, null));
             foreach (var code in DictionaryCatalog.Available.Select(d => d.Code).Distinct()
                          .Where(DictationLanguagePicker.Supports))
-                LanguageOptions.Add(new VoiceLanguageOption(LanguageName(code), code));
+                LanguageOptions.Add(new VoiceLanguageOption(() => LanguageName(code), code));
             SelectedLanguage = LanguageOptions.FirstOrDefault(o => o.Code == _settings.DictationLanguage)
                                ?? LanguageOptions[0];
 
@@ -509,7 +549,8 @@ public partial class VoiceViewModel : ViewModelBase
             DeviceOptions.Add(new VoiceDeviceOption(Localizer.Instance["Model_DeviceCpu"], ComputeDevicePreference.Cpu));
             SelectedDevice = DeviceOptions.FirstOrDefault(o => o.Value == _settings.DictationDevice) ?? DeviceOptions[0];
 
-            RefreshMicrophones();
+            if (_microphonesRead)
+                RefreshMicrophones();
             BuildLayoutModels();
         }
         finally
@@ -521,19 +562,20 @@ public partial class VoiceViewModel : ViewModelBase
     // Devices come and go (a headset plugged in), so the list is read again when the card is turned on.
     private void RefreshMicrophones()
     {
+        _microphonesRead = true;
         var building = _building;
         _building = true;
         try
         {
-            MicrophoneOptions.Clear();
-            MicrophoneOptions.Add(new MicrophoneOption(Localizer.Instance["Voice_MicDefault"], null));
+            _microphones.Clear();
+            _microphones.Add(new MicrophoneOption(Localizer.Instance["Voice_MicDefault"], null));
             foreach (var name in AudioCaptureFactory.Microphones())
-                MicrophoneOptions.Add(new MicrophoneOption(name, name));
+                _microphones.Add(new MicrophoneOption(name, name));
             // A chosen device that is unplugged stays listed, so the choice is not lost while it is away.
-            if (_settings.MicrophoneName is { } saved && MicrophoneOptions.All(o => o.Device != saved))
-                MicrophoneOptions.Add(new MicrophoneOption(saved, saved));
-            SelectedMicrophone = MicrophoneOptions.FirstOrDefault(o => o.Device == _settings.MicrophoneName)
-                                 ?? MicrophoneOptions[0];
+            if (_settings.MicrophoneName is { } saved && _microphones.All(o => o.Device != saved))
+                _microphones.Add(new MicrophoneOption(saved, saved));
+            SelectedMicrophone = _microphones.FirstOrDefault(o => o.Device == _settings.MicrophoneName)
+                                 ?? _microphones[0];
         }
         finally
         {

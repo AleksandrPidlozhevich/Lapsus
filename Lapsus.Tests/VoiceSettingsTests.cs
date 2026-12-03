@@ -20,7 +20,7 @@ public sealed class VoiceSettingsTests : IDisposable
 
     private VoiceViewModel Voice(bool supported = true) =>
         new(_settings, _store, new SpeechModelStore(directory: Path.Combine(_dir, "speech")), supported,
-            enabled => _applied.Add(enabled), () => { }, () => _released++);
+            enabled => _applied.Add(enabled), () => { }, () => { _released++; return Task.CompletedTask; });
 
     private AppSettings Saved() => _store.Load();
 
@@ -78,7 +78,7 @@ public sealed class VoiceSettingsTests : IDisposable
     {
         var parakeet = SpeechModelCatalog.Find(SpeechModelCatalog.ParakeetId)!;
         var voice = new VoiceViewModel(_settings, _store, new SpeechModelStore(directory: Path.Combine(_dir, "speech")),
-            true, _ => { }, () => { }, () => { }, layouts: () => ["ru", "uk", "ka"], recommend: _ => parakeet);
+            true, _ => { }, () => { }, () => Task.CompletedTask, layouts: () => ["ru", "uk", "ka"], recommend: _ => parakeet);
 
         // Parakeet hears ru and uk; ka gets NVIDIA's Georgian model, written without capitals.
         var row = Assert.Single(voice.LayoutModels);
@@ -113,7 +113,7 @@ public sealed class VoiceSettingsTests : IDisposable
     {
         var parakeet = SpeechModelCatalog.Find(SpeechModelCatalog.ParakeetId)!;
         new VoiceViewModel(_settings, _store, new SpeechModelStore(directory: Path.Combine(_dir, "speech")), true,
-            _ => { }, () => { }, () => { }, layouts: () => ["ru"], recommend: _ => parakeet);
+            _ => { }, () => { }, () => Task.CompletedTask, layouts: () => ["ru"], recommend: _ => parakeet);
 
         Assert.Equal(SpeechModelCatalog.ParakeetId, _settings.SpeechModelId);
         Assert.Equal(SpeechModelCatalog.ParakeetId, Voice().SelectedModel?.Model.Id);
@@ -147,7 +147,7 @@ public sealed class VoiceSettingsTests : IDisposable
         _settings.DictationEnabled = true;
 
         var voice = new VoiceViewModel(_settings, _store, new SpeechModelStore(directory: Path.Combine(_dir, "speech")),
-            true, enabled => _applied.Add(enabled), () => { }, () => _released++, locked: () => true);
+            true, enabled => _applied.Add(enabled), () => { }, () => { _released++; return Task.CompletedTask; }, locked: () => true);
 
         Assert.True(voice.Locked);
         Assert.False(voice.Enabled);
@@ -252,6 +252,16 @@ public sealed class VoiceSettingsTests : IDisposable
     }
 
     [Fact]
+    public void Microphones_are_read_only_when_the_list_is_asked_for()
+    {
+        var voice = Voice();
+
+        Assert.Null(voice.SelectedMicrophone);
+        Assert.NotEmpty(voice.MicrophoneOptions);
+        Assert.NotNull(voice.SelectedMicrophone);
+    }
+
+    [Fact]
     public void Removing_the_model_releases_it_first()
     {
         var voice = Voice();
@@ -260,6 +270,32 @@ public sealed class VoiceSettingsTests : IDisposable
 
         Assert.Equal(1, _released);
         Assert.False(voice.ModelInstalled);
+    }
+
+    [Fact]
+    public void Removing_keeps_the_buttons_off_until_the_model_is_released()
+    {
+        var released = new TaskCompletionSource();
+        var voice = new VoiceViewModel(_settings, _store, new SpeechModelStore(directory: Path.Combine(_dir, "speech")),
+            true, _ => { }, () => { }, () => released.Task);
+        var xunit = SynchronizationContext.Current;
+        SynchronizationContext.SetSynchronizationContext(null);
+        try
+        {
+            voice.RemoveCommand.Execute(null);
+            Assert.True(voice.Busy);
+            Assert.True(voice.Removing);
+            Assert.False(voice.Downloading);
+            Assert.False(voice.DownloadCommand.CanExecute(null));
+
+            released.SetResult();
+            Assert.False(voice.Busy);
+            Assert.False(voice.Removing);
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(xunit);
+        }
     }
 
     [Theory]

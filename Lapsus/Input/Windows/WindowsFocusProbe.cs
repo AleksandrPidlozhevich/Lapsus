@@ -55,17 +55,22 @@ internal sealed class WindowsFocusProbe
         return new TypingFocus(active, focus);
     }
 
+    private IntPtr _transientCheckedWindow;
+    private bool _transient;
+
     public bool IsTransient(IntPtr hwnd)
     {
         if (hwnd == IntPtr.Zero)
             return true;
 
-        _classNameBuffer.Clear();
-        if (GetClassName(hwnd, _classNameBuffer, _classNameBuffer.Capacity) <= 0)
-            return false;
+        if (hwnd == _transientCheckedWindow)
+            return _transient;
 
-        var className = _classNameBuffer.ToString();
-        return className is "#32768" or "tooltips_class32" or "IME" or "MSCTFIME UI";
+        _classNameBuffer.Clear();
+        var transient = GetClassName(hwnd, _classNameBuffer, _classNameBuffer.Capacity) > 0
+                        && _classNameBuffer.ToString() is "#32768" or "tooltips_class32" or "IME" or "MSCTFIME UI";
+        (_transientCheckedWindow, _transient) = (hwnd, transient);
+        return transient;
     }
 
     public void NoteWinEvent(uint eventType, IntPtr hwnd, int idObject, int idChild)

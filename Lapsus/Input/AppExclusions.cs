@@ -41,12 +41,12 @@ public sealed class AppExclusions
 
     public bool Contains(string? processName)
     {
-        if (processName is null || Normalize(processName) is not { } normalized)
+        if (processName is null)
             return false;
 
         lock (_gate)
         {
-            return _names.Count > 0 && _names.Contains(normalized);
+            return _names.Count > 0 && Normalize(processName) is { } normalized && _names.Contains(normalized);
         }
     }
 
