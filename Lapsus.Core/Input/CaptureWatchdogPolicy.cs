@@ -18,6 +18,13 @@ public static class CaptureWatchdogPolicy
     // A tick arriving more than this many armed periods late means the machine slept or the session was locked.
     public const int SleepGapFactor = 3;
 
+    // Windows drops a low-level hook that times out, and says nothing. Input the system saw this long after
+    // the hook's last event means the hook is probably gone. Ticks are 32-bit and wrap, hence the unchecked difference.
+    public const int HookMissedInputGraceMs = 2000;
+
+    public static bool HookMissedInput(uint lastInputTick, uint lastHookEventTick)
+        => unchecked((int)(lastInputTick - lastHookEventTick)) > HookMissedInputGraceMs;
+
     public static int NextPeriodMs(bool running, bool permissionsGranted)
         => running && permissionsGranted ? HealthyPeriodMs : PeriodMs;
 

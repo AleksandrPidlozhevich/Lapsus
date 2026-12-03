@@ -324,7 +324,7 @@ public partial class App : Application
 #else
             _dictation?.History,
 #endif
-            text => (_backend as IDictationHost)?.CopyDictatedText(text));
+            text => _ = (_backend as IDictationHost)?.CopyDictatedTextAsync(text));
 
         _trayIcon = new TrayIcon
         {

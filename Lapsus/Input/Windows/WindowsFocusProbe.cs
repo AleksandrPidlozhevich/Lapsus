@@ -3,6 +3,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using static Lapsus.Input.NativeMethods;
 
@@ -25,6 +26,8 @@ internal sealed class WindowsFocusProbe
     private Task<bool>? _eventCheck;
     private (IntPtr Hwnd, int Object, int Child) _eventKey;
 
+    // Asked from the keyboard hook's thread as well as the UI thread.
+    private readonly Lock _processGate = new();
     private IntPtr _processCheckedWindow = IntPtr.Zero;
     private string? _processName;
 
@@ -36,8 +39,11 @@ internal sealed class WindowsFocusProbe
         _eventCheck = null;
         _passwordCheckedFocus = IntPtr.Zero;
         _focusCheck = null;
-        _processCheckedWindow = IntPtr.Zero;
-        _processName = null;
+        lock (_processGate)
+        {
+            _processCheckedWindow = IntPtr.Zero;
+            _processName = null;
+        }
     }
 
     public TypingFocus Read()
@@ -145,12 +151,15 @@ internal sealed class WindowsFocusProbe
         if (hwnd == IntPtr.Zero)
             return null;
 
-        if (hwnd == _processCheckedWindow)
-            return _processName;
+        lock (_processGate)
+        {
+            if (hwnd == _processCheckedWindow)
+                return _processName;
 
-        _processCheckedWindow = hwnd;
-        _processName = ReadProcessName(hwnd);
-        return _processName;
+            _processCheckedWindow = hwnd;
+            _processName = ReadProcessName(hwnd);
+            return _processName;
+        }
     }
 
     private static string? ReadProcessName(IntPtr hwnd)

@@ -196,7 +196,8 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected abstract Task<string?> CopySelectionAsync();
 
-    protected abstract bool PasteText(string text);
+    // Async: opening the clipboard can wait on another app, and that wait must not hold the UI thread.
+    protected abstract Task<bool> PasteTextAsync(string text);
 
     protected abstract Task RestoreClipboardAsync();
 
@@ -217,12 +218,14 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         Diagnostic?.Invoke(this, Localizer.Instance.Format(key, args));
     }
 
-    // defer is for a hook that is already on the UI thread (Windows): the correction must not run
-    // before the hook returns. macOS posts the note itself and then runs the correction inline,
-    // still inside the tap epoch gate, so a stop cannot apply a stale double-tap afterwards.
-    protected void NoteModifierKey(TapModifier modifier, bool isDown, bool defer = true)
+    // defer is for a caller already on the UI thread inside an input callback: the correction must not run
+    // before it returns. The platform hooks post the note themselves and run the correction inline,
+    // still inside the epoch gate, so a stop cannot apply a stale double-tap afterwards.
+    // at is when the key really moved: a posted note can land late, and two taps a second apart
+    // that a busy UI thread delivers together must not read as a double tap.
+    protected void NoteModifierKey(TapModifier modifier, bool isDown, bool defer = true, long? at = null)
     {
-        if (_tapDetector.Note(modifier, isDown, Environment.TickCount64) is not { } tapped)
+        if (_tapDetector.Note(modifier, isDown, at ?? Environment.TickCount64) is not { } tapped)
             return;
 
         var trigger = HotkeyTriggers.DoubleTap(tapped);

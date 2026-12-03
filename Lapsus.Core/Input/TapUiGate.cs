@@ -1,6 +1,6 @@
 namespace Lapsus.Core.Input;
 
-// Windows runs its hook on the UI thread and does not use this.
+// Both platforms run their key hook on a thread of its own and post buffer work to the UI thread through Accept.
 public static class TapUiGate
 {
     // A posted tap job is stale once Stop has moved the epoch, or once capture is off.

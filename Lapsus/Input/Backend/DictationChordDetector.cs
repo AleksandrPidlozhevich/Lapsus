@@ -16,24 +16,32 @@ internal sealed class DictationChordDetector(Func<int> hotkey, Action pressed, A
     private bool _chordPressed;
     private int _chordGeneration;
 
-    private HotkeyModifiers Chord =>
-        HotkeyCombo.IsCombo(hotkey()) && HotkeyCombo.KeyOf(hotkey()) == 0
-            ? HotkeyCombo.ModifiersOf(hotkey())
+    private static HotkeyModifiers ChordOf(int hotkey) =>
+        HotkeyCombo.IsCombo(hotkey) && HotkeyCombo.KeyOf(hotkey) == 0
+            ? HotkeyCombo.ModifiersOf(hotkey)
             : HotkeyModifiers.None;
+
+    // Pure, so the Windows hook thread can tell on the spot that the chord just completed and mask Start.
+    public static bool Completes(int hotkey, HotkeyModifiers previous, HotkeyModifiers held)
+    {
+        var chord = ChordOf(hotkey);
+
+        // Reached by letting go of a key (Shift out of Ctrl+Win+Shift) it is the tail of another shortcut.
+        return chord != HotkeyModifiers.None && held != previous && held == chord && (previous & ~chord) == 0;
+    }
 
     // Every modifier going down or up, with the whole set held now. True when this completed the chord.
     public bool NoteModifiers(HotkeyModifiers held)
     {
         var previous = _lastHeld;
         _lastHeld = held;
-        var chord = Chord;
+        var chord = ChordOf(hotkey());
         if (chord == HotkeyModifiers.None || held == previous)
             return false;
 
         if (held == chord)
         {
-            // Reached by letting go of a key (Shift out of Ctrl+Win+Shift) it is the tail of another shortcut.
-            if ((previous & ~chord) != 0)
+            if (!Completes(hotkey(), previous, held))
                 return false;
 
             _chordHeld = true;

@@ -170,9 +170,9 @@ internal abstract partial class InputBackendBase<TFocus>
         return true;
     }
 
-    public bool CopyDictatedText(string text) => SetClipboardText(text);
+    public Task<bool> CopyDictatedTextAsync(string text) => SetClipboardTextAsync(text);
 
-    protected virtual bool SetClipboardText(string text) => false;
+    protected virtual Task<bool> SetClipboardTextAsync(string text) => Task.FromResult(false);
 
     public string? ActiveLanguage() => ActiveInstalledLayout()?.LanguageCode;
 

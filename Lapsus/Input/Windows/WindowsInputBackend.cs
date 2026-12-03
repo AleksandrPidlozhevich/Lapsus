@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using System.Threading;
 using System.Threading.Tasks;
 using static Lapsus.Input.NativeMethods;
 
@@ -38,6 +39,28 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
     private IntPtr _foregroundEventHook;
     private IntPtr _focusEventHook;
 
+    private static readonly TimeSpan HookThreadJoin = TimeSpan.FromSeconds(2);
+
+    // The low-level hooks live on a thread of their own: every key and click in every app waits for the
+    // callback, so it must never queue behind UI-thread work. It decides swallowing and posts the rest.
+    private Thread? _hookThread;
+    private uint _hookThreadId;
+    private volatile bool _running;
+    private int _hookEpoch;
+
+    // Windows removes a hook that times out without a word. The timer compares the hook's last event
+    // with the system's last input and has the hook thread put the hooks back.
+    private const uint WM_APP_REHOOK = 0x8000 + 1;
+    private const long RehookLogIntervalMs = 60_000;
+    private uint _lastHookEventTick;
+    private Timer? _hookWatchdog;
+    private long _lastRehookLog = long.MinValue;
+
+    // The modifier set the hook thread last saw, for spotting the dictation chord as it completes.
+    private HotkeyModifiers _chordHeldSeen;
+
+    private readonly record struct CapturedKey(uint Vk, uint ScanCode, IntPtr Layout, bool Shift, bool RightAlt, bool Shortcut);
+
     private readonly WindowsModifierKeys _modifiers = new();
 
     private readonly WindowsKeyTranslator _translator = new();
@@ -55,7 +78,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         _winEventProc = OnWinEvent;
     }
 
-    public override bool IsRunning => _hookHandle != IntPtr.Zero;
+    public override bool IsRunning => _running;
 
     public override bool SkipPasswordFields
     {
@@ -68,15 +91,31 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         if (IsRunning)
             return;
 
-        var module = GetModuleHandle(null);
-        _hookHandle = SetWindowsHookEx(WH_KEYBOARD_LL, _proc, module, 0);
-        if (_hookHandle == IntPtr.Zero)
-            throw new InvalidOperationException(
-                $"SetWindowsHookEx failed (error {Marshal.GetLastWin32Error()}).");
+        ResetModifierState();
 
-        _mouseHookHandle = SetWindowsHookEx(WH_MOUSE_LL, _mouseProc, module, 0);
+        var installed = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var thread = new Thread(() => RunHookThread(installed))
+        {
+            IsBackground = true,
+            Name = "Lapsus key hook",
+            Priority = ThreadPriority.Highest
+        };
+        thread.Start();
 
-        // Hook callbacks run on the UI thread; a stall stalls the keyboard (Windows unhooks on timeout).
+        var error = installed.Task.GetAwaiter().GetResult();
+        if (error != 0)
+        {
+            thread.Join(HookThreadJoin);
+            throw new InvalidOperationException($"SetWindowsHookEx failed (error {error}).");
+        }
+
+        _hookThread = thread;
+        _running = true;
+        Volatile.Write(ref _lastHookEventTick, (uint)Environment.TickCount);
+        _hookWatchdog = new Timer(_ => CheckHookAlive(), null,
+            CaptureWatchdogPolicy.PeriodMs, CaptureWatchdogPolicy.PeriodMs);
+
+        // Out-of-context WinEvents arrive asynchronously, so leaving them on the UI thread holds no other app.
         _foregroundEventHook = SetWinEventHook(
             EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND,
             IntPtr.Zero, _winEventProc, 0, 0, WINEVENT_OUTOFCONTEXT);
@@ -85,14 +124,120 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             IntPtr.Zero, _winEventProc, 0, 0, WINEVENT_OUTOFCONTEXT);
 
         ClearTypingContext(default);
-        ResetModifierState();
         _focus.Reset();
+    }
+
+    private void RunHookThread(TaskCompletionSource<int> installed)
+    {
+        // A thread gets its message queue on first use; make it now, so Stop's WM_QUIT is never lost.
+        PeekMessage(out _, IntPtr.Zero, 0, 0, PM_NOREMOVE);
+        _hookThreadId = GetCurrentThreadId();
+
+        var module = GetModuleHandle(null);
+        _hookHandle = SetWindowsHookEx(WH_KEYBOARD_LL, _proc, module, 0);
+        if (_hookHandle == IntPtr.Zero)
+        {
+            installed.SetResult(Marshal.GetLastWin32Error());
+            return;
+        }
+
+        _mouseHookHandle = SetWindowsHookEx(WH_MOUSE_LL, _mouseProc, module, 0);
+        installed.SetResult(0);
+
+        try
+        {
+            // The hook callbacks are dispatched from inside GetMessage; it returns 0 on WM_QUIT, -1 on error.
+            while (GetMessage(out var msg, IntPtr.Zero, 0, 0) > 0)
+            {
+                if (msg.message == WM_APP_REHOOK)
+                    Rehook(module);
+            }
+        }
+        finally
+        {
+            if (_mouseHookHandle != IntPtr.Zero)
+            {
+                UnhookWindowsHookEx(_mouseHookHandle);
+                _mouseHookHandle = IntPtr.Zero;
+            }
+
+            UnhookWindowsHookEx(_hookHandle);
+            _hookHandle = IntPtr.Zero;
+        }
+    }
+
+    // Hook thread. The new hook goes in before the old one comes out, and no callback runs in between
+    // (callbacks only arrive inside GetMessage), so no key is missed or seen twice. Unhooking a hook
+    // Windows already dropped just fails.
+    private void Rehook(IntPtr module)
+    {
+        var keyboard = SetWindowsHookEx(WH_KEYBOARD_LL, _proc, module, 0);
+        if (keyboard != IntPtr.Zero)
+        {
+            UnhookWindowsHookEx(_hookHandle);
+            _hookHandle = keyboard;
+        }
+
+        var mouse = SetWindowsHookEx(WH_MOUSE_LL, _mouseProc, module, 0);
+        if (mouse != IntPtr.Zero)
+        {
+            if (_mouseHookHandle != IntPtr.Zero)
+                UnhookWindowsHookEx(_mouseHookHandle);
+            _mouseHookHandle = mouse;
+        }
+    }
+
+    // Timer thread. Input that never reaches a hook by design (an elevated window, the secure desktop)
+    // also looks like a lost hook; putting the hooks back then is harmless, and the clock is reset so it
+    // happens once per grace period at most.
+    private void CheckHookAlive()
+    {
+        try
+        {
+            if (!_running)
+                return;
+
+            var info = new LASTINPUTINFO { cbSize = (uint)Marshal.SizeOf<LASTINPUTINFO>() };
+            if (!GetLastInputInfo(ref info)
+                || !CaptureWatchdogPolicy.HookMissedInput(info.dwTime, Volatile.Read(ref _lastHookEventTick)))
+                return;
+
+            Volatile.Write(ref _lastHookEventTick, info.dwTime);
+            PostThreadMessage(_hookThreadId, WM_APP_REHOOK, IntPtr.Zero, IntPtr.Zero);
+
+            var now = Environment.TickCount64;
+            if (now - _lastRehookLog >= RehookLogIntervalMs)
+            {
+                _lastRehookLog = now;
+                CaptureLog.Write("Keyboard hook missed input the system saw; hooks reinstalled.");
+            }
+        }
+        catch (Exception ex)
+        {
+            CrashLog.Log(ex, "Hook watchdog");
+        }
+    }
+
+    // Shared buffer state belongs to the UI thread. The epoch is read at the start of the callback,
+    // so a key that was in flight when Stop ran is not applied to the next session.
+    private void PostFromHook(int epoch, Action action)
+    {
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (TapUiGate.Accept(epoch, Volatile.Read(ref _hookEpoch), IsRunning))
+                action();
+        });
     }
 
     public override void Stop()
     {
         if (!IsRunning)
             return;
+
+        _running = false;
+        Interlocked.Increment(ref _hookEpoch);
+        _hookWatchdog?.Dispose();
+        _hookWatchdog = null;
 
         if (_foregroundEventHook != IntPtr.Zero)
         {
@@ -106,14 +251,14 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             _focusEventHook = IntPtr.Zero;
         }
 
-        if (_mouseHookHandle != IntPtr.Zero)
+        if (_hookThread is { } thread)
         {
-            UnhookWindowsHookEx(_mouseHookHandle);
-            _mouseHookHandle = IntPtr.Zero;
+            PostThreadMessage(_hookThreadId, WM_QUIT, IntPtr.Zero, IntPtr.Zero);
+            if (!thread.Join(HookThreadJoin))
+                CrashLog.Log(new TimeoutException("Key hook thread did not stop."), "WindowsInputBackend.Stop");
+            _hookThread = null;
         }
 
-        UnhookWindowsHookEx(_hookHandle);
-        _hookHandle = IntPtr.Zero;
         ClearTypingContext(default);
         ResetModifierState();
         _focus.Reset();
@@ -125,6 +270,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         _translator.Reset();
         _swallowedKeyDown = 0;
         _pendingHotkeyAction = null;
+        _chordHeldSeen = HotkeyModifiers.None;
     }
 
     protected override List<InstalledLayout> EnumerateLayouts()
@@ -204,7 +350,8 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     protected override async Task<string?> CopySelectionAsync()
     {
-        _savedClipboard = WindowsClipboard.CaptureSnapshot();
+        // Clipboard opens retry while another app holds it: off the UI thread.
+        _savedClipboard = await Task.Run(WindowsClipboard.CaptureSnapshot).ConfigureAwait(true);
         _clipboardDirty = false;
 
         var before = WindowsClipboard.SequenceNumber();
@@ -222,7 +369,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
             for (var attempt = 0; attempt < ReadAttempts; attempt++)
             {
-                if (WindowsClipboard.GetText() is { Length: > 0 } text)
+                if (await Task.Run(WindowsClipboard.GetText).ConfigureAwait(true) is { Length: > 0 } text)
                     return text;
 
                 await Task.Delay(CopyPollMs).ConfigureAwait(true);
@@ -234,11 +381,14 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return null;
     }
 
-    protected override bool PasteText(string text)
+    protected override async Task<bool> PasteTextAsync(string text)
     {
-        if (!WindowsClipboard.SetText(text))
+        // The error code is read on the thread that failed.
+        var (set, error) = await Task.Run(() => (WindowsClipboard.SetText(text), Marshal.GetLastWin32Error()))
+            .ConfigureAwait(true);
+        if (!set)
         {
-            RaiseDiagnosticFormat("Diag_ClipboardFailed", Marshal.GetLastWin32Error().ToString());
+            RaiseDiagnosticFormat("Diag_ClipboardFailed", error.ToString());
             return false;
         }
 
@@ -263,17 +413,17 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         _savedClipboard = null;
 
         await Task.Delay(RestoreDelayMs).ConfigureAwait(true);
-        WindowsClipboard.RestoreSnapshot(saved);
+        await Task.Run(() => WindowsClipboard.RestoreSnapshot(saved)).ConfigureAwait(true);
 
         var afterRestore = WindowsClipboard.SequenceNumber();
         await Task.Delay(RestoreSettleMs).ConfigureAwait(true);
         if (WindowsClipboard.SequenceNumber() != afterRestore)
-            WindowsClipboard.RestoreSnapshot(saved);
+            await Task.Run(() => WindowsClipboard.RestoreSnapshot(saved)).ConfigureAwait(true);
     }
 
     protected override TypingFocus CurrentFocus() => _focus.Read();
 
-    protected override bool SetClipboardText(string text) => WindowsClipboard.SetText(text);
+    protected override Task<bool> SetClipboardTextAsync(string text) => Task.Run(() => WindowsClipboard.SetText(text));
 
     protected override bool IsSameContainer(TypingFocus owner, TypingFocus focus)
     {
@@ -297,6 +447,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
     // Exception across the WH_KEYBOARD_LL callback unwinds into user32; catch, log, pass through.
     private IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
+        Volatile.Write(ref _lastHookEventTick, (uint)Environment.TickCount);
         try
         {
             return HookCallbackCore(nCode, wParam, lParam);
@@ -308,11 +459,13 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         }
     }
 
+    // Hook thread: decides what to swallow from its own state (modifiers, the held hotkey) and posts the rest.
     private IntPtr HookCallbackCore(int nCode, IntPtr wParam, IntPtr lParam)
     {
         if (nCode < 0)
             return CallNextHookEx(_hookHandle, nCode, wParam, lParam);
 
+        var epoch = Volatile.Read(ref _hookEpoch);
         var msg = (int)wParam;
         var data = Marshal.PtrToStructure<KBDLLHOOKSTRUCT>(lParam);
 
@@ -333,13 +486,19 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         {
             if (WindowsModifierKeys.ModifierOf(vk) is not null || isWin)
             {
+                var held = _modifiers.Held();
+
                 // Win let go after Ctrl+Win would open Start; an unassigned key in between tells Windows it was a chord.
-                if (NoteDictationModifiers(_modifiers.Held()) && _modifiers.Win)
+                // Done here, not on the UI thread: by the time a posted job ran, Win could already be up.
+                if (DictationChordDetector.Completes(DictationHotkey, _chordHeldSeen, held) && _modifiers.Win)
                     WindowsTextInjection.MaskStartMenu();
+                _chordHeldSeen = held;
+
+                PostFromHook(epoch, () => NoteDictationModifiers(held));
             }
             else if (isDown && _swallowedKeyDown != vk)
             {
-                NoteDictationOtherKey();
+                PostFromHook(epoch, NoteDictationOtherKey);
             }
         }
 
@@ -350,14 +509,17 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         if (WindowsModifierKeys.ModifierOf(vk) is { } modifier)
         {
             if (isDown || isUp)
-                NoteModifierKey(modifier, isDown);
+            {
+                var at = Environment.TickCount64;
+                PostFromHook(epoch, () => NoteModifierKey(modifier, isDown, defer: false, at));
+            }
 
             return CallNextHookEx(_hookHandle, nCode, wParam, lParam);
         }
 
         if (isDown)
         {
-            NoteNonModifierInput();
+            PostFromHook(epoch, NoteNonModifierInput);
 
             if (vk == VK_ESCAPE && DictationActive)
             {
@@ -366,15 +528,20 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
                 return 1;
             }
 
-            if (TryDispatchHotkey(vk))
+            if (TryDispatchHotkey(vk, epoch))
             {
                 _swallowedKeyDown = vk;
                 return 1;
             }
 
             // Win alone types nothing; buffering it would wipe the line under Ctrl+Win, the dictation hotkey.
+            // Layout and modifiers are read now: by the time the UI thread gets the key they may have moved on.
             if (!isWin)
-                CaptureKey(vk, data.scanCode);
+            {
+                var key = new CapturedKey(vk, data.scanCode, ForegroundKeyboardLayout(),
+                    _modifiers.Shift, _modifiers.RightAlt, _modifiers.IsShortcutDown);
+                PostFromHook(epoch, () => CaptureKey(key));
+            }
         }
         else if (isUp && _swallowedKeyDown == vk)
         {
@@ -383,21 +550,26 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             var run = _pendingHotkeyAction;
             _pendingHotkeyAction = null;
             if (run is not null)
-                Dispatcher.UIThread.Post(run);
+                PostFromHook(epoch, run);
             return 1;
         }
 
         return CallNextHookEx(_hookHandle, nCode, wParam, lParam);
     }
 
+    // Fires on every mouse move too, so only the button-down check runs here.
     private IntPtr MouseHookCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
+        Volatile.Write(ref _lastHookEventTick, (uint)Environment.TickCount);
         try
         {
             if (nCode >= 0 && (int)wParam is WM_LBUTTONDOWN or WM_RBUTTONDOWN or WM_MBUTTONDOWN)
             {
-                ResetTypingBuffer();
-                NoteNonModifierInput();
+                PostFromHook(Volatile.Read(ref _hookEpoch), () =>
+                {
+                    ResetTypingBuffer();
+                    NoteNonModifierInput();
+                });
             }
         }
         catch (Exception ex)
@@ -424,7 +596,8 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         }
     }
 
-    private bool TryDispatchHotkey(uint vk)
+    // Hook thread. IsExcludedApp reads the foreground process without waiting on it.
+    private bool TryDispatchHotkey(uint vk, int epoch)
     {
         var held = _modifiers.Held();
         var plainAllowed = !_modifiers.IsShortcutDown;
@@ -446,12 +619,13 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
         // Dictation starts on key-down so it can be held while speaking.
         if (dictation)
-            Dispatcher.UIThread.Post(RaiseDictationHotkey);
+            PostFromHook(epoch, RaiseDictationHotkey);
         _pendingHotkeyAction = run;
         return true;
     }
 
-    private void CaptureKey(uint vk, uint scanCode)
+    // UI thread, posted by the hook with what it saw at the moment of the key.
+    private void CaptureKey(CapturedKey key)
     {
         DiscardBufferIfFocusChanged();
         DropTypingBufferIfIdle();
@@ -472,27 +646,27 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             return;
         }
 
-        var layout = ForegroundKeyboardLayout();
+        var layout = key.Layout;
         if (InstalledLayouts.IsImeLanguage(layout))
         {
             ResetTypingBuffer();
             return;
         }
 
-        if (WindowsModifierKeys.IsCaretMovingKey(vk))
+        if (WindowsModifierKeys.IsCaretMovingKey(key.Vk))
         {
             ResetTypingBuffer();
             return;
         }
 
-        if (vk == VK_BACK)
+        if (key.Vk == VK_BACK)
         {
 
-            BackspaceTypingBuffer(_modifiers.IsShortcutDown);
+            BackspaceTypingBuffer(key.Shortcut);
             return;
         }
 
-        if (_modifiers.IsShortcutDown)
+        if (key.Shortcut)
         {
             ResetTypingBuffer();
             return;
@@ -500,7 +674,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
         NoteKeystrokeLayout(layout.ToInt64());
 
-        AppendCapturedText(_translator.Translate(vk, scanCode, layout, _modifiers.Shift, _modifiers.RightAlt));
+        AppendCapturedText(_translator.Translate(key.Vk, key.ScanCode, layout, key.Shift, key.RightAlt));
     }
 
     private bool DiscardBufferIfFocusChanged()

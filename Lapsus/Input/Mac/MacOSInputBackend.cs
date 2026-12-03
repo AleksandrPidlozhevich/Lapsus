@@ -9,6 +9,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace Lapsus.Input;
 
@@ -360,7 +361,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
         return isTransient || focus.IsEmpty ? BufferOwner : focus;
     }
 
-    protected override bool SetClipboardText(string text) => MacClipboard.SetText(text);
+    protected override Task<bool> SetClipboardTextAsync(string text) => Task.FromResult(MacClipboard.SetText(text));
 
     protected override bool IsStillFocused(MacTypingFocus ownerAtStart)
     {

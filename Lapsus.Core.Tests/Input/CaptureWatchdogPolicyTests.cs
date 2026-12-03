@@ -11,6 +11,18 @@ public class CaptureWatchdogPolicyTests
         long now = 100_000, long notBefore = 0, bool inFlight = false, int armedPeriodMs = (int)Period) =>
         new(want, running, granted, gap, now, notBefore, inFlight, armedPeriodMs);
 
+    [Theory]
+    [InlineData(10_000u, 10_000u, false)]
+    [InlineData(11_900u, 10_000u, false)]
+    [InlineData(12_100u, 10_000u, true)]
+    [InlineData(10_000u, 12_000u, false)] // the hook saw an event the system had not counted yet
+    [InlineData(1_000u, uint.MaxValue - 500, false)] // wrapped, 1.5 s apart
+    [InlineData(3_000u, uint.MaxValue - 500, true)] // wrapped, 3.5 s apart
+    public void A_hook_is_suspect_once_the_system_saw_input_it_did_not(uint lastInput, uint lastHookEvent, bool missed)
+    {
+        Assert.Equal(missed, CaptureWatchdogPolicy.HookMissedInput(lastInput, lastHookEvent));
+    }
+
     [Fact]
     public void Nothing_happens_when_the_user_does_not_want_capture()
     {
