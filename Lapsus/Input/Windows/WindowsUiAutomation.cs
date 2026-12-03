@@ -151,6 +151,9 @@ internal static class WindowsUiAutomation
 
         public void Request(nint owner)
         {
+            if (IsChromium(owner))
+                return;
+
             if (Interlocked.Exchange(ref _inFlight, 1) == 1)
                 return;
 
@@ -173,6 +176,13 @@ internal static class WindowsUiAutomation
         {
             lock (_gate)
                 _focused = null;
+        }
+
+        private static bool IsChromium(nint hwnd)
+        {
+            var name = new System.Text.StringBuilder(32);
+            return GetClassName(hwnd, name, name.Capacity) > 0
+                   && name.ToString().StartsWith("Chrome_WidgetWin_", StringComparison.Ordinal);
         }
     }
 
