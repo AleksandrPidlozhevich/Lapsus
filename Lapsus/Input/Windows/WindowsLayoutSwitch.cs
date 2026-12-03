@@ -94,8 +94,6 @@ internal static class WindowsLayoutSwitch
         if (ForegroundKeyboardLayout() == hkl)
             return;
 
-        // Joined to a hung window's input queue, the UI thread would stall with it. The posted request
-        // above is still waiting in its queue and applies once it wakes.
         if (hwnd != IntPtr.Zero && IsHungAppWindow(hwnd))
             return;
 

@@ -44,7 +44,6 @@ public class DictationSessionTests
             return true;
         }
 
-        // Set to hold the copy open, the way a clipboard another app has locked does.
         public TaskCompletionSource<bool>? Copying;
 
         public Task<bool> CopyDictatedTextAsync(string text)

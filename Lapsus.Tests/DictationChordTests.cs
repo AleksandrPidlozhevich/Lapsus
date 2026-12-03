@@ -54,7 +54,6 @@ public class DictationChordTests
         Assert.Empty(events);
     }
 
-    // The Windows hook thread masks Start on this, before the UI thread has seen the key.
     [Fact]
     public void Completes_only_on_the_step_that_reaches_the_chord()
     {

@@ -570,7 +570,6 @@ internal sealed class DictationSession : IDisposable
                 ? Localizer.Instance.Format("Diag_DictationFocusChanged", app)
                 : Localizer.Instance.Format("Diag_FocusChanged", app);
 
-            // A new dictation may have started during the copy; its state and indicator stay its own.
             if (Current == State.Idle)
                 Fail(message);
             else

@@ -26,7 +26,6 @@ internal sealed class WindowsFocusProbe
     private Task<bool>? _eventCheck;
     private (IntPtr Hwnd, int Object, int Child) _eventKey;
 
-    // Asked from the keyboard hook's thread as well as the UI thread.
     private readonly Lock _processGate = new();
     private IntPtr _processCheckedWindow = IntPtr.Zero;
     private string? _processName;

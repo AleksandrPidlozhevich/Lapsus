@@ -40,25 +40,16 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
     private IntPtr _focusEventHook;
 
     private static readonly TimeSpan HookThreadJoin = TimeSpan.FromSeconds(2);
-
-    // The low-level hooks live on a thread of their own: every key and click in every app waits for the
-    // callback, so it must never queue behind UI-thread work. It decides swallowing and posts the rest.
     private Thread? _hookThread;
     private uint _hookThreadId;
     private volatile bool _running;
     private int _hookEpoch;
-
-    // Windows removes a hook that times out without a word. The timer compares the hook's last event
-    // with the system's last input and has the hook thread put the hooks back.
     private const uint WM_APP_REHOOK = 0x8000 + 1;
     private const long RehookLogIntervalMs = 60_000;
     private uint _lastHookEventTick;
     private Timer? _hookWatchdog;
     private long _lastRehookLog = long.MinValue;
-
-    // The modifier set the hook thread last saw, for spotting the dictation chord as it completes.
     private HotkeyModifiers _chordHeldSeen;
-
     private readonly record struct CapturedKey(uint Vk, uint ScanCode, IntPtr Layout, bool Shift, bool RightAlt, bool Shortcut);
 
     private readonly WindowsModifierKeys _modifiers = new();
@@ -129,7 +120,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     private void RunHookThread(TaskCompletionSource<int> installed)
     {
-        // A thread gets its message queue on first use; make it now, so Stop's WM_QUIT is never lost.
         PeekMessage(out _, IntPtr.Zero, 0, 0, PM_NOREMOVE);
         _hookThreadId = GetCurrentThreadId();
 
@@ -146,7 +136,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
         try
         {
-            // The hook callbacks are dispatched from inside GetMessage; it returns 0 on WM_QUIT, -1 on error.
             while (GetMessage(out var msg, IntPtr.Zero, 0, 0) > 0)
             {
                 if (msg.message == WM_APP_REHOOK)
@@ -166,9 +155,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         }
     }
 
-    // Hook thread. The new hook goes in before the old one comes out, and no callback runs in between
-    // (callbacks only arrive inside GetMessage), so no key is missed or seen twice. Unhooking a hook
-    // Windows already dropped just fails.
     private void Rehook(IntPtr module)
     {
         var keyboard = SetWindowsHookEx(WH_KEYBOARD_LL, _proc, module, 0);
@@ -187,9 +173,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         }
     }
 
-    // Timer thread. Input that never reaches a hook by design (an elevated window, the secure desktop)
-    // also looks like a lost hook; putting the hooks back then is harmless, and the clock is reset so it
-    // happens once per grace period at most.
     private void CheckHookAlive()
     {
         try
@@ -218,8 +201,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         }
     }
 
-    // Shared buffer state belongs to the UI thread. The epoch is read at the start of the callback,
-    // so a key that was in flight when Stop ran is not applied to the next session.
     private void PostFromHook(int epoch, Action action)
     {
         Dispatcher.UIThread.Post(() =>
@@ -350,7 +331,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     protected override async Task<string?> CopySelectionAsync()
     {
-        // Clipboard opens retry while another app holds it: off the UI thread.
         _savedClipboard = await Task.Run(WindowsClipboard.CaptureSnapshot).ConfigureAwait(true);
         _clipboardDirty = false;
 
@@ -383,7 +363,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     protected override async Task<bool> PasteTextAsync(string text)
     {
-        // The error code is read on the thread that failed.
         var (set, error) = await Task.Run(() => (WindowsClipboard.SetText(text), Marshal.GetLastWin32Error()))
             .ConfigureAwait(true);
         if (!set)
@@ -459,7 +438,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         }
     }
 
-    // Hook thread: decides what to swallow from its own state (modifiers, the held hotkey) and posts the rest.
     private IntPtr HookCallbackCore(int nCode, IntPtr wParam, IntPtr lParam)
     {
         if (nCode < 0)
@@ -557,7 +535,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return CallNextHookEx(_hookHandle, nCode, wParam, lParam);
     }
 
-    // Fires on every mouse move too, so only the button-down check runs here.
     private IntPtr MouseHookCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
         Volatile.Write(ref _lastHookEventTick, (uint)Environment.TickCount);
@@ -596,7 +573,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         }
     }
 
-    // Hook thread. IsExcludedApp reads the foreground process without waiting on it.
     private bool TryDispatchHotkey(uint vk, int epoch)
     {
         var held = _modifiers.Held();
@@ -624,7 +600,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return true;
     }
 
-    // UI thread, posted by the hook with what it saw at the moment of the key.
     private void CaptureKey(CapturedKey key)
     {
         DiscardBufferIfFocusChanged();

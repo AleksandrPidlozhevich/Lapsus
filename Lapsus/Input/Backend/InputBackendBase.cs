@@ -196,7 +196,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected abstract Task<string?> CopySelectionAsync();
 
-    // Async: opening the clipboard can wait on another app, and that wait must not hold the UI thread.
     protected abstract Task<bool> PasteTextAsync(string text);
 
     protected abstract Task RestoreClipboardAsync();
