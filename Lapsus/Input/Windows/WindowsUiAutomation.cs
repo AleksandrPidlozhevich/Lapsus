@@ -136,6 +136,70 @@ internal static class WindowsUiAutomation
         return next.GetText(256).Trim().Length > 0;
     }
 
+    private static Focused? ReadSystemCaretObject()
+    {
+        var previousDpi = SetThreadDpiAwarenessContext(DpiAwarenessContextPerMonitorAwareV2);
+        try
+        {
+            var info = new GUITHREADINFO { cbSize = (uint)Marshal.SizeOf<GUITHREADINFO>() };
+            if (!GetGUIThreadInfo(0, ref info) || info.hwndFocus == IntPtr.Zero)
+                return null;
+
+            var iid = IidAccessible;
+            if (AccessibleObjectFromWindow(info.hwndFocus, ObjidCaret, ref iid, out var caretObject) != 0
+                || caretObject is null
+                || caretObject.accLocation(out var x, out var y, out var w, out var h, 0) != 0)
+                return null;
+
+            var field = GetWindowRect(info.hwndFocus, out var rect)
+                ? new CaretBounds(rect.left, rect.top, rect.right, rect.bottom)
+                : default;
+            var caret = new CaretBounds(x, y, x + Math.Max(w, 1), y + h);
+            return new Focused(field, CaretScreenMapping.IsPlausibleSliver(caret) ? caret : default, false);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+        finally
+        {
+            SetThreadDpiAwarenessContext(previousDpi);
+        }
+    }
+
+    private const uint ObjidCaret = 0xFFFFFFF8;
+    private static readonly Guid IidAccessible = new("618736e0-3c3d-11cf-810c-00aa00389b71");
+
+    [DllImport("oleacc.dll")]
+    private static extern int AccessibleObjectFromWindow(
+        IntPtr hwnd, uint dwId, ref Guid riid, [MarshalAs(UnmanagedType.Interface)] out IAccessible? ppvObject);
+
+    [ComImport]
+    [Guid("618736e0-3c3d-11cf-810c-00aa00389b71")]
+    [InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    private interface IAccessible
+    {
+        void get_accParent();
+        void get_accChildCount();
+        void get_accChild();
+        void get_accName();
+        void get_accValue();
+        void get_accDescription();
+        void get_accRole();
+        void get_accState();
+        void get_accHelp();
+        void get_accHelpTopic();
+        void get_accKeyboardShortcut();
+        void get_accFocus();
+        void get_accSelection();
+        void get_accDefaultAction();
+        void accSelect();
+
+        [PreserveSig]
+        int accLocation(out int left, out int top, out int width, out int height,
+            [MarshalAs(UnmanagedType.Struct)] object child);
+    }
+
     internal sealed class Sampler
     {
         private readonly Lock _gate = new();
@@ -151,9 +215,6 @@ internal static class WindowsUiAutomation
 
         public void Request(nint owner)
         {
-            if (IsChromium(owner))
-                return;
-
             if (Interlocked.Exchange(ref _inFlight, 1) == 1)
                 return;
 
@@ -161,7 +222,7 @@ internal static class WindowsUiAutomation
             {
                 try
                 {
-                    var focused = Read();
+                    var focused = BuildsTreeForUia(owner) ? ReadSystemCaretObject() : Read();
                     lock (_gate)
                         (_owner, _focused) = (owner, focused);
                 }
@@ -178,11 +239,24 @@ internal static class WindowsUiAutomation
                 _focused = null;
         }
 
-        private static bool IsChromium(nint hwnd)
+
+        private static bool BuildsTreeForUia(nint owner)
         {
-            var name = new System.Text.StringBuilder(32);
-            return GetClassName(hwnd, name, name.Capacity) > 0
-                   && name.ToString().StartsWith("Chrome_WidgetWin_", StringComparison.Ordinal);
+            if (IsBrowserEngine(ClassOf(owner)))
+                return true;
+            var info = new GUITHREADINFO { cbSize = (uint)Marshal.SizeOf<GUITHREADINFO>() };
+            var thread = GetWindowThreadProcessId(owner, out _);
+            return thread != 0 && GetGUIThreadInfo(thread, ref info) && info.hwndFocus != IntPtr.Zero
+                   && IsBrowserEngine(ClassOf(info.hwndFocus));
+        }
+
+        private static bool IsBrowserEngine(string className) =>
+            className.StartsWith("Chrome_", StringComparison.Ordinal) || className.StartsWith("Mozilla", StringComparison.Ordinal);
+
+        private static string ClassOf(nint hwnd)
+        {
+            var name = new System.Text.StringBuilder(64);
+            return GetClassName(hwnd, name, name.Capacity) > 0 ? name.ToString() : "";
         }
     }
 
