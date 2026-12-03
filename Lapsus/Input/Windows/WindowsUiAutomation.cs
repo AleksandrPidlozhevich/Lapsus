@@ -151,8 +151,6 @@ internal static class WindowsUiAutomation
 
         public void Request(nint owner)
         {
-            // Any UIA client makes Chromium (Chrome, Edge, VS Code, other Electron apps) build its full
-            // accessibility tree and, in VS Code, switch to screen-reader mode; polled while typing, that froze them.
             if (IsChromium(owner))
                 return;
 
