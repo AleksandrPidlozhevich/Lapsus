@@ -1192,4 +1192,82 @@
   <data name="Stats_Translations" xml:space="preserve">
     <value>Traduceri</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Acest dispozitiv</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Adresa serverului, ex. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>Cheie API (dacă serverul cere una)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Numele modelului pe server</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Verifică conexiunea</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Se conectează…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Conectat. Pe server: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Conectat, dar modelul „{0}” lipsește. Pe server: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Introduceți adresa serverului, ex. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>În afara rețelei locale folosiți https://, altfel textul tastat circulă necriptat.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Un server vLLM cu API compatibil OpenAI (/v1/completions cu logprobs). Cuvintele tastate îi sunt trimise, cu excepția câmpurilor de parolă.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Orice server cu /v1/audio/transcriptions compatibil OpenAI: Speaches, whisper.cpp, vLLM. Înregistrările vocale îi sunt trimise.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Corectarea AI folosește deocamdată dicționarul. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Dictarea este setată pe un server, dar adresa lipsește sau nu este validă. Introduceți-o în Setări → Voce.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Serverul {0} nu poate fi contactat. Verificați adresa și dacă serverul rulează și este accesibil de pe acest computer.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Pe Mac, permiteți Lapsus și în Configurări sistem → Confidențialitate și securitate → Rețea locală.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Serverul {0} nu a răspuns la timp. Poate e ocupat sau încă încarcă modelul; încercați din nou peste un minut.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Acest computer nu are încredere în certificatul serverului {0}. Instalați certificatul rădăcină al organizației sau contactați administratorul.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Serverul {0} a refuzat cheia API. Verificați cheia în Setări.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Serverul {0} nu oferă {1}. Verificați adresa (de obicei doar http://host:port) și dacă serverul are un API compatibil OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Serverul {0} nu are modelul „{1}”. Apăsați „Verifică conexiunea” pentru a-i vedea modelele.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Serverul {0} a refuzat cererea: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Eroare pe serverul {0}: {1}. Jurnalul serverului spune mai multe.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Serverul {0} răspunde într-o formă pe care Lapsus nu o înțelege. Este un server compatibil OpenAI, ca vLLM sau Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Conectat. Serverul nu își listează modelele; verificați dacă numele modelului este corect.</value>
+  </data>
 </root>

@@ -1192,4 +1192,82 @@
   <data name="Stats_Translations" xml:space="preserve">
     <value>Translations</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>This device</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Server address, e.g. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API key (if the server asks for one)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Model name on the server</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Check connection</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Connecting…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Connected. The server has: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Connected, but there is no model “{0}”. The server has: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Enter the server address, e.g. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Outside the local network use https://, otherwise what you type travels unencrypted.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>A vLLM server with an OpenAI-compatible API (/v1/completions with logprobs). The words you type are sent to it, except in password fields.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Any server with an OpenAI-compatible /v1/audio/transcriptions: Speaches, whisper.cpp, vLLM. Your recordings are sent to it.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI correction falls back to the dictionary for now. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Voice typing is set to use a server, but its address is missing or not valid. Enter it in Settings → Voice.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Cannot reach the server {0}. Check the address, and that the server is running and reachable from this computer.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>On a Mac, also allow Lapsus in System Settings → Privacy &amp; Security → Local Network.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>The server {0} did not answer in time. It may be busy or still loading the model; try again in a minute.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>This computer does not trust the certificate of the server {0}. Install your organisation's root certificate or ask your administrator.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>The server {0} refused the API key. Check the key in Settings.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>The server {0} does not offer {1}. Check the address (usually just http://host:port) and that the server has an OpenAI-compatible API.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>The server {0} has no model “{1}”. Press “Check connection” to see the models it has.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>The server {0} refused the request: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>The server {0} failed: {1}. Its log will say more.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>The server {0} answered in a form Lapsus does not understand. Is it an OpenAI-compatible server such as vLLM or Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Connected. This server does not list its models; make sure the model name is right.</value>
+  </data>
 </root>

@@ -1192,4 +1192,82 @@
   <data name="Stats_Translations" xml:space="preserve">
     <value>Թարգմանություններ</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Այս սարքը</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Սերվեր</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Սերվերի հասցեն, օր.՝ http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API բանալի (եթե սերվերը պահանջում է)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Մոդելի անունը սերվերում</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Ստուգել կապը</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Միանում է…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Միացված է։ Սերվերում կա՝ {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Միացված է, բայց «{0}» մոդելը չկա։ Սերվերում կա՝ {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Մուտքագրեք սերվերի հասցեն, օր.՝ http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Տեղային ցանցից դուրս օգտագործեք https://, այլապես մուտքագրվածը կգնա առանց գաղտնագրման։</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>vLLM սերվեր OpenAI-համատեղելի API-ով (/v1/completions՝ logprobs-ով)։ Մուտքագրվող բառերն ուղարկվում են դրան, բացի գաղտնաբառի դաշտերից։</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Ցանկացած սերվեր OpenAI-համատեղելի /v1/audio/transcriptions-ով՝ Speaches, whisper.cpp, vLLM։ Ձայնային գրառումներն ուղարկվում են դրան։</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI ուղղումը առայժմ աշխատում է բառարանով։ {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Ձայնային մուտքագրումը կարգավորված է սերվերի վրա, բայց հասցեն բացակայում է կամ սխալ է։ Մուտքագրեք այն Կարգավորումներ → Ձայն բաժնում։</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Չհաջողվեց կապվել {0} սերվերի հետ։ Ստուգեք հասցեն, և որ սերվերն աշխատում է ու հասանելի է այս համակարգչից։</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Mac-ում նաև թույլատրեք Lapsus-ը Համակարգի կարգավորումներ → Գաղտնիություն և անվտանգություն → Տեղային ցանց բաժնում։</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>{0} սերվերը ժամանակին չպատասխանեց։ Հնարավոր է՝ զբաղված է կամ դեռ բեռնում է մոդելը․ փորձեք մեկ րոպեից։</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Այս համակարգիչը չի վստահում {0} սերվերի վկայագրին։ Տեղադրեք ձեր կազմակերպության արմատային վկայագիրը կամ դիմեք ադմինիստրատորին։</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>{0} սերվերը մերժեց API բանալին։ Ստուգեք բանալին Կարգավորումներում։</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>{0} սերվերը չի տրամադրում {1}։ Ստուգեք հասցեն (սովորաբար պարզապես http://host:port), և որ սերվերն ունի OpenAI-համատեղելի API։</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>{0} սերվերում «{1}» մոդել չկա։ Սեղմեք «Ստուգել կապը»՝ նրա մոդելները տեսնելու համար։</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>{0} սերվերը մերժեց հարցումը՝ {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Սխալ {0} սերվերում՝ {1}։ Մանրամասները սերվերի մատյանում են։</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>{0} սերվերը պատասխանում է այնպիսի ձևաչափով, որը Lapsus-ը չի հասկանում։ Արդյո՞ք այն OpenAI-համատեղելի սերվեր է, օրինակ՝ vLLM կամ Speaches։</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Միացված է։ Այս սերվերը չի ցուցադրում իր մոդելների ցանկը․ համոզվեք, որ մոդելի անունը ճիշտ է։</value>
+  </data>
 </root>

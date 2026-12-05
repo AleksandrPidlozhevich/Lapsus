@@ -1188,87 +1188,40 @@
 
                                 <StackPanel Spacing="8" IsVisible="{Binding NeuralCorrectionEnabled}" IsEnabled="{Binding IsSupported}">
                                     <Separator Margin="0,2,0,2" Background="{DynamicResource LapsusBorderBrush}" />
-                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                        <ComboBox Grid.Column="0"
-                                                  ItemsSource="{Binding Models.Installed}"
-                                                  SelectedItem="{Binding Models.SelectedInstalled}"
-                                                  PlaceholderText="{Binding L[Model_SelectPlaceholder]}"
-                                                  HorizontalAlignment="Stretch"
-                                                  IsEnabled="{Binding !Models.Busy}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate x:DataType="models:ModelDescriptor">
-                                                    <TextBlock Text="{Binding Title}" />
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                        </ComboBox>
-                                        <Button Grid.Column="1" Classes="icon"
-                                                HorizontalAlignment="Right"
-                                                ToolTip.Tip="{Binding L[Model_RemoveTooltip]}"
-                                                Command="{Binding Models.RemoveCommand}">
-                                            <Svg Path="{Binding Appearance.TrashIconPath}" Width="16" Height="16" />
-                                        </Button>
-                                    </Grid>
-                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                        <ComboBox Grid.Column="0"
-                                                  ItemsSource="{Binding Models.Available}"
-                                                  SelectedItem="{Binding Models.SelectedAvailable}"
-                                                  PlaceholderText="{Binding L[Model_AddPlaceholder]}"
-                                                  HorizontalAlignment="Stretch"
-                                                  IsEnabled="{Binding !Models.Busy}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate x:DataType="models:ModelDescriptor">
-                                                    <TextBlock Text="{Binding Title}" />
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                        </ComboBox>
-                                        <Button Grid.Column="1" Content="{Binding L[Model_AddLabel]}"
-                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                                Command="{Binding Models.AddCommand}"
-                                                ToolTip.Tip="{Binding L[Model_AddTooltip]}" />
-                                    </Grid>
-                                    <ProgressBar Height="3"
-                                                 Minimum="0" Maximum="1"
-                                                 Value="{Binding Models.DownloadProgress}"
-                                                 IsVisible="{Binding Models.Busy}" />
-                                    <TextBlock Classes="status"
-                                               Text="{Binding Models.Status}"
-                                               IsVisible="{Binding Models.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                    <ToggleButton x:Name="AiAdvancedToggle" Classes="disclosure" Margin="0,4,0,0"
-                                                  Content="{Binding L[Settings_Advanced]}" />
-                                    <StackPanel Spacing="8" IsVisible="{Binding #AiAdvancedToggle.IsChecked}">
+                                    <Border Background="{DynamicResource LapsusRowBrush}" CornerRadius="6" Padding="2"
+                                            HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Horizontal" Spacing="2">
+                                            <ToggleButton Classes="segment" Padding="12,5"
+                                                          IsChecked="{Binding !Models.Server.UseServer, Mode=OneWay}"
+                                                          Command="{Binding Models.Server.UseSourceCommand}" CommandParameter="Device"
+                                                          Content="{Binding L[Server_SourceDevice]}" />
+                                            <ToggleButton Classes="segment" Padding="12,5"
+                                                          IsChecked="{Binding Models.Server.UseServer, Mode=OneWay}"
+                                                          Command="{Binding Models.Server.UseSourceCommand}" CommandParameter="Server"
+                                                          Content="{Binding L[Server_SourceServer]}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <StackPanel Spacing="8" IsVisible="{Binding Models.Server.UseServer}">
+                                        <TextBox Text="{Binding Models.Server.Url}" PlaceholderText="{Binding L[Server_UrlPlaceholder]}" />
+                                        <TextBox Text="{Binding Models.Server.ApiKey}" PasswordChar="•" RevealPassword="False"
+                                                 PlaceholderText="{Binding L[Server_KeyPlaceholder]}" />
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                            <TextBlock Grid.Column="0" Classes="rowTitle"
-                                                       VerticalAlignment="Center" TextWrapping="Wrap"
-                                                       Text="{Binding L[Model_DeviceLabel]}" />
-                                            <ComboBox Grid.Column="1" MinWidth="160"
-                                                      ItemsSource="{Binding Models.DeviceOptions}"
-                                                      SelectedItem="{Binding Models.SelectedDevice}"
-                                                      IsEnabled="{Binding !Models.Busy}">
-                                                <ComboBox.ItemTemplate>
-                                                    <DataTemplate x:DataType="vm:ComputeDeviceOption">
-                                                        <TextBlock Text="{Binding Name}" />
-                                                    </DataTemplate>
-                                                </ComboBox.ItemTemplate>
-                                            </ComboBox>
+                                            <TextBox Grid.Column="0" Text="{Binding Models.Server.Model}"
+                                                     PlaceholderText="{Binding L[Server_ModelPlaceholder]}" />
+                                            <Button Grid.Column="1" Content="{Binding L[Server_Check]}"
+                                                    Command="{Binding Models.Server.CheckCommand}" />
                                         </Grid>
-                                        <TextBlock Classes="hint"
-                                                   Text="{Binding Models.DeviceHint}" />
-                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding Models.HubSearchOffered}">
-                                            <TextBox Grid.Column="0"
-                                                     Text="{Binding Models.SearchQuery}"
-                                                     PlaceholderText="{Binding L[Model_SearchPlaceholder]}"
-                                                     HorizontalAlignment="Stretch"
-                                                     IsEnabled="{Binding !Models.Busy}" />
-                                            <Button Grid.Column="1" Content="{Binding L[Model_SearchLabel]}"
-                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                                    Command="{Binding Models.SearchCommand}"
-                                                    ToolTip.Tip="{Binding L[Model_SearchTooltip]}" />
-                                        </Grid>
-                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding Models.HasFound}">
+                                        <TextBlock Classes="status" TextWrapping="Wrap"
+                                                   Text="{Binding Models.Server.Status}"
+                                                   IsVisible="{Binding Models.Server.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        <TextBlock Classes="hint" Text="{Binding L[Server_HintAi]}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="8" IsVisible="{Binding !Models.Server.UseServer}">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                             <ComboBox Grid.Column="0"
-                                                      ItemsSource="{Binding Models.Found}"
-                                                      SelectedItem="{Binding Models.SelectedFound}"
-                                                      PlaceholderText="{Binding L[Model_FoundPlaceholder]}"
+                                                      ItemsSource="{Binding Models.Installed}"
+                                                      SelectedItem="{Binding Models.SelectedInstalled}"
+                                                      PlaceholderText="{Binding L[Model_SelectPlaceholder]}"
                                                       HorizontalAlignment="Stretch"
                                                       IsEnabled="{Binding !Models.Busy}">
                                                 <ComboBox.ItemTemplate>
@@ -1277,13 +1230,90 @@
                                                     </DataTemplate>
                                                 </ComboBox.ItemTemplate>
                                             </ComboBox>
-                                            <Button Grid.Column="1" Content="{Binding L[Action_Download]}"
-                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                                    Command="{Binding Models.AddFoundCommand}" />
+                                            <Button Grid.Column="1" Classes="icon"
+                                                    HorizontalAlignment="Right"
+                                                    ToolTip.Tip="{Binding L[Model_RemoveTooltip]}"
+                                                    Command="{Binding Models.RemoveCommand}">
+                                                <Svg Path="{Binding Appearance.TrashIconPath}" Width="16" Height="16" />
+                                            </Button>
                                         </Grid>
-                                        <TextBlock Classes="hint"
-                                                   IsVisible="{Binding Models.HubSearchOffered}"
-                                                   Text="{Binding L[Model_CustomHint]}" />
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <ComboBox Grid.Column="0"
+                                                      ItemsSource="{Binding Models.Available}"
+                                                      SelectedItem="{Binding Models.SelectedAvailable}"
+                                                      PlaceholderText="{Binding L[Model_AddPlaceholder]}"
+                                                      HorizontalAlignment="Stretch"
+                                                      IsEnabled="{Binding !Models.Busy}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="models:ModelDescriptor">
+                                                        <TextBlock Text="{Binding Title}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                            <Button Grid.Column="1" Content="{Binding L[Model_AddLabel]}"
+                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                    Command="{Binding Models.AddCommand}"
+                                                    ToolTip.Tip="{Binding L[Model_AddTooltip]}" />
+                                        </Grid>
+                                        <ProgressBar Height="3"
+                                                     Minimum="0" Maximum="1"
+                                                     Value="{Binding Models.DownloadProgress}"
+                                                     IsVisible="{Binding Models.Busy}" />
+                                        <TextBlock Classes="status"
+                                                   Text="{Binding Models.Status}"
+                                                   IsVisible="{Binding Models.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        <ToggleButton x:Name="AiAdvancedToggle" Classes="disclosure" Margin="0,4,0,0"
+                                                      Content="{Binding L[Settings_Advanced]}" />
+                                        <StackPanel Spacing="8" IsVisible="{Binding #AiAdvancedToggle.IsChecked}">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <TextBlock Grid.Column="0" Classes="rowTitle"
+                                                           VerticalAlignment="Center" TextWrapping="Wrap"
+                                                           Text="{Binding L[Model_DeviceLabel]}" />
+                                                <ComboBox Grid.Column="1" MinWidth="160"
+                                                          ItemsSource="{Binding Models.DeviceOptions}"
+                                                          SelectedItem="{Binding Models.SelectedDevice}"
+                                                          IsEnabled="{Binding !Models.Busy}">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:ComputeDeviceOption">
+                                                            <TextBlock Text="{Binding Name}" />
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                            </Grid>
+                                            <TextBlock Classes="hint"
+                                                       Text="{Binding Models.DeviceHint}" />
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding Models.HubSearchOffered}">
+                                                <TextBox Grid.Column="0"
+                                                         Text="{Binding Models.SearchQuery}"
+                                                         PlaceholderText="{Binding L[Model_SearchPlaceholder]}"
+                                                         HorizontalAlignment="Stretch"
+                                                         IsEnabled="{Binding !Models.Busy}" />
+                                                <Button Grid.Column="1" Content="{Binding L[Model_SearchLabel]}"
+                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                        Command="{Binding Models.SearchCommand}"
+                                                        ToolTip.Tip="{Binding L[Model_SearchTooltip]}" />
+                                            </Grid>
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding Models.HasFound}">
+                                                <ComboBox Grid.Column="0"
+                                                          ItemsSource="{Binding Models.Found}"
+                                                          SelectedItem="{Binding Models.SelectedFound}"
+                                                          PlaceholderText="{Binding L[Model_FoundPlaceholder]}"
+                                                          HorizontalAlignment="Stretch"
+                                                          IsEnabled="{Binding !Models.Busy}">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate x:DataType="models:ModelDescriptor">
+                                                            <TextBlock Text="{Binding Title}" />
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                                <Button Grid.Column="1" Content="{Binding L[Action_Download]}"
+                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                        Command="{Binding Models.AddFoundCommand}" />
+                                            </Grid>
+                                            <TextBlock Classes="hint"
+                                                       IsVisible="{Binding Models.HubSearchOffered}"
+                                                       Text="{Binding L[Model_CustomHint]}" />
+                                        </StackPanel>
                                     </StackPanel>
                                 </StackPanel>
                             </StackPanel>
@@ -1343,56 +1373,86 @@
                                         </StackPanel>
                                     </Border>
 
-                                    <Grid IsVisible="{Binding Voice.ShowMain, FallbackValue=True}"
-                                          ColumnDefinitions="*,Auto" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
-                                        <ComboBox Grid.Row="0" Grid.Column="0" Margin="0,4,0,6"
-                                                  HorizontalAlignment="Stretch"
-                                                  ItemsSource="{Binding Voice.ModelOptions}"
-                                                  SelectedItem="{Binding Voice.SelectedModel}"
-                                                  IsEnabled="{Binding !Voice.Busy}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate x:DataType="vm:VoiceModelOption">
-                                                    <TextBlock Text="{Binding Name}" />
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                        </ComboBox>
-                                        <Button Grid.Row="0" Grid.Column="1" Margin="0,4,0,6"
-                                                Content="{Binding L[Action_Download]}"
-                                                Command="{Binding Voice.DownloadCommand}"
-                                                IsVisible="{Binding Voice.ShowDownload, FallbackValue=False}" />
-                                        <Button Grid.Row="0" Grid.Column="1" Margin="0,4,0,6" Classes="icon"
-                                                HorizontalAlignment="Right"
-                                                ToolTip.Tip="{Binding L[Model_RemoveTooltip]}"
-                                                Command="{Binding Voice.RemoveCommand}"
-                                                IsVisible="{Binding Voice.ShowRemove, FallbackValue=False}">
-                                            <Svg Path="{Binding Appearance.TrashIconPath}" Width="16" Height="16" />
-                                        </Button>
-                                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,4"
-                                                   Text="{Binding Voice.ModelStatus}" />
-                                        <ItemsControl Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,4"
-                                                      ItemsSource="{Binding Voice.LayoutModels}">
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate x:DataType="vm:LayoutModelOption">
-                                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,2">
-                                                        <TextBlock Classes="hint" VerticalAlignment="Center"
-                                                                   TextWrapping="Wrap" Text="{Binding Text}" />
-                                                        <Button Grid.Column="1" Content="{Binding DownloadLabel}"
-                                                                Command="{Binding Download}"
-                                                                IsVisible="{Binding Download, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                                                    </Grid>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                        <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,2"
-                                                   Text="{Binding L[Voice_ModelHint]}" />
-                                        <ProgressBar Grid.Row="4" Grid.ColumnSpan="2" Height="3" Margin="0,4,0,2"
-                                                     Minimum="0" Maximum="1"
-                                                     Value="{Binding Voice.Progress, FallbackValue=0}"
-                                                     IsVisible="{Binding Voice.Downloading, FallbackValue=False}" />
-                                        <TextBlock Grid.Row="5" Grid.ColumnSpan="2" Classes="status" Margin="0,4,0,0"
-                                                   Text="{Binding Voice.Status}"
-                                                   IsVisible="{Binding Voice.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                    </Grid>
+                                    <StackPanel Spacing="8" IsVisible="{Binding Voice.ShowMain, FallbackValue=True}">
+                                        <Border Margin="0,4,0,0" Background="{DynamicResource LapsusRowBrush}" CornerRadius="6" Padding="2"
+                                                HorizontalAlignment="Left">
+                                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                                <ToggleButton Classes="segment" Padding="12,5"
+                                                              IsChecked="{Binding !Voice.Server.UseServer, Mode=OneWay}"
+                                                              Command="{Binding Voice.Server.UseSourceCommand}" CommandParameter="Device"
+                                                              Content="{Binding L[Server_SourceDevice]}" />
+                                                <ToggleButton Classes="segment" Padding="12,5"
+                                                              IsChecked="{Binding Voice.Server.UseServer, Mode=OneWay}"
+                                                              Command="{Binding Voice.Server.UseSourceCommand}" CommandParameter="Server"
+                                                              Content="{Binding L[Server_SourceServer]}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <StackPanel Spacing="8" IsVisible="{Binding Voice.Server.UseServer}">
+                                            <TextBox Text="{Binding Voice.Server.Url}" PlaceholderText="{Binding L[Server_UrlPlaceholder]}" />
+                                            <TextBox Text="{Binding Voice.Server.ApiKey}" PasswordChar="•" RevealPassword="False"
+                                                     PlaceholderText="{Binding L[Server_KeyPlaceholder]}" />
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <TextBox Grid.Column="0" Text="{Binding Voice.Server.Model}"
+                                                         PlaceholderText="{Binding L[Server_ModelPlaceholder]}" />
+                                                <Button Grid.Column="1" Content="{Binding L[Server_Check]}"
+                                                        Command="{Binding Voice.Server.CheckCommand}" />
+                                            </Grid>
+                                            <TextBlock Classes="status" TextWrapping="Wrap"
+                                                       Text="{Binding Voice.Server.Status}"
+                                                       IsVisible="{Binding Voice.Server.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                            <TextBlock Classes="hint" Text="{Binding L[Server_HintVoice]}" />
+                                        </StackPanel>
+                                        <Grid IsVisible="{Binding !Voice.Server.UseServer, FallbackValue=True}"
+                                              ColumnDefinitions="*,Auto" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                                            <ComboBox Grid.Row="0" Grid.Column="0" Margin="0,4,0,6"
+                                                      HorizontalAlignment="Stretch"
+                                                      ItemsSource="{Binding Voice.ModelOptions}"
+                                                      SelectedItem="{Binding Voice.SelectedModel}"
+                                                      IsEnabled="{Binding !Voice.Busy}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:VoiceModelOption">
+                                                        <TextBlock Text="{Binding Name}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                            <Button Grid.Row="0" Grid.Column="1" Margin="0,4,0,6"
+                                                    Content="{Binding L[Action_Download]}"
+                                                    Command="{Binding Voice.DownloadCommand}"
+                                                    IsVisible="{Binding Voice.ShowDownload, FallbackValue=False}" />
+                                            <Button Grid.Row="0" Grid.Column="1" Margin="0,4,0,6" Classes="icon"
+                                                    HorizontalAlignment="Right"
+                                                    ToolTip.Tip="{Binding L[Model_RemoveTooltip]}"
+                                                    Command="{Binding Voice.RemoveCommand}"
+                                                    IsVisible="{Binding Voice.ShowRemove, FallbackValue=False}">
+                                                <Svg Path="{Binding Appearance.TrashIconPath}" Width="16" Height="16" />
+                                            </Button>
+                                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,4"
+                                                       Text="{Binding Voice.ModelStatus}" />
+                                            <ItemsControl Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,4"
+                                                          ItemsSource="{Binding Voice.LayoutModels}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:LayoutModelOption">
+                                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,2">
+                                                            <TextBlock Classes="hint" VerticalAlignment="Center"
+                                                                       TextWrapping="Wrap" Text="{Binding Text}" />
+                                                            <Button Grid.Column="1" Content="{Binding DownloadLabel}"
+                                                                    Command="{Binding Download}"
+                                                                    IsVisible="{Binding Download, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,2"
+                                                       Text="{Binding L[Voice_ModelHint]}" />
+                                            <ProgressBar Grid.Row="4" Grid.ColumnSpan="2" Height="3" Margin="0,4,0,2"
+                                                         Minimum="0" Maximum="1"
+                                                         Value="{Binding Voice.Progress, FallbackValue=0}"
+                                                         IsVisible="{Binding Voice.Downloading, FallbackValue=False}" />
+                                            <TextBlock Grid.Row="5" Grid.ColumnSpan="2" Classes="status" Margin="0,4,0,0"
+                                                       Text="{Binding Voice.Status}"
+                                                       IsVisible="{Binding Voice.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        </Grid>
+                                    </StackPanel>
 
                                     <StackPanel Spacing="0" IsVisible="{Binding Voice.ShowRecognition, FallbackValue=False}">
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">

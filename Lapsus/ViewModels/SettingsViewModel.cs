@@ -95,7 +95,7 @@ public partial class SettingsViewModel : ViewModelBase
         _plainLayoutSwitch = settings.PlainLayoutSwitch;
 
         _skipPasswordFields = settings.SkipPasswordFields;
-        _backend.SkipPasswordFields = _skipPasswordFields;
+        _backend.SkipPasswordFields = settings.SkipsPasswordFields();
         _showLayoutIndicator = settings.ShowLayoutIndicator;
         _indicator.Enabled = _showLayoutIndicator;
         _autoFixSignal = settings.AutoFixSignal;
@@ -409,6 +409,7 @@ public partial class SettingsViewModel : ViewModelBase
     {
         _store.Save(_settings);
         _backend.AutoMode = AutoMode;
+        _backend.SkipPasswordFields = _settings.SkipsPasswordFields();
         OnPropertyChanged(nameof(AutoModeSwitchEnabled));
         OnPropertyChanged(nameof(AutoFixTyposSwitchEnabled));
         OnPropertyChanged(nameof(AutoModeBlockedHint));
@@ -435,7 +436,7 @@ public partial class SettingsViewModel : ViewModelBase
     partial void OnSkipPasswordFieldsChanged(bool value)
     {
         _settings.SkipPasswordFields = value;
-        _backend.SkipPasswordFields = value;
+        _backend.SkipPasswordFields = _settings.SkipsPasswordFields();
         _store.Save(_settings);
     }
 

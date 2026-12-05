@@ -1192,4 +1192,82 @@
   <data name="Stats_Translations" xml:space="preserve">
     <value>Preklady</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Toto zariadenie</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Adresa servera, napr. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>Kľúč API (ak ho server vyžaduje)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Názov modelu na serveri</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Overiť pripojenie</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Pripájam…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Pripojené. Na serveri: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Pripojené, ale model „{0}“ chýba. Na serveri: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Zadajte adresu servera, napr. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Mimo miestnej siete použite https://, inak písaný text pôjde nešifrovane.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Server vLLM s API kompatibilným s OpenAI (/v1/completions s logprobs). Písané slová sa naň odosielajú, okrem polí pre heslá.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Akýkoľvek server s /v1/audio/transcriptions kompatibilným s OpenAI: Speaches, whisper.cpp, vLLM. Hlasové nahrávky sa naň odosielajú.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Oprava pomocou AI zatiaľ používa slovník. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Hlasové písanie je nastavené na server, ale jeho adresa chýba alebo je neplatná. Zadajte ju v Nastaveniach → Hlas.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Server {0} nie je dostupný. Skontrolujte adresu a či server beží a je z tohto počítača dostupný.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Na Macu tiež povoľte Lapsus v Nastaveniach systému → Súkromie a bezpečnosť → Miestna sieť.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Server {0} neodpovedal včas. Možno je vyťažený alebo ešte načítava model; skúste to o minútu.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Tento počítač nedôveruje certifikátu servera {0}. Nainštalujte koreňový certifikát vašej organizácie alebo sa obráťte na správcu.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Server {0} odmietol kľúč API. Skontrolujte kľúč v Nastaveniach.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Server {0} neponúka {1}. Skontrolujte adresu (zvyčajne len http://host:port) a či má server API kompatibilné s OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Server {0} nemá model „{1}“. Kliknite na „Overiť pripojenie“ a uvidíte jeho modely.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Server {0} odmietol požiadavku: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Chyba na serveri {0}: {1}. Viac povie protokol servera.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Server {0} odpovedá vo formáte, ktorému Lapsus nerozumie. Je to server kompatibilný s OpenAI, napr. vLLM alebo Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Pripojené. Server neuvádza svoje modely; overte, že názov modelu je správny.</value>
+  </data>
 </root>

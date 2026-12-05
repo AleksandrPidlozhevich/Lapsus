@@ -1192,4 +1192,82 @@
   <data name="Stats_Translations" xml:space="preserve">
     <value>Prevodi</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Ta naprava</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Strežnik</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Naslov strežnika, npr. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>Ključ API (če ga strežnik zahteva)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Ime modela na strežniku</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Preveri povezavo</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Povezujem…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Povezano. Na strežniku: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Povezano, a modela »{0}« ni. Na strežniku: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Vnesite naslov strežnika, npr. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Zunaj lokalnega omrežja uporabite https://, sicer vneseno besedilo potuje nešifrirano.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Strežnik vLLM z API, združljivim z OpenAI (/v1/completions z logprobs). Vtipkane besede se pošiljajo nanj, razen v poljih za gesla.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Kateri koli strežnik z /v1/audio/transcriptions, združljivim z OpenAI: Speaches, whisper.cpp, vLLM. Glasovni posnetki se pošiljajo nanj.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Popravljanje z UI za zdaj uporablja slovar. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Glasovno tipkanje je nastavljeno na strežnik, a njegov naslov manjka ali ni veljaven. Vnesite ga v Nastavitve → Glas.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Strežnika {0} ni mogoče doseči. Preverite naslov ter da strežnik deluje in je dosegljiv s tega računalnika.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Na Macu dovolite Lapsus tudi v Sistemskih nastavitvah → Zasebnost in varnost → Lokalno omrežje.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Strežnik {0} ni odgovoril pravočasno. Morda je zaseden ali še nalaga model; poskusite čez minuto.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Ta računalnik ne zaupa potrdilu strežnika {0}. Namestite korensko potrdilo svoje organizacije ali se obrnite na skrbnika.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Strežnik {0} je zavrnil ključ API. Preverite ključ v Nastavitvah.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Strežnik {0} ne ponuja {1}. Preverite naslov (običajno le http://host:port) in da ima strežnik API, združljiv z OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Strežnik {0} nima modela »{1}«. Kliknite »Preveri povezavo«, da vidite njegove modele.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Strežnik {0} je zavrnil zahtevo: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Napaka na strežniku {0}: {1}. Več pove dnevnik strežnika.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Strežnik {0} odgovarja v obliki, ki je Lapsus ne razume. Je to strežnik, združljiv z OpenAI, npr. vLLM ali Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Povezano. Strežnik ne navaja svojih modelov; preverite, ali je ime modela pravilno.</value>
+  </data>
 </root>

@@ -60,6 +60,8 @@ public sealed class AppSettings
 
     public bool SkipPasswordFields { get; set; } = true;
 
+    public bool SkipsPasswordFields() => SkipPasswordFields || (NeuralCorrectionEnabled && NeuralServer.UseServer);
+
     public bool ShowLayoutIndicator { get; set; }
 
     // Windows: capture is off while a Direct3D application owns the whole screen.
@@ -86,6 +88,8 @@ public sealed class AppSettings
 
     [JsonConverter(typeof(JsonStringEnumConverter<ComputeDevicePreference>))]
     public ComputeDevicePreference ComputeDevice { get; set; } = ComputeDevicePreference.Auto;
+
+    public ServerConnection NeuralServer { get; set; } = new();
 
     public DateOnly? OrganizationDetectedOn { get; set; }
 
@@ -119,6 +123,8 @@ public sealed class AppSettings
     [JsonConverter(typeof(JsonStringEnumConverter<ComputeDevicePreference>))]
     public ComputeDevicePreference DictationDevice { get; set; } = ComputeDevicePreference.Auto;
 
+    public ServerConnection DictationServer { get; set; } = new();
+
     // Null picks among the installed layouts' languages.
     public string? DictationLanguage { get; set; }
 
@@ -150,4 +156,39 @@ public sealed class AppSettings
 
     // Languages whose missing dictionary was already announced from the tray.
     public string[] SuggestedDictionaries { get; set; } = [];
+}
+
+public sealed class ServerConnection
+{
+    public bool UseServer { get; set; }
+
+    public string Url { get; set; } = "";
+
+    public string Model { get; set; } = "";
+
+    public string Key { get; set; } = "";
+
+    private sealed record Parsed(bool UseServer, string Url, string Model, string Key, ServerTarget? Target);
+
+    private Parsed? _parsed;
+
+    public ServerTarget? Target()
+    {
+        var parsed = _parsed;
+        if (parsed is not null && parsed.UseServer == UseServer && parsed.Url == Url && parsed.Model == Model
+            && parsed.Key == Key)
+            return parsed.Target;
+
+        if (!UseServer || ServerEndpoint.TryParse(Url, out var root) != ServerEndpointError.None)
+        {
+            _parsed = new Parsed(UseServer, Url, Model, Key, null);
+            return null;
+        }
+
+        var key = SettingsStore.UnsealKey(Key);
+        var target = new ServerTarget(root!, Model.Trim(), key);
+        if (key.Length > 0 || Key.Length == 0)
+            _parsed = new Parsed(UseServer, Url, Model, Key, target);
+        return target;
+    }
 }

@@ -1192,4 +1192,82 @@
   <data name="Stats_Translations" xml:space="preserve">
     <value>Tłumaczenia</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>To urządzenie</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Serwer</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Adres serwera, np. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>Klucz API (jeśli serwer go wymaga)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Nazwa modelu na serwerze</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Sprawdź połączenie</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Łączenie…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Połączono. Na serwerze: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Połączono, ale brak modelu „{0}”. Na serwerze: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Wpisz adres serwera, np. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Poza siecią lokalną używaj https://, inaczej wpisywany tekst pójdzie bez szyfrowania.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Serwer vLLM z API zgodnym z OpenAI (/v1/completions z logprobs). Wpisywane słowa są do niego wysyłane, z wyjątkiem pól haseł.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Dowolny serwer z /v1/audio/transcriptions zgodnym z OpenAI: Speaches, whisper.cpp, vLLM. Nagrania głosu są do niego wysyłane.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Korekta AI na razie korzysta ze słownika. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Pisanie głosem ustawiono na serwer, ale jego adres jest pusty lub nieprawidłowy. Wpisz go w Ustawieniach → Głos.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Nie można połączyć się z serwerem {0}. Sprawdź adres oraz czy serwer działa i jest osiągalny z tego komputera.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Na Macu zezwól też Lapsus w Ustawieniach systemowych → Prywatność i ochrona → Sieć lokalna.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Serwer {0} nie odpowiedział na czas. Może być zajęty lub nadal wczytuje model; spróbuj za minutę.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Ten komputer nie ufa certyfikatowi serwera {0}. Zainstaluj certyfikat główny swojej organizacji lub zwróć się do administratora.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Serwer {0} odrzucił klucz API. Sprawdź klucz w Ustawieniach.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Serwer {0} nie udostępnia {1}. Sprawdź adres (zwykle po prostu http://host:port) i czy serwer ma API zgodne z OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Na serwerze {0} nie ma modelu „{1}”. Kliknij „Sprawdź połączenie”, aby zobaczyć jego modele.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Serwer {0} odrzucił żądanie: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Błąd na serwerze {0}: {1}. Więcej powie dziennik serwera.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Serwer {0} odpowiada w formacie, którego Lapsus nie rozumie. Czy to serwer zgodny z OpenAI, np. vLLM lub Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Połączono. Ten serwer nie podaje listy modeli; upewnij się, że nazwa modelu jest poprawna.</value>
+  </data>
 </root>

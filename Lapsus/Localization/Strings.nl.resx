@@ -1192,4 +1192,82 @@
   <data name="Stats_Translations" xml:space="preserve">
     <value>Vertalingen</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Dit apparaat</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Serveradres, bijv. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API-sleutel (als de server erom vraagt)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Modelnaam op de server</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Verbinding testen</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Verbinden…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Verbonden. Op de server: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Verbonden, maar model ‘{0}’ ontbreekt. Op de server: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Voer het serveradres in, bijv. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Gebruik buiten het lokale netwerk https://, anders gaat wat u typt onversleuteld over de lijn.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Een vLLM-server met OpenAI-compatibele API (/v1/completions met logprobs). De woorden die u typt worden ernaartoe gestuurd, behalve in wachtwoordvelden.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Elke server met OpenAI-compatibele /v1/audio/transcriptions: Speaches, whisper.cpp, vLLM. Uw spraakopnames worden ernaartoe gestuurd.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI-correctie gebruikt voorlopig het woordenboek. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Spraakinvoer is ingesteld op een server, maar het adres ontbreekt of is ongeldig. Vul het in bij Instellingen → Spraak.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Server {0} is niet bereikbaar. Controleer het adres en of de server draait en vanaf deze computer bereikbaar is.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Sta Lapsus op een Mac ook toe in Systeeminstellingen → Privacy en beveiliging → Lokaal netwerk.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Server {0} antwoordde niet op tijd. Hij is misschien druk of laadt het model nog; probeer het over een minuut opnieuw.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Deze computer vertrouwt het certificaat van server {0} niet. Installeer het basiscertificaat van uw organisatie of vraag uw beheerder.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Server {0} weigerde de API-sleutel. Controleer de sleutel in Instellingen.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Server {0} biedt {1} niet aan. Controleer het adres (meestal gewoon http://host:port) en of de server een OpenAI-compatibele API heeft.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Server {0} heeft geen model ‘{1}’. Klik op ‘Verbinding testen’ om zijn modellen te zien.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Server {0} weigerde het verzoek: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Fout op server {0}: {1}. Het serverlogboek zegt meer.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Server {0} antwoordt in een vorm die Lapsus niet begrijpt. Is het een OpenAI-compatibele server zoals vLLM of Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Verbonden. Deze server toont geen lijst van modellen; controleer of de modelnaam klopt.</value>
+  </data>
 </root>

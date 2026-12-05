@@ -44,6 +44,27 @@ public sealed class SettingsBackupTests : IDisposable
     }
 
     [Fact]
+    public void A_server_key_stays_on_this_computer()
+    {
+        var theirs = new AppSettings();
+        theirs.NeuralServer.Url = "http://ai-box:8000";
+        theirs.NeuralServer.Key = SettingsStore.SealKey("their-secret", "lapsus-tests-theirs");
+        Assert.True(_store.Export(theirs, _exported));
+        Assert.DoesNotContain(theirs.NeuralServer.Key, File.ReadAllText(_exported));
+
+        var mine = new AppSettings();
+        mine.NeuralServer.Key = SettingsStore.SealKey("my-secret", "lapsus-tests-mine");
+        Assert.True(_store.Import(_exported, mine));
+
+        var loaded = _store.Load();
+        Assert.Equal("http://ai-box:8000", loaded.NeuralServer.Url);
+        Assert.Equal("my-secret", SettingsStore.UnsealKey(loaded.NeuralServer.Key));
+
+        SettingsStore.SealKey("", "lapsus-tests-theirs");
+        SettingsStore.SealKey("", "lapsus-tests-mine");
+    }
+
+    [Fact]
     public void After_an_import_the_running_copy_saves_nothing_over_it()
     {
         _store.Export(new AppSettings { AutoMode = true }, _exported);
