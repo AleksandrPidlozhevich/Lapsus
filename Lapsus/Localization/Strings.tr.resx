@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Yenilikler</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Çevir</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Seçili metni — hiçbir şey seçili değilse az önce yazdığınız satırı — Çeviri bölümünde seçilen dile çevirir. Orijinali geri getirmek için yeniden basın.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Çeviri</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Bu bilgisayarda, çevrimdışı olarak Tencent Hy-MT3 (Apache-2.0) ile çevirir. Yukarıda Çevir için bir tuş atayın.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Çevrilecek dil</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Çeviri modeli: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Çeviri modeli henüz indirilmedi ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Çevir: henüz çeviri modeli yok. Ayarlardan bir tane indirin.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Çeviri başarısız: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Çeviriyle sesli yazma</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Sesli yazma gibi çalışır, ancak metin durduğunuzda, Çeviri bölümünde seçilen dile çevrilmiş olarak yazılır.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Çeviriyi göster</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Seçili metnin çevirisini işaretçinin yanında bir pencerede gösterir ve hiçbir şeyi değiştirmez — düzenlenemeyen metinler için.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Zaten bu dilde olan metni şu dile çevir</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>İlk klavye düzeninizin dili</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Üslup</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Yazıldığı gibi</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Resmî</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Samimi</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Terimler</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Her satıra bir tane. Tek başına bir kelime olduğu gibi kalır (adlar, ürünler); “kelime = çeviri” her zaman böyle çevrilir. Bağlantılar, kod, @bahsetmeler ve #kanallar asla çevrilmez.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Uygulama için dil</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Bu uygulamalardaki seçimler ve dikteler kendi dillerine çevrilir.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Son çeviriler</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Çeviriler</value>
+  </data>
 </root>

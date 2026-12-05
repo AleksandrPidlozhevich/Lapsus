@@ -24,6 +24,8 @@ public sealed class NullInputBackend : IInputBackend
     {
     }
 
+    public ITextTranslator? Translator { get; set; }
+
     public bool AutoMode { get; set; }
 
     public bool AutoFixTypos { get; set; }
@@ -39,6 +41,7 @@ public sealed class NullInputBackend : IInputBackend
     public event EventHandler<string>? AutoFixRejected;
     public event EventHandler? AutoFixApplied;
     public event EventHandler<bool>? Fixed;
+    public event EventHandler<TranslationShownEventArgs>? TranslationShown;
 #pragma warning restore CS0067
 
     public void SetCorrector(IPhraseCorrector corrector)

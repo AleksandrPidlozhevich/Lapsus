@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>מה חדש</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>תרגום</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>מתרגם את הטקסט שנבחר — או, כשלא נבחר דבר, את השורה שהקלדתם זה עתה — לשפה שבקטע תרגום. לחיצה נוספת מחזירה את המקור.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>תרגום</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>מתרגם במצב לא מקוון, במחשב הזה, עם Tencent Hy-MT3 (Apache-2.0). הקצו מקש לתרגום למעלה.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>לתרגם לשפה</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>מודל תרגום: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>מודל התרגום עדיין לא הורד ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>תרגום: עדיין אין מודל תרגום. הורידו אחד בהגדרות.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>התרגום נכשל: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>הקלדה קולית עם תרגום</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>פועל כמו הקלדה קולית, אבל הטקסט מוקלד כשמפסיקים, מתורגם לשפה שנבחרה בקטע תרגום.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>הצגת תרגום</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>מציג את תרגום הטקסט שנבחר בחלון ליד הסמן ולא משנה דבר — לטקסט שאי אפשר לערוך.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>העתקה</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>טקסט שכבר כתוב בשפה זו יתורגם ל</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>שפת הפריסה הראשונה</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>סגנון</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>כמו שנכתב</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>רשמי</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>לא רשמי</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>מונחים</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>אחד בכל שורה. מילה לבדה נשארת כמות שהיא (שמות, מוצרים); "מילה = תרגום" מתורגמת תמיד כך. קישורים, קוד, @אזכורים ו־#ערוצים לעולם אינם מתורגמים.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>שפה ליישום</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>בחירות והכתבות ביישומים אלה מתורגמות לשפה שלהם.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>תרגומים אחרונים</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>תרגומים</value>
+  </data>
 </root>

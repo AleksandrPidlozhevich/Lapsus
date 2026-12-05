@@ -40,6 +40,8 @@ public sealed partial class ShortcutsViewModel : ObservableObject
         MainRecorder = new HotkeyRecorderViewModel(_capture, trigger => SelectedHotkey = AddRecordedOption(trigger));
         SelectionActions = BuildSelectionActions();
         DictationHotkeyRow = BuildDictationHotkeyRow();
+        DictationTranslateHotkeyRow = BuildDictationTranslateHotkeyRow();
+        ApplyDictationHotkey();
         _backend.HotkeyVirtualKey = _selectedHotkey.VirtualKey;
     }
 
@@ -110,6 +112,8 @@ public sealed partial class ShortcutsViewModel : ObservableObject
         (SelectionAction.CycleCase, "SelectionCase_Label", "SelectionCase_Hint"),
         (SelectionAction.Transliterate, "SelectionTranslit_Label", "SelectionTranslit_Hint"),
         (SelectionAction.ReverseRtl, "SelectionRtl_Label", "SelectionRtl_Hint"),
+        (SelectionAction.Translate, "SelectionTranslate_Label", "SelectionTranslate_Hint"),
+        (SelectionAction.ShowTranslation, "SelectionShowTranslation_Label", "SelectionShowTranslation_Hint"),
         (SelectionAction.AddToGlossary, "SelectionGlossary_Label", "SelectionGlossary_Hint")
     ];
 
@@ -128,6 +132,11 @@ public sealed partial class ShortcutsViewModel : ObservableObject
             // The glossary feeds voice typing, which the App Store edition does not have.
             if (action == SelectionAction.AddToGlossary && !AppEdition.HasPaidModules)
                 continue;
+#if MAS
+            // llama.cpp lives in Lapsus.Neural, which the App Store build does not compile in.
+            if (action is SelectionAction.Translate or SelectionAction.ShowTranslation)
+                continue;
+#endif
 
             var saved = SavedSelectionHotkey(action);
             var option = options.FirstOrDefault(o => o.VirtualKey == saved);
@@ -186,7 +195,9 @@ public sealed partial class ShortcutsViewModel : ObservableObject
     }
 
     private IEnumerable<SelectionHotkeyViewModel> HotkeyRows =>
-        DictationHotkeyRow is { } dictation ? SelectionActions.Append(dictation) : SelectionActions;
+        DictationHotkeyRow is { } dictation && DictationTranslateHotkeyRow is { } translated
+            ? SelectionActions.Append(dictation).Append(translated)
+            : SelectionActions;
 
     private void ApplyRowKey(SelectionHotkeyViewModel row, int key)
     {
@@ -197,7 +208,10 @@ public sealed partial class ShortcutsViewModel : ObservableObject
             return;
         }
 
-        _settings.DictationHotkey = key;
+        if (row == DictationTranslateHotkeyRow)
+            _settings.DictationTranslateHotkey = key;
+        else
+            _settings.DictationHotkey = key;
         ApplyDictationHotkey();
         _dictationKeyChanged();
     }
@@ -237,12 +251,41 @@ public sealed partial class ShortcutsViewModel : ObservableObject
         return row;
     }
 
+    public SelectionHotkeyViewModel? DictationTranslateHotkeyRow { get; }
+
+    private SelectionHotkeyViewModel? BuildDictationTranslateHotkeyRow()
+    {
+        if (DictationHotkeyRow is null)
+            return null;
+
+        var options = _dictationKeyOptions;
+        var saved = _settings.DictationTranslateHotkey;
+        var option = options.FirstOrDefault(o => o.VirtualKey == saved);
+        if (option is null && (HotkeyCombo.IsCombo(saved) || HotkeyNames.IsNamedKey(saved)))
+            option = AddRecordedOption(saved);
+
+        if (option is null || saved == SelectedHotkey.VirtualKey || saved == _settings.DictationHotkey
+            || SelectionActions.Any(r => r.Selected.VirtualKey == saved))
+            option = options[0];
+        if (option.VirtualKey != saved)
+        {
+            _settings.DictationTranslateHotkey = option.VirtualKey;
+            _store.Save(_settings);
+        }
+
+        var row = new SelectionHotkeyViewModel(
+            null, "Dictation_TranslateLabel", "Dictation_TranslateHint", options, option, OnSelectionHotkeyChanged,
+            _capture, AddRecordedOption);
+        return row;
+    }
+
     public void ApplyDictationHotkey()
     {
-        if (_backend is IDictationHost host)
-            host.DictationHotkey = DictationSupported && _settings.DictationEnabled && _paidFeatures()
-                ? _settings.DictationHotkey
-                : 0;
+        if (_backend is not IDictationHost host)
+            return;
+        var on = DictationSupported && _settings.DictationEnabled && _paidFeatures();
+        host.DictationHotkey = on ? _settings.DictationHotkey : 0;
+        host.DictationTranslateHotkey = on && DictationTranslateHotkeyRow is not null ? _settings.DictationTranslateHotkey : 0;
     }
 
     private int SavedSelectionHotkey(SelectionAction action)
@@ -253,6 +296,8 @@ public sealed partial class ShortcutsViewModel : ObservableObject
             SelectionAction.CycleCase => _settings.CaseHotkeyVirtualKey,
             SelectionAction.Transliterate => _settings.TransliterateHotkeyVirtualKey,
             SelectionAction.AddToGlossary => _settings.GlossaryHotkeyVirtualKey,
+            SelectionAction.Translate => _settings.TranslateHotkeyVirtualKey,
+            SelectionAction.ShowTranslation => _settings.ShowTranslationHotkeyVirtualKey,
             _ => _settings.ReverseRtlHotkeyVirtualKey
         };
     }
@@ -272,6 +317,12 @@ public sealed partial class ShortcutsViewModel : ObservableObject
                 break;
             case SelectionAction.AddToGlossary:
                 _settings.GlossaryHotkeyVirtualKey = virtualKey;
+                break;
+            case SelectionAction.Translate:
+                _settings.TranslateHotkeyVirtualKey = virtualKey;
+                break;
+            case SelectionAction.ShowTranslation:
+                _settings.ShowTranslationHotkeyVirtualKey = virtualKey;
                 break;
             default:
                 _settings.ReverseRtlHotkeyVirtualKey = virtualKey;

@@ -62,6 +62,7 @@ Updates come from the tray menu. Nothing else to install.
 - **Three more selection keys** (no dictionary needed): cycle **case** (UPPER → lower → Sentence → Every Word, Greek final sigma included); **transliterate** Cyrillic/Greek ⇄ Latin (Ukrainian 2010, Bulgarian 2009, Belarusian, Macedonian, Russian, ELOT 743 for Greek); turn a **visually reversed** Hebrew or Arabic line the right way round.
 - **Layout badge** (opt-in) next to the caret — so the mistake does not happen. In browsers and Electron apps the badge flashes by the pointer when the layout changes; it also flashes blue where a word was fixed without being asked.
 - **Voice typing** (opt-in): hold Ctrl+Win (⌃⌥ on Mac) while you speak and let go; a short press records until the next one. English terms stay Latin (`pull request`, `GitHub`); a glossary teaches your own names. [More below.](#voice-typing-optional)
+- **Translate** (opt-in, offline): select text and press a key — it is replaced by its translation into the one language you chose. A second voice key types what you said already translated. [More below.](#translation-optional)
 - **Stay out of the way**: skip named apps entirely, or “Hotkey only” (hotkey + selection keys, no Space fix — for editors/terminals). Password fields never reach the buffer. Chinese / Japanese / Korean IME typing is left to the IME; with the English layout on, `dkssud` still fixes on the hotkey, and a selection fixes either way round.
 - **Pause** from the tray (15 min, an hour, or until you bring it back). On Windows it steps aside during a full-screen game.
 - **New layout notice**: if a layout has no dictionary yet, Library offers it in one click — nothing downloads until you ask.
@@ -110,6 +111,17 @@ Not bundled — nothing downloads until you click Download in **Settings → Lib
 - **No GPU?** Parakeet TDT v3 is suggested (~⅓ s/phrase on CPU, 25 European languages). English-only layouts get Parakeet TDT v2; Hebrew gets ivrit.ai’s turbo fine-tune; Georgian / Armenian get NVIDIA FastConformer for that language.
 - **The model follows the layout** — each dictation picks a downloaded model for that language. Long speech is typed in chunks as you pause. English terms stay Latin (`пулл реквест` → `pull request`); the glossary takes your own (`Kubernetes|кубер`) and can learn from a backspace-and-retype right after dictating. Silence is cut with Silero VAD before recognition.
 - On a Mac the first dictation asks for the microphone. Models land in `%APPDATA%\Lapsus\speech`.
+
+## Translation (optional)
+
+The **Translation** card at the bottom of the **Hotkeys** tab downloads the model and sets the one language everything is translated into. Then give keys to **Translate** (under selection actions) and, if you use voice typing, to **Voice typing with translation**.
+
+- **Selection or the line you typed** — select text in any app, or just type a line, and press the key; it is replaced by the translation. Press again to put the original back. The spaces and line breaks around it stay; typing while it works cancels it; a long text goes paragraph by paragraph.
+- **Both ways** — text already in the target language goes into your own (your first layout's, or the one you pick), so one key covers replies in both directions.
+- **Show translation** — a second key shows the translation in a window by the pointer and changes nothing: for messages, pages and other text you cannot edit. Copy takes it.
+- **What stays** — links, `code`, e-mail addresses, @mentions, #channels and {placeholders} are never translated. Terms: a word alone stays as written, `word = translation` is always translated that way. Style: as written, formal or informal. An app can have its own language (Slack → English, Telegram → Ukrainian).
+- **Voice** — speak in your own language; nothing is typed while you talk, then the whole dictation goes in translated. If the translation fails, what you said is typed as it was. Needs voice typing to be on.
+- **Model** — Tencent [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) (Apache-2.0): any of its 102 languages can be the target, Lapsus’s own and the rest (Japanese, Chinese, Hindi, Swahili…). Sizes: 1.8B (1.3 GB, default), 1.8B Q8 (1.9 GB) or 7B (5.1 GB, for a graphics card). It runs through llama.cpp: on the graphics card where there is one (Vulkan on Windows, Metal on a Mac) — about 0.1 s a phrase — or on the processor if you pick that, a second or two. It loads on the first translation (a “…” badge shows while it does) and unloads after 15 minutes idle, or when you choose — never included. The tray keeps the last translations for 30 minutes (memory only); the Statistics tab counts them. Files: `%APPDATA%\Lapsus\translation`.
 
 ## Privacy
 

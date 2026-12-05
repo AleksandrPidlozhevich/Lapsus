@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Ce e nou</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Traduce</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Traduce textul selectat — sau, dacă nu e nimic selectat, rândul tocmai scris — în limba aleasă la Traducere. Apasă din nou pentru a reveni la original.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Traducere</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Traduce offline, pe acest computer, cu Tencent Hy-MT3 (Apache-2.0). Atribuie o tastă pentru Traduce mai sus.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Traduce în</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Model de traducere: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Modelul de traducere nu este descărcat încă ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Traduce: încă nu există un model de traducere. Descarcă unul din setări.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Traducerea a eșuat: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Dictare cu traducere</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Funcționează ca dictarea, dar textul este scris când te oprești, tradus în limba aleasă la Traducere.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Arată traducerea</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Arată traducerea textului selectat într-o fereastră lângă cursor și nu schimbă nimic — pentru text care nu poate fi editat.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Copiază</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Textul deja în acea limbă se traduce în</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Limba primului aranjament</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Ca în text</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Formal</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Informal</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Termeni</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Câte unul pe rând. Un cuvânt singur rămâne cum este (nume, produse); „cuvânt = traducere” se traduce mereu așa. Linkurile, codul, @mențiunile și #canalele nu se traduc niciodată.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Limbă pentru o aplicație</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Selecțiile și dictările din aceste aplicații se traduc în limba lor.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Traduceri recente</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Traduceri</value>
+  </data>
 </root>

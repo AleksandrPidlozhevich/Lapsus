@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Kaj je novega</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Prevedi</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Prevede izbrano besedilo — ali, če ni nič izbrano, pravkar natipkano vrstico — v jezik iz razdelka Prevod. Pritisnite znova za vrnitev izvirnika.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Prevod</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Prevaja brez povezave, na tem računalniku, z modelom Tencent Hy-MT3 (Apache-2.0). Zgoraj dodelite tipko za Prevedi.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Prevajaj v</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Model za prevajanje: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Model za prevajanje še ni prenesen ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Prevod: modela za prevajanje še ni. Prenesite ga v nastavitvah.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Prevod ni uspel: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Glasovno tipkanje s prevodom</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Deluje kot glasovno tipkanje, le da se besedilo vnese, ko končate, prevedeno v jezik, izbran v razdelku Prevod.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Pokaži prevod</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Pokaže prevod izbranega besedila v okencu ob kazalcu in ničesar ne spremeni — za besedilo, ki ga ni mogoče urejati.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Besedilo že v tem jeziku prevajaj v</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Jezik prve razporeditve</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Slog</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Kot v besedilu</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Formalni</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Neformalni</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Izrazi</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Eden na vrstico. Beseda sama ostane, kot je (imena, izdelki); »beseda = prevod« se vedno prevede tako. Povezave, koda, @omembe in #kanali se nikoli ne prevajajo.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Jezik za aplikacijo</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Izbrano in narekovano v teh aplikacijah se prevede v njihov jezik.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Nedavni prevodi</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Prevodi</value>
+  </data>
 </root>

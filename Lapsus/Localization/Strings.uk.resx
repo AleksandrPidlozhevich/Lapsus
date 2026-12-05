@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Що нового</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Перекласти</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Перекладає виділений текст — або, коли нічого не виділено, щойно надрукований рядок — мовою з розділу «Переклад». Натисніть ще раз, щоб повернути оригінал.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Переклад</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Перекладає офлайн, на цьому комп'ютері, моделлю Tencent Hy-MT3 (Apache-2.0). Призначте клавішу для «Перекласти» вище.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Перекладати на</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Модель перекладу: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Модель перекладу ще не завантажена ({0} МБ).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Переклад: моделі перекладу ще немає. Завантажте її в налаштуваннях.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Не вдалося перекласти: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Голосове введення з перекладом</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Працює як голосове введення, але текст друкується після зупинки, перекладений мовою, вибраною в розділі «Переклад».</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Показати переклад</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Показує переклад виділеного тексту у віконці біля вказівника й нічого не змінює — для тексту, який не можна редагувати.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Копіювати</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Текст, уже написаний цією мовою, перекладати на</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Мову першої розкладки</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Стиль</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Як у тексті</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Офіційний</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Дружній</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Терміни</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>По одному в рядку. Слово окремо лишається як є (імена, продукти); «слово = переклад» завжди перекладається так. Посилання, код, @згадки та #канали ніколи не перекладаються.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Мова для застосунку</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Виділене й надиктоване в цих застосунках перекладається їхньою мовою.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Останні переклади</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Переклади</value>
+  </data>
 </root>

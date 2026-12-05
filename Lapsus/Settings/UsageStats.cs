@@ -24,10 +24,15 @@ public sealed class UsageCounts
     public int TotalDictations { get; set; }
 
     public int TotalWords { get; set; }
+
+    public Dictionary<string, int> Translations { get; set; } = [];
+
+    public int TotalTranslations { get; set; }
 }
 
 // One day's corrections. The chart reads this; the file still stores only the counts.
-public readonly record struct DayCount(DateOnly Date, int Layout, int Typos, int Dictations = 0, int Words = 0);
+public readonly record struct DayCount(
+    DateOnly Date, int Layout, int Typos, int Dictations = 0, int Words = 0, int Translations = 0);
 
 // Counts of corrections, for the chart in Settings. Kept beside the settings and never sent anywhere.
 public sealed class UsageStats
@@ -57,7 +62,16 @@ public sealed class UsageStats
 
     public int Total => Counts.TotalLayout + Counts.TotalTypos;
 
-    public DayCount AllTime => new(default, Counts.TotalLayout, Counts.TotalTypos, Counts.TotalDictations, Counts.TotalWords);
+    public DayCount AllTime => new(default, Counts.TotalLayout, Counts.TotalTypos, Counts.TotalDictations, Counts.TotalWords,
+        Counts.TotalTranslations);
+
+    public void NoteTranslation()
+    {
+        var counts = Counts;
+        Bump(counts.Translations, 1);
+        counts.TotalTranslations++;
+        Save(counts);
+    }
 
     public void NoteDictation(string text)
     {
@@ -113,7 +127,8 @@ public sealed class UsageStats
             var date = today.AddDays(-i);
             var key = Key(date);
             list.Add(new DayCount(date, counts.Layout.GetValueOrDefault(key), counts.Typos.GetValueOrDefault(key),
-                counts.Dictations.GetValueOrDefault(key), counts.Words.GetValueOrDefault(key)));
+                counts.Dictations.GetValueOrDefault(key), counts.Words.GetValueOrDefault(key),
+                counts.Translations.GetValueOrDefault(key)));
         }
 
         return list;
@@ -129,7 +144,7 @@ public sealed class UsageStats
             var month = new DateOnly(day.Date.Year, day.Date.Month, 1);
             var sum = list.Count > 0 && list[^1].Date == month ? list[^1] : new DayCount(month, 0, 0);
             sum = new DayCount(month, sum.Layout + day.Layout, sum.Typos + day.Typos,
-                sum.Dictations + day.Dictations, sum.Words + day.Words);
+                sum.Dictations + day.Dictations, sum.Words + day.Words, sum.Translations + day.Translations);
             if (list.Count > 0 && list[^1].Date == month)
                 list[^1] = sum;
             else
@@ -193,6 +208,7 @@ public sealed class UsageStats
         Prune(counts.Typos);
         Prune(counts.Dictations);
         Prune(counts.Words);
+        Prune(counts.Translations);
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);

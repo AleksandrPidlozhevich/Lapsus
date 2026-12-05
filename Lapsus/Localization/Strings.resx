@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>What's new</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Translate</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Translates the selected text — or, with nothing selected, the line you just typed — into the language chosen under Translation. Press again to put the original back.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Translation</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Translates offline, on this computer, with Tencent Hy-MT3 (Apache-2.0). Give Translate a key above.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Translate into</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Translation model: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>The translation model is not downloaded yet ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Translate: no translation model yet. Download one in Settings.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Translation failed: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Voice typing with translation</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Works like voice typing, but the text is typed once you stop, translated into the language chosen under Translation.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Show translation</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Shows the translation of the selected text in a window by the pointer and changes nothing — for text you cannot edit.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Text already in that language goes into</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Your first layout's language</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>As written</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Formal</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Informal</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Terms</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>One per line. A word alone stays as written (names, products); “word = translation” is always translated that way. Links, code, @mentions and #channels are never translated.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Language for an app</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Selections and dictations in these apps are translated into their own language.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Recent translations</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Translations</value>
+  </data>
 </root>

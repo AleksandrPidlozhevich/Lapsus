@@ -25,6 +25,7 @@ return args[0] switch
     "bench" => await Bench.RunAsync(args[1..]),
     "termguess" when args.Length >= 5 => TermGuessRun.Run(args[1], args[2], args[3], args[4]),
     "app" when args.Length >= 4 => await AppPath.RunAsync(args[1], args[2], args[3], args[4..]),
+    "translate" when args.Length >= 2 => await TranslateProbe.RunAsync(args[1], args[2..]),
     _ => Usage(),
 };
 

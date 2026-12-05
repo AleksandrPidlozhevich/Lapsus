@@ -710,8 +710,167 @@
                         </Border>
 
                         <Border Classes="card" IsVisible="{Binding Shortcuts.DictationHotkeyRow, Converter={x:Static ObjectConverters.IsNotNull}}">
-                            <ContentControl Content="{Binding Shortcuts.DictationHotkeyRow}"
-                                            ContentTemplate="{StaticResource HotkeyRowTemplate}" />
+                            <StackPanel Spacing="10">
+                                <ContentControl Content="{Binding Shortcuts.DictationHotkeyRow}"
+                                                ContentTemplate="{StaticResource HotkeyRowTemplate}" />
+                                <ContentControl Content="{Binding Shortcuts.DictationTranslateHotkeyRow}"
+                                                ContentTemplate="{StaticResource HotkeyRowTemplate}"
+                                                IsVisible="{Binding Shortcuts.DictationTranslateHotkeyRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="card" IsVisible="{Binding Translation, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="sectionTitle" Text="{Binding L[Translation_Label]}" />
+                                <TextBlock Classes="hint" Text="{Binding L[Translation_Hint]}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                                    <ComboBox Grid.Row="0" Grid.Column="0" Margin="0,4,0,6"
+                                              HorizontalAlignment="Stretch"
+                                              ItemsSource="{Binding Translation.ModelOptions}"
+                                              SelectedItem="{Binding Translation.SelectedModel}"
+                                              IsEnabled="{Binding !Translation.Busy, FallbackValue=False}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:VoiceModelOption">
+                                                <TextBlock Text="{Binding Name}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Row="0" Grid.Column="1" Margin="0,4,0,6"
+                                            Content="{Binding L[Action_Download]}"
+                                            Command="{Binding Translation.DownloadCommand}"
+                                            IsVisible="{Binding Translation.ShowDownload, FallbackValue=False}" />
+                                    <Button Grid.Row="0" Grid.Column="1" Margin="0,4,0,6" Classes="icon"
+                                            HorizontalAlignment="Right"
+                                            ToolTip.Tip="{Binding L[Model_RemoveTooltip]}"
+                                            Command="{Binding Translation.RemoveCommand}"
+                                            IsVisible="{Binding Translation.ShowRemove, FallbackValue=False}">
+                                        <Svg Path="{Binding Appearance.TrashIconPath}" Width="16" Height="16" />
+                                    </Button>
+                                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="hint" Margin="0,0,0,4"
+                                               Text="{Binding Translation.ModelStatus}" />
+                                    <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Height="3" Margin="0,4,0,2"
+                                                 Minimum="0" Maximum="1"
+                                                 Value="{Binding Translation.Progress, FallbackValue=0}"
+                                                 IsVisible="{Binding Translation.Downloading, FallbackValue=False}" />
+                                    <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Classes="status" Margin="0,4,0,0"
+                                               Text="{Binding Translation.Status}"
+                                               IsVisible="{Binding Translation.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                    <Grid Grid.Row="4" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="8"
+                                          RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8" Margin="0,4,0,0">
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                   Text="{Binding L[Translation_TargetLabel]}" />
+                                        <ComboBox Grid.Row="0" Grid.Column="1" Width="280"
+                                                  ItemsSource="{Binding Translation.LanguageOptions}"
+                                                  SelectedItem="{Binding Translation.SelectedLanguage}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:VoiceLanguageOption">
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                   Text="{Binding L[Model_DeviceLabel]}" />
+                                        <ComboBox Grid.Row="1" Grid.Column="1" Width="280"
+                                                  ItemsSource="{Binding Translation.DeviceOptions}"
+                                                  SelectedItem="{Binding Translation.SelectedDevice}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:VoiceDeviceOption">
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                   TextWrapping="Wrap" Text="{Binding L[Translation_BackLabel]}" />
+                                        <ComboBox Grid.Row="2" Grid.Column="1" Width="280"
+                                                  ItemsSource="{Binding Translation.BackOptions}"
+                                                  SelectedItem="{Binding Translation.SelectedBack}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:VoiceLanguageOption">
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                   Text="{Binding L[Translation_StyleLabel]}" />
+                                        <ComboBox Grid.Row="3" Grid.Column="1" Width="280"
+                                                  ItemsSource="{Binding Translation.StyleOptions}"
+                                                  SelectedItem="{Binding Translation.SelectedStyle}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:TranslationStyleOption">
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Classes="rowTitle" VerticalAlignment="Center"
+                                                   Text="{Binding L[Voice_UnloadLabel]}" />
+                                        <ComboBox Grid.Row="4" Grid.Column="1" Width="280"
+                                                  ItemsSource="{Binding Translation.UnloadOptions}"
+                                                  SelectedItem="{Binding Translation.SelectedUnload}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:UnloadOption">
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </Grid>
+                                </Grid>
+
+                                <Separator Margin="0,4" Background="{DynamicResource LapsusBorderBrush}" />
+                                <TextBlock Classes="rowTitle" Text="{Binding L[Translation_GlossaryLabel]}" />
+                                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding L[Translation_GlossaryHint]}" />
+                                <TextBox AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" MaxHeight="160"
+                                         Text="{Binding Translation.GlossaryText, UpdateSourceTrigger=LostFocus}" />
+
+                                <Separator Margin="0,4" Background="{DynamicResource LapsusBorderBrush}" />
+                                <TextBlock Classes="rowTitle" Text="{Binding L[Translation_AppsLabel]}" />
+                                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding L[Translation_AppsHint]}" />
+                                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Translation.CanPickRunningApps, FallbackValue=False}">
+                                    <ComboBox Grid.Column="0" HorizontalAlignment="Stretch"
+                                              PlaceholderText="{Binding L[ExcludedApps_Pick]}"
+                                              ItemsSource="{Binding Translation.RunningApps}"
+                                              SelectedItem="{Binding Translation.SelectedRunningApp, Mode=TwoWay}"
+                                              DropDownOpened="OnTranslationAppsDropDownOpened">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="input:RunningApp">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{Binding Title}" />
+                                                    <TextBlock Classes="hint" Text="{Binding ProcessName}" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Column="1" Content="{Binding L[Add_Label]}" Margin="8,0,0,0"
+                                            Command="{Binding Translation.AddAppCommand}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding Translation.AppRules}"
+                                              IsVisible="{Binding Translation.HasAppRules, FallbackValue=False}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:TranslationAppRule">
+                                            <Border Classes="row" Margin="0,2">
+                                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                                    <TextBlock Grid.Column="0" Text="{Binding Process}" VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <ComboBox Grid.Column="1" Width="200" ItemsSource="{Binding Languages}"
+                                                              SelectedItem="{Binding Language}">
+                                                        <ComboBox.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:VoiceLanguageOption">
+                                                                <TextBlock Text="{Binding Name}" />
+                                                            </DataTemplate>
+                                                        </ComboBox.ItemTemplate>
+                                                    </ComboBox>
+                                                    <Button Grid.Column="2" Classes="icon" Command="{Binding Remove}"
+                                                            ToolTip.Tip="{Binding ((vm:SettingsViewModel)DataContext).L[ExcludedApps_RemoveTooltip],
+                                                                         RelativeSource={RelativeSource AncestorType=ItemsControl}}">
+                                                        <Svg Path="{Binding ((vm:SettingsViewModel)DataContext).Appearance.TrashIconPath,
+                                                                    RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                             Width="16" Height="16" />
+                                                    </Button>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
                         </Border>
 
                     </StackPanel>
@@ -1451,6 +1610,11 @@
                                             <Ellipse Fill="{DynamicResource LapsusSelectionBrush}" />
                                             <TextBlock Classes="hint" Text="{Binding L[Stats_Typos]}" />
                                             <TextBlock Text="{Binding Stats.Shown.Typos}" />
+                                        </StackPanel>
+                                        <StackPanel Classes="statLegend" IsVisible="{Binding Stats.HasTranslations}">
+                                            <Ellipse Fill="Transparent" />
+                                            <TextBlock Classes="hint" Text="{Binding L[Stats_Translations]}" />
+                                            <TextBlock Text="{Binding Stats.Shown.Translations}" />
                                         </StackPanel>
                                     </StackPanel>
                                 </Grid>

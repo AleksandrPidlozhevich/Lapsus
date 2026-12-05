@@ -53,6 +53,8 @@ public sealed partial class AboutViewModel : ObservableObject
         new("Whisper.net 1.9.1", "MIT", "https://github.com/sandrohanea/whisper.net"),
         new("whisper.cpp", "MIT", "https://github.com/ggml-org/whisper.cpp"),
         new("NAudio 2.2.1", "MIT", "https://github.com/naudio/NAudio"),
+        new("LLamaSharp 0.30.0", "MIT", "https://github.com/SciSharp/LLamaSharp"),
+        new("llama.cpp", "MIT", "https://github.com/ggml-org/llama.cpp"),
 #endif
         new("WeCantSpell.Hunspell 7.0.1", "MPL 1.1", "https://github.com/aarondandy/WeCantSpell.Hunspell")
     ];

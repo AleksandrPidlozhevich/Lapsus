@@ -28,6 +28,18 @@
         <PackageReference Include="Microsoft.ML.OnnxRuntimeGenAI" Version="0.15.2"/>
     </ItemGroup>
 
+    <!--
+      llama.cpp for the translation model. Its natives (ggml.dll, llama.dll) differ in name from Whisper.net's
+      (ggml-whisper.dll, whisper.dll), so both load in one process. The CPU package carries Metal on macOS; Windows adds Vulkan.
+    -->
+    <ItemGroup>
+        <PackageReference Include="LLamaSharp" Version="0.30.0"/>
+        <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.30.0"/>
+    </ItemGroup>
+    <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+        <PackageReference Include="LLamaSharp.Backend.Vulkan.Windows" Version="0.30.0"/>
+    </ItemGroup>
+
     <ItemGroup>
         <ProjectReference Include="..\Lapsus.Core\Lapsus.Core.csproj"/>
     </ItemGroup>

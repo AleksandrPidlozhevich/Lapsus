@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Nyheter</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Översätt</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Översätter den markerade texten — eller, om inget är markerat, raden du just skrev — till språket under Översättning. Tryck igen för att få tillbaka originalet.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Översättning</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Översätter offline, på den här datorn, med Tencent Hy-MT3 (Apache-2.0). Ge Översätt en tangent ovan.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Översätt till</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Översättningsmodell: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Översättningsmodellen är inte hämtad än ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Översätt: ingen översättningsmodell än. Hämta en i inställningarna.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Översättningen misslyckades: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Röstinmatning med översättning</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Fungerar som röstinmatning, men texten skrivs när du slutar, översatt till språket som valts under Översättning.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Visa översättning</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Visar översättningen av den markerade texten i ett fönster vid pekaren och ändrar ingenting — för text du inte kan redigera.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Text som redan är på det språket översätts till</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Språket i din första layout</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Som skrivet</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Formell</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Informell</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Termer</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>En per rad. Ett ord ensamt förblir som det är (namn, produkter); ”ord = översättning” översätts alltid så. Länkar, kod, @omnämnanden och #kanaler översätts aldrig.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Språk för en app</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Markeringar och diktat i dessa appar översätts till deras eget språk.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Senaste översättningar</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Översättningar</value>
+  </data>
 </root>

@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Ինչն է նոր</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Թարգմանել</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Թարգմանում է ընտրված տեքստը — կամ, եթե ոչինչ ընտրված չէ, նոր մուտքագրված տողը — «Թարգմանություն» բաժնի լեզվով։ Կրկին սեղմեք՝ բնօրինակը վերադարձնելու համար։</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Թարգմանություն</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Թարգմանում է անցանց՝ այս համակարգչում, Tencent Hy-MT3 մոդելով (Apache-2.0)։ Վերևում ստեղն նշանակեք «Թարգմանել»-ի համար։</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Թարգմանել այս լեզվով</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Թարգմանության մոդել՝ {0}։</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Թարգմանության մոդելը դեռ ներբեռնված չէ ({0} ՄԲ)։</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Թարգմանություն․ թարգմանության մոդել դեռ չկա։ Ներբեռնեք այն կարգավորումներում։</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Թարգմանությունը ձախողվեց՝ {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Ձայնային մուտքագրում թարգմանությամբ</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Աշխատում է ձայնային մուտքագրման պես, բայց տեքստը մուտքագրվում է կանգնելուց հետո՝ թարգմանված «Թարգմանություն» բաժնում ընտրված լեզվով։</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Ցույց տալ թարգմանությունը</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Ցույց է տալիս ընտրված տեքստի թարգմանությունը ցուցիչի մոտ պատուհանում և ոչինչ չի փոխում՝ չխմբագրվող տեքստի համար։</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Պատճենել</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Այդ լեզվով արդեն գրված տեքստը թարգմանել</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Առաջին դասավորության լեզուն</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Ոճ</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Ինչպես գրված է</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Պաշտոնական</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Մտերմիկ</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Եզրույթներ</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Մեկական տողում։ Առանձին բառը մնում է ինչպես կա (անուններ, արտադրանքներ), «բառ = թարգմանություն»-ը միշտ թարգմանվում է այդպես։ Հղումները, կոդը, @հիշատակումները և #ալիքները երբեք չեն թարգմանվում։</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Լեզու ծրագրի համար</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Այս ծրագրերում ընտրվածն ու թելադրվածը թարգմանվում են իրենց լեզվով։</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Վերջին թարգմանությունները</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Թարգմանություններ</value>
+  </data>
 </root>

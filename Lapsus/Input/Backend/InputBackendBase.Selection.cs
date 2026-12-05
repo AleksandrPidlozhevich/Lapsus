@@ -34,6 +34,31 @@ internal abstract partial class InputBackendBase<TFocus>
             return;
         }
 
+        if (action is SelectionAction.Translate or SelectionAction.ShowTranslation)
+        {
+            if (Translator is null)
+            {
+                RaiseDiagnostic(Localizer.Instance["Diag_NoTranslationModel"]);
+                return;
+            }
+            Translator.Prepare();
+        }
+
+        // A typed line is translated in place; caret moves, clicks and shortcuts clear it, so it never meets a selection.
+        if (action == SelectionAction.Translate && TypedLine() is { } line)
+        {
+            _selectionActionRunning = true;
+            try
+            {
+                await TranslateLineAsync(line).ConfigureAwait(true);
+            }
+            finally
+            {
+                _selectionActionRunning = false;
+            }
+            return;
+        }
+
         _selectionActionRunning = true;
         try
         {
@@ -59,6 +84,13 @@ internal abstract partial class InputBackendBase<TFocus>
                 if (action == SelectionAction.AddToGlossary)
                 {
                     AddSelectionToGlossary(selection);
+                    return;
+                }
+
+                if (action is SelectionAction.Translate or SelectionAction.ShowTranslation)
+                {
+                    await TranslateSelectionAsync(selection, show: action == SelectionAction.ShowTranslation)
+                        .ConfigureAwait(true);
                     return;
                 }
 
@@ -126,6 +158,124 @@ internal abstract partial class InputBackendBase<TFocus>
                 _selectionActionRunning = false;
             }
         }
+    }
+
+    private (string Source, string Result, TFocus Field)? _lastTranslation;
+
+    private async Task TranslateSelectionAsync(string selection, bool show)
+    {
+        if (!show && _lastTranslation is { } last
+            && EqualityComparer<TFocus>.Default.Equals(last.Field, CurrentFocus())
+            && string.Equals(selection.Trim(), last.Result.Trim(), StringComparison.Ordinal))
+        {
+            var original = TranslationPrompt.KeepEdges(selection, last.Source);
+            if (await PasteTextAsync(original).ConfigureAwait(true))
+            {
+                _lastTranslation = null;
+                RaiseCorrected(Shorten(selection), Shorten(original), null, null);
+            }
+            return;
+        }
+
+        if (await RunTranslationAsync(selection) is not { } translated)
+            return;
+
+        if (show)
+        {
+            TranslationShown?.Invoke(this, new TranslationShownEventArgs(selection, translated));
+            return;
+        }
+
+        if (string.Equals(translated, selection, StringComparison.Ordinal))
+        {
+            RaiseDiagnosticFormat("Diag_NoChange", Shorten(selection));
+            return;
+        }
+
+        if (!await PasteTextAsync(translated).ConfigureAwait(true))
+            return;
+
+        _lastTranslation = (selection, translated, CurrentFocus());
+        RaiseCorrected(Shorten(selection), Shorten(translated), null, null);
+    }
+
+    private string? TypedLine()
+    {
+        DropTypingBufferIfIdle();
+        var line = _buffer.Segment;
+        return string.IsNullOrWhiteSpace(line) ? null : line;
+    }
+
+    private async Task TranslateLineAsync(string line)
+    {
+        if (_lastTranslation is { } last && line.EndsWith(last.Result, StringComparison.Ordinal))
+        {
+            if (!TryInject(last.Result.Length, last.Source))
+                return;
+            _lastTranslation = null;
+            ReplaceLine(line[..^last.Result.Length] + last.Source);
+            RaiseCorrected(Shorten(last.Result), Shorten(last.Source), null, null);
+            return;
+        }
+
+        // Typing cancels the request, so a result means the line is unchanged.
+        if (await RunTranslationAsync(line) is not { } translated)
+            return;
+        if (string.Equals(translated, line, StringComparison.Ordinal))
+        {
+            RaiseDiagnosticFormat("Diag_NoChange", Shorten(line));
+            return;
+        }
+        if (!TryInject(line.Length, translated))
+            return;
+        _lastTranslation = (line, translated, CurrentFocus());
+        ReplaceLine(translated);
+        RaiseCorrected(Shorten(line), Shorten(translated), null, null);
+    }
+
+    private void ReplaceLine(string text)
+    {
+        ResetTypingBuffer();
+        foreach (var ch in text)
+            _buffer.Append(ch);
+        _committedLength = _buffer.Length;
+    }
+
+    // Cancelled by any input that changes the buffer (keys, caret moves, clicks, focus changes).
+    private CancellationTokenSource? _translationRequest;
+
+    private void CancelTranslation() => _translationRequest?.Cancel();
+
+    private async Task<string?> RunTranslationAsync(string text)
+    {
+        var generation = _asyncCorrectionGeneration;
+        using var request = _translationRequest = new CancellationTokenSource();
+        string? translated;
+        try
+        {
+            translated = await Translator!.TranslateAsync(text, ForegroundProcessName(), request.Token)
+                .ConfigureAwait(true);
+        }
+        catch (OperationCanceledException)
+        {
+            return null;
+        }
+        catch (Exception ex)
+        {
+            RaiseDiagnosticFormat("Diag_TranslationFailed", ex.Message);
+            return null;
+        }
+        finally
+        {
+            if (ReferenceEquals(_translationRequest, request))
+                _translationRequest = null;
+        }
+
+        if (generation != _asyncCorrectionGeneration || request.IsCancellationRequested)
+            return null;
+        if (translated is null)
+            RaiseDiagnostic(Localizer.Instance["Diag_NoTranslationModel"]);
+        return translated;
     }
 
     private async Task ApplySelectionTransformAsync(SelectionAction action, string selection)

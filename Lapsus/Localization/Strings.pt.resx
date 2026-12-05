@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Novidades</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Traduzir</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Traduz o texto selecionado — ou, sem seleção, a linha que acabou de escrever — para o idioma escolhido em Tradução. Prima de novo para repor o original.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Tradução</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Traduz offline, neste computador, com Tencent Hy-MT3 (Apache-2.0). Atribua uma tecla a Traduzir acima.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Traduzir para</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Modelo de tradução: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>O modelo de tradução ainda não foi transferido ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Traduzir: ainda não há modelo de tradução. Transfira um nas definições.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Falha na tradução: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Ditado com tradução</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Funciona como o ditado, mas o texto é escrito quando para, traduzido para o idioma escolhido em Tradução.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Mostrar tradução</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Mostra a tradução do texto selecionado numa janela junto ao ponteiro sem alterar nada — para texto que não pode ser editado.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Texto já nesse idioma é traduzido para</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>O idioma do seu primeiro esquema</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Como está escrito</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Formal</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Informal</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Termos</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Um por linha. Uma palavra sozinha fica como está (nomes, produtos); «palavra = tradução» é sempre traduzida assim. Ligações, código, @menções e #canais nunca são traduzidos.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Idioma para uma app</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Seleções e ditados nestas apps são traduzidos para o idioma delas.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Traduções recentes</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Traduções</value>
+  </data>
 </root>

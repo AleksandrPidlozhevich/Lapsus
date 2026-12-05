@@ -80,6 +80,28 @@
         <Compile Remove="Audio\Windows\**" />
     </ItemGroup>
 
+    <!--
+      LLamaSharp and Whisper.net copy natives for every platform into a publish. A publish for one RID keeps only its
+      own runtimes folder (Whisper's macOS one is macos-arm64) and its own vulkan/ build. Not for the App Store build.
+    -->
+    <Target Name="DropForeignNatives" AfterTargets="Publish"
+            Condition="'$(RuntimeIdentifier)' != '' and '$(MacAppStore)' != 'true' and Exists('$(PublishDir)runtimes')">
+        <PropertyGroup>
+            <_WhisperRid>$(RuntimeIdentifier.Replace('osx-', 'macos-'))</_WhisperRid>
+        </PropertyGroup>
+        <ItemGroup>
+            <_RuntimeDir Include="$([System.IO.Directory]::GetDirectories('$(PublishDir)runtimes'))" />
+            <_ForeignNative Include="@(_RuntimeDir)"
+                            Condition="'%(Filename)%(Extension)' != '$(RuntimeIdentifier)' and '%(Filename)%(Extension)' != '$(_WhisperRid)' and '%(Filename)%(Extension)' != 'vulkan'" />
+            <_VulkanDir Include="$([System.IO.Directory]::GetDirectories('$(PublishDir)runtimes/vulkan'))"
+                        Condition="Exists('$(PublishDir)runtimes/vulkan')" />
+            <_ForeignNative Include="@(_VulkanDir)" Condition="'%(Filename)%(Extension)' != '$(RuntimeIdentifier)'" />
+            <_ForeignNative Include="$(PublishDir)runtimes/vulkan"
+                            Condition="!Exists('$(PublishDir)runtimes/vulkan/$(RuntimeIdentifier)')" />
+        </ItemGroup>
+        <RemoveDir Directories="@(_ForeignNative)" />
+    </Target>
+
     <!-- The input backends are internal; tests pin their decision logic, which does not need an OS to run. -->
     <ItemGroup>
         <InternalsVisibleTo Include="Lapsus.Tests" />

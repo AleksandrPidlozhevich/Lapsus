@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>ما الجديد</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>ترجمة</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>يترجم النص المحدد — أو، إن لم يُحدَّد شيء، السطر الذي كتبته للتو — إلى اللغة المختارة في قسم الترجمة. اضغط مرة أخرى لاستعادة الأصل.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>الترجمة</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>يترجم دون اتصال، على هذا الحاسوب، باستخدام Tencent Hy-MT3 (Apache-2.0). عيّن مفتاحًا لأمر ترجمة أعلاه.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>الترجمة إلى</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>نموذج الترجمة: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>لم يتم تنزيل نموذج الترجمة بعد ({0} ميغابايت).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>ترجمة: لا يوجد نموذج ترجمة بعد. نزّل واحدًا من الإعدادات.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>فشلت الترجمة: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>الكتابة الصوتية مع الترجمة</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>تعمل مثل الكتابة الصوتية، لكن النص يُكتب عند التوقف، مترجمًا إلى اللغة المختارة في قسم الترجمة.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>عرض الترجمة</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>يعرض ترجمة النص المحدد في نافذة بجوار المؤشر دون تغيير أي شيء — للنص الذي لا يمكن تحريره.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>النص المكتوب بهذه اللغة يُترجم إلى</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>لغة التخطيط الأول</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>الأسلوب</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>كما هو مكتوب</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>رسمي</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>غير رسمي</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>المصطلحات</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>واحد في كل سطر. الكلمة وحدها تبقى كما هي (أسماء، منتجات)؛ «كلمة = ترجمة» تُترجم دائمًا هكذا. الروابط والشيفرة و@الإشارات و#القنوات لا تُترجم أبدًا.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>لغة لتطبيق</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>التحديدات والإملاء في هذه التطبيقات تُترجم إلى لغتها الخاصة.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>الترجمات الأخيرة</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>الترجمات</value>
+  </data>
 </root>

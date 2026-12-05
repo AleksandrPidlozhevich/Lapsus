@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Τι νέο υπάρχει</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Μετάφραση</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Μεταφράζει το επιλεγμένο κείμενο — ή, αν δεν έχει επιλεγεί τίποτα, τη γραμμή που μόλις πληκτρολογήσατε — στη γλώσσα της ενότητας Μετάφραση. Πατήστε ξανά για να επανέλθει το πρωτότυπο.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Μετάφραση</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Μεταφράζει εκτός σύνδεσης, σε αυτόν τον υπολογιστή, με το Tencent Hy-MT3 (Apache-2.0). Ορίστε πλήκτρο για τη Μετάφραση παραπάνω.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Μετάφραση σε</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Μοντέλο μετάφρασης: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Το μοντέλο μετάφρασης δεν έχει ληφθεί ακόμη ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Μετάφραση: δεν υπάρχει ακόμη μοντέλο μετάφρασης. Κατεβάστε ένα από τις ρυθμίσεις.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Η μετάφραση απέτυχε: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Φωνητική πληκτρολόγηση με μετάφραση</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Λειτουργεί όπως η φωνητική πληκτρολόγηση, αλλά το κείμενο γράφεται όταν σταματήσετε, μεταφρασμένο στη γλώσσα της ενότητας Μετάφραση.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Εμφάνιση μετάφρασης</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Δείχνει τη μετάφραση του επιλεγμένου κειμένου σε παράθυρο δίπλα στον δείκτη χωρίς να αλλάζει τίποτα — για κείμενο που δεν επεξεργάζεται.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Κείμενο ήδη σε αυτή τη γλώσσα μεταφράζεται σε</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Η γλώσσα της πρώτης διάταξης</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Ύφος</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Όπως είναι γραμμένο</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Επίσημο</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Φιλικό</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Όροι</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Ένας ανά γραμμή. Μια λέξη μόνη μένει ως έχει (ονόματα, προϊόντα)· «λέξη = μετάφραση» μεταφράζεται πάντα έτσι. Σύνδεσμοι, κώδικας, @αναφορές και #κανάλια δεν μεταφράζονται ποτέ.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Γλώσσα για εφαρμογή</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Οι επιλογές και οι υπαγορεύσεις σε αυτές τις εφαρμογές μεταφράζονται στη δική τους γλώσσα.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Πρόσφατες μεταφράσεις</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Μεταφράσεις</value>
+  </data>
 </root>

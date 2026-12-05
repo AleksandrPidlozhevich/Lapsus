@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Co je nového</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Přeložit</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Přeloží vybraný text — a když není nic vybráno, právě napsaný řádek — do jazyka z části Překlad. Dalším stisknutím vrátíte originál.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Překlad</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Překládá offline, na tomto počítači, modelem Tencent Hy-MT3 (Apache-2.0). Přiřaďte klávesu akci Přeložit výše.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Překládat do</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Model překladu: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Model překladu zatím není stažen ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Překlad: zatím žádný model překladu. Stáhněte ho v nastavení.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Překlad se nezdařil: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Hlasové psaní s překladem</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Funguje jako hlasové psaní, ale text se napíše až po skončení, přeložený do jazyka zvoleného v části Překlad.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Zobrazit překlad</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Zobrazí překlad vybraného textu v okénku u ukazatele a nic nezmění — pro text, který nelze upravit.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Kopírovat</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Text už v tomto jazyce překládat do</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Jazyk prvního rozložení</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Styl</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Jak je v textu</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Formální</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Neformální</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Termíny</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Jeden na řádek. Samotné slovo zůstane beze změny (jména, produkty); „slovo = překlad“ se vždy přeloží takto. Odkazy, kód, @zmínky a #kanály se nikdy nepřekládají.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Jazyk pro aplikaci</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Výběry a diktování v těchto aplikacích se překládají do jejich vlastního jazyka.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Poslední překlady</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Překlady</value>
+  </data>
 </root>

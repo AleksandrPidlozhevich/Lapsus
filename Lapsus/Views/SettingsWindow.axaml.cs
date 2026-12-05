@@ -111,6 +111,11 @@ public partial class SettingsWindow : Window
         ViewModel?.RefreshRunningApps();
     }
 
+    private void OnTranslationAppsDropDownOpened(object? sender, EventArgs e)
+    {
+        ViewModel?.Translation?.RefreshRunningApps();
+    }
+
     private AboutWindow? _about;
 
     private void OnAboutClick(object? sender, RoutedEventArgs e)

@@ -23,6 +23,29 @@ public sealed class AppSettings
 
     public int GlossaryHotkeyVirtualKey { get; set; }
 
+    public int TranslateHotkeyVirtualKey { get; set; }
+
+    public int ShowTranslationHotkeyVirtualKey { get; set; }
+
+    public string TranslationModelId { get; set; } = Translation.TranslationModelCatalog.DefaultId;
+
+    public string TranslationTarget { get; set; } = "en";
+
+    public ComputeDevicePreference TranslationDevice { get; set; } = ComputeDevicePreference.Auto;
+
+    // Language for text already in the target; null: the first layout's.
+    public string? TranslationBack { get; set; }
+
+    [JsonConverter(typeof(JsonStringEnumConverter<Lapsus.Core.Text.TranslationStyle>))]
+    public Lapsus.Core.Text.TranslationStyle TranslationStyle { get; set; }
+
+    public string[] TranslationGlossary { get; set; } = [];
+
+    public Dictionary<string, string> TranslationAppTargets { get; set; } = [];
+
+    [JsonConverter(typeof(JsonStringEnumConverter<SpeechUnloadAfter>))]
+    public SpeechUnloadAfter TranslationUnloadAfter { get; set; } = SpeechUnloadAfter.Min15;
+
     public bool AutoMode { get; set; }
 
     public bool AutoFixTypos { get; set; }
@@ -72,6 +95,8 @@ public sealed class AppSettings
     public bool DictationEnabled { get; set; }
 
     public int DictationHotkey { get; set; } = DictationChord;
+
+    public int DictationTranslateHotkey { get; set; }
 
     // Held while speaking, tapped for hands-free. Two modifiers next to each other at the bottom left, which do
     // nothing on their own: Ctrl+Win on Windows, ⌃⌥ on a Mac.

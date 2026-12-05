@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Nyheder</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Oversæt</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Oversætter den markerede tekst — eller, hvis intet er markeret, den linje du lige har skrevet — til sproget under Oversættelse. Tryk igen for at få originalen tilbage.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Oversættelse</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Oversætter offline, på denne computer, med Tencent Hy-MT3 (Apache-2.0). Giv Oversæt en tast ovenfor.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Oversæt til</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Oversættelsesmodel: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Oversættelsesmodellen er ikke hentet endnu ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Oversæt: ingen oversættelsesmodel endnu. Hent en i indstillingerne.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Oversættelsen mislykkedes: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Taleindtastning med oversættelse</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Virker som taleindtastning, men teksten skrives, når du stopper, oversat til det sprog, der er valgt under Oversættelse.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Vis oversættelse</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Viser oversættelsen af den markerede tekst i et vindue ved markøren og ændrer intet — til tekst, du ikke kan redigere.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Tekst, der allerede er på det sprog, oversættes til</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Sproget i dit første layout</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Som skrevet</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Formel</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Uformel</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Termer</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Én pr. linje. Et ord alene forbliver, som det er (navne, produkter); „ord = oversættelse“ oversættes altid sådan. Links, kode, @omtaler og #kanaler oversættes aldrig.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Sprog til en app</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Markeringer og diktat i disse apps oversættes til deres eget sprog.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Seneste oversættelser</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Oversættelser</value>
+  </data>
 </root>
