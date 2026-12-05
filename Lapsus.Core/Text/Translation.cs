@@ -136,7 +136,7 @@ public static class TranslationPrompt
             return AfterWhitespace(text, paragraph);
 
         for (var i = maxLength - 2; i >= floor; i--)
-            if (text[i] is '.' or '!' or '?' or '…' or '。' or '։' && char.IsWhiteSpace(text[i + 1]))
+            if (EndsSentence(text[i]) && (IsFullWidthStop(text[i]) || char.IsWhiteSpace(text[i + 1])))
                 return AfterWhitespace(text, i + 1);
 
         for (var i = maxLength - 1; i >= floor; i--)
@@ -146,6 +146,12 @@ public static class TranslationPrompt
         // Never between the halves of a surrogate pair.
         return char.IsHighSurrogate(text[maxLength - 1]) ? maxLength - 1 : maxLength;
     }
+
+    private static bool EndsSentence(char ch) =>
+        ch is '.' or '!' or '?' or '…' or '։' or '؟' or '۔' or '।' or '॥' or '።' or '။' || IsFullWidthStop(ch);
+
+    // CJK writing puts no space after a sentence.
+    private static bool IsFullWidthStop(char ch) => ch is '。' or '！' or '？' or '．';
 
     private static int AfterWhitespace(string text, int at)
     {
@@ -187,7 +193,7 @@ public static class TranslationGlossary
     }
 
     public static IReadOnlyList<(string From, string To)> In(string text, IReadOnlyList<(string From, string To)> pairs) =>
-        pairs.Where(p => text.Contains(p.From, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        pairs.Where(p => text.Contains(p.From, StringComparison.InvariantCultureIgnoreCase)).ToList();
 }
 
 public static class TranslationMask
@@ -321,7 +327,9 @@ public static class TranslationFlow
 
     public static bool? AlreadyIn(string text, string target, string? back, Func<string, string, double?>? knownShare)
     {
-        if (DominantScript(text) is { } written && ScriptOf(target) is { } expected && written != expected)
+        // Not a single letter of the target's script: whatever the text is, it is not the target. A syllable of Hangul
+        // or a Han character outweighs any letter count, so the mere presence of the script is what is asked.
+        if (ScriptOf(target) is { } expected && !HasLettersOf(text, expected))
             return false;
         if (knownShare?.Invoke(text, target) is not { } inTarget)
             return null;
@@ -337,20 +345,12 @@ public static class TranslationFlow
         return words.Count == 0 ? null : words.Count(knows) / (double)words.Count;
     }
 
-    public static Script? DominantScript(string text)
+    public static bool HasLettersOf(string text, Script script)
     {
-        var counts = new Dictionary<Script, int>();
-        var letters = 0;
         foreach (var ch in text)
-        {
-            if (!char.IsLetter(ch))
-                continue;
-            letters++;
-            if (Scripts.Of(ch) is { } script)
-                counts[script] = counts.GetValueOrDefault(script) + 1;
-        }
-        var top = counts.OrderByDescending(c => c.Value).FirstOrDefault();
-        return letters > 0 && top.Value * 2 > letters ? top.Key : null;
+            if (Scripts.Of(ch) == script)
+                return true;
+        return false;
     }
 
     public static Script? ScriptOf(string language) => language switch

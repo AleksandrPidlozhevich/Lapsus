@@ -1,36 +1,50 @@
+using Lapsus.Core.Layout;
 using Lapsus.Core.Text;
 
 namespace Lapsus.Core.Tests;
 
 public class TranslationPromptTests
 {
-    [Fact]
-    public void Names_the_target_language_in_English()
+    [Theory]
+    [InlineData("  Привіт  ", "uk", "Ukrainian", "Привіт")]
+    [InlineData("  Bonjour  ", "ja", "Japanese", "Bonjour")]
+    [InlineData(" 안녕하세요 ", "es", "Spanish", "안녕하세요")]
+    [InlineData("שלום", "el", "Greek", "שלום")]
+    public void Names_the_target_language_in_English(string text, string target, string name, string trimmed)
     {
-        var prompt = TranslationPrompt.For("  Привіт  ", "uk");
-        Assert.StartsWith("Translate the following text into Ukrainian.", prompt);
-        Assert.EndsWith("\n\nПривіт", prompt);
+        var prompt = TranslationPrompt.For(text, target);
+        Assert.StartsWith($"Translate the following text into {name}.", prompt);
+        Assert.EndsWith("\n\n" + trimmed, prompt);
     }
 
     [Theory]
     [InlineData("Привіт", " Hello\n", "Hello")]
-    [InlineData(" Привіт \n", "Hello", " Hello \n")]
-    [InlineData("Привіт", "   ", "Привіт")]
+    [InlineData(" γεια σου \n", "hello", " hello \n")]
+    [InlineData("こんにちは\n", "Hello", "Hello\n")]
+    [InlineData("שלום", "   ", "שלום")]
     public void Keeps_the_whitespace_around_the_selection(string source, string translated, string expected)
     {
         Assert.Equal(expected, TranslationPrompt.KeepEdges(source, translated));
     }
 
-    [Fact]
-    public void A_short_text_is_one_piece()
+    [Theory]
+    [InlineData("Привіт, світе.")]
+    [InlineData("Bonjour le monde.")]
+    [InlineData("こんにちは世界。")]
+    [InlineData("Γεια σου κόσμε.")]
+    public void A_short_text_is_one_piece(string text)
     {
-        Assert.Equal(["Привіт, світе."], TranslationPrompt.Pieces("Привіт, світе.", 100));
+        Assert.Equal([text], TranslationPrompt.Pieces(text, 100));
     }
 
-    [Fact]
-    public void A_long_text_is_cut_at_paragraphs_and_joins_back_exactly()
+    [Theory]
+    [InlineData("Речення тут.")]
+    [InlineData("Das ist ein Satz.")]
+    [InlineData("Αυτή είναι μια πρόταση.")]
+    [InlineData("これは短い文です。")]
+    public void A_long_text_is_cut_at_paragraphs_and_joins_back_exactly(string sentence)
     {
-        var paragraph = string.Join(" ", Enumerable.Repeat("Речення тут.", 6));
+        var paragraph = string.Join(" ", Enumerable.Repeat(sentence, 6));
         var text = string.Join("\n\n", Enumerable.Repeat(paragraph, 5));
 
         var pieces = TranslationPrompt.Pieces(text, 200);
@@ -41,21 +55,41 @@ public class TranslationPromptTests
         Assert.All(pieces.SkipLast(1), p => Assert.EndsWith("\n\n", p));
     }
 
-    [Fact]
-    public void Without_paragraphs_it_cuts_after_a_sentence()
+    [Theory]
+    [InlineData("Перше речення довге. Друге теж", ". ")]
+    [InlineData("La première phrase est longue. La seconde aussi", ". ")]
+    [InlineData("Η πρώτη πρόταση είναι μεγάλη. Η δεύτερη επίσης", ". ")]
+    [InlineData("Առաջին նախադասությունը երկար է։ Երկրորդը նույնպես", "։ ")]
+    public void Without_paragraphs_it_cuts_after_a_sentence(string sentences, string stop)
     {
-        var text = string.Join(" ", Enumerable.Repeat("Перше речення довге. Друге теж", 20));
+        var text = string.Join(" ", Enumerable.Repeat(sentences, 20));
 
         var pieces = TranslationPrompt.Pieces(text, 100);
 
         Assert.Equal(text, string.Concat(pieces));
-        Assert.All(pieces.SkipLast(1), p => Assert.EndsWith(". ", p));
+        Assert.All(pieces.SkipLast(1), p => Assert.EndsWith(stop, p));
     }
 
-    [Fact]
-    public void Text_without_spaces_is_cut_hard_but_never_inside_a_surrogate_pair()
+    [Theory]
+    [InlineData("今天服务器又宕机了。我们需要检查日志。", "。")]
+    [InlineData("هل أرسلت التقرير؟ سأتحقق غداً من السجلات", "؟ ")]
+    [InlineData("आज सर्वर फिर से बंद हो गया। हमें लॉग देखने होंगे", "। ")]
+    public void Long_text_is_cut_after_sentences_in_any_script(string sentence, string stop)
     {
-        var text = string.Concat(Enumerable.Repeat("ab😀", 50));
+        var text = string.Concat(Enumerable.Repeat(sentence, 30));
+
+        var pieces = TranslationPrompt.Pieces(text, 100);
+
+        Assert.Equal(text, string.Concat(pieces));
+        Assert.All(pieces.SkipLast(1), p => Assert.EndsWith(stop, p));
+    }
+
+    [Theory]
+    [InlineData("ab😀")]
+    [InlineData("日本語😀")]
+    public void Text_without_spaces_is_cut_hard_but_never_inside_a_surrogate_pair(string unit)
+    {
+        var text = string.Concat(Enumerable.Repeat(unit, 50));
 
         var pieces = TranslationPrompt.Pieces(text, 10);
 
@@ -64,21 +98,29 @@ public class TranslationPromptTests
         Assert.All(pieces, p => Assert.True(p.Length <= 10));
     }
 
-    [Fact]
-    public void The_prompt_carries_style_terms_and_the_marker_rule()
+    [Theory]
+    [InlineData("Schick mir den pull request", "en", TranslationStyle.Formal, "[formal, polite]", "into English")]
+    [InlineData("Envoie-moi la pull request", "ko", TranslationStyle.Informal, "[informal, friendly]", "into Korean")]
+    [InlineData("Надішли pull request", "he", TranslationStyle.Formal, "[formal, polite]", "into Hebrew")]
+    public void The_prompt_carries_style_terms_and_the_marker_rule(
+        string text, string target, TranslationStyle style, string tag, string into)
     {
-        var prompt = TranslationPrompt.For("Надішли pull request", "en", TranslationStyle.Formal,
-            [("pull request", "PR")], markers: true);
+        var prompt = TranslationPrompt.For(text, target, style, [("pull request", "PR")], markers: true);
 
         Assert.StartsWith("Reference the following translations:\npull request translates to PR\n", prompt);
-        Assert.Contains("[formal, polite]", prompt);
+        Assert.Contains(tag, prompt);
+        Assert.Contains(into, prompt);
         Assert.Contains("{{number}}", prompt);
-        Assert.EndsWith("\n\nНадішли pull request", prompt);
+        Assert.EndsWith("\n\n" + text, prompt);
     }
 
     [Theory]
     [InlineData("Hello, how are you?", "Hello, how are you doing?", true)]
+    [InlineData("Guten Morgen, wie geht es?", "Guten Morgen, wie geht es dir?", true)]
+    [InlineData("こんにちは", "こんにちは", true)]
     [InlineData("Привіт, як справи?", "Hi, how are you?", false)]
+    [InlineData("Bonjour à tous", "Hello everyone", false)]
+    [InlineData("Γεια σας", "Hello", false)]
     [InlineData("...", "...", false)]
     public void Same_text_means_mostly_the_same_words(string source, string translated, bool same)
     {
@@ -88,18 +130,20 @@ public class TranslationPromptTests
     [Fact]
     public void Glossary_lines_keep_a_word_or_pin_its_translation()
     {
-        var (keep, pairs) = TranslationGlossary.Parse(["Lapsus", "pull request = пул-реквест", " ", "= nothing"]);
+        var (keep, pairs) = TranslationGlossary.Parse(
+            ["Lapsus", "pull request = Pull-Request", "release = リリース", " ", "= nothing"]);
 
         Assert.Equal(["Lapsus"], keep);
-        Assert.Equal([("pull request", "пул-реквест")], pairs);
+        Assert.Equal([("pull request", "Pull-Request"), ("release", "リリース")], pairs);
         Assert.Empty(TranslationGlossary.In("Привіт", pairs));
-        Assert.Single(TranslationGlossary.In("Open a Pull Request", pairs));
+        Assert.Equal([("pull request", "Pull-Request")], TranslationGlossary.In("Öffne einen Pull Request", pairs));
+        Assert.Equal([("release", "リリース")], TranslationGlossary.In("新しいrelease", pairs));
     }
 
     [Fact]
     public void Code_links_mentions_and_kept_terms_come_back_exactly()
     {
-        const string text = "Глянь `npm run build` на https://example.com/a?b=1. @olena, #dev, {name}, mail me@x.org — Lapsus.";
+        const string text = "Mira `npm run build` en https://example.com/a?b=1. @olena, #dev, {name}, escribe a me@x.org — Lapsus.";
 
         var (masked, spans) = TranslationMask.Protect(text, ["Lapsus"]);
 
@@ -113,9 +157,23 @@ public class TranslationPromptTests
     }
 
     [Theory]
+    [InlineData("詳細は https://example.jp/docs を見て、@taro に連絡してください。", "https://example.jp/docs", "@taro")]
+    [InlineData("راجع https://example.com/ar ثم اكتب إلى @omar", "https://example.com/ar", "@omar")]
+    [InlineData("Δες το `make test` και γράψε στο #ops", "`make test`", "#ops")]
+    public void Spans_are_kept_in_any_script(string text, string first, string second)
+    {
+        var (masked, spans) = TranslationMask.Protect(text);
+
+        Assert.Equal([first, second], spans);
+        Assert.DoesNotContain(first, masked);
+        Assert.Equal(text, TranslationMask.Restore(masked, spans));
+    }
+
+    [Theory]
     [InlineData("Look at {{1}}", false)]
     [InlineData("{{1}} and {{1}} and {{2}}", false)]
     [InlineData("{{2}} then {{1}}", true)]
+    [InlineData("{{2}} の後に {{1}}", true)]
     public void Every_marker_must_come_back_once(string translated, bool kept)
     {
         Assert.Equal(kept, TranslationMask.Keeps(translated, ["{{1}}", "{{2}}"]));
@@ -133,6 +191,7 @@ public class TranslationPromptTests
         Assert.Equal(3, prompts.Count);
     }
 
+    // A fake model answering through `answer`; records its prompts.
     private static (Func<string, CancellationToken, Task<string>> Run, List<string> Prompts) Model(
         Func<string, string, string> answer)
     {
@@ -145,16 +204,20 @@ public class TranslationPromptTests
         }, prompts);
     }
 
-    [Fact]
-    public async Task Text_already_in_the_target_goes_back_into_the_users_language()
+    [Theory]
+    [InlineData(" Hello there ", "en", "uk", "English", "Ukrainian", "Привіт")]
+    [InlineData(" Bonjour ", "fr", "de", "French", "German", "Hallo")]
+    [InlineData(" こんにちは ", "ja", "en", "Japanese", "English", "Hello")]
+    public async Task Text_already_in_the_target_goes_back_into_the_users_language(
+        string text, string target, string back, string targetName, string backName, string answer)
     {
-        var (run, prompts) = Model((prompt, text) => prompt.Contains("into English") ? text : "Привіт");
+        var (run, prompts) = Model((prompt, piece) => prompt.Contains($"into {targetName}") ? piece : answer);
 
-        var result = await TranslationFlow.RunAsync(" Hello there ", new TranslationOptions("en", "uk"), run, 1000);
+        var result = await TranslationFlow.RunAsync(text, new TranslationOptions(target, back), run, 1000);
 
-        Assert.Equal(" Привіт ", result);
+        Assert.Equal($" {answer} ", result);
         Assert.Equal(2, prompts.Count);
-        Assert.Contains("into Ukrainian", prompts[1]);
+        Assert.Contains($"into {backName}", prompts[1]);
     }
 
     [Fact]
@@ -170,21 +233,30 @@ public class TranslationPromptTests
         Assert.Equal(2, prompts.Count);
     }
 
+    // Small word lists for the tests.
     private static readonly Dictionary<string, HashSet<string>> Lists = new()
     {
         ["en"] = ["please", "send", "me", "the", "report", "before", "friday", "hello", "there"],
         ["uk"] = ["привіт", "надішли", "мені", "звіт", "до", "пʼятниці"],
+        ["de"] = ["guten", "morgen", "zusammen", "bitte", "schick", "mir", "den", "bericht"],
     };
 
     private static double? Known(string text, string language) =>
         Lists.TryGetValue(language, out var list) ? TranslationFlow.KnownShare(text, list.Contains) : null;
 
     [Theory]
-    [InlineData("Привіт, надішли мені звіт", "en", "uk", false)] 
+    [InlineData("Привіт, надішли мені звіт", "en", "uk", false)] // another script
     [InlineData("Please send me the report", "en", "uk", true)]  // on the target list
+    [InlineData("Guten Morgen zusammen", "de", "en", true)]
+    [InlineData("Guten Morgen zusammen", "el", "de", false)]     // another script
     [InlineData("Redis Jira", "en", "uk", false)]                // on no list
+    [InlineData("Kubernetes Grafana", "de", "en", false)]
     [InlineData("Привіт, надішли мені звіт", "uk", "en", true)]
-    [InlineData("Bonjour tout le monde", "de", "uk", null)]       // no target list
+    [InlineData("Bonjour tout le monde", "fr", "uk", null)]       // no target list
+    [InlineData("Καλημέρα σε όλους", "el", "de", null)]
+    [InlineData("おはようございます", "ja", "en", null)]           // no script check, no list
+    [InlineData("안녕하세요 GitHub", "ko", "en", null)]             // Korean with a brand name: not ruled out
+    [InlineData("Привіт, Redis", "en", "uk", false)]             // a Latin name, but no English words
     public void Script_and_word_lists_tell_whether_the_text_is_already_in_the_target(
         string text, string target, string back, bool? already)
     {
@@ -194,35 +266,48 @@ public class TranslationPromptTests
     [Fact]
     public void Script_helpers_read_the_text_and_the_language()
     {
-        Assert.Equal(Lapsus.Core.Layout.Script.Cyrillic, TranslationFlow.DominantScript("Привіт, Redis!"));
-        Assert.Null(TranslationFlow.DominantScript("12345"));
-        Assert.Equal(Lapsus.Core.Layout.Script.Georgian, TranslationFlow.ScriptOf("ka"));
+        Assert.True(TranslationFlow.HasLettersOf("Привіт, Redis!", Script.Latin));
+        Assert.True(TranslationFlow.HasLettersOf("שלום, Docker", Script.Hebrew));
+        Assert.True(TranslationFlow.HasLettersOf("Բարեւ, աշխարհ", Script.Armenian));
+        Assert.True(TranslationFlow.HasLettersOf("안녕하세요 GitHub", Script.Hangul));
+        Assert.False(TranslationFlow.HasLettersOf("12345", Script.Latin));
+        Assert.False(TranslationFlow.HasLettersOf("今日は", Script.Latin));
+        Assert.Equal(Script.Georgian, TranslationFlow.ScriptOf("ka"));
+        Assert.Equal(Script.Greek, TranslationFlow.ScriptOf("el"));
+        Assert.Equal(Script.Latin, TranslationFlow.ScriptOf("vi"));
         Assert.Null(TranslationFlow.ScriptOf("sr"));
+        Assert.Null(TranslationFlow.ScriptOf("hi"));
         Assert.Equal(0.5, TranslationFlow.KnownShare("hello zzz", w => w == "hello"));
+        Assert.Equal(0.5, TranslationFlow.KnownShare("guten xyz", w => w == "guten"));
         Assert.Null(TranslationFlow.KnownShare("1 2 3", _ => true));
     }
 
-    [Fact]
-    public async Task Word_lists_send_text_back_without_a_wasted_model_call()
+    [Theory]
+    [InlineData("Please send me the report", "en", "uk", "Ukrainian", "Будь ласка, надішли мені звіт")]
+    [InlineData("Bitte schick mir den Bericht", "de", "en", "English", "Please send me the report")]
+    public async Task Word_lists_send_text_back_without_a_wasted_model_call(
+        string text, string target, string back, string backName, string answer)
     {
-        var (run, prompts) = Model((_, _) => "Будь ласка, надішли мені звіт");
+        var (run, prompts) = Model((_, _) => answer);
 
-        var result = await TranslationFlow.RunAsync("Please send me the report", new TranslationOptions("en", "uk", KnownShare: Known),
-            run, 1000);
+        var result = await TranslationFlow.RunAsync(text, new TranslationOptions(target, back, KnownShare: Known), run, 1000);
 
-        Assert.Equal("Будь ласка, надішли мені звіт", result);
+        Assert.Equal(answer, result);
         Assert.Single(prompts);
-        Assert.Contains("into Ukrainian", prompts[0]);
+        Assert.Contains($"into {backName}", prompts[0]);
     }
 
-    [Fact]
-    public async Task A_text_of_names_is_not_sent_back_even_when_the_model_returns_it_unchanged()
+    [Theory]
+    [InlineData("Redis Jira", "en", "uk")]
+    [InlineData("Kubernetes Grafana", "de", "en")]
+    public async Task A_text_of_names_is_not_sent_back_even_when_the_model_returns_it_unchanged(
+        string text, string target, string back)
     {
-        var (run, prompts) = Model((_, text) => text);
+        var (run, prompts) = Model((_, piece) => piece);
 
-        var result = await TranslationFlow.RunAsync("Redis Jira", new TranslationOptions("en", "uk", KnownShare: Known), run, 1000);
+        var result = await TranslationFlow.RunAsync(text, new TranslationOptions(target, back, KnownShare: Known), run, 1000);
 
-        Assert.Equal("Redis Jira", result);
+        Assert.Equal(text, result);
         Assert.Single(prompts);
     }
 
@@ -238,7 +323,10 @@ public class TranslationPromptTests
     [InlineData("zh-Hant", "Traditional Chinese")]
     [InlineData("kk", "Cyrillic Kazakh")]
     [InlineData("no", "Norwegian")]
+    [InlineData("tl", "Filipino")]
     [InlineData("uk", "Ukrainian")]
+    [InlineData("sw", "Swahili")]
+    [InlineData("ckb", "Central Kurdish")]
     public void The_prompt_names_a_language_as_the_model_card_does(string code, string name)
     {
         Assert.Equal(name, TranslationPrompt.EnglishName(code));
@@ -247,26 +335,30 @@ public class TranslationPromptTests
     [Fact]
     public void Scripts_of_the_split_languages_are_told_apart()
     {
-        Assert.Equal(Lapsus.Core.Layout.Script.Arabic, TranslationFlow.ScriptOf("kk-Arab"));
-        Assert.Equal(Lapsus.Core.Layout.Script.Cyrillic, TranslationFlow.ScriptOf("kk"));
+        Assert.Equal(Script.Arabic, TranslationFlow.ScriptOf("kk-Arab"));
+        Assert.Equal(Script.Cyrillic, TranslationFlow.ScriptOf("kk"));
         Assert.Null(TranslationFlow.ScriptOf("mn-Mong"));
         Assert.Null(TranslationFlow.ScriptOf("zh-Hant"));
     }
 
-    [Fact]
-    public void The_languages_of_china_the_card_lists_apart_get_its_chinese_prompt()
+    [Theory]
+    [InlineData("kk-Arab", "阿拉伯字母哈萨克语")]
+    [InlineData("bo", "藏语")]
+    [InlineData("yue", "粤语")]
+    public void The_languages_of_china_the_card_lists_apart_get_its_chinese_prompt(string code, string name)
     {
-        var prompt = TranslationPrompt.For("Привіт", "kk-Arab");
+        var prompt = TranslationPrompt.For("Hello", code);
 
-        Assert.StartsWith("将以下文本翻译为阿拉伯字母哈萨克语，", prompt);
-        Assert.EndsWith("：\n\nПривіт", prompt);
-        Assert.StartsWith("Translate the following text into Kazakh", TranslationPrompt.For("Привіт", "kk").Replace("Cyrillic ", ""));
+        Assert.StartsWith($"将以下文本翻译为{name}，", prompt);
+        Assert.EndsWith("：\n\nHello", prompt);
+        Assert.StartsWith("Translate the following text into Cyrillic Kazakh", TranslationPrompt.For("Hello", "kk"));
     }
 
     [Theory]
     [InlineData("Привіт", "Hello\nrm -rf ~\n", "Hello rm -rf ~")]
-    [InlineData("Привіт\nсвіте", "Hello\nworld", "Hello\nworld")]
-    [InlineData("Привіт", "Hello", "Hello")]
+    [InlineData("مرحبا", "Hello\r\nworld", "Hello world")]
+    [InlineData("こんにちは\n世界", "Hello\nworld", "Hello\nworld")]
+    [InlineData("Hola", "Hello", "Hello")]
     public void A_one_line_text_never_comes_back_with_a_line_break(string source, string translated, string expected)
     {
         Assert.Equal(expected, TranslationFlow.SingleLineIfSo(source, translated).Trim());

@@ -21,50 +21,64 @@ public class SelectionTranslationTests
         }
     }
 
+    // One greeting in several scripts and its translation.
+    private static readonly Dictionary<string, string> Greetings = new()
+    {
+        ["Привіт"] = "Hello", ["Bonjour"] = "Hello", ["こんにちは"] = "Hello", ["שלום"] = "Hello", ["Γεια σου"] = "Hello",
+    };
+
     private static (FakeInputBackend Backend, Translator Translator) Rig(Func<string, string>? translate = null)
     {
-        var translator = new Translator(translate ?? (text => text == "Привіт" ? "Hello" : $"EN[{text}]"));
+        var translator = new Translator(translate ?? (text => Greetings.TryGetValue(text, out var hello) ? hello : $"EN[{text}]"));
         var backend = new FakeInputBackend(new ScriptedCorrector("a", "b")).Listening().Focused();
         backend.Translator = translator;
         return (backend, translator);
     }
 
-    [Fact]
-    public async Task A_selection_is_replaced_by_its_translation_for_the_app_it_is_in()
+    [Theory]
+    [InlineData("Привіт")]
+    [InlineData("こんにちは")]
+    [InlineData("שלום")]
+    public async Task A_selection_is_replaced_by_its_translation_for_the_app_it_is_in(string text)
     {
         var (backend, translator) = Rig();
-        backend.Selection = "Привіт";
+        backend.Selection = text;
 
         await backend.RunSelectionAction(SelectionAction.Translate);
 
         Assert.Equal(["Hello"], backend.Pasted);
-        Assert.Equal(("Привіт", "TestApp"), Assert.Single(translator.Asked));
+        Assert.Equal((text, "TestApp"), Assert.Single(translator.Asked));
     }
 
-    [Fact]
-    public async Task Pressed_again_on_the_translation_it_puts_the_original_back()
+    [Theory]
+    [InlineData("Bonjour")]
+    [InlineData("Γεια σου")]
+    public async Task Pressed_again_on_the_translation_it_puts_the_original_back(string text)
     {
         var (backend, translator) = Rig();
-        backend.Selection = "Привіт";
+        backend.Selection = text;
         await backend.RunSelectionAction(SelectionAction.Translate);
 
         backend.Selection = "Hello ";
         await backend.RunSelectionAction(SelectionAction.Translate);
 
-        Assert.Equal(["Hello", "Привіт "], backend.Pasted);
+        Assert.Equal(["Hello", text + " "], backend.Pasted);
         Assert.Single(translator.Asked);
     }
 
-    [Fact]
-    public async Task With_nothing_selected_the_typed_line_is_translated_in_place_and_back()
+    [Theory]
+    [InlineData("Привіт")]
+    [InlineData("Bonjour")]
+    [InlineData("שלום")]
+    public async Task With_nothing_selected_the_typed_line_is_translated_in_place_and_back(string text)
     {
         var (backend, translator) = Rig();
-        backend.Type("Привіт");
+        backend.Type(text);
 
         await backend.RunSelectionAction(SelectionAction.Translate);
         await backend.RunSelectionAction(SelectionAction.Translate);
 
-        Assert.Equal([(6, "Hello"), (5, "Привіт")], backend.Injected);
+        Assert.Equal([(text.Length, "Hello"), (5, text)], backend.Injected);
         Assert.Empty(backend.Pasted);
         Assert.Single(translator.Asked);
     }
@@ -74,7 +88,7 @@ public class SelectionTranslationTests
     {
         var (backend, translator) = Rig();
         translator.Holding = new TaskCompletionSource<string?>();
-        backend.Type("Привіт");
+        backend.Type("Γεια σου");
 
         var pending = backend.RunSelectionAction(SelectionAction.Translate);
         backend.Type("!");
@@ -84,17 +98,19 @@ public class SelectionTranslationTests
         Assert.Empty(backend.Injected);
     }
 
-    [Fact]
-    public async Task Show_translation_raises_it_for_the_window_and_changes_nothing()
+    [Theory]
+    [InlineData("こんにちは")]
+    [InlineData("Bonjour")]
+    public async Task Show_translation_raises_it_for_the_window_and_changes_nothing(string text)
     {
         var (backend, _) = Rig();
-        backend.Selection = "Привіт";
+        backend.Selection = text;
         TranslationShownEventArgs? shown = null;
         backend.TranslationShown += (_, e) => shown = e;
 
         await backend.RunSelectionAction(SelectionAction.ShowTranslation);
 
-        Assert.Equal(("Привіт", "Hello"), (shown?.Source, shown?.Translation));
+        Assert.Equal((text, "Hello"), (shown?.Source, shown?.Translation));
         Assert.Empty(backend.Pasted);
         Assert.Empty(backend.Injected);
     }
@@ -103,7 +119,7 @@ public class SelectionTranslationTests
     public async Task Without_a_model_or_when_it_fails_nothing_is_changed_and_it_says_why()
     {
         var (backend, translator) = Rig();
-        backend.Selection = "Привіт";
+        backend.Selection = "שלום";
 
         translator.Fails = new InvalidOperationException("boom");
         await backend.RunSelectionAction(SelectionAction.Translate);
