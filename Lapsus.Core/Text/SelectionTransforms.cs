@@ -13,7 +13,9 @@ public enum SelectionAction
     ReverseRtl = 3,
 
     // Not a transform: the selected term goes to the dictation glossary.
-    AddToGlossary = 4
+    AddToGlossary = 4,
+    Translate = 5,
+    ShowTranslation = 6
 }
 
 public static class SelectionTransforms

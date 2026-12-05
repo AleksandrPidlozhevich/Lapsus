@@ -1114,6 +1114,84 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Neuigkeiten</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Übersetzen</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Übersetzt den markierten Text — oder, wenn nichts markiert ist, die gerade getippte Zeile — in die unter „Übersetzung“ gewählte Sprache. Erneut drücken stellt das Original wieder her.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Übersetzung</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Übersetzt offline, auf diesem Computer, mit Tencent Hy-MT3 (Apache-2.0). Weise „Übersetzen“ oben eine Taste zu.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Übersetzen in</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Übersetzungsmodell: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Das Übersetzungsmodell ist noch nicht heruntergeladen ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Übersetzen: noch kein Übersetzungsmodell. Lade eines in den Einstellungen herunter.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Übersetzung fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Spracheingabe mit Übersetzung</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Wie die Spracheingabe, aber der Text wird erst nach dem Stoppen eingegeben, übersetzt in die unter „Übersetzung“ gewählte Sprache.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Übersetzung anzeigen</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Zeigt die Übersetzung des markierten Texts in einem Fenster beim Zeiger und ändert nichts — für Text, den man nicht bearbeiten kann.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Text, der schon in dieser Sprache ist, übersetzen in</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Sprache des ersten Layouts</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Wie im Text</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Förmlich</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Locker</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Begriffe</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Einer pro Zeile. Ein Wort allein bleibt, wie es ist (Namen, Produkte); „Wort = Übersetzung“ wird immer so übersetzt. Links, Code, @Erwähnungen und #Kanäle werden nie übersetzt.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Sprache für eine App</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Markiertes und Diktiertes in diesen Apps wird in deren eigene Sprache übersetzt.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Letzte Übersetzungen</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Übersetzungen</value>
+  </data>
   <data name="Server_SourceDevice" xml:space="preserve">
     <value>Dieses Gerät</value>
   </data>

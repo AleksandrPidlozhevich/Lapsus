@@ -125,6 +125,13 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         Show(microphone: false, "…");
     }
 
+    public void ShowBusy()
+    {
+        _listening = false;
+        _hideHint.Stop();
+        Show(microphone: false, "…");
+    }
+
     public void ShowMessage(string message)
     {
         _listening = false;

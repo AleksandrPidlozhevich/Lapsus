@@ -22,6 +22,8 @@ a dependency is added or dropped in `Lapsus.csproj`, both are part of the same e
 | [Whisper.net](https://github.com/sandrohanea/whisper.net) 1.9.1 | MIT | Copyright (c) 2024 sandrohanea |
 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and ggml (native libraries inside the Whisper.net runtime packages) | MIT | Copyright (c) 2023-2026 The ggml authors |
 | [NAudio](https://github.com/naudio/NAudio) 2.2.1 (`NAudio.WinMM`, `NAudio.Core`; Windows builds only) | MIT | © Mark Heath 2023 |
+| [LLamaSharp](https://github.com/SciSharp/LLamaSharp) 0.30.0 | MIT | Copyright (c) SciSharp STACK; Rinne, Martin Evans and contributors |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) and ggml (native libraries inside `LLamaSharp.Backend.Cpu` and, on Windows, `LLamaSharp.Backend.Vulkan.Windows`) | MIT | Copyright (c) 2023-2026 The ggml authors |
 
 Two notes on that table. **ONNX Runtime GenAI ships in two flavours** and the version depends on the
 platform: Windows builds carry `Microsoft.ML.OnnxRuntimeGenAI.DirectML` 0.14.1, every other platform
@@ -93,6 +95,11 @@ export changes only the format. Their audio preprocessor, `nemo80.onnx`, ships w
 [onnx-asr](https://github.com/istupakov/onnx-asr) 0.12.0, MIT License, Copyright (c) 2025 Ilya Stupakov. With
 them comes the same Silero VAD in ONNX ([istupakov/silero-vad-onnx](https://huggingface.co/istupakov/silero-vad-onnx);
 MIT, Copyright (c) 2020-present Silero Team).
+
+The **translation models** follow the same rule (`TranslationModelCatalog`): Tencent's
+[Hy-MT3 1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) and [Hy-MT3 7B](https://huggingface.co/tencent/Hy-MT3-7B-GGUF)
+in Tencent's own GGUF files, Copyright (C) 2026 Tencent, licensed under Apache-2.0 with no additional restrictions
+(the repos' `LICENSE.txt`). They run on the llama.cpp listed above.
 
 ### Every dictionary, its authors and its licence
 

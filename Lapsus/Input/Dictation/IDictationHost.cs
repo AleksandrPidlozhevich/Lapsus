@@ -11,6 +11,12 @@ internal interface IDictationHost
     // modifiers alone (Ctrl+Win, ⌃⌥: a combo whose key is 0), which are meant to be held.
     int DictationHotkey { get; set; }
 
+    // The same dictation, translated into the translation target before it is typed. 0 turns it off.
+    int DictationTranslateHotkey { get; set; }
+
+    // Which of the two hotkeys the last press came from; read when a dictation starts.
+    bool DictationTranslates { get; }
+
     // While true the hook takes Esc for itself (it cancels the dictation, recording or recognition) instead of passing it on.
     bool DictationActive { get; set; }
 
@@ -47,6 +53,9 @@ internal interface IDictationHost
     IReadOnlyList<string> InstalledLanguages();
 
     string DictationAppName();
+
+    // The foreground app's process name, for its own translation language; null where unknown.
+    string? DictationProcessName();
 
     void ReportDictation(string message);
 }

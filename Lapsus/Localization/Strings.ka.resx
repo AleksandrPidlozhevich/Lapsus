@@ -1114,6 +1114,84 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>რა არის ახალი</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>თარგმნა</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>თარგმნის მონიშნულ ტექსტს — ან, თუ არაფერია მონიშნული, ახლახან აკრეფილ სტრიქონს — „თარგმანის“ განყოფილების ენაზე. ხელახლა დააჭირეთ ორიგინალის დასაბრუნებლად.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>თარგმანი</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>თარგმნის ხაზგარეშე, ამ კომპიუტერზე, Tencent Hy-MT3-ით (Apache-2.0). ზემოთ მიანიჭეთ კლავიში „თარგმნას“.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>თარგმნა ენაზე</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>თარგმანის მოდელი: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>თარგმანის მოდელი ჯერ არ არის ჩამოტვირთული ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>თარგმნა: თარგმანის მოდელი ჯერ არ არის. ჩამოტვირთეთ პარამეტრებში.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>თარგმნა ვერ მოხერხდა: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>ხმოვანი შეყვანა თარგმანით</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>მუშაობს როგორც ხმოვანი შეყვანა, მაგრამ ტექსტი იბეჭდება გაჩერების შემდეგ, „თარგმანის“ განყოფილებაში არჩეულ ენაზე თარგმნილი.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>თარგმანის ჩვენება</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>აჩვენებს მონიშნული ტექსტის თარგმანს მაჩვენებელთან ფანჯარაში და არაფერს ცვლის — არარედაქტირებადი ტექსტისთვის.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>კოპირება</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>ამ ენაზე უკვე დაწერილი ტექსტი თარგმნოს</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>პირველი განლაგების ენაზე</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>სტილი</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>როგორც წერია</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>ოფიციალური</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>მეგობრული</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>ტერმინები</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>თითო სტრიქონზე ერთი. ცალკე სიტყვა რჩება ისე, როგორც არის (სახელები, პროდუქტები); „სიტყვა = თარგმანი“ ყოველთვის ასე ითარგმნება. ბმულები, კოდი, @მოხსენიებები და #არხები არასოდეს ითარგმნება.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>ენა აპისთვის</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>ამ აპებში მონიშნული და კარნახით შეყვანილი ტექსტი მათ ენაზე ითარგმნება.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>ბოლო თარგმანები</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>თარგმანები</value>
+  </data>
   <data name="Server_SourceDevice" xml:space="preserve">
     <value>ეს მოწყობილობა</value>
   </data>

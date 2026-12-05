@@ -1114,6 +1114,84 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Што е ново</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Преведи</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Го преведува избраниот текст — или, ако ништо не е избрано, штотуку напишаниот ред — на јазикот од делот „Превод“. Притиснете повторно за да го вратите оригиналот.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Превод</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Преведува офлајн, на овој компјутер, со Tencent Hy-MT3 (Apache-2.0). Доделете копче за „Преведи“ погоре.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Преведувај на</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Модел за превод: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Моделот за превод сè уште не е преземен ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Превод: сè уште нема модел за превод. Преземете го во поставките.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Преводот не успеа: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Гласовно внесување со превод</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Работи како гласовното внесување, но текстот се внесува по запирањето, преведен на јазикот избран во делот „Превод“.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Прикажи превод</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Го прикажува преводот на избраниот текст во прозорче до покажувачот и ништо не менува — за текст што не може да се уредува.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Копирај</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Текст веќе напишан на тој јазик преведувај на</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Јазикот на првиот распоред</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Стил</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Како во текстот</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Формален</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Неформален</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Термини</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>По еден во ред. Збор сам останува каков што е (имиња, производи); „збор = превод“ секогаш се преведува така. Врски, код, @спомнувања и #канали никогаш не се преведуваат.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Јазик за апликација</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Избраното и диктираното во овие апликации се преведува на нивниот јазик.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Последни преводи</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Преводи</value>
+  </data>
   <data name="Server_SourceDevice" xml:space="preserve">
     <value>Овој уред</value>
   </data>

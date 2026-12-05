@@ -468,7 +468,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
                 // Win let go after Ctrl+Win would open Start; an unassigned key in between tells Windows it was a chord.
                 // Done here, not on the UI thread: by the time a posted job ran, Win could already be up.
-                if (DictationChordDetector.Completes(DictationHotkey, _chordHeldSeen, held) && _modifiers.Win)
+                if (CompletesDictationChord(_chordHeldSeen, held) && _modifiers.Win)
                     WindowsTextInjection.MaskStartMenu();
                 _chordHeldSeen = held;
 
@@ -579,13 +579,13 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         var plainAllowed = !_modifiers.IsShortcutDown;
 
         Action? run = null;
-        var dictation = false;
+        Action? dictation = null;
         if (TriggerMatches(HotkeyVirtualKey, (int)vk, held, plainAllowed))
             run = ApplyCorrection;
         else if (SelectionActionForKey((int)vk, held, plainAllowed) is { } action)
             run = () => _ = ApplySelectionActionAsync(action);
-        else if (TriggerMatches(DictationHotkey, (int)vk, held, plainAllowed))
-            (run, dictation) = (() => RaiseDictationReleased(), true);
+        else if (DictationPressFor((int)vk, held, plainAllowed) is { } press)
+            (run, dictation) = (() => RaiseDictationReleased(), press);
 
         if (run is null)
             return false;
@@ -594,8 +594,8 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             return false;
 
         // Dictation starts on key-down so it can be held while speaking.
-        if (dictation)
-            PostFromHook(epoch, RaiseDictationHotkey);
+        if (dictation is not null)
+            PostFromHook(epoch, dictation);
         _pendingHotkeyAction = run;
         return true;
     }

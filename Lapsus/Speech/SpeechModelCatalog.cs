@@ -9,7 +9,8 @@ namespace Lapsus.Speech;
 public sealed record SpeechFile(string Repo, string Revision, string Path, long Size, string Sha256);
 
 // Nemo: NVIDIA NeMo models in onnx-asr's export, the TDT Parakeets and the one-language FastConformer CTCs.
-public enum SpeechEngine { Whisper, Nemo }
+// Translation: a translation model (TranslationModelCatalog) that reuses this download store.
+public enum SpeechEngine { Whisper, Nemo, Translation }
 
 public sealed record SpeechModel(
     string Id, string DisplayName, IReadOnlyList<SpeechFile> Files, int RamMb, string License,

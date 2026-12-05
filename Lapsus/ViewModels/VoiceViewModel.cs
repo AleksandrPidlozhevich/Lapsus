@@ -587,7 +587,7 @@ public partial class VoiceViewModel : ViewModelBase
         }
     }
 
-    private static string LanguageName(string code)
+    internal static string LanguageName(string code)
     {
         try
         {
@@ -603,7 +603,7 @@ public partial class VoiceViewModel : ViewModelBase
         }
     }
 
-    private static string UnloadName(SpeechUnloadAfter value) => value switch
+    internal static string UnloadName(SpeechUnloadAfter value) => value switch
     {
         SpeechUnloadAfter.Immediately => Localizer.Instance["Voice_UnloadImmediately"],
         SpeechUnloadAfter.Hour1 => Localizer.Instance["Voice_UnloadHour"],

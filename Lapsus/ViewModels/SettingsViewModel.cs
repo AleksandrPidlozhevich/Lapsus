@@ -204,6 +204,8 @@ public partial class SettingsViewModel : ViewModelBase
 
     public ModelsViewModel Models { get; }
 
+    [ObservableProperty] private TranslationViewModel? _translation;
+
     [ObservableProperty] private VoiceViewModel? _voice;
 
     // The microphone joins the permissions once voice typing is switched on.

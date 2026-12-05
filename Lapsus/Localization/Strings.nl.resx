@@ -1114,6 +1114,84 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Wat is er nieuw</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Vertalen</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Vertaalt de geselecteerde tekst — of, als niets geselecteerd is, de regel die je net typte — naar de taal onder Vertaling. Druk nogmaals om het origineel terug te zetten.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Vertaling</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Vertaalt offline, op deze computer, met Tencent Hy-MT3 (Apache-2.0). Geef Vertalen hierboven een toets.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Vertalen naar</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Vertaalmodel: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>Het vertaalmodel is nog niet gedownload ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Vertalen: nog geen vertaalmodel. Download er een in de instellingen.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>Vertalen mislukt: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Spraakinvoer met vertaling</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Werkt als spraakinvoer, maar de tekst wordt pas na het stoppen getypt, vertaald naar de taal die onder Vertaling is gekozen.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Vertaling tonen</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>Toont de vertaling van de geselecteerde tekst in een venster bij de aanwijzer en verandert niets — voor tekst die je niet kunt bewerken.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>Tekst die al in die taal is, vertalen naar</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>De taal van je eerste indeling</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Stijl</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Zoals geschreven</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Formeel</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Informeel</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Termen</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Eén per regel. Een los woord blijft zoals het is (namen, producten); „woord = vertaling” wordt altijd zo vertaald. Links, code, @vermeldingen en #kanalen worden nooit vertaald.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Taal voor een app</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Selecties en dictaten in deze apps worden naar hun eigen taal vertaald.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Recente vertalingen</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Vertalingen</value>
+  </data>
   <data name="Server_SourceDevice" xml:space="preserve">
     <value>Dit apparaat</value>
   </data>

@@ -5,7 +5,9 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Lapsus.Core.Correction;
 using Lapsus.Core.Input;
+using Lapsus.Core.Models;
 using Lapsus.Core.Spelling;
+using Lapsus.Core.Text;
 using Lapsus.Audio;
 using Lapsus.Input;
 using Lapsus.Input.Dictation;
@@ -16,10 +18,12 @@ using Lapsus.Neural;
 using Lapsus.Settings;
 using Lapsus.Speech;
 using Lapsus.Startup;
+using Lapsus.Translation;
 using Lapsus.Updates;
 using Lapsus.ViewModels;
 using Lapsus.Views;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -42,6 +46,7 @@ public partial class App : Application
     private DictationEngine? _dictationEngine;
     private DictationSession? _dictation;
     private DictationIndicator? _dictationIndicator;
+    private readonly DictationHistory _translations = new(() => DateTime.UtcNow);
 #endif
 
     private StoreViewModel? _storeViewModel;
@@ -142,6 +147,7 @@ public partial class App : Application
 
 #if !MAS
             SetupDictation(settings, store);
+            SetupTranslation(settings, store);
 #endif
 
             SetupTrayIcon(desktop);
@@ -221,7 +227,8 @@ public partial class App : Application
             () => Localizer.Instance.Format("Voice_ListeningHint", HotkeyName()),
             () => settings.DictationSounds);
         _dictation = new DictationSession(host, audio, _dictationEngine, _dictationIndicator,
-            () => _settingsViewModel.SettingsSnapshot().DictationEnabled && _settingsViewModel.Voice?.Removing != true);
+            () => _settingsViewModel.SettingsSnapshot().DictationEnabled && _settingsViewModel.Voice?.Removing != true,
+            translator: () => _backend?.Translator);
         _dictationIndicator.ButtonClicked = _dictation.Toggle;
         if (settings is { DictationButtonX: { } x, DictationButtonY: { } y })
             _dictationIndicator.ButtonSpot = new PixelPoint(x, y);
@@ -298,6 +305,109 @@ public partial class App : Application
     }
 #endif
 
+#if !MAS
+    // The backend gets the translator once a model is on disk. Not freed at exit: native threads may still be decoding.
+    private void SetupTranslation(AppSettings settings, SettingsStore store)
+    {
+        if (_backend is null || _settingsViewModel is null)
+            return;
+
+        TranslationViewModel? card = null;
+        var host = _backend as IDictationHost;
+
+        // Called on the UI thread: it reads the keyboard layouts.
+        TranslationOptions OptionsFor(string? app)
+        {
+            var target = app is not null && settings.TranslationAppTargets.TryGetValue(app, out var own)
+                ? own
+                : settings.TranslationTarget;
+            var back = settings.TranslationBack
+                       ?? host?.InstalledLanguages().FirstOrDefault(l => !string.Equals(l, target, StringComparison.OrdinalIgnoreCase));
+            var sources = new Lazy<IReadOnlyList<DictionarySource>>(() => _dictionaryStore?.Installed() ?? []);
+            return new TranslationOptions(target, back, settings.TranslationStyle, settings.TranslationGlossary,
+                back is null ? null : (text, language) => KnownShare(sources.Value, text, language));
+        }
+
+        (string Codes, SpellChecker Checker)? lists = null;
+        var listsLock = new object();
+        double? KnownShare(IReadOnlyList<DictionarySource> sources, string text, string language)
+        {
+            if (!sources.Any(d => d.Code == language))
+                return null;
+            var codes = string.Join(",", sources.Select(d => d.Code));
+            SpellChecker checker;
+            lock (listsLock)
+            {
+                if (lists is not { } cached || cached.Codes != codes)
+                    lists = cached = (codes, new SpellChecker(sources, ngrams: false, clitics: false, lexicon: false));
+                checker = cached.Checker;
+            }
+            return TranslationFlow.KnownShare(text, word => checker.IsKnownInLanguage(word, language));
+        }
+
+        var translator = new LlamaTranslator(() => card?.InstalledModelPath, OptionsFor,
+            () => settings.TranslationDevice != ComputeDevicePreference.Cpu,
+            () => settings.TranslationUnloadAfter.Delay());
+        void PreloadIfKept()
+        {
+            if (settings.TranslationUnloadAfter == SpeechUnloadAfter.Never)
+                _ = translator.PreloadAsync();
+            else
+                translator.ScheduleUnload();
+        }
+
+        string? applied = null;
+        void Apply()
+        {
+            var path = card?.InstalledModelPath;
+            _backend.Translator = path is null ? null : translator;
+            if (applied is not null && path != applied)
+                _ = translator.UnloadAsync();
+            applied = path;
+        }
+        card = new TranslationViewModel(settings, store, TranslationModelCatalog.CreateStore(), () =>
+            {
+                Apply();
+                PreloadIfKept();
+            },
+            translator.UnloadAsync, PreloadIfKept);
+        _settingsViewModel.Translation = card;
+        Apply();
+        if (settings.TranslationUnloadAfter == SpeechUnloadAfter.Never)
+            DispatcherTimer.RunOnce(PreloadIfKept, TimeSpan.FromSeconds(30));
+
+        translator.Translated += text => Dispatcher.UIThread.Post(() =>
+        {
+            _translations.Add(text);
+            _settingsViewModel.Stats.NoteTranslation();
+        });
+        _backend.TranslationShown += (_, e) => TranslationPopup.ShowNearPointer(e.Translation);
+
+        var badge = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+        var shown = false;
+        badge.Tick += (_, _) =>
+        {
+            badge.Stop();
+            // During a dictation the session owns the badge.
+            if (_dictation is { Current: not DictationSession.State.Idle })
+                return;
+            shown = true;
+            _dictationIndicator?.ShowBusy();
+        };
+        translator.Working += on => Dispatcher.UIThread.Post(() =>
+        {
+            badge.Stop();
+            if (on)
+                badge.Start();
+            else if (shown)
+            {
+                shown = false;
+                _dictationIndicator?.Hide();
+            }
+        });
+    }
+#endif
+
     // Wait until startup (dictionary load, hook install) has settled so the download does not compete with it and make the machine stutter.
     private async Task CheckForUpdateLaterAsync()
     {
@@ -321,8 +431,10 @@ public partial class App : Application
             _settingsViewModel?.Pausing,
 #if MAS
             null,
+            null,
 #else
             _dictation?.History,
+            _translations,
 #endif
             text => _ = (_backend as IDictationHost)?.CopyDictatedTextAsync(text));
 

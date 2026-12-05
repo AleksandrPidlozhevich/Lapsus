@@ -66,6 +66,9 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         ExcludedApps = excludedApps ?? new AppExclusions();
         _dictationChord = new DictationChordDetector(
             () => DictationHotkey, RaiseDictationHotkey, interrupted => RaiseDictationReleased(interrupted));
+        _translateChord = new DictationChordDetector(
+            () => DictationTranslateHotkey, RaiseTranslatedDictationHotkey,
+            interrupted => RaiseDictationReleased(interrupted));
     }
 
     protected AppExclusions ExcludedApps { get; }
@@ -81,6 +84,8 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
     private readonly HotkeyRecorder _hotkeyRecorder = new();
 
     private readonly DictationChordDetector _dictationChord;
+
+    private readonly DictationChordDetector _translateChord;
 
     public void SetSelectionHotkey(SelectionAction action, int trigger) => _selectionTriggers.Set(action, trigger);
 
@@ -101,6 +106,10 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
     // The platform hook calls this for every key event while IsCapturingHotkey; true swallows the event.
     protected bool FeedHotkeyCapture(int key, bool isDown, HotkeyKeyKind kind, HotkeyModifiers held) =>
         _hotkeyRecorder.Feed(key, isDown, kind, held);
+
+    public ITextTranslator? Translator { get; set; }
+
+    public event EventHandler<TranslationShownEventArgs>? TranslationShown;
 
     public bool AutoMode { get; set; }
 
@@ -233,10 +242,13 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
             apply = ApplyCorrection;
         else if (SelectionActionFor(trigger) is { } action)
             apply = () => _ = ApplySelectionActionAsync(action);
-        else if (trigger == DictationHotkey)
+        else if (trigger == DictationHotkey || trigger == DictationTranslateHotkey)
             apply = () =>
             {
-                RaiseDictationHotkey();
+                if (trigger == DictationHotkey)
+                    RaiseDictationHotkey();
+                else
+                    RaiseTranslatedDictationHotkey();
                 RaiseDictationReleased();
             };
 
@@ -256,6 +268,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected void ResetTypingBuffer()
     {
+        CancelTranslation();
         _dictated = null;
         _bufferGeneration++;
         _buffer.Reset();
@@ -286,6 +299,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected void BackspaceTypingBuffer(bool withModifier = false)
     {
+        CancelTranslation();
         if (withModifier)
         {
             ResetTypingBuffer();
@@ -390,6 +404,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected void AppendCapturedChar(char ch)
     {
+        CancelTranslation();
         // A word ends here: a correction of the last dictation is now whole.
         if (char.IsControl(ch) || char.IsWhiteSpace(ch) || char.IsPunctuation(ch))
             LearnFromCorrection();

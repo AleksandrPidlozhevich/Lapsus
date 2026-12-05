@@ -1114,6 +1114,84 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Újdonságok</value>
   </data>
+  <data name="SelectionTranslate_Label" xml:space="preserve">
+    <value>Fordítás</value>
+  </data>
+  <data name="SelectionTranslate_Hint" xml:space="preserve">
+    <value>Lefordítja a kijelölt szöveget — vagy ha nincs kijelölés, az épp beírt sort — a Fordítás részben választott nyelvre. Nyomja meg újra az eredeti visszaállításához.</value>
+  </data>
+  <data name="Translation_Label" xml:space="preserve">
+    <value>Fordítás</value>
+  </data>
+  <data name="Translation_Hint" xml:space="preserve">
+    <value>Offline fordít, ezen a számítógépen, a Tencent Hy-MT3 modellel (Apache-2.0). Fent rendelj billentyűt a Fordításhoz.</value>
+  </data>
+  <data name="Translation_TargetLabel" xml:space="preserve">
+    <value>Fordítás erre</value>
+  </data>
+  <data name="Translation_ModelReady" xml:space="preserve">
+    <value>Fordítási modell: {0}.</value>
+  </data>
+  <data name="Translation_ModelMissing" xml:space="preserve">
+    <value>A fordítási modell még nincs letöltve ({0} MB).</value>
+  </data>
+  <data name="Diag_NoTranslationModel" xml:space="preserve">
+    <value>Fordítás: még nincs fordítási modell. Töltsön le egyet a beállításokban.</value>
+  </data>
+  <data name="Diag_TranslationFailed" xml:space="preserve">
+    <value>A fordítás sikertelen: {0}</value>
+  </data>
+  <data name="Dictation_TranslateLabel" xml:space="preserve">
+    <value>Hangalapú bevitel fordítással</value>
+  </data>
+  <data name="Dictation_TranslateHint" xml:space="preserve">
+    <value>Úgy működik, mint a hangalapú bevitel, de a szöveg a leállítás után jelenik meg, a Fordítás részben választott nyelvre fordítva.</value>
+  </data>
+  <data name="SelectionShowTranslation_Label" xml:space="preserve">
+    <value>Fordítás megjelenítése</value>
+  </data>
+  <data name="SelectionShowTranslation_Hint" xml:space="preserve">
+    <value>A kijelölt szöveg fordítását egy ablakban mutatja a mutató mellett, és semmit sem módosít — nem szerkeszthető szöveghez.</value>
+  </data>
+  <data name="Translation_Copy" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="Translation_BackLabel" xml:space="preserve">
+    <value>A már ezen a nyelven írt szöveget fordítsa erre</value>
+  </data>
+  <data name="Translation_BackAuto" xml:space="preserve">
+    <value>Az első kiosztás nyelve</value>
+  </data>
+  <data name="Translation_StyleLabel" xml:space="preserve">
+    <value>Stílus</value>
+  </data>
+  <data name="Translation_StyleNeutral" xml:space="preserve">
+    <value>Ahogy írva van</value>
+  </data>
+  <data name="Translation_StyleFormal" xml:space="preserve">
+    <value>Hivatalos</value>
+  </data>
+  <data name="Translation_StyleInformal" xml:space="preserve">
+    <value>Közvetlen</value>
+  </data>
+  <data name="Translation_GlossaryLabel" xml:space="preserve">
+    <value>Kifejezések</value>
+  </data>
+  <data name="Translation_GlossaryHint" xml:space="preserve">
+    <value>Soronként egy. Egy szó magában úgy marad (nevek, termékek); a „szó = fordítás” mindig így fordítódik. Linkek, kód, @említések és #csatornák sosem fordítódnak.</value>
+  </data>
+  <data name="Translation_AppsLabel" xml:space="preserve">
+    <value>Nyelv egy alkalmazáshoz</value>
+  </data>
+  <data name="Translation_AppsHint" xml:space="preserve">
+    <value>Ezekben az alkalmazásokban a kijelölések és diktálások a saját nyelvükre fordítódnak.</value>
+  </data>
+  <data name="Tray_TranslationHistory" xml:space="preserve">
+    <value>Legutóbbi fordítások</value>
+  </data>
+  <data name="Stats_Translations" xml:space="preserve">
+    <value>Fordítások</value>
+  </data>
   <data name="Server_SourceDevice" xml:space="preserve">
     <value>Ez az eszköz</value>
   </data>

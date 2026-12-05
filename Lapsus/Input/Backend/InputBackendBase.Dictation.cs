@@ -20,6 +20,10 @@ internal abstract partial class InputBackendBase<TFocus>
 
     public int DictationHotkey { get; set; }
 
+    public int DictationTranslateHotkey { get; set; }
+
+    public bool DictationTranslates { get; private set; }
+
     // Read on the key hook's thread: Esc cancels the dictation while this is true.
     public bool DictationActive { get; set; }
 
@@ -47,17 +51,42 @@ internal abstract partial class InputBackendBase<TFocus>
         RaiseDiagnosticFormat("Diag_GlossaryAdded", term);
     }
 
-    protected void RaiseDictationHotkey() => DictationHotkeyPressed?.Invoke();
+    protected void RaiseDictationHotkey()
+    {
+        DictationTranslates = false;
+        DictationHotkeyPressed?.Invoke();
+    }
+
+    protected void RaiseTranslatedDictationHotkey()
+    {
+        DictationTranslates = true;
+        DictationHotkeyPressed?.Invoke();
+    }
+
+    protected Action? DictationPressFor(int key, HotkeyModifiers held, bool plainAllowed) =>
+        TriggerMatches(DictationHotkey, key, held, plainAllowed) ? RaiseDictationHotkey
+        : TriggerMatches(DictationTranslateHotkey, key, held, plainAllowed) ? RaiseTranslatedDictationHotkey
+        : null;
+
+    protected bool CompletesDictationChord(HotkeyModifiers previous, HotkeyModifiers held) =>
+        DictationChordDetector.Completes(DictationHotkey, previous, held)
+        || DictationChordDetector.Completes(DictationTranslateHotkey, previous, held);
 
     protected void RaiseDictationReleased(bool interrupted = false) => DictationHotkeyReleased?.Invoke(interrupted);
 
     protected void RaiseDictationCancel() => DictationCancelPressed?.Invoke();
 
     // UI thread. True when this completed the chord.
-    protected bool NoteDictationModifiers(HotkeyModifiers held) => _dictationChord.NoteModifiers(held);
+    // Both detectors see every change, so `|`, not `||`.
+    protected bool NoteDictationModifiers(HotkeyModifiers held) =>
+        _dictationChord.NoteModifiers(held) | _translateChord.NoteModifiers(held);
 
     // UI thread.
-    protected void NoteDictationOtherKey() => _dictationChord.NoteOtherKey();
+    protected void NoteDictationOtherKey()
+    {
+        _dictationChord.NoteOtherKey();
+        _translateChord.NoteOtherKey();
+    }
 
 
     // No password check: dictation reads nothing from the field, only types into it, and the check fails
@@ -186,6 +215,8 @@ internal abstract partial class InputBackendBase<TFocus>
     }
 
     public string DictationAppName() => ForegroundAppName();
+
+    public string? DictationProcessName() => ForegroundProcessName();
 
     public void ReportDictation(string message) => RaiseDiagnostic(message);
 }

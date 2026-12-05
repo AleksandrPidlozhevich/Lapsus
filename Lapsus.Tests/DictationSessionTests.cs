@@ -1,4 +1,5 @@
 using Lapsus.Audio;
+using Lapsus.Core.Text;
 using Lapsus.Input.Dictation;
 
 namespace Lapsus.Tests;
@@ -8,6 +9,8 @@ public class DictationSessionTests
     private sealed class Host : IDictationHost
     {
         public int DictationHotkey { get; set; }
+        public int DictationTranslateHotkey { get; set; }
+        public bool DictationTranslates { get; set; }
         public bool DictationActive { get; set; }
         public event Action? DictationHotkeyPressed;
         public event Action<bool>? DictationHotkeyReleased;
@@ -55,6 +58,7 @@ public class DictationSessionTests
         public string? ActiveLanguage() => "ru";
         public IReadOnlyList<string> InstalledLanguages() => ["ru", "en"];
         public string DictationAppName() => "Notepad";
+        public string? DictationProcessName() => "notepad";
         public void ReportDictation(string message) => Reports.Add(message);
     }
 
@@ -192,12 +196,14 @@ public class DictationSessionTests
         public readonly Engine Engine = new();
         public readonly Badge Badge = new();
         public bool Enabled = true;
+        public ITextTranslator? Translator;
         public DateTime Now = new(2026, 10, 25, 12, 0, 0, DateTimeKind.Utc);
         public readonly DictationSession Session;
 
         public Rig()
         {
-            Session = new DictationSession(Host, Mic, Engine, Badge, () => Enabled, () => Now, watchdog: false);
+            Session = new DictationSession(Host, Mic, Engine, Badge, () => Enabled, () => Now, watchdog: false,
+                translator: () => Translator);
         }
 
         public async Task DictateAsync()
@@ -232,6 +238,59 @@ public class DictationSessionTests
         Assert.Equal("hidden", rig.Badge.State);
         Assert.Equal("ru", rig.Engine.LastRequest!.Language);
         Assert.Equal(["ru", "en"], rig.Engine.LastRequest.Languages);
+    }
+
+    private sealed class Translator(Func<string, string> translate) : ITextTranslator
+    {
+        public Task<string?> TranslateAsync(string text, string? app = null, CancellationToken cancellationToken = default) =>
+            Task.FromResult<string?>(translate(text));
+    }
+
+    [Fact]
+    public async Task A_translated_dictation_types_nothing_while_speaking_then_the_whole_translation()
+    {
+        var rig = new Rig { Translator = new Translator(text => $"EN[{text}]") };
+        rig.Engine.CanStream = true;
+        rig.Engine.Answers.Enqueue("Привет, как");
+        rig.Engine.Answers.Enqueue("Привет, как дела");
+        rig.Engine.Answers.Enqueue("Привет, как дела у тебя?");
+        rig.Host.DictationTranslates = true;
+
+        rig.Host.PressHotkey();
+        SpeakAndStream(rig);
+        SpeakAndStream(rig);
+        Assert.Empty(rig.Host.Typed);
+
+        rig.Mic.Hear(0.1f);
+        rig.Host.PressHotkey();
+        await rig.Session.Pending!;
+
+        Assert.Equal(["EN[Привет, как дела у тебя?]"], rig.Host.Typed);
+    }
+
+    [Fact]
+    public void A_translated_dictation_without_a_translation_model_does_not_open_the_microphone()
+    {
+        var rig = new Rig();
+        rig.Host.DictationTranslates = true;
+
+        rig.Host.PressHotkey();
+
+        Assert.Equal(DictationSession.State.Idle, rig.Session.Current);
+        Assert.Equal(0, rig.Mic.Starts);
+        Assert.Single(rig.Host.Reports);
+    }
+
+    [Fact]
+    public async Task A_failed_translation_types_what_was_said_and_says_why()
+    {
+        var rig = new Rig { Translator = new Translator(_ => throw new InvalidOperationException("boom")) };
+        rig.Host.DictationTranslates = true;
+
+        await rig.DictateAsync();
+
+        Assert.Equal(["Закинул pull request."], rig.Host.Typed);
+        Assert.Contains(rig.Host.Reports, r => r.Contains("boom"));
     }
 
     // Speech, then a stream tick: each call hands the engine the part so far and takes its next answer.

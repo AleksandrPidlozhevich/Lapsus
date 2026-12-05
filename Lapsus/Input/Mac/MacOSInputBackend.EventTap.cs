@@ -249,7 +249,7 @@ internal sealed partial class MacOSInputBackend
             return IntPtr.Zero;
         }
 
-        if (TriggerMatches(DictationHotkey, keyCode, MacHotkeys.HeldModifiersOf(flags), !MacHotkeys.HasMeaningfulModifiers(flags)))
+        if (DictationPressFor(keyCode, MacHotkeys.HeldModifiersOf(flags), !MacHotkeys.HasMeaningfulModifiers(flags)) is { } press)
         {
             PostFromTap(epoch, NoteNonModifierInput);
             if (!ShouldSwallowHotkey(pid))
@@ -257,7 +257,7 @@ internal sealed partial class MacOSInputBackend
 
             // Starts on the key going down, so it can be held while speaking; letting go is the release.
             _swallowedKeyDown = keyCode;
-            PostFromTap(epoch, RaiseDictationHotkey);
+            PostFromTap(epoch, press);
             _pendingHotkeyAction = () => RaiseDictationReleased();
             return IntPtr.Zero;
         }

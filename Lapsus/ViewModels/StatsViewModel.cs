@@ -31,12 +31,14 @@ public sealed partial class StatsViewModel(AppSettings settings, Action save, Fu
             DayCount sum = default;
             foreach (var d in _stats.Days(7))
                 sum = new DayCount(default, sum.Layout + d.Layout, sum.Typos + d.Typos,
-                    sum.Dictations + d.Dictations, sum.Words + d.Words);
+                    sum.Dictations + d.Dictations, sum.Words + d.Words, sum.Translations + d.Translations);
             return sum;
         }
     }
 
     public int ShownFixes => Shown.Layout + Shown.Typos;
+
+    public bool HasTranslations => Shown.Translations > 0;
 
     public bool IsEmpty => (ShowVoice ? Shown.Words : ShownFixes) == 0;
 
@@ -97,6 +99,12 @@ public sealed partial class StatsViewModel(AppSettings settings, Action save, Fu
         Refresh();
     }
 
+    public void NoteTranslation()
+    {
+        _stats.NoteTranslation();
+        Refresh();
+    }
+
     public void Note(bool switchedLayout)
     {
         _stats.Note(switchedLayout);
@@ -115,7 +123,7 @@ public sealed partial class StatsViewModel(AppSettings settings, Action save, Fu
         foreach (var name in new[]
                  {
                      nameof(ShowVoice), nameof(ShowFixes), nameof(AllTime), nameof(ThisWeek),
-                     nameof(Shown), nameof(ShownFixes), nameof(Bars), nameof(IsEmpty), nameof(EmptyText),
+                     nameof(Shown), nameof(ShownFixes), nameof(HasTranslations), nameof(Bars), nameof(IsEmpty), nameof(EmptyText),
                  })
             OnPropertyChanged(name);
     }

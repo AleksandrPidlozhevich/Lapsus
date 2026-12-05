@@ -17,6 +17,10 @@ public interface IInputBackend : IDisposable
 
     void CancelHotkeyCapture();
 
+    ITextTranslator? Translator { get; set; }
+
+    event EventHandler<TranslationShownEventArgs>? TranslationShown;
+
     bool AutoMode { get; set; }
 
     bool AutoFixTypos { get; set; }

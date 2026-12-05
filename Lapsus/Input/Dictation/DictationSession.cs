@@ -1,5 +1,6 @@
 using Avalonia.Threading;
 using Lapsus.Audio;
+using Lapsus.Core.Text;
 using Lapsus.Localization;
 using System;
 using System.Linq;
@@ -65,7 +66,12 @@ internal sealed class DictationSession : IDisposable
     private readonly IDictationIndicator _indicator;
     private readonly Func<bool> _enabled;
     private readonly Func<DateTime> _now;
+    private readonly Func<ITextTranslator?> _translator;
     private readonly DispatcherTimer? _watchdog;
+
+    // Translating dictation: nothing is typed while recording; the whole text is translated and typed at stop.
+    private bool _translate;
+    private string? _app;
 
     private object? _target;
     private string _language = "en";
@@ -104,7 +110,7 @@ internal sealed class DictationSession : IDisposable
 
     public DictationSession(
         IDictationHost host, IAudioCapture audio, IDictationEngine engine, IDictationIndicator indicator,
-        Func<bool> enabled, Func<DateTime>? now = null, bool watchdog = true)
+        Func<bool> enabled, Func<DateTime>? now = null, bool watchdog = true, Func<ITextTranslator?>? translator = null)
     {
         _host = host;
         _audio = audio;
@@ -112,6 +118,7 @@ internal sealed class DictationSession : IDisposable
         _indicator = indicator;
         _enabled = enabled;
         _now = now ?? (() => DateTime.UtcNow);
+        _translator = translator ?? (() => null);
         History = new DictationHistory(_now);
 
         _host.DictationHotkeyPressed += Press;
@@ -411,7 +418,7 @@ internal sealed class DictationSession : IDisposable
     // While the hotkey is held, letters would arrive with Ctrl down and act as shortcuts, so typing waits.
     private void TypeWhatIsReady()
     {
-        if (_untyped.Length == 0 || _startedByPress is not null || _stopOnRelease || _target is null)
+        if (_untyped.Length == 0 || _translate || _startedByPress is not null || _stopOnRelease || _target is null)
             return;
         if (!_host.IsDictationTargetFocused(_target) || _host.DictationBlockedReason() is not null)
             return;
@@ -434,6 +441,18 @@ internal sealed class DictationSession : IDisposable
         {
             Fail(_engine.NotReadyReason ?? Localizer.Instance["Diag_DictationNoModel"]);
             return;
+        }
+
+        _translate = _host.DictationTranslates;
+        _app = _translate ? _host.DictationProcessName() : null;
+        if (_translate)
+        {
+            if (_translator() is not { } translator)
+            {
+                Fail(Localizer.Instance["Diag_NoTranslationModel"]);
+                return;
+            }
+            translator.Prepare();
         }
 
         // macOS records silence until the user allows the microphone, so ask before recording, not after.
@@ -531,6 +550,8 @@ internal sealed class DictationSession : IDisposable
                 Heard(await part.Result.ConfigureAwait(true), part.Streamed);
             if (pcm.Length > 0)
                 Heard(await _engine.TranscribeAsync(pcm, Request(), cancel).ConfigureAwait(true), streamed);
+            if (_translate && _untyped.Length > 0)
+                await TranslateUntypedAsync(cancel).ConfigureAwait(true);
         }
         catch (OperationCanceledException)
         {
@@ -586,6 +607,21 @@ internal sealed class DictationSession : IDisposable
         _indicator.Hide();
         if (_host.InsertDictatedText(_untyped))
             _untyped = "";
+    }
+
+    private async Task TranslateUntypedAsync(CancellationToken cancel)
+    {
+        try
+        {
+            var translator = _translator() ?? throw new InvalidOperationException(Localizer.Instance["Diag_NoTranslationModel"]);
+            var said = _untyped;
+            if (await translator.TranslateAsync(said, _app, cancel).ConfigureAwait(true) is { Length: > 0 } translated)
+                _untyped = translated;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _host.ReportDictation(Localizer.Instance.Format("Diag_TranslationFailed", ex.Message));
+        }
     }
 
     // The loudest 50 ms, measured as the microphone's level reports are.
