@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Nyheter</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Den här enheten</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Serveradress, t.ex. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API-nyckel (om servern kräver en)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Modellnamn på servern</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Testa anslutningen</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Ansluter…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Ansluten. Servern har: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Ansluten, men modellen ”{0}” saknas. Servern har: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Ange serverns adress, t.ex. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Utanför det lokala nätverket ska du använda https://, annars skickas det du skriver okrypterat.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>En vLLM-server med OpenAI-kompatibelt API (/v1/completions med logprobs). Orden du skriver skickas dit, utom i lösenordsfält.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Valfri server med OpenAI-kompatibelt /v1/audio/transcriptions: Speaches, whisper.cpp, vLLM. Dina röstinspelningar skickas dit.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI-rättningen använder ordlistan tills vidare. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Röstinmatning är inställd på en server, men adressen saknas eller är ogiltig. Ange den under Inställningar → Röst.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Det går inte att nå servern {0}. Kontrollera adressen och att servern körs och kan nås från den här datorn.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>På en Mac: tillåt även Lapsus under Systeminställningar → Integritet och säkerhet → Lokalt nätverk.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Servern {0} svarade inte i tid. Den kan vara upptagen eller fortfarande läsa in modellen; försök igen om en minut.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Den här datorn litar inte på certifikatet för servern {0}. Installera organisationens rotcertifikat eller fråga din administratör.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Servern {0} avvisade API-nyckeln. Kontrollera nyckeln i Inställningar.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Servern {0} erbjuder inte {1}. Kontrollera adressen (oftast bara http://host:port) och att servern har ett OpenAI-kompatibelt API.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Servern {0} har ingen modell ”{1}”. Klicka på ”Testa anslutningen” för att se dess modeller.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Servern {0} avvisade begäran: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Fel på servern {0}: {1}. Serverns logg säger mer.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Servern {0} svarar i ett format som Lapsus inte förstår. Är det en OpenAI-kompatibel server som vLLM eller Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Ansluten. Servern listar inte sina modeller; kontrollera att modellnamnet stämmer.</value>
+  </data>
 </root>

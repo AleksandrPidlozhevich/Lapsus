@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>מה חדש</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>המכשיר הזה</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>שרת</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>כתובת השרת, למשל http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>מפתח API (אם השרת דורש)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>שם המודל בשרת</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>בדיקת חיבור</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>מתחבר…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>מחובר. בשרת יש: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>מחובר, אבל המודל „{0}” חסר. בשרת יש: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>הזינו את כתובת השרת, למשל http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>מחוץ לרשת המקומית השתמשו ב-https://, אחרת מה שאתם מקלידים יעבור ללא הצפנה.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>שרת vLLM עם API תואם OpenAI (/v1/completions עם logprobs). המילים שאתם מקלידים נשלחות אליו, מלבד בשדות סיסמה.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>כל שרת עם /v1/audio/transcriptions תואם OpenAI: Speaches, whisper.cpp, vLLM. ההקלטות הקוליות שלכם נשלחות אליו.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>תיקון ה-AI משתמש כרגע במילון. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>ההקלדה הקולית מוגדרת לשרת, אבל הכתובת שלו חסרה או לא תקינה. הזינו אותה בהגדרות ← קול.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>לא ניתן להגיע לשרת {0}. בדקו את הכתובת, ושהשרת פועל ונגיש מהמחשב הזה.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>ב-Mac, אפשרו גם את Lapsus בהגדרות המערכת ← פרטיות ואבטחה ← רשת מקומית.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>השרת {0} לא ענה בזמן. ייתכן שהוא עמוס או עדיין טוען את המודל; נסו שוב בעוד דקה.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>המחשב הזה לא סומך על האישור של השרת {0}. התקינו את אישור הבסיס של הארגון או פנו למנהל המערכת.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>השרת {0} דחה את מפתח ה-API. בדקו את המפתח בהגדרות.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>השרת {0} לא מציע את {1}. בדקו את הכתובת (בדרך כלל רק http://host:port) ושלשרת יש API תואם OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>בשרת {0} אין מודל „{1}”. לחצו „בדיקת חיבור” כדי לראות את המודלים שלו.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>השרת {0} דחה את הבקשה: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>שגיאה בשרת {0}: {1}. ביומן השרת יש פרטים נוספים.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>השרת {0} עונה בפורמט ש-Lapsus לא מבין. האם זה שרת תואם OpenAI כמו vLLM או Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>מחובר. השרת לא מציג רשימת מודלים; ודאו ששם המודל נכון.</value>
+  </data>
 </root>

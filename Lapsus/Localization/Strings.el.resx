@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Τι νέο υπάρχει</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Αυτή η συσκευή</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Διακομιστής</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Διεύθυνση διακομιστή, π.χ. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>Κλειδί API (αν το ζητά ο διακομιστής)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Όνομα μοντέλου στον διακομιστή</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Έλεγχος σύνδεσης</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Σύνδεση…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Συνδέθηκε. Ο διακομιστής έχει: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Συνδέθηκε, αλλά δεν υπάρχει το μοντέλο «{0}». Ο διακομιστής έχει: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Εισαγάγετε τη διεύθυνση του διακομιστή, π.χ. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Εκτός τοπικού δικτύου χρησιμοποιήστε https://, αλλιώς ό,τι πληκτρολογείτε μεταδίδεται χωρίς κρυπτογράφηση.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Διακομιστής vLLM με API συμβατό με OpenAI (/v1/completions με logprobs). Οι λέξεις που πληκτρολογείτε αποστέλλονται σε αυτόν, εκτός από πεδία κωδικών.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Οποιοσδήποτε διακομιστής με /v1/audio/transcriptions συμβατό με OpenAI: Speaches, whisper.cpp, vLLM. Οι ηχογραφήσεις σας αποστέλλονται σε αυτόν.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Η διόρθωση ΤΝ χρησιμοποιεί προς το παρόν το λεξικό. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Η φωνητική πληκτρολόγηση έχει οριστεί σε διακομιστή, αλλά η διεύθυνσή του λείπει ή δεν είναι έγκυρη. Εισαγάγετέ την στις Ρυθμίσεις → Φωνή.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Ο διακομιστής {0} δεν είναι προσβάσιμος. Ελέγξτε τη διεύθυνση και ότι ο διακομιστής λειτουργεί και είναι προσβάσιμος από αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Σε Mac, επιτρέψτε επίσης το Lapsus στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Τοπικό δίκτυο.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Ο διακομιστής {0} δεν απάντησε εγκαίρως. Ίσως είναι απασχολημένος ή φορτώνει ακόμη το μοντέλο· δοκιμάστε ξανά σε ένα λεπτό.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Αυτός ο υπολογιστής δεν εμπιστεύεται το πιστοποιητικό του διακομιστή {0}. Εγκαταστήστε το ριζικό πιστοποιητικό του οργανισμού σας ή ρωτήστε τον διαχειριστή.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Ο διακομιστής {0} απέρριψε το κλειδί API. Ελέγξτε το κλειδί στις Ρυθμίσεις.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Ο διακομιστής {0} δεν προσφέρει {1}. Ελέγξτε τη διεύθυνση (συνήθως απλώς http://host:port) και ότι ο διακομιστής έχει API συμβατό με OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Ο διακομιστής {0} δεν έχει μοντέλο «{1}». Πατήστε «Έλεγχος σύνδεσης» για να δείτε τα μοντέλα του.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Ο διακομιστής {0} απέρριψε το αίτημα: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Σφάλμα στον διακομιστή {0}: {1}. Το αρχείο καταγραφής του λέει περισσότερα.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Ο διακομιστής {0} απαντά σε μορφή που το Lapsus δεν καταλαβαίνει. Είναι διακομιστής συμβατός με OpenAI, όπως vLLM ή Speaches;</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Συνδέθηκε. Ο διακομιστής δεν δείχνει λίστα μοντέλων· βεβαιωθείτε ότι το όνομα του μοντέλου είναι σωστό.</value>
+  </data>
 </root>

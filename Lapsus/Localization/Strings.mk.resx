@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Што е ново</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Овој уред</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Адреса на серверот, на пр. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API клуч (ако серверот бара)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Име на моделот на серверот</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Провери ја врската</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Поврзување…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Поврзано. На серверот има: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Поврзано, но моделот „{0}“ го нема. На серверот има: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Внесете ја адресата на серверот, на пр. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Надвор од локалната мрежа користете https://, инаку внесеното оди нешифрирано.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Сервер vLLM со OpenAI-компатибилен API (/v1/completions со logprobs). Внесените зборови се испраќаат до него, освен во полиња за лозинки.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Кој било сервер со OpenAI-компатибилен /v1/audio/transcriptions: Speaches, whisper.cpp, vLLM. Гласовните снимки се испраќаат до него.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI корекцијата засега го користи речникот. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Гласовното внесување е поставено на сервер, но неговата адреса недостасува или е невалидна. Внесете ја во Поставки → Глас.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Серверот {0} е недостапен. Проверете ја адресата и дали серверот работи и е достапен од овој компјутер.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>На Mac дозволете го Lapsus и во Системски поставки → Приватност и безбедност → Локална мрежа.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Серверот {0} не одговори навреме. Можеби е зафатен или сè уште го вчитува моделот; обидете се за една минута.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Овој компјутер не му верува на сертификатот на серверот {0}. Инсталирајте го основниот сертификат на вашата организација или обратете се до администраторот.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Серверот {0} го одби API клучот. Проверете го клучот во Поставки.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Серверот {0} не нуди {1}. Проверете ја адресата (обично само http://host:port) и дали серверот има OpenAI-компатибилен API.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Серверот {0} нема модел „{1}“. Притиснете „Провери ја врската“ за да ги видите неговите модели.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Серверот {0} го одби барањето: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Грешка на серверот {0}: {1}. Повеќе има во дневникот на серверот.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Серверот {0} одговара во формат што Lapsus не го разбира. Дали е OpenAI-компатибилен сервер, на пр. vLLM или Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Поврзано. Серверот не прикажува список на модели; проверете дали името на моделот е точно.</value>
+  </data>
 </root>

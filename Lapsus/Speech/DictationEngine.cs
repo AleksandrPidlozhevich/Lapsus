@@ -51,16 +51,25 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         _idleTimer = new Timer(_ => UnloadIfIdle(), null, IdleCheck, IdleCheck);
     }
 
-    public bool HasModel => _store.IsInstalled(Model(_settings()));
+    public bool HasModel => _settings().DictationServer.UseServer
+        ? _settings().DictationServer.Target() is not null
+        : _store.IsInstalled(Model(_settings()));
 
-    public bool IsLoaded => _current is { } slot && (slot.Nemo?.IsLoaded ?? _recognizer.IsLoaded);
+    public string? NotReadyReason => _settings().DictationServer.UseServer && !HasModel
+        ? Localization.Localizer.Instance["Server_DictationNoServer"]
+        : null;
+
+    public bool IsLoaded => _settings().DictationServer.UseServer
+                            || (_current is { } slot && (slot.Nemo?.IsLoaded ?? _recognizer.IsLoaded));
 
     // Parakeet ~0.3 s a phrase on a CPU, Whisper ~0.4 s on a cheap GPU; Metal and CPU are too slow to stream.
-    public bool CanStream => _current is { } slot
+    public bool CanStream => !_settings().DictationServer.UseServer
+                             && _current is { } slot
                              && (slot.Nemo?.IsLoaded ?? (_recognizer.IsLoaded && _recognizer.FullWindowIsCheap));
 
     public string DeviceLabel => _current switch
     {
+        _ when _settings().DictationServer.UseServer => _settings().DictationServer.Target()?.Root.Authority ?? "",
         null => "",
         { Nemo: { } nemo } => nemo.IsLoaded ? nemo.DeviceLabel : "",
         _ => _recognizer.DeviceLabel,
@@ -88,7 +97,14 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     internal static bool IsIdle(long lastUseTicks, DateTime now, TimeSpan delay) =>
         now - new DateTime(lastUseTicks, DateTimeKind.Utc) >= delay;
 
-    public void Prepare(string? language = null) => Start(Pick(_settings(), language));
+    public void Prepare(string? language = null)
+    {
+        if (!_settings().DictationServer.UseServer)
+            Start(Pick(_settings(), language));
+    }
+
+    private static RemoteSpeechRecognizer? Remote(AppSettings settings) =>
+        settings.DictationServer.Target() is { } server ? new RemoteSpeechRecognizer(server) : null;
 
     private SpeechModel Pick(AppSettings settings, string? language)
     {
@@ -237,27 +253,49 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         try
         {
             var settings = _settings();
-            model = Pick(settings, request.Language);
-            slot = Start(model) ?? throw new InvalidOperationException("No speech model is installed.");
-            loading = !slot.Load.IsCompleted;
-
-            // Waiting for the model is the queue, not a failure: the recording was taken while it loaded.
-            await slot.Load.WaitAsync(cancellationToken).ConfigureAwait(false);
-            waited = clock.ElapsedMilliseconds;
-
             var glossary = settings.DictationGlossary.Where(g => g.Trim().Length > 0).ToArray();
+            SpeechResult result;
+            if (settings.DictationServer.UseServer)
+            {
+                var remote = Remote(settings)
+                             ?? throw new InvalidOperationException(Localization.Localizer.Instance["Server_DictationNoServer"]);
+                var spoken = DictationLanguagePicker.Normalize(settings.DictationLanguage ?? request.Language);
+                // The glossary only: the text before the caret is what the user typed.
+                var prompt = SpeechPromptBuilder.Build(spoken, glossary.Select(g => g.Split('|')[0]), null);
+                try
+                {
+                    result = await remote.TranscribeAsync(pcm, new SpeechRequest(spoken, prompt), cancellationToken)
+                        .ConfigureAwait(false);
+                }
+                catch (ServerException e)
+                {
+                    CaptureLog.Write($"dictation: server {e.Problem}");
+                    throw new InvalidOperationException(
+                        ViewModels.ServerMessages.Describe(e, settings.DictationServer.Target(), RemoteSpeechRecognizer.Path), e);
+                }
+            }
+            else
+            {
+                model = Pick(settings, request.Language);
+                slot = Start(model) ?? throw new InvalidOperationException("No speech model is installed.");
+                loading = !slot.Load.IsCompleted;
 
-            var language = model.Languages is { Count: 1 } only ? only.First()
-                : DictationLanguagePicker.Normalize(settings.DictationLanguage ?? request.Language);
+                // Waiting for the model is the queue, not a failure: the recording was taken while it loaded.
+                await slot.Load.WaitAsync(cancellationToken).ConfigureAwait(false);
+                waited = clock.ElapsedMilliseconds;
 
-            var nemo = slot.Nemo;
-            var result = await (nemo is not null
-                ? nemo.TranscribeAsync(pcm, new SpeechRequest(language, Glossary: [.. glossary.Select(g => g.Split('|')[0])]), cancellationToken)
-                : _recognizer.TranscribeAsync(
-                    pcm,
-                    new SpeechRequest(language, SpeechPromptBuilder.Build(language, glossary.Select(g => g.Split('|')[0]),
-                        request.PreviousText), [language]),
-                    cancellationToken)).ConfigureAwait(false);
+                var language = model.Languages is { Count: 1 } only ? only.First()
+                    : DictationLanguagePicker.Normalize(settings.DictationLanguage ?? request.Language);
+
+                var nemo = slot.Nemo;
+                result = await (nemo is not null
+                    ? nemo.TranscribeAsync(pcm, new SpeechRequest(language, Glossary: [.. glossary.Select(g => g.Split('|')[0])]), cancellationToken)
+                    : _recognizer.TranscribeAsync(
+                        pcm,
+                        new SpeechRequest(language, SpeechPromptBuilder.Build(language, glossary.Select(g => g.Split('|')[0]),
+                            request.PreviousText), [language]),
+                        cancellationToken)).ConfigureAwait(false);
+            }
             first = result;
             decoded = clock.ElapsedMilliseconds;
 
@@ -285,7 +323,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             // Timings only, never the text.
             var load = loading ? $"load {waited} ms (model was unloaded)" : $"model wait {waited} ms";
             if (!request.Live)
-                CaptureLog.Write($"dictation: {model?.Id}, {DeviceLabel}, audio {pcm.Length / 16000.0:0.0} s, speech " +
+                CaptureLog.Write($"dictation: {model?.Id ?? "server"}, {DeviceLabel}, audio {pcm.Length / 16000.0:0.0} s, speech " +
                                  $"{first?.SpeechSeconds ?? 0:0.0} s, {first?.Language ?? "-"}; {load}, decode " +
                                  $"{Math.Max(decoded - waited, 0)} ms, terms " +
                                  $"{Math.Max(restored - decoded, 0)} ms, total {clock.ElapsedMilliseconds} ms");

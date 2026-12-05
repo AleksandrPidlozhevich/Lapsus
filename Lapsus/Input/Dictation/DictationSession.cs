@@ -432,7 +432,7 @@ internal sealed class DictationSession : IDisposable
 
         if (!_engine.HasModel)
         {
-            Fail(Localizer.Instance["Diag_DictationNoModel"]);
+            Fail(_engine.NotReadyReason ?? Localizer.Instance["Diag_DictationNoModel"]);
             return;
         }
 

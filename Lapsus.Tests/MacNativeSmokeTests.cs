@@ -1,4 +1,5 @@
 using Lapsus.Input;
+using Lapsus.Settings;
 using System.Runtime.Versioning;
 
 namespace Lapsus.Tests;
@@ -213,5 +214,30 @@ public class MacNativeSmokeTests
         Assert.False(MacClipboard.Snapshot.Unreadable.Complete);
         Assert.False(MacClipboard.RestoreSnapshot(MacClipboard.Snapshot.Unreadable));
         Assert.False(MacClipboard.RestoreSnapshot(null));
+    }
+
+    [Fact]
+    public void A_secret_goes_into_the_keychain_and_out_again()
+    {
+        if (!OperatingSystem.IsMacOS())
+            return;
+
+        const string account = "lapsus-tests-smoke";
+        if (!MacKeychain.Set(account, "first"))
+            return;
+
+        try
+        {
+            Assert.Equal("first", MacKeychain.Get(account));
+            Assert.True(MacKeychain.Set(account, "второй ключ"));
+            Assert.Equal("второй ключ", MacKeychain.Get(account));
+        }
+        finally
+        {
+            Assert.True(MacKeychain.Delete(account));
+        }
+
+        Assert.Null(MacKeychain.Get(account));
+        Assert.True(MacKeychain.Delete(account));
     }
 }

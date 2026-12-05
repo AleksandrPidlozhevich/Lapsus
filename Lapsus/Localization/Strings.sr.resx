@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Šta je novo</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Ovaj uređaj</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Adresa servera, npr. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API ključ (ako ga server traži)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Naziv modela na serveru</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Proveri vezu</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Povezivanje…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Povezano. Na serveru: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Povezano, ali modela „{0}” nema. Na serveru: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Unesite adresu servera, npr. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Van lokalne mreže koristite https://, inače otkucani tekst ide nešifrovan.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>vLLM server sa API-jem kompatibilnim sa OpenAI (/v1/completions sa logprobs). Reči koje kucate šalju mu se, osim u poljima za lozinke.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Bilo koji server sa /v1/audio/transcriptions kompatibilnim sa OpenAI: Speaches, whisper.cpp, vLLM. Glasovni snimci mu se šalju.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI ispravljanje za sada koristi rečnik. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Glasovni unos je podešen na server, ali njegova adresa nedostaje ili nije ispravna. Unesite je u Podešavanja → Glas.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Server {0} nije dostupan. Proverite adresu i da li server radi i da li je dostupan sa ovog računara.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Na Macu takođe dozvolite Lapsus u Sistemskim podešavanjima → Privatnost i bezbednost → Lokalna mreža.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Server {0} nije odgovorio na vreme. Možda je zauzet ili još učitava model; pokušajte za minut.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Ovaj računar ne veruje sertifikatu servera {0}. Instalirajte osnovni sertifikat svoje organizacije ili se obratite administratoru.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Server {0} je odbio API ključ. Proverite ključ u Podešavanjima.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Server {0} ne nudi {1}. Proverite adresu (obično samo http://host:port) i da li server ima API kompatibilan sa OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Server {0} nema model „{1}”. Kliknite „Proveri vezu” da vidite njegove modele.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Server {0} je odbio zahtev: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Greška na serveru {0}: {1}. Više piše u dnevniku servera.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Server {0} odgovara u obliku koji Lapsus ne razume. Da li je to server kompatibilan sa OpenAI, npr. vLLM ili Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Povezano. Server ne navodi svoje modele; proverite da li je naziv modela tačan.</value>
+  </data>
 </root>
