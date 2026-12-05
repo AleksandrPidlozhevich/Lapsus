@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Що нового</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Цей пристрій</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Адреса сервера, напр. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>Ключ API (якщо сервер його вимагає)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Назва моделі на сервері</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Перевірити з'єднання</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>З'єднуюсь…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>З'єднано. На сервері є: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>З'єднано, але моделі «{0}» немає. На сервері є: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Введіть адресу сервера, напр. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Поза локальною мережею використовуйте https://, інакше набраний текст піде незашифрованим.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Сервер vLLM з OpenAI-сумісним API (/v1/completions з logprobs). Слова, які ви набираєте, надсилаються на нього, крім полів паролів.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Будь-який сервер з OpenAI-сумісним /v1/audio/transcriptions: Speaches, whisper.cpp, vLLM. Записи голосу надсилаються на нього.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI-виправлення поки працює за словником. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Голосовий ввід налаштовано на сервер, але його адреса порожня або неправильна. Введіть її в Налаштуваннях → Голос.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Не вдається з'єднатися із сервером {0}. Перевірте адресу і те, що сервер запущено й він доступний із цього комп'ютера.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>На Mac також дозвольте Lapsus у Системних параметрах → Приватність і безпека → Локальна мережа.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Сервер {0} не відповів вчасно. Можливо, він зайнятий або ще завантажує модель; спробуйте за хвилину.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Цей комп'ютер не довіряє сертифікату сервера {0}. Встановіть кореневий сертифікат вашої організації або зверніться до адміністратора.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Сервер {0} відхилив ключ API. Перевірте ключ у Налаштуваннях.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Сервер {0} не підтримує {1}. Перевірте адресу (зазвичай просто http://host:port) і що сервер має OpenAI-сумісний API.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>На сервері {0} немає моделі «{1}». Натисніть «Перевірити з'єднання», щоб побачити, які моделі є.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Сервер {0} відхилив запит: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>На сервері {0} сталася помилка: {1}. Подробиці — в журналі сервера.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Сервер {0} відповів у форматі, якого Lapsus не розуміє. Це OpenAI-сумісний сервер, наприклад vLLM чи Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>З'єднано. Сервер не показує список моделей; переконайтеся, що назва моделі правильна.</value>
+  </data>
 </root>

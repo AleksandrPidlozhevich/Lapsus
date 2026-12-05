@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>რა არის ახალი</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>ეს მოწყობილობა</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>სერვერი</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>სერვერის მისამართი, მაგ. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API გასაღები (თუ სერვერი ითხოვს)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>მოდელის სახელი სერვერზე</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>კავშირის შემოწმება</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>უკავშირდება…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>დაკავშირებულია. სერვერზეა: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>დაკავშირებულია, მაგრამ მოდელი „{0}“ არ არის. სერვერზეა: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>შეიყვანეთ სერვერის მისამართი, მაგ. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>ლოკალური ქსელის გარეთ გამოიყენეთ https://, თორემ აკრეფილი ტექსტი დაუშიფრავად წავა.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>vLLM სერვერი OpenAI-თან თავსებადი API-ით (/v1/completions, logprobs-ით). აკრეფილი სიტყვები მას ეგზავნება, პაროლის ველების გარდა.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>ნებისმიერი სერვერი OpenAI-თან თავსებადი /v1/audio/transcriptions-ით: Speaches, whisper.cpp, vLLM. ხმოვანი ჩანაწერები მას ეგზავნება.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI შესწორება ჯერჯერობით ლექსიკონს იყენებს. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>ხმოვანი შეყვანა სერვერზეა მითითებული, მაგრამ მისამართი ცარიელი ან არასწორია. შეიყვანეთ იგი პარამეტრები → ხმა განყოფილებაში.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>{0} სერვერთან დაკავშირება ვერ ხერხდება. შეამოწმეთ მისამართი და რომ სერვერი მუშაობს და ხელმისაწვდომია ამ კომპიუტერიდან.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Mac-ზე ასევე დაუშვით Lapsus სისტემის პარამეტრები → კონფიდენციალურობა და უსაფრთხოება → ლოკალური ქსელი განყოფილებაში.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>{0} სერვერმა დროულად არ უპასუხა. შესაძლოა დაკავებულია ან ჯერ კიდევ ტვირთავს მოდელს; სცადეთ ერთ წუთში.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>ეს კომპიუტერი არ ენდობა {0} სერვერის სერტიფიკატს. დააყენეთ თქვენი ორგანიზაციის ძირეული სერტიფიკატი ან მიმართეთ ადმინისტრატორს.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>{0} სერვერმა API გასაღები უარყო. შეამოწმეთ გასაღები პარამეტრებში.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>{0} სერვერი არ გვთავაზობს {1}-ს. შეამოწმეთ მისამართი (ჩვეულებრივ უბრალოდ http://host:port) და რომ სერვერს OpenAI-თან თავსებადი API აქვს.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>{0} სერვერზე მოდელი „{1}“ არ არის. დააჭირეთ „კავშირის შემოწმებას“ მისი მოდელების სანახავად.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>{0} სერვერმა მოთხოვნა უარყო: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>შეცდომა {0} სერვერზე: {1}. დეტალები სერვერის ჟურნალშია.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>{0} სერვერი პასუხობს ფორმატით, რომელსაც Lapsus ვერ იგებს. ეს OpenAI-თან თავსებადი სერვერია, მაგ. vLLM ან Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>დაკავშირებულია. ეს სერვერი მოდელების სიას არ აჩვენებს; დარწმუნდით, რომ მოდელის სახელი სწორია.</value>
+  </data>
 </root>

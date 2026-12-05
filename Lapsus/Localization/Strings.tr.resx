@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Yenilikler</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Bu cihaz</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Sunucu</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Sunucu adresi, ör. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API anahtarı (sunucu isterse)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Sunucudaki model adı</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Bağlantıyı sına</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Bağlanıyor…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Bağlandı. Sunucuda: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Bağlandı ancak “{0}” modeli yok. Sunucuda: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Sunucu adresini girin, ör. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Yerel ağ dışında https:// kullanın; aksi halde yazdıklarınız şifresiz gider.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>OpenAI uyumlu API'ye (/v1/completions, logprobs ile) sahip bir vLLM sunucusu. Yazdığınız sözcükler parola alanları dışında ona gönderilir.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>OpenAI uyumlu /v1/audio/transcriptions sunan herhangi bir sunucu: Speaches, whisper.cpp, vLLM. Ses kayıtlarınız ona gönderilir.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Yapay zekâ düzeltmesi şimdilik sözlüğü kullanıyor. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Sesle yazma bir sunucuya ayarlı, ancak adresi eksik veya geçersiz. Ayarlar → Ses bölümünden girin.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>{0} sunucusuna ulaşılamıyor. Adresi ve sunucunun çalışıp bu bilgisayardan erişilebilir olduğunu denetleyin.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Mac'te ayrıca Sistem Ayarları → Gizlilik ve Güvenlik → Yerel Ağ bölümünden Lapsus'a izin verin.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>{0} sunucusu zamanında yanıt vermedi. Meşgul olabilir veya modeli hâlâ yüklüyor olabilir; bir dakika sonra yeniden deneyin.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Bu bilgisayar {0} sunucusunun sertifikasına güvenmiyor. Kuruluşunuzun kök sertifikasını yükleyin veya yöneticinize başvurun.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>{0} sunucusu API anahtarını reddetti. Anahtarı Ayarlar'da denetleyin.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>{0} sunucusu {1} sunmuyor. Adresi (genellikle yalnızca http://host:port) ve sunucunun OpenAI uyumlu bir API'si olduğunu denetleyin.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>{0} sunucusunda “{1}” modeli yok. Modellerini görmek için “Bağlantıyı sına”ya basın.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>{0} sunucusu isteği reddetti: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>{0} sunucusunda hata: {1}. Ayrıntılar sunucu günlüğünde.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>{0} sunucusu Lapsus'un anlamadığı bir biçimde yanıt veriyor. vLLM veya Speaches gibi OpenAI uyumlu bir sunucu mu?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Bağlandı. Bu sunucu modellerini listelemiyor; model adının doğru olduğundan emin olun.</value>
+  </data>
 </root>

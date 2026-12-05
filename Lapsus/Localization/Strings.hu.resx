@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Újdonságok</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Ez az eszköz</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Szerver</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Szervercím, pl. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API-kulcs (ha a szerver kéri)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>A modell neve a szerveren</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Kapcsolat ellenőrzése</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Kapcsolódás…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Kapcsolódva. A szerveren: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Kapcsolódva, de nincs „{0}” modell. A szerveren: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Adja meg a szerver címét, pl. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>A helyi hálózaton kívül használjon https://-t, különben a begépelt szöveg titkosítatlanul megy.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>vLLM szerver OpenAI-kompatibilis API-val (/v1/completions logprobs-szal). A begépelt szavak oda kerülnek, a jelszómezők kivételével.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Bármely szerver OpenAI-kompatibilis /v1/audio/transcriptions végponttal: Speaches, whisper.cpp, vLLM. A hangfelvételek oda kerülnek.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Az MI-javítás egyelőre a szótárt használja. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>A hangalapú gépelés szerverre van állítva, de a címe hiányzik vagy érvénytelen. Adja meg a Beállítások → Hang alatt.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>A(z) {0} szerver nem érhető el. Ellenőrizze a címet, és hogy a szerver fut és elérhető erről a számítógépről.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Macen engedélyezze a Lapsust a Rendszerbeállítások → Adatvédelem és biztonság → Helyi hálózat alatt is.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>A(z) {0} szerver nem válaszolt időben. Lehet, hogy foglalt vagy még tölti a modellt; próbálja újra egy perc múlva.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Ez a számítógép nem bízik a(z) {0} szerver tanúsítványában. Telepítse a szervezete főtanúsítványát, vagy forduljon a rendszergazdához.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>A(z) {0} szerver elutasította az API-kulcsot. Ellenőrizze a kulcsot a Beállításokban.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>A(z) {0} szerver nem kínálja ezt: {1}. Ellenőrizze a címet (általában csak http://host:port), és hogy a szervernek OpenAI-kompatibilis API-ja van.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>A(z) {0} szerveren nincs „{1}” modell. A modelljeit a „Kapcsolat ellenőrzése” gombbal láthatja.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>A(z) {0} szerver elutasította a kérést: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Hiba a(z) {0} szerveren: {1}. A szerver naplója többet mond.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>A(z) {0} szerver olyan formában válaszol, amelyet a Lapsus nem ért. OpenAI-kompatibilis szerver ez, például vLLM vagy Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Kapcsolódva. Ez a szerver nem listázza a modelljeit; ellenőrizze, hogy a modell neve helyes-e.</value>
+  </data>
 </root>

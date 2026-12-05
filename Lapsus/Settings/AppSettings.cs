@@ -37,6 +37,10 @@ public sealed class AppSettings
 
     public bool SkipPasswordFields { get; set; } = true;
 
+    // What the input backend is told: with correction on a server, password fields are skipped whatever the
+    // user set, or what is typed into them would leave this computer.
+    public bool SkipsPasswordFields() => SkipPasswordFields || (NeuralCorrectionEnabled && NeuralServer.UseServer);
+
     public bool ShowLayoutIndicator { get; set; }
 
     // Windows: capture is off while a Direct3D application owns the whole screen.
@@ -63,6 +67,8 @@ public sealed class AppSettings
 
     [JsonConverter(typeof(JsonStringEnumConverter<ComputeDevicePreference>))]
     public ComputeDevicePreference ComputeDevice { get; set; } = ComputeDevicePreference.Auto;
+
+    public ServerConnection NeuralServer { get; set; } = new();
 
     public DateOnly? OrganizationDetectedOn { get; set; }
 
@@ -93,6 +99,8 @@ public sealed class AppSettings
     // Separate from ComputeDevice: voice typing works with neural correction off. Auto takes a GPU when there is one.
     [JsonConverter(typeof(JsonStringEnumConverter<ComputeDevicePreference>))]
     public ComputeDevicePreference DictationDevice { get; set; } = ComputeDevicePreference.Auto;
+
+    public ServerConnection DictationServer { get; set; } = new();
 
     // Null picks among the installed layouts' languages.
     public string? DictationLanguage { get; set; }
@@ -125,4 +133,43 @@ public sealed class AppSettings
 
     // Languages whose missing dictionary was already announced from the tray.
     public string[] SuggestedDictionaries { get; set; } = [];
+}
+
+public sealed class ServerConnection
+{
+    public bool UseServer { get; set; }
+
+    public string Url { get; set; } = "";
+
+    public string Model { get; set; } = "";
+
+    // SettingsStore.SealKey form. Never exported: it would not open on another computer, or leak where it would.
+    public string Key { get; set; } = "";
+
+    private sealed record Parsed(bool UseServer, string Url, string Model, string Key, ServerTarget? Target);
+
+    private Parsed? _parsed;
+
+    // Asked on every word: the parse and the unsealed key are kept until a field changes. One reference, so a
+    // reader on another thread never sees half an update.
+    public ServerTarget? Target()
+    {
+        var parsed = _parsed;
+        if (parsed is not null && parsed.UseServer == UseServer && parsed.Url == Url && parsed.Model == Model
+            && parsed.Key == Key)
+            return parsed.Target;
+
+        if (!UseServer || ServerEndpoint.TryParse(Url, out var root) != ServerEndpointError.None)
+        {
+            _parsed = new Parsed(UseServer, Url, Model, Key, null);
+            return null;
+        }
+
+        var key = SettingsStore.UnsealKey(Key);
+        var target = new ServerTarget(root!, Model.Trim(), key);
+        // A key that would not open (a keychain locked just then) is asked again next time, not kept as empty.
+        if (key.Length > 0 || Key.Length == 0)
+            _parsed = new Parsed(UseServer, Url, Model, Key, target);
+        return target;
+    }
 }

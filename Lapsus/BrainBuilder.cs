@@ -25,6 +25,8 @@ internal sealed class BrainBuilder(
     private OnnxGenAiLlm? _llm = new();
 
     private (string Path, ComputeDevicePreference Device)? _loadedModel;
+
+    private RemoteLlm? _remote;
 #endif
 
     private bool _shutDown;
@@ -36,7 +38,8 @@ internal sealed class BrainBuilder(
 #if MAS
     public ILocalLlm? LoadedModel => null;
 #else
-    public ILocalLlm? LoadedModel => _llm is { IsLoaded: true } llm ? llm : null;
+    public ILocalLlm? LoadedModel => _remote is { IsLoaded: true } remote ? remote
+        : _llm is { IsLoaded: true } llm ? llm : null;
 #endif
 
     public async Task RebuildAsync()
@@ -54,6 +57,8 @@ internal sealed class BrainBuilder(
             IPhraseCorrector corrector;
 
             backend.SetCorrector(new InactiveCorrector(settings.NeuralCorrectionEnabled));
+            // Turning correction on, or onto a server, comes through here.
+            backend.SkipPasswordFields = settings.SkipsPasswordFields();
 
 #if MAS
             if (settings.PlainLayoutSwitch)
@@ -102,6 +107,7 @@ internal sealed class BrainBuilder(
 #if !MAS
     private void UnloadNeural()
     {
+        _remote = null;
         _loadedModel = null;
         if (_llm is { } llm)
             _ = Task.Run(llm.Unload);
@@ -110,6 +116,20 @@ internal sealed class BrainBuilder(
     private async Task<IPhraseCorrector> BuildNeuralAsync(AppSettings settings, ModelsViewModel models)
     {
         var llm = _llm!;
+        if (settings.NeuralServer.UseServer)
+        {
+            _loadedModel = null;
+            await Task.Run(llm.Unload).ConfigureAwait(true);
+            var server = settings.NeuralServer;
+            _remote ??= new RemoteLlm(server.Target, error => ReportServer(models, error));
+            if (server.Target() is { } target)
+                models.ReportReady(target.Model.Length > 0 ? target.Model : target.Root.Authority, target.Root.Authority);
+            else
+                models.ReportNeedsModel();
+            return new NeuralPhraseRewriter(_remote, await BuildAdviserAsync(), exceptions);
+        }
+
+        _remote = null;
         if (settings.SelectedModelId is not { } modelId || !modelStore.IsInstalled(modelId))
         {
             _loadedModel = null;
@@ -152,6 +172,17 @@ internal sealed class BrainBuilder(
 
             return new NeuralPhraseRewriter(llm, await BuildAdviserAsync(), exceptions);
         }
+    }
+
+    // Called from a worker thread. The log keeps the kind of failure only, never the server's words.
+    private void ReportServer(ModelsViewModel models, ServerException? error)
+    {
+        CaptureLog.Write(error is null ? "neural server: answering again" : $"neural server: {error.Problem}");
+        var server = Settings?.SettingsSnapshot().NeuralServer.Target();
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => models.Server.Status = error is null
+            ? string.Empty
+            : Localization.Localizer.Instance.Format("Server_CorrectionOnDictionary",
+                ServerMessages.Describe(error, server, RemoteLlm.Path)));
     }
 
     private async Task<IPhraseCorrector?> BuildAdviserAsync()

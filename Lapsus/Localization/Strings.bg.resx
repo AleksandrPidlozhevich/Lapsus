@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Какво ново</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Това устройство</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Сървър</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Адрес на сървъра, напр. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API ключ (ако сървърът изисква)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Име на модела на сървъра</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Провери връзката</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Свързване…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Свързано. На сървъра има: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Свързано, но модел „{0}“ няма. На сървъра има: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Въведете адреса на сървъра, напр. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Извън локалната мрежа използвайте https://, иначе написаното отива некриптирано.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Сървър vLLM с OpenAI-съвместим API (/v1/completions с logprobs). Въвежданите думи се изпращат към него, освен в полета за пароли.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Всеки сървър с OpenAI-съвместим /v1/audio/transcriptions: Speaches, whisper.cpp, vLLM. Гласовите записи се изпращат към него.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI корекцията засега използва речника. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Гласовото въвеждане е настроено на сървър, но адресът му липсва или е невалиден. Въведете го в Настройки → Глас.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Сървърът {0} е недостъпен. Проверете адреса и дали сървърът работи и е достъпен от този компютър.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>На Mac разрешете Lapsus и в Системни настройки → Поверителност и сигурност → Локална мрежа.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Сървърът {0} не отговори навреме. Може да е зает или още да зарежда модела; опитайте след минута.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Този компютър не се доверява на сертификата на сървъра {0}. Инсталирайте основния сертификат на организацията си или се обърнете към администратора.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Сървърът {0} отхвърли API ключа. Проверете ключа в Настройки.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Сървърът {0} не предлага {1}. Проверете адреса (обикновено просто http://host:port) и дали сървърът има OpenAI-съвместим API.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Сървърът {0} няма модел „{1}“. Натиснете „Провери връзката“, за да видите моделите му.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Сървърът {0} отхвърли заявката: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Грешка на сървъра {0}: {1}. Повече има в журнала на сървъра.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Сървърът {0} отговаря във формат, който Lapsus не разбира. OpenAI-съвместим сървър ли е, напр. vLLM или Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Свързано. Сървърът не показва списък с модели; уверете се, че името на модела е вярно.</value>
+  </data>
 </root>

@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Neuigkeiten</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Dieses Gerät</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Serveradresse, z. B. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API-Schlüssel (falls der Server einen verlangt)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Modellname auf dem Server</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Verbindung prüfen</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Verbinde…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Verbunden. Auf dem Server: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Verbunden, aber das Modell „{0}“ fehlt. Auf dem Server: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Geben Sie die Serveradresse ein, z. B. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Außerhalb des lokalen Netzes https:// verwenden, sonst wird Ihr Text unverschlüsselt übertragen.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Ein vLLM-Server mit OpenAI-kompatibler API (/v1/completions mit logprobs). Ihre getippten Wörter werden an ihn gesendet, außer in Passwortfeldern.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Jeder Server mit OpenAI-kompatiblem /v1/audio/transcriptions: Speaches, whisper.cpp, vLLM. Ihre Sprachaufnahmen werden an ihn gesendet.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Die KI-Korrektur nutzt vorerst das Wörterbuch. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Die Spracheingabe ist auf einen Server eingestellt, aber seine Adresse fehlt oder ist ungültig. Tragen Sie sie unter Einstellungen → Sprache ein.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Der Server {0} ist nicht erreichbar. Prüfen Sie die Adresse und ob der Server läuft und von diesem Computer aus erreichbar ist.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Auf dem Mac erlauben Sie Lapsus außerdem unter Systemeinstellungen → Datenschutz &amp; Sicherheit → Lokales Netzwerk.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Der Server {0} hat nicht rechtzeitig geantwortet. Er ist vielleicht ausgelastet oder lädt noch das Modell; versuchen Sie es in einer Minute erneut.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Dieser Computer vertraut dem Zertifikat des Servers {0} nicht. Installieren Sie das Stammzertifikat Ihrer Organisation oder wenden Sie sich an Ihre IT.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Der Server {0} hat den API-Schlüssel abgelehnt. Prüfen Sie den Schlüssel in den Einstellungen.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Der Server {0} bietet {1} nicht an. Prüfen Sie die Adresse (meist nur http://host:port) und ob der Server eine OpenAI-kompatible API hat.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Der Server {0} hat kein Modell „{1}“. Klicken Sie auf „Verbindung prüfen“, um seine Modelle zu sehen.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Der Server {0} hat die Anfrage abgelehnt: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Fehler auf dem Server {0}: {1}. Mehr steht im Serverprotokoll.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Der Server {0} antwortet in einem Format, das Lapsus nicht versteht. Ist es ein OpenAI-kompatibler Server wie vLLM oder Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Verbunden. Dieser Server listet seine Modelle nicht auf; prüfen Sie, ob der Modellname stimmt.</value>
+  </data>
 </root>

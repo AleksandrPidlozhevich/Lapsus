@@ -53,7 +53,15 @@ public sealed partial class ModelsViewModel : ObservableObject
                           ?? DeviceOptions[0];
 
         Found.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasFound));
+        Server = new ServerConnectionViewModel(settings.NeuralServer, () => store.Save(settings), "server-key-neural",
+            RemoteLlm.Path, server => RemoteLlm.ProbeAsync(server), sourceChanged: () =>
+            {
+                if (_neuralEnabled() && !Busy)
+                    _ = _rebuildBrain();
+            });
     }
+
+    public ServerConnectionViewModel Server { get; }
 
     private static Localizer L => Localizer.Instance;
 

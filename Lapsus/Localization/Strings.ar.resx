@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>ما الجديد</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>هذا الجهاز</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>خادم</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>عنوان الخادم، مثل http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>مفتاح API (إن طلبه الخادم)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>اسم النموذج على الخادم</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>اختبار الاتصال</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>جارٍ الاتصال…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>تم الاتصال. على الخادم: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>تم الاتصال، لكن النموذج «{0}» غير موجود. على الخادم: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>أدخل عنوان الخادم، مثل http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>خارج الشبكة المحلية استخدم https://، وإلا فسيُرسَل ما تكتبه دون تشفير.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>خادم vLLM بواجهة API متوافقة مع OpenAI (/v1/completions مع logprobs). تُرسَل إليه الكلمات التي تكتبها، باستثناء حقول كلمات المرور.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>أي خادم يوفّر /v1/audio/transcriptions متوافقًا مع OpenAI: Speaches وwhisper.cpp وvLLM. تُرسَل إليه تسجيلاتك الصوتية.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>يستخدم تصحيح الذكاء الاصطناعي القاموس مؤقتًا. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>الكتابة الصوتية مضبوطة على خادم، لكن عنوانه مفقود أو غير صالح. أدخله في الإعدادات ← الصوت.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى الخادم {0}. تحقّق من العنوان ومن أن الخادم يعمل ويمكن الوصول إليه من هذا الحاسوب.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>على Mac، اسمح أيضًا لـ Lapsus في إعدادات النظام ← الخصوصية والأمن ← الشبكة المحلية.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>لم يستجب الخادم {0} في الوقت المناسب. قد يكون مشغولًا أو ما زال يحمّل النموذج؛ أعد المحاولة بعد دقيقة.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>لا يثق هذا الحاسوب بشهادة الخادم {0}. ثبّت شهادة الجذر الخاصة بمؤسستك أو راجع المسؤول.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>رفض الخادم {0} مفتاح API. تحقّق من المفتاح في الإعدادات.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>لا يوفّر الخادم {0} المسار {1}. تحقّق من العنوان (عادةً http://host:port فقط) ومن أن الخادم يوفّر واجهة API متوافقة مع OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>لا يوجد على الخادم {0} نموذج «{1}». اضغط «اختبار الاتصال» لعرض نماذجه.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>رفض الخادم {0} الطلب: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>خطأ على الخادم {0}: {1}. سجلّ الخادم يقدّم تفاصيل أكثر.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>يجيب الخادم {0} بصيغة لا يفهمها Lapsus. هل هو خادم متوافق مع OpenAI مثل vLLM أو Speaches؟</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>تم الاتصال. لا يعرض هذا الخادم قائمة نماذجه؛ تأكّد من صحة اسم النموذج.</value>
+  </data>
 </root>

@@ -24,6 +24,8 @@
         <NSAccessibilityUsageDescription>Lapsus needs Accessibility access to capture keystrokes, find the text cursor, and inject corrected text in other apps.</NSAccessibilityUsageDescription>
         <NSInputMonitoringUsageDescription>Lapsus needs Input Monitoring to receive keystrokes system-wide via CGEventTap.</NSInputMonitoringUsageDescription>
         <NSMicrophoneUsageDescription>Lapsus listens only while voice typing is on and you have pressed its hotkey, and turns your speech into text on this Mac.</NSMicrophoneUsageDescription>
+        <!-- macOS 15 blocks connections to the local network until the user allows them, and asks only with this. -->
+        <NSLocalNetworkUsageDescription>Lapsus connects to a server on your local network only if you set one up for voice typing or AI correction.</NSLocalNetworkUsageDescription>
     </PropertyGroup>
 
     <!--

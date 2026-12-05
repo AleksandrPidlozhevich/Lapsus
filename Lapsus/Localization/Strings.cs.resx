@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Co je nového</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Toto zařízení</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Adresa serveru, např. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>Klíč API (pokud ho server vyžaduje)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Název modelu na serveru</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Ověřit připojení</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Připojuji…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Připojeno. Na serveru: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Připojeno, ale model „{0}“ chybí. Na serveru: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Zadejte adresu serveru, např. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Mimo místní síť použijte https://, jinak psaný text půjde nešifrovaně.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>Server vLLM s API kompatibilním s OpenAI (/v1/completions s logprobs). Psaná slova se na něj odesílají, kromě polí pro hesla.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Jakýkoli server s /v1/audio/transcriptions kompatibilním s OpenAI: Speaches, whisper.cpp, vLLM. Hlasové nahrávky se na něj odesílají.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>Oprava pomocí AI zatím používá slovník. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Hlasové psaní je nastaveno na server, ale jeho adresa chybí nebo je neplatná. Zadejte ji v Nastavení → Hlas.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Server {0} není dostupný. Zkontrolujte adresu a to, že server běží a je z tohoto počítače dostupný.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>Na Macu také povolte Lapsus v Nastavení systému → Soukromí a zabezpečení → Místní síť.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Server {0} neodpověděl včas. Možná je vytížený nebo ještě načítá model; zkuste to za minutu.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Tento počítač nedůvěřuje certifikátu serveru {0}. Nainstalujte kořenový certifikát vaší organizace nebo se obraťte na správce.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Server {0} odmítl klíč API. Zkontrolujte klíč v Nastavení.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Server {0} nenabízí {1}. Zkontrolujte adresu (obvykle jen http://host:port) a že server má API kompatibilní s OpenAI.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Server {0} nemá model „{1}“. Klikněte na „Ověřit připojení“ a uvidíte jeho modely.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Server {0} odmítl požadavek: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Chyba na serveru {0}: {1}. Více řekne protokol serveru.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Server {0} odpovídá ve formátu, kterému Lapsus nerozumí. Je to server kompatibilní s OpenAI, např. vLLM nebo Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Připojeno. Server neuvádí své modely; ověřte, že název modelu je správný.</value>
+  </data>
 </root>

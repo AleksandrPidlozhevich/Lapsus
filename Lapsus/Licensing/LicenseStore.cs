@@ -1,4 +1,5 @@
 using Lapsus.Core.Licensing;
+using Lapsus.Settings;
 using System;
 using System.IO;
 using System.Runtime.Versioning;
@@ -11,14 +12,20 @@ public sealed class LicenseStore
 {
     private static readonly byte[] Entropy = "Lapsus licence key"u8.ToArray();
 
+    private const string KeychainAccount = "licence";
+
     private readonly string _directory;
     private readonly string _plainPath;
     private readonly string _sealedPath;
     private readonly LicenseVerifier _verifier;
 
+    // The real store on a Mac; a test's own directory keeps to files and never touches the user's keychain.
+    private readonly bool _keychain;
+
     public LicenseStore(LicenseVerifier? verifier = null, string? directory = null)
     {
         _verifier = verifier ?? LicenseVerifier.Default;
+        _keychain = directory is null && OperatingSystem.IsMacOS();
         _directory = directory ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Lapsus");
         _plainPath = Path.Combine(_directory, "license.key");
@@ -59,6 +66,8 @@ public sealed class LicenseStore
     {
         DeleteQuietly(_sealedPath);
         DeleteQuietly(_plainPath);
+        if (_keychain && OperatingSystem.IsMacOS())
+            MacKeychain.Delete(KeychainAccount);
 
         KeyText = string.Empty;
         Current = License.Free;
@@ -86,10 +95,16 @@ public sealed class LicenseStore
 
     private static DateOnly Today => DateOnly.FromDateTime(DateTime.Now);
 
-    // Windows seals the key to the current user with DPAPI. Other systems keep the plain file,
-    // which already lives in the per-user app-data directory.
+    // Windows seals the key to the current user with DPAPI, a Mac keeps it in the login keychain. A keychain
+    // that refuses (locked, no session) leaves the plain file in the per-user app-data directory, as before.
     private void TryPersist(string key)
     {
+        if (_keychain && OperatingSystem.IsMacOS() && MacKeychain.Set(KeychainAccount, key))
+        {
+            DeleteQuietly(_plainPath);
+            return;
+        }
+
         try
         {
             Directory.CreateDirectory(_directory);
@@ -105,6 +120,13 @@ public sealed class LicenseStore
 
     private string ReadKeyFile()
     {
+        if (_keychain && OperatingSystem.IsMacOS() && MacKeychain.Get(KeychainAccount)?.Trim() is { Length: > 0 } kept)
+        {
+            // The plain file is the pre-keychain copy, or a leftover from a failed delete.
+            DeleteQuietly(_plainPath);
+            return kept;
+        }
+
         try
         {
             if (OperatingSystem.IsWindows() && TryUnseal() is { Length: > 0 } sealedKey)
@@ -115,7 +137,7 @@ public sealed class LicenseStore
             }
 
             var plain = ReadPlain();
-            if (plain.Length > 0 && OperatingSystem.IsWindows())
+            if (plain.Length > 0 && (OperatingSystem.IsWindows() || _keychain))
                 TryPersist(plain);
 
             return plain;

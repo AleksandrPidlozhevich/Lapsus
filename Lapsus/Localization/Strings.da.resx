@@ -1114,4 +1114,82 @@
   <data name="Update_WhatsNew" xml:space="preserve">
     <value>Nyheder</value>
   </data>
+  <data name="Server_SourceDevice" xml:space="preserve">
+    <value>Denne enhed</value>
+  </data>
+  <data name="Server_SourceServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Server_UrlPlaceholder" xml:space="preserve">
+    <value>Serveradresse, f.eks. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_KeyPlaceholder" xml:space="preserve">
+    <value>API-nøgle (hvis serveren kræver en)</value>
+  </data>
+  <data name="Server_ModelPlaceholder" xml:space="preserve">
+    <value>Modelnavn på serveren</value>
+  </data>
+  <data name="Server_Check" xml:space="preserve">
+    <value>Test forbindelsen</value>
+  </data>
+  <data name="Server_Checking" xml:space="preserve">
+    <value>Forbinder…</value>
+  </data>
+  <data name="Server_Connected" xml:space="preserve">
+    <value>Forbundet. Serveren har: {0}</value>
+  </data>
+  <data name="Server_ModelMissing" xml:space="preserve">
+    <value>Forbundet, men modellen “{0}” findes ikke. Serveren har: {1}</value>
+  </data>
+  <data name="Server_UrlInvalid" xml:space="preserve">
+    <value>Indtast serverens adresse, f.eks. http://192.168.1.20:8000</value>
+  </data>
+  <data name="Server_UrlNeedsHttps" xml:space="preserve">
+    <value>Uden for det lokale netværk skal du bruge https://, ellers sendes det, du skriver, ukrypteret.</value>
+  </data>
+  <data name="Server_HintAi" xml:space="preserve">
+    <value>En vLLM-server med OpenAI-kompatibel API (/v1/completions med logprobs). De ord, du skriver, sendes dertil, undtagen i adgangskodefelter.</value>
+  </data>
+  <data name="Server_HintVoice" xml:space="preserve">
+    <value>Enhver server med OpenAI-kompatibel /v1/audio/transcriptions: Speaches, whisper.cpp, vLLM. Dine stemmeoptagelser sendes dertil.</value>
+  </data>
+  <data name="Server_CorrectionOnDictionary" xml:space="preserve">
+    <value>AI-rettelse bruger ordbogen indtil videre. {0}</value>
+  </data>
+  <data name="Server_DictationNoServer" xml:space="preserve">
+    <value>Stemmeindtastning er sat til en server, men adressen mangler eller er ugyldig. Angiv den under Indstillinger → Stemme.</value>
+  </data>
+  <data name="Server_ErrorUnreachable" xml:space="preserve">
+    <value>Serveren {0} kan ikke nås. Kontrollér adressen, og at serveren kører og kan nås fra denne computer.</value>
+  </data>
+  <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
+    <value>På en Mac skal du også tillade Lapsus under Systemindstillinger → Anonymitet og sikkerhed → Lokalt netværk.</value>
+  </data>
+  <data name="Server_ErrorTimeout" xml:space="preserve">
+    <value>Serveren {0} svarede ikke i tide. Den er måske optaget eller indlæser stadig modellen; prøv igen om et minut.</value>
+  </data>
+  <data name="Server_ErrorCertificate" xml:space="preserve">
+    <value>Denne computer stoler ikke på certifikatet for serveren {0}. Installer organisationens rodcertifikat, eller spørg din administrator.</value>
+  </data>
+  <data name="Server_ErrorUnauthorized" xml:space="preserve">
+    <value>Serveren {0} afviste API-nøglen. Kontrollér nøglen i Indstillinger.</value>
+  </data>
+  <data name="Server_ErrorNotFound" xml:space="preserve">
+    <value>Serveren {0} tilbyder ikke {1}. Kontrollér adressen (normalt bare http://host:port), og at serveren har en OpenAI-kompatibel API.</value>
+  </data>
+  <data name="Server_ErrorModelMissing" xml:space="preserve">
+    <value>Serveren {0} har ingen model “{1}”. Klik på “Test forbindelsen” for at se dens modeller.</value>
+  </data>
+  <data name="Server_ErrorRejected" xml:space="preserve">
+    <value>Serveren {0} afviste anmodningen: {1}</value>
+  </data>
+  <data name="Server_ErrorServer" xml:space="preserve">
+    <value>Fejl på serveren {0}: {1}. Serverens log siger mere.</value>
+  </data>
+  <data name="Server_ErrorBadAnswer" xml:space="preserve">
+    <value>Serveren {0} svarer i et format, Lapsus ikke forstår. Er det en OpenAI-kompatibel server som vLLM eller Speaches?</value>
+  </data>
+  <data name="Server_NoModelList" xml:space="preserve">
+    <value>Forbundet. Serveren viser ikke sine modeller; kontrollér, at modelnavnet er rigtigt.</value>
+  </data>
 </root>
