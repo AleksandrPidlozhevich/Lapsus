@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace Lapsus.Tests;
 
-// Blocking, not awaited, like RemoteSpeechRecognizerTests: the Avalonia tests after it need the test thread.
+// Blocking, not awaited: an awaited test moves the Avalonia tests after it off the dispatcher thread.
 public sealed class RemoteLlmTests
 {
     private sealed class FakeServer(HttpStatusCode status, string body, bool cannotConnect = false) : HttpMessageHandler
@@ -27,7 +27,6 @@ public sealed class RemoteLlmTests
 
     private static readonly ServerTarget Target = new(new Uri("http://ai-box:8000/v1"), "qwen", "secret");
 
-    // vLLM's echo answer: the prompt's tokens (the first has no log-probability), then the one it generated.
     private static string Choice(int index, string[] tokens, double?[] logprobs)
     {
         var offsets = new List<int>();
@@ -69,7 +68,6 @@ public sealed class RemoteLlmTests
     [Fact]
     public void A_bos_token_echoed_as_text_moves_nothing()
     {
-        // Llama: vLLM echoes "<|begin_of_text|>" first (no log-probability), and every offset after it is 17 on.
         var server = new FakeServer(HttpStatusCode.OK, $$"""
             {"choices":[{{Choice(0, ["<|begin_of_text|>", "\n", "hi", "!"], [null, -0.5, -1.0, -9.0])}}]}
             """);

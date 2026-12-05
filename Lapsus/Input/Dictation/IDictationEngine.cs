@@ -19,7 +19,6 @@ internal interface IDictationEngine
     // Whether the speech model is on disk; without it a dictation does not start.
     bool HasModel { get; }
 
-    // Why a dictation cannot start, when HasModel is false for a reason other than a model to download.
     string? NotReadyReason => null;
 
     // Starts loading the model now, while the user speaks, so it is ready when the recording ends. Language: the

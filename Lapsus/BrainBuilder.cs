@@ -57,7 +57,6 @@ internal sealed class BrainBuilder(
             IPhraseCorrector corrector;
 
             backend.SetCorrector(new InactiveCorrector(settings.NeuralCorrectionEnabled));
-            // Turning correction on, or onto a server, comes through here.
             backend.SkipPasswordFields = settings.SkipsPasswordFields();
 
 #if MAS
@@ -174,7 +173,6 @@ internal sealed class BrainBuilder(
         }
     }
 
-    // Called from a worker thread. The log keeps the kind of failure only, never the server's words.
     private void ReportServer(ModelsViewModel models, ServerException? error)
     {
         CaptureLog.Write(error is null ? "neural server: answering again" : $"neural server: {error.Problem}");

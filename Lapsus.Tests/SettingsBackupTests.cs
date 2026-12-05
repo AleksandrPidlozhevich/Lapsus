@@ -60,7 +60,6 @@ public sealed class SettingsBackupTests : IDisposable
         Assert.Equal("http://ai-box:8000", loaded.NeuralServer.Url);
         Assert.Equal("my-secret", SettingsStore.UnsealKey(loaded.NeuralServer.Key));
 
-        // On a Mac the keys went to the keychain: an empty key takes them out again.
         SettingsStore.SealKey("", "lapsus-tests-theirs");
         SettingsStore.SealKey("", "lapsus-tests-mine");
     }

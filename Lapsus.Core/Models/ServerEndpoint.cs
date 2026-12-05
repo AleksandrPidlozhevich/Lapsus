@@ -13,7 +13,6 @@ public enum ServerEndpointError
     None,
     Empty,
     Invalid,
-    // Plain http to a host that may be out on the internet: everything typed would cross it unencrypted.
     NeedsHttps
 }
 
@@ -21,7 +20,6 @@ public sealed record ServerTarget(Uri Root, string Model, string ApiKey);
 
 public static class ServerEndpoint
 {
-    // The ".../v1" root from what a user types: "ai-box:8000", "http://10.0.0.5:8000/v1/", "https://ai.corp.com".
     public static ServerEndpointError TryParse(string? text, out Uri? root)
     {
         root = null;
@@ -48,7 +46,6 @@ public static class ServerEndpoint
         return ServerEndpointError.None;
     }
 
-    // Loopback, a private or Tailscale address, or a name only the local network resolves.
     private static bool IsLocalNetwork(Uri uri)
     {
         if (uri.IsLoopback)
@@ -101,7 +98,6 @@ public static class ServerErrors
 {
     private const int MaxDetail = 200;
 
-    // From an answer that is not 2xx. vLLM, Speaches and FastAPI put the reason in error.message, error or detail.
     public static ServerException FromResponse(HttpStatusCode status, string body)
     {
         var detail = Reason(body);
@@ -123,8 +119,6 @@ public static class ServerErrors
         return new ServerException(problem, detail ?? $"HTTP {code}");
     }
 
-    // From what HttpClient or the JSON reader threw. Call it only once the caller's own cancel is ruled out:
-    // a cancel left over is HttpClient's timeout.
     public static ServerException FromException(Exception e)
     {
         switch (e)
@@ -173,7 +167,6 @@ public static class ServerErrors
         {
         }
 
-        // An HTML error page from a proxy says nothing useful.
         return body.StartsWith('<') ? null : Cut(body);
     }
 
@@ -184,11 +177,8 @@ public static class ServerErrors
 
 public static class ServerHttp
 {
-    // A timer may fire a little before the timeout is fully measured as gone.
     private static readonly TimeSpan TimerSlack = TimeSpan.FromMilliseconds(50);
 
-    // Pooled connections spare a TCP/TLS handshake per word; renewed every few minutes so a moved server is found.
-    // The connect timeout must stay well under the whole one (see SendAsync).
     public static HttpClient Create(TimeSpan timeout, TimeSpan connectTimeout) =>
         new(new SocketsHttpHandler
         {
@@ -201,8 +191,6 @@ public static class ServerHttp
             Timeout = timeout
         };
 
-    // Sends with the server's key and returns the body of a 2xx answer. Anything else (an error answer, no
-    // connection, HttpClient's own timeout) comes out as ServerException; the caller's own cancel stays a cancel.
     public static async Task<string> SendAsync(
         HttpClient http, HttpRequestMessage request, ServerTarget server, CancellationToken cancellationToken = default)
     {
@@ -215,8 +203,7 @@ public static class ServerHttp
             var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
             return response.IsSuccessStatusCode ? body : throw ServerErrors.FromResponse(response.StatusCode, body);
         }
-        // The connect timeout cancels the same way the whole request's does, only sooner. Windows retries a refused
-        // port for two seconds, past the connect timeout: a server that is down must read as unreachable, not slow.
+        // Windows retries a refused port past the connect timeout: a down server must read as unreachable.
         catch (OperationCanceledException e) when (!cancellationToken.IsCancellationRequested
                                                    && Stopwatch.GetElapsedTime(started) < http.Timeout - TimerSlack)
         {

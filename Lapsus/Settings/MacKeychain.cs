@@ -6,8 +6,6 @@ using System.Text;
 
 namespace Lapsus.Settings;
 
-// Secrets in the user's login keychain, as generic passwords under the app's bundle id. macOS ties each item to
-// the Developer ID signature, so an update reads it without asking; an ad-hoc build would ask after each update.
 [SupportedOSPlatform("macos")]
 internal static class MacKeychain
 {
@@ -34,12 +32,11 @@ internal static class MacKeychain
 
         var coreFoundation = NativeLibrary.Load(CoreFoundation);
         BooleanTrue = Constant(coreFoundation, "kCFBooleanTrue");
-        // The callback tables are structs: CFDictionaryCreate wants their addresses, not their contents.
+        // The callback tables are structs: CFDictionaryCreate wants their addresses.
         KeyCallBacks = NativeLibrary.GetExport(coreFoundation, "kCFTypeDictionaryKeyCallBacks");
         ValueCallBacks = NativeLibrary.GetExport(coreFoundation, "kCFTypeDictionaryValueCallBacks");
     }
 
-    // Null when there is no such item or the keychain will not open (locked, no session).
     public static string? Get(string account)
     {
         var owned = new List<IntPtr>();
@@ -60,7 +57,6 @@ internal static class MacKeychain
         }
     }
 
-    // False when the keychain refused; the caller keeps its own copy then.
     public static bool Set(string account, string value)
     {
         var owned = new List<IntPtr>();

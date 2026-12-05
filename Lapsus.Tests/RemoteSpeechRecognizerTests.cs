@@ -6,8 +6,7 @@ using System.Text;
 
 namespace Lapsus.Tests;
 
-// Blocking on purpose: an awaited test resumes on a pool thread, and the Avalonia tests after it then run off
-// the thread Dispatcher.UIThread belongs to.
+// Blocking, not awaited: an awaited test moves the Avalonia tests after it off the dispatcher thread.
 public sealed class RemoteSpeechRecognizerTests
 {
     private sealed class FakeServer(HttpStatusCode status, string body, bool cannotConnect = false) : HttpMessageHandler
@@ -22,8 +21,6 @@ public sealed class RemoteSpeechRecognizerTests
             Calls++;
             Request = request;
             Form = Encoding.Latin1.GetString(await request.Content!.ReadAsByteArrayAsync(cancellationToken));
-            // HttpClient's connect timeout, as its caller sees it: a cancel well before the request's own timeout.
-            // The real timeout is tried over sockets in Lapsus.Core.Tests; a real wait here upset the Avalonia tests.
             if (cannotConnect)
                 throw new TaskCanceledException();
             return new HttpResponseMessage(status) { Content = new StringContent(body) };

@@ -110,8 +110,6 @@ public sealed class SettingsStore
     private const string SealedPrefix = "dpapi:";
     private const string KeychainPrefix = "keychain:";
 
-    // Windows: DPAPI blob in settings.json. Mac: the keychain, with only a pointer in settings.json; its fresh tag
-    // tells ServerConnection.Target the key changed. A refusing keychain leaves the key as typed, not lost.
     public static string SealKey(string key, string account)
     {
         if (OperatingSystem.IsMacOS())
@@ -132,7 +130,6 @@ public sealed class SettingsStore
             ProtectedData.Protect(Encoding.UTF8.GetBytes(key), null, DataProtectionScope.CurrentUser));
     }
 
-    // Empty when the key will not open (another user or computer).
     public static string UnsealKey(string stored)
     {
         if (stored.StartsWith(KeychainPrefix, StringComparison.Ordinal))

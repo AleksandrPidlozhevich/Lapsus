@@ -34,8 +34,7 @@ echo "==> Generating icon from Assets/icon-light.svg"
 echo "==> Writing Info.plist"
 # vpk's own Info.plist carries no usage descriptions, and macOS ends an app that opens the microphone
 # without NSMicrophoneUsageDescription. So the plist is written here: the keys vpk writes (same values,
-# from OsxBundleCommandRunner) plus the descriptions of what Lapsus asks for (the local network one: macOS 15
-# silently blocks a LAN model server without it).
+# from OsxBundleCommandRunner) plus the descriptions of what Lapsus asks for.
 PLIST="$BUILD_DIR/Info.plist"
 cat > "$PLIST" <<PLIST_END
 <?xml version="1.0" encoding="UTF-8"?>

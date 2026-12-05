@@ -223,7 +223,6 @@ public class MacNativeSmokeTests
             return;
 
         const string account = "lapsus-tests-smoke";
-        // A runner without an unlocked login keychain refuses; the callers keep a file copy then.
         if (!MacKeychain.Set(account, "first"))
             return;
 

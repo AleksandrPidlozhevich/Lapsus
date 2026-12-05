@@ -18,7 +18,6 @@ public sealed partial class ServerConnectionViewModel : ObservableObject
     private static readonly HttpClient Http =
         ServerHttp.Create(TimeSpan.FromSeconds(10), connectTimeout: TimeSpan.FromSeconds(5));
 
-    // Address, key and model reach the engines at once (they read ServerConnection live); only the file waits.
     private static readonly TimeSpan SaveDelay = TimeSpan.FromMilliseconds(700);
 
     private const int ListedModels = 5;
@@ -34,7 +33,6 @@ public sealed partial class ServerConnectionViewModel : ObservableObject
     private readonly DispatcherTimer _saveLater;
     private bool _keyChanged;
 
-    // Path: named in the message when the server lacks it. SourceChanged: for an engine rebuilt to switch.
     public ServerConnectionViewModel(
         ServerConnection connection, Action save, string keyAccount, string path,
         Func<ServerTarget, Task<ServerException?>>? probe = null, Action? sourceChanged = null)
@@ -96,7 +94,6 @@ public sealed partial class ServerConnectionViewModel : ObservableObject
 
     partial void OnApiKeyChanged(string value)
     {
-        // Sealed with the save, not per keystroke: on a Mac each seal is a keychain write.
         _keyChanged = true;
         SaveLater();
     }
@@ -121,7 +118,6 @@ public sealed partial class ServerConnectionViewModel : ObservableObject
 
     private bool CanCheck() => !Checking;
 
-    // The model list first (vLLM and Speaches have one; whisper.cpp does not), then the engine's own request.
     [RelayCommand(CanExecute = nameof(CanCheck))]
     private async Task CheckAsync()
     {
@@ -172,7 +168,6 @@ public sealed partial class ServerConnectionViewModel : ObservableObject
         }
     }
 
-    // Null when the server has no list to give (whisper.cpp answers 404).
     private static async Task<List<string>?> ListModelsAsync(ServerTarget server)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, server.Root + ModelsPath);
@@ -194,7 +189,6 @@ public sealed partial class ServerConnectionViewModel : ObservableObject
                 : null);
     }
 
-    // Speaches lists every model it could fetch, hundreds of them.
     private static string Listed(List<string> ids) =>
         string.Join(", ", ids.Take(ListedModels)) + (ids.Count > ListedModels ? ", …" : "");
 }

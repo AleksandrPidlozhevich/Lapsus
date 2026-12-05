@@ -63,7 +63,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                             || (_current is { } slot && (slot.Nemo?.IsLoaded ?? _recognizer.IsLoaded));
 
     // Parakeet ~0.3 s a phrase on a CPU, Whisper ~0.4 s on a cheap GPU; Metal and CPU are too slow to stream.
-    // Not a server: live words every 300 ms would load it for every user at once.
     public bool CanStream => !_settings().DictationServer.UseServer
                              && _current is { } slot
                              && (slot.Nemo?.IsLoaded ?? (_recognizer.IsLoaded && _recognizer.FullWindowIsCheap));
@@ -261,7 +260,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 var remote = Remote(settings)
                              ?? throw new InvalidOperationException(Localization.Localizer.Instance["Server_DictationNoServer"]);
                 var spoken = DictationLanguagePicker.Normalize(settings.DictationLanguage ?? request.Language);
-                // The glossary only: the text before the caret would be what the user typed, leaving the computer.
+                // The glossary only: the text before the caret is what the user typed.
                 var prompt = SpeechPromptBuilder.Build(spoken, glossary.Select(g => g.Split('|')[0]), null);
                 try
                 {
@@ -270,7 +269,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 }
                 catch (ServerException e)
                 {
-                    // The problem only: the server's own words may quote what was said.
                     CaptureLog.Write($"dictation: server {e.Problem}");
                     throw new InvalidOperationException(
                         ViewModels.ServerMessages.Describe(e, settings.DictationServer.Target(), RemoteSpeechRecognizer.Path), e);

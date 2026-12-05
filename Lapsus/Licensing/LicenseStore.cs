@@ -19,7 +19,6 @@ public sealed class LicenseStore
     private readonly string _sealedPath;
     private readonly LicenseVerifier _verifier;
 
-    // The real store on a Mac; a test's own directory keeps to files and never touches the user's keychain.
     private readonly bool _keychain;
 
     public LicenseStore(LicenseVerifier? verifier = null, string? directory = null)
@@ -95,8 +94,6 @@ public sealed class LicenseStore
 
     private static DateOnly Today => DateOnly.FromDateTime(DateTime.Now);
 
-    // Windows seals the key to the current user with DPAPI, a Mac keeps it in the login keychain. A keychain
-    // that refuses (locked, no session) leaves the plain file in the per-user app-data directory, as before.
     private void TryPersist(string key)
     {
         if (_keychain && OperatingSystem.IsMacOS() && MacKeychain.Set(KeychainAccount, key))
@@ -122,7 +119,6 @@ public sealed class LicenseStore
     {
         if (_keychain && OperatingSystem.IsMacOS() && MacKeychain.Get(KeychainAccount)?.Trim() is { Length: > 0 } kept)
         {
-            // The plain file is the pre-keychain copy, or a leftover from a failed delete.
             DeleteQuietly(_plainPath);
             return kept;
         }
