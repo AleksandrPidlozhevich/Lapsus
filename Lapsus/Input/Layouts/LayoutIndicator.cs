@@ -227,26 +227,32 @@ public sealed class LayoutIndicator : IDisposable
         ownerChanged || hostMoving || msSinceInput < ActiveAfterInput.TotalMilliseconds
         || msSinceSample >= IdleResample.TotalMilliseconds;
 
+    // Every sample is a cross-process query into the focused app; while the user is idle a slow resample is enough.
     private void TimerTick()
     {
-        if (OperatingSystem.IsWindows())
-        {
-            var owner = NativeMethods.GetForegroundWindow();
-            if (!ShouldSample(MillisecondsSinceInput(), owner != _sampledOwner, _hostIsMoving,
-                    Environment.TickCount64 - _sampledAt))
-                return;
-        }
+        if (!ShouldSample(MsSinceInput(), SampleOwner() != _sampledOwner, _hostIsMoving,
+                Environment.TickCount64 - _sampledAt))
+            return;
 
         Tick();
     }
+
+    private static nint SampleOwner() =>
+        OperatingSystem.IsWindows() ? NativeMethods.GetForegroundWindow()
+        : OperatingSystem.IsMacOS() ? MacFrontmost.ProcessId()
+        : 0;
+
+    private static uint MsSinceInput() =>
+        OperatingSystem.IsWindows() ? MillisecondsSinceInput()
+        : OperatingSystem.IsMacOS() ? MacOSNativeMethods.MillisecondsSinceInput()
+        : 0;
 
     private void Tick()
     {
         if (!IsSupported)
             return;
 
-        if (OperatingSystem.IsWindows())
-            (_sampledOwner, _sampledAt) = (NativeMethods.GetForegroundWindow(), Environment.TickCount64);
+        (_sampledOwner, _sampledAt) = (SampleOwner(), Environment.TickCount64);
 
         if (OperatingSystem.IsMacOS())
         {

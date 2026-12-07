@@ -15,7 +15,8 @@ internal static class MacClipboard
     private const string ClipboardName = "com.apple.pasteboard.clipboard";
     private const string PlainTextFlavor = "public.utf8-plain-text";
 
-    private const int MaxSnapshotBytes = 4 * 1024 * 1024;
+    // A 4K screenshot is ~33 MB; below that the Ctrl+C a selection action sends would destroy it unrestorably.
+    private const int MaxSnapshotBytes = 64 * 1024 * 1024;
 
     private static IntPtr _pasteboard;
 

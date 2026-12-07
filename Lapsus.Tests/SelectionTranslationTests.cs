@@ -150,4 +150,19 @@ public class SelectionTranslationTests
 
         Assert.Equal([true, false], presses);
     }
+
+    // The pasted text is handed over only to the app it was pasted into (or a reader that cannot be told apart);
+    // a clipboard manager reading first must not count as the paste, or the old contents would go back too early.
+    [Theory]
+    [InlineData(200u, 100u, 200u, "Target")]
+    [InlineData(0u, 100u, 200u, "Target")]
+    [InlineData(100u, 100u, 200u, "Ourselves")]
+    [InlineData(300u, 100u, 200u, "Nobody")]
+    public void PastedTextGoesOnlyToItsTarget(uint reader, uint ourselves, uint target, string expected)
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        Assert.Equal(expected, Lapsus.Input.WindowsClipboard.Decide(reader, ourselves, target).ToString());
+    }
 }

@@ -37,15 +37,9 @@ internal static class MacCaretProbe
 
         try
         {
-            var chromium = PrepareWebEngine(focused) == WebEngineKind.Chromium;
-            // The element copied above was built before the manual-accessibility bit. Electron only
-            // fills in the document tree after that, so the focused element has to be read again.
-            if (chromium && TryCopyFocused(out var refreshed))
-            {
-                MacOSNativeMethods.CFRelease(focused);
-                focused = refreshed;
-            }
-
+            // Only read, never switched on here: a sample runs every 120 ms, and the accessibility tree costs
+            // the browser CPU for the life of its process. A correction switches it on (MacTextInjection).
+            var chromium = EngineOf(focused) == WebEngineKind.Chromium;
             MacOSNativeMethods.AXUIElementSetMessagingTimeout(
                 focused, chromium ? ChromiumAxTimeoutSeconds : AxTimeoutSeconds);
             var caret = CaretOf(focused);
@@ -82,14 +76,13 @@ internal static class MacCaretProbe
         return true;
     }
 
-    // Electron reports no focused element at all until its accessibility tree is on, so the
-    // request cannot wait for an element to read the pid from. The tree is built after the flag is
-    // set: the first read here usually still fails and a later sample succeeds.
+    // Electron reports no focused element at all until its accessibility tree is on (after the first
+    // correction there), so the app is asked directly.
     private static bool TryCopyFrontmostFocused(out IntPtr focused)
     {
         focused = IntPtr.Zero;
         var pid = MacFrontmost.ProcessId();
-        if (PrepareWebEngine(pid) == WebEngineKind.None)
+        if (pid <= 0 || WebEngineKindOf(MacProcessNames.ExecutablePath(pid)) == WebEngineKind.None)
             return false;
 
         var app = MacOSNativeMethods.AXUIElementCreateApplication(pid);
@@ -119,6 +112,11 @@ internal static class MacCaretProbe
     private static readonly HashSet<int> EnhancedPids = new();
 
     private static readonly object EnhancedGate = new();
+
+    private static WebEngineKind EngineOf(IntPtr focused) =>
+        MacOSNativeMethods.AXUIElementGetPid(focused, out var pid) == 0 && pid > 0
+            ? WebEngineKindOf(MacProcessNames.ExecutablePath(pid))
+            : WebEngineKind.None;
 
     internal static WebEngineKind PrepareWebEngine(IntPtr focused)
     {

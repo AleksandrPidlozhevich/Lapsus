@@ -212,6 +212,13 @@ internal static class MacOSNativeMethods
     public static extern IntPtr CGEventSourceCreate(int stateID);
 
     [DllImport("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")]
+    private static extern double CGEventSourceSecondsSinceLastEventType(int stateID, uint eventType);
+
+    // Combined session state, any input event type.
+    public static uint MillisecondsSinceInput() =>
+        (uint)Math.Min(CGEventSourceSecondsSinceLastEventType(0, uint.MaxValue) * 1000, uint.MaxValue);
+
+    [DllImport("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")]
     public static extern IntPtr CGEventCreateKeyboardEvent(IntPtr source, ushort virtualKey, bool keyDown);
 
     [DllImport("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")]
