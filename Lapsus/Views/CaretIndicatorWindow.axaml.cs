@@ -91,8 +91,10 @@ public partial class CaretIndicatorWindow : Window
                                          || hwnd == IntPtr.Zero)
             return;
 
-        SetWindowPos(hwnd, IntPtr.Zero, position.X, position.Y, 0, 0,
-            SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOZORDER);
+        // Topmost is set once by Avalonia; a full-screen game or another topmost app can push the badge
+        // under itself for good, so every move puts it back on top.
+        SetWindowPos(hwnd, HWND_TOPMOST, position.X, position.Y, 0, 0,
+            SWP_NOSIZE | SWP_NOACTIVATE);
     }
 
     protected override void OnOpened(EventArgs e)

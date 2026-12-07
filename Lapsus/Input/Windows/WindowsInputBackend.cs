@@ -265,8 +265,18 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return layouts.FirstOrDefault(l => l.Hkl == activeHkl);
     }
 
+    // shortcut: 200 is a guess, not measured; tune it once long dictation in Firefox has been timed.
+    private const int PasteFromChars = 200;
+
+    private const int SnapshotWaitMs = 300;
+
     protected override bool TryInject(int backspaces, string text)
     {
+        if (backspaces == 0 && text.Length >= PasteFromChars
+                            && WindowsUiAutomation.IsBrowserEngineWindow(_focus.Read().Focus)
+                            && TryPasteIntoBrowser(text))
+            return true;
+
         if (WindowsTextInjection.ReplaceTrailing(backspaces, text))
             return true;
 
@@ -274,6 +284,54 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             0, backspaces * 2, 0, text.Length * 2,
             Marshal.GetLastWin32Error(), WindowsFocusProbe.ForegroundWindowName());
         return false;
+    }
+
+    // A browser runs page scripts, the editor and the spell checker for every injected key, and drops characters
+    // when hundreds arrive at once; one paste is one edit. The user's clipboard is put back afterwards.
+    private bool TryPasteIntoBrowser(string text)
+    {
+        // The snapshot can wait on the clipboard owner rendering its data; typing is the fallback, not a stall.
+        var capture = Task.Run(WindowsClipboard.CaptureSnapshot);
+        if (!capture.Wait(SnapshotWaitMs))
+            return false;
+        var saved = capture.Result;
+        if (saved is { Complete: false })
+            return false;
+
+        var read = WindowsClipboard.Promise.Offer(text, ForegroundProcessId());
+        if (read is null || !WindowsTextInjection.SendCtrlChord(VK_V))
+        {
+            WindowsClipboard.RestoreSnapshot(saved);
+            return false;
+        }
+
+        _ = RestoreAfterReadAsync(saved, read);
+        return true;
+    }
+
+    // Long enough for a page that is busy loading; past it the promise stays and the old contents are not put back.
+    private const int PasteReadTimeoutMs = 5000;
+
+    // A target may read the clipboard twice for one paste (formats, then data); the second read must still get the text.
+    private const int AfterReadMs = 500;
+
+    // Restored only once the target has read the pasted text, and only if nobody has copied anything since.
+    // Not read in time means the paste may still land: the user's old contents would go into the field, so they stay out.
+    private static async Task RestoreAfterReadAsync(WindowsClipboard.Snapshot? saved, Task<WindowsClipboard.PasteOutcome> read)
+    {
+        if (await Task.WhenAny(read, Task.Delay(PasteReadTimeoutMs)).ConfigureAwait(true) != read
+            || read.Result != WindowsClipboard.PasteOutcome.Read)
+            return;
+
+        await Task.Delay(AfterReadMs).ConfigureAwait(true);
+        if (WindowsClipboard.Promise.IsOwner)
+            await Task.Run(() => WindowsClipboard.RestoreSnapshot(saved)).ConfigureAwait(true);
+    }
+
+    private static uint ForegroundProcessId()
+    {
+        GetWindowThreadProcessId(GetForegroundWindow(), out var pid);
+        return pid;
     }
 
     protected override void ApplyLayoutSwitch(KeyboardLayout? target, string? layoutId)
@@ -329,10 +387,13 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     private bool _clipboardDirty;
 
+    private Task<WindowsClipboard.PasteOutcome>? _pasteRead;
+
     protected override async Task<string?> CopySelectionAsync()
     {
         _savedClipboard = await Task.Run(WindowsClipboard.CaptureSnapshot).ConfigureAwait(true);
         _clipboardDirty = false;
+        _pasteRead = null;
 
         var before = WindowsClipboard.SequenceNumber();
         if (!WindowsTextInjection.SendCtrlChord(VK_C))
@@ -361,22 +422,23 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return null;
     }
 
-    protected override async Task<bool> PasteTextAsync(string text)
+    protected override Task<bool> PasteTextAsync(string text)
     {
-        var (set, error) = await Task.Run(() => (WindowsClipboard.SetText(text), Marshal.GetLastWin32Error()))
-            .ConfigureAwait(true);
-        if (!set)
+        if (WindowsClipboard.Promise.Offer(text, ForegroundProcessId()) is not { } read)
         {
-            RaiseDiagnosticFormat("Diag_ClipboardFailed", error.ToString());
-            return false;
+            RaiseDiagnosticFormat("Diag_ClipboardFailed", Marshal.GetLastWin32Error().ToString());
+            return Task.FromResult(false);
         }
 
         _clipboardDirty = true;
+        _pasteRead = read;
         if (WindowsTextInjection.SendCtrlChord(VK_V))
-            return true;
+            return Task.FromResult(true);
 
+        // Nothing was pasted, so nothing can land late: the old contents may go straight back.
+        _pasteRead = null;
         RaiseDiagnosticFormat("Diag_ClipboardFailed", Marshal.GetLastWin32Error().ToString());
-        return false;
+        return Task.FromResult(false);
     }
 
     protected override async Task RestoreClipboardAsync()
@@ -391,6 +453,14 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         var saved = _savedClipboard;
         _savedClipboard = null;
 
+        if (_pasteRead is { } read)
+        {
+            _pasteRead = null;
+            await RestoreAfterReadAsync(saved, read).ConfigureAwait(true);
+            return;
+        }
+
+        // Only the selection was copied; nothing is being pasted that the old contents could replace.
         await Task.Delay(RestoreDelayMs).ConfigureAwait(true);
         await Task.Run(() => WindowsClipboard.RestoreSnapshot(saved)).ConfigureAwait(true);
 

@@ -31,6 +31,9 @@ internal static class WindowsSecureInput
     // Off the calling thread: MSAA/COM calls into other processes can take hundreds of milliseconds.
     public static Task<bool> IsProtectedAccessibleObject(IntPtr hwnd, int idObject, int idChild)
     {
+        if (WindowsUiAutomation.IsBrowserEngineWindow(hwnd))
+            return Task.FromResult(false);
+
         return Task.Run(() =>
         {
             try
@@ -52,7 +55,7 @@ internal static class WindowsSecureInput
 
     public static Task<bool> IsProtectedFocusedElement(IntPtr hwnd)
     {
-        if (hwnd == IntPtr.Zero)
+        if (hwnd == IntPtr.Zero || WindowsUiAutomation.IsBrowserEngineWindow(hwnd))
             return Task.FromResult(false);
 
         return Task.Run(() =>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Threading;
+using System.Threading.Tasks;
 using static Lapsus.Input.NativeMethods;
 
 namespace Lapsus.Input;
@@ -15,7 +16,8 @@ internal static class WindowsClipboard
 
     private const int OpenRetryDelayMs = 15;
 
-    private const int MaxSnapshotBytes = 4 * 1024 * 1024;
+    // A 4K screenshot is ~33 MB; below that the Ctrl+C a selection action sends would destroy it unrestorably.
+    private const int MaxSnapshotBytes = 64 * 1024 * 1024;
 
     private const uint CfOwnerDisplay = 0x0080;
 
@@ -26,6 +28,11 @@ internal static class WindowsClipboard
 
     internal sealed class Snapshot
     {
+        // Too large to hold, or the clipboard could not be opened: restoring must leave it alone, not clear it.
+        public static Snapshot Unreadable { get; } = new() { Complete = false };
+
+        public bool Complete { get; private init; } = true;
+
         public List<(uint Format, byte[] Data)> Formats { get; } = [];
     }
 
@@ -37,7 +44,7 @@ internal static class WindowsClipboard
     public static Snapshot? CaptureSnapshot()
     {
         if (!TryOpen())
-            return null;
+            return Snapshot.Unreadable;
 
         try
         {
@@ -58,7 +65,7 @@ internal static class WindowsClipboard
 
                 total += size;
                 if (total > MaxSnapshotBytes)
-                    return null;
+                    return Snapshot.Unreadable;
 
                 var pointer = GlobalLock(handle);
                 if (pointer == IntPtr.Zero)
@@ -91,6 +98,9 @@ internal static class WindowsClipboard
             Clear();
             return true;
         }
+
+        if (!snapshot.Complete)
+            return false;
 
         if (!TryOpen())
             return false;
@@ -166,30 +176,41 @@ internal static class WindowsClipboard
         }
     }
 
+    private static IntPtr AllocText(string text)
+    {
+        var block = GlobalAlloc(GMEM_MOVEABLE, (UIntPtr)((text.Length + 1) * sizeof(char)));
+        if (block == IntPtr.Zero)
+            return IntPtr.Zero;
+
+        var pointer = GlobalLock(block);
+        if (pointer == IntPtr.Zero)
+        {
+            GlobalFree(block);
+            return IntPtr.Zero;
+        }
+
+        try
+        {
+            Marshal.Copy(text.ToCharArray(), 0, pointer, text.Length);
+            Marshal.WriteInt16(pointer, text.Length * sizeof(char), 0);
+        }
+        finally
+        {
+            GlobalUnlock(block);
+        }
+
+        return block;
+    }
+
     public static bool SetText(string text)
     {
-        var bytes = (text.Length + 1) * sizeof(char);
-        var block = GlobalAlloc(GMEM_MOVEABLE, (UIntPtr)bytes);
+        var block = AllocText(text);
         if (block == IntPtr.Zero)
             return false;
 
         var owned = false;
         try
         {
-            var pointer = GlobalLock(block);
-            if (pointer == IntPtr.Zero)
-                return false;
-
-            try
-            {
-                Marshal.Copy(text.ToCharArray(), 0, pointer, text.Length);
-                Marshal.WriteInt16(pointer, text.Length * sizeof(char), 0);
-            }
-            finally
-            {
-                GlobalUnlock(block);
-            }
-
             if (!TryOpen())
                 return false;
 
@@ -234,11 +255,11 @@ internal static class WindowsClipboard
         return format is CfOwnerDisplay or CfDspText or CfDspBitmap or CfDspMetafilePict or CfDspEnhMetafile;
     }
 
-    private static bool TryOpen()
+    private static bool TryOpen(IntPtr owner = default)
     {
         for (var attempt = 0; attempt < OpenAttempts; attempt++)
         {
-            if (OpenClipboard(IntPtr.Zero))
+            if (OpenClipboard(owner))
                 return true;
 
             Thread.Sleep(OpenRetryDelayMs);
@@ -249,4 +270,201 @@ internal static class WindowsClipboard
 
     [DllImport("user32.dll")]
     private static extern uint EnumClipboardFormats(uint format);
+
+    internal enum PasteOutcome { Read, Replaced }
+
+    internal enum RenderFor { Nobody, Ourselves, Target }
+
+    // The reader is known by the window that has the clipboard open. Unknown (opened with no window) counts as the
+    // target: the paste was just sent to it. Anyone else, a clipboard manager, gets nothing and the promise stands.
+    internal static RenderFor Decide(uint reader, uint ourselves, uint target) =>
+        reader == ourselves && reader != 0 ? RenderFor.Ourselves
+        : reader == 0 || reader == target ? RenderFor.Target
+        : RenderFor.Nobody;
+
+    // Delayed rendering: the text is promised, not placed, so Windows asks for it at the moment the target reads it.
+    // The user's clipboard goes back only after that, never under a paste still in flight. UI thread only: the
+    // window's messages arrive on the thread that made it.
+    internal static class Promise
+    {
+        private const uint WmRenderFormat = 0x0305;
+        private const uint WmRenderAllFormats = 0x0306;
+        private const uint WmDestroyClipboard = 0x0307;
+        private static readonly IntPtr HwndMessage = new(-3);
+
+        // Kept out of Win+V history and cloud clipboard: it is a paste in transit, not something the user copied.
+        private static readonly string[] HistoryOptOuts =
+            ["ExcludeClipboardContentFromMonitorProcessing", "CanIncludeInClipboardHistory", "CanUploadToCloudClipboard"];
+
+        private static WndProc? _proc;
+        private static IntPtr _window;
+        private static string? _text;
+        private static uint _target;
+        private static TaskCompletionSource<PasteOutcome>? _outcome;
+
+        public static bool IsOwner => _window != IntPtr.Zero && GetClipboardOwner() == _window;
+
+        public static Task<PasteOutcome>? Offer(string text, uint targetPid)
+        {
+            if (!EnsureWindow() || !TryOpen(_window))
+                return null;
+
+            try
+            {
+                // Sends WM_DESTROYCLIPBOARD to us when an earlier promise is still up; it resolves as Replaced.
+                if (!EmptyClipboard())
+                    return null;
+
+                SetClipboardData(CF_UNICODETEXT, IntPtr.Zero);
+                foreach (var name in HistoryOptOuts)
+                    PlaceZeroDword(RegisterClipboardFormat(name));
+
+                _text = text;
+                _target = targetPid;
+                _outcome = new TaskCompletionSource<PasteOutcome>(TaskCreationOptions.RunContinuationsAsynchronously);
+                return _outcome.Task;
+            }
+            finally
+            {
+                CloseClipboard();
+            }
+        }
+
+        private static bool EnsureWindow()
+        {
+            if (_window != IntPtr.Zero)
+                return true;
+
+            _proc ??= WindowProc;
+            var module = GetModuleHandle(null);
+            var windowClass = new WNDCLASSEX
+            {
+                cbSize = (uint)Marshal.SizeOf<WNDCLASSEX>(),
+                lpfnWndProc = Marshal.GetFunctionPointerForDelegate(_proc),
+                hInstance = module,
+                lpszClassName = "LapsusClipboardPromise"
+            };
+            RegisterClassEx(ref windowClass);
+            _window = CreateWindowEx(0, windowClass.lpszClassName, "", 0, 0, 0, 0, 0,
+                HwndMessage, IntPtr.Zero, module, IntPtr.Zero);
+            return _window != IntPtr.Zero;
+        }
+
+        private static IntPtr WindowProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam)
+        {
+            try
+            {
+                switch (msg)
+                {
+                    case WmRenderFormat when (uint)wParam == CF_UNICODETEXT && _text is { } text:
+                        var decision = Decide(ReaderProcess(), (uint)Environment.ProcessId, _target);
+                        if (decision != RenderFor.Nobody && Place(text) && decision == RenderFor.Target)
+                            _outcome?.TrySetResult(PasteOutcome.Read);
+                        return IntPtr.Zero;
+
+                    // Lapsus is closing with the promise still up: put the text in for real.
+                    case WmRenderAllFormats when _text is { } all:
+                        if (OpenClipboard(hwnd))
+                        {
+                            try
+                            {
+                                if (GetClipboardOwner() == hwnd)
+                                    Place(all);
+                            }
+                            finally
+                            {
+                                CloseClipboard();
+                            }
+                        }
+
+                        return IntPtr.Zero;
+
+                    case WmDestroyClipboard:
+                        _text = null;
+                        _outcome?.TrySetResult(PasteOutcome.Replaced);
+                        return IntPtr.Zero;
+                }
+            }
+            catch (Exception ex)
+            {
+                CrashLog.Log(ex, "Clipboard promise");
+            }
+
+            return DefWindowProc(hwnd, msg, wParam, lParam);
+        }
+
+        private static uint ReaderProcess()
+        {
+            var window = GetOpenClipboardWindow();
+            if (window == IntPtr.Zero)
+                return 0;
+
+            GetWindowThreadProcessId(window, out var pid);
+            return pid;
+        }
+
+        // The clipboard is already open, by the reader or by WM_RENDERALLFORMATS above.
+        private static bool Place(string text)
+        {
+            var block = AllocText(text);
+            if (block == IntPtr.Zero)
+                return false;
+
+            if (SetClipboardData(CF_UNICODETEXT, block) != IntPtr.Zero)
+                return true;
+
+            GlobalFree(block);
+            return false;
+        }
+
+        private static void PlaceZeroDword(uint format)
+        {
+            if (format == 0)
+                return;
+
+            var block = GlobalAlloc(GMEM_MOVEABLE | GMEM_ZEROINIT, (UIntPtr)sizeof(uint));
+            if (block != IntPtr.Zero && SetClipboardData(format, block) == IntPtr.Zero)
+                GlobalFree(block);
+        }
+
+        private delegate IntPtr WndProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+        private const uint GMEM_ZEROINIT = 0x0040;
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct WNDCLASSEX
+        {
+            public uint cbSize;
+            public uint style;
+            public IntPtr lpfnWndProc;
+            public int cbClsExtra;
+            public int cbWndExtra;
+            public IntPtr hInstance;
+            public IntPtr hIcon;
+            public IntPtr hCursor;
+            public IntPtr hbrBackground;
+            public string? lpszMenuName;
+            public string lpszClassName;
+            public IntPtr hIconSm;
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern ushort RegisterClassEx(ref WNDCLASSEX windowClass);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern IntPtr CreateWindowEx(uint exStyle, string className, string windowName, uint style,
+            int x, int y, int width, int height, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr DefWindowProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern uint RegisterClipboardFormat(string format);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetOpenClipboardWindow();
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetClipboardOwner();
+    }
 }

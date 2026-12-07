@@ -205,7 +205,12 @@ internal static class WindowsUiAutomation
         private readonly Lock _gate = new();
         private nint _owner;
         private Focused? _focused;
-        private int _inFlight;
+        private long _inFlightSince;
+        private nint _inFlightOwner;
+
+        // A query into a hung app may never return. Once the user is in another window, a new one is allowed so
+        // the badge recovers; the same hung window is not asked again, so blocked pool threads cannot pile up.
+        private const long AbandonAfterMs = 3000;
 
         public Focused? For(nint owner)
         {
@@ -215,8 +220,13 @@ internal static class WindowsUiAutomation
 
         public void Request(nint owner)
         {
-            if (Interlocked.Exchange(ref _inFlight, 1) == 1)
+            var now = Environment.TickCount64;
+            var since = Interlocked.Read(ref _inFlightSince);
+            if (since != 0 && (owner == _inFlightOwner || now - since < AbandonAfterMs))
                 return;
+            if (Interlocked.CompareExchange(ref _inFlightSince, now, since) != since)
+                return;
+            _inFlightOwner = owner;
 
             _ = Task.Run(() =>
             {
@@ -228,7 +238,7 @@ internal static class WindowsUiAutomation
                 }
                 finally
                 {
-                    Volatile.Write(ref _inFlight, 0);
+                    Interlocked.CompareExchange(ref _inFlightSince, 0, now);
                 }
             });
         }
@@ -242,22 +252,25 @@ internal static class WindowsUiAutomation
 
         private static bool BuildsTreeForUia(nint owner)
         {
-            if (IsBrowserEngine(ClassOf(owner)))
+            if (IsBrowserEngineWindow(owner))
                 return true;
             var info = new GUITHREADINFO { cbSize = (uint)Marshal.SizeOf<GUITHREADINFO>() };
             var thread = GetWindowThreadProcessId(owner, out _);
             return thread != 0 && GetGUIThreadInfo(thread, ref info) && info.hwndFocus != IntPtr.Zero
-                   && IsBrowserEngine(ClassOf(info.hwndFocus));
+                   && IsBrowserEngineWindow(info.hwndFocus);
         }
+    }
 
-        private static bool IsBrowserEngine(string className) =>
-            className.StartsWith("Chrome_", StringComparison.Ordinal) || className.StartsWith("Mozilla", StringComparison.Ordinal);
+    // An MSAA or UIA client query makes Chromium and Firefox switch their accessibility engine on for the session.
+    internal static bool IsBrowserEngineWindow(nint hwnd) => IsBrowserEngine(ClassOf(hwnd));
 
-        private static string ClassOf(nint hwnd)
-        {
-            var name = new System.Text.StringBuilder(64);
-            return GetClassName(hwnd, name, name.Capacity) > 0 ? name.ToString() : "";
-        }
+    private static bool IsBrowserEngine(string className) =>
+        className.StartsWith("Chrome_", StringComparison.Ordinal) || className.StartsWith("Mozilla", StringComparison.Ordinal);
+
+    private static string ClassOf(nint hwnd)
+    {
+        var name = new System.Text.StringBuilder(64);
+        return GetClassName(hwnd, name, name.Capacity) > 0 ? name.ToString() : "";
     }
 
     [ComImport]
