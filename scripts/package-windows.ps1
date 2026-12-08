@@ -39,10 +39,11 @@ if (-not $Version) {
     $Version = (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()
 }
 
-$env:PATH = "$env:PATH;$env:USERPROFILE\.dotnet\tools"
-if (-not (Get-Command vpk -ErrorAction SilentlyContinue)) {
-    Write-Error 'vpk not found. Install it with: dotnet tool install -g vpk'
-}
+# vpk comes from dotnet-tools.json at the repository root, pinned to the Velopack version Lapsus.csproj
+# references: a vpk of another version packs an update feed that version of the app may not read.
+Set-Location $root
+dotnet tool restore | Out-Null
+if ($LASTEXITCODE -ne 0) { Write-Error "dotnet tool restore failed ($LASTEXITCODE)" }
 
 $buildDir = Join-Path $root 'build\windows'
 $publishDir = Join-Path $buildDir "publish-$Rid"
@@ -95,7 +96,7 @@ if ($env:LAPSUS_SIGN_PARAMS) {
     $packArgs += @('--signParams', $env:LAPSUS_SIGN_PARAMS)
 }
 
-vpk @packArgs
+dotnet vpk @packArgs
 if ($LASTEXITCODE -ne 0) { Write-Error "vpk pack failed ($LASTEXITCODE)" }
 
 # Leave the working copy as we found it. AvaloniaUI.DiagnosticsSupport is referenced with an

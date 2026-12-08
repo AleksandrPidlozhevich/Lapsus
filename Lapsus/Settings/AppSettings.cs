@@ -62,7 +62,9 @@ public sealed class AppSettings
 
     public bool SkipsPasswordFields() => SkipPasswordFields || (NeuralCorrectionEnabled && NeuralServer.UseServer);
 
-    public bool ShowLayoutIndicator { get; set; }
+    // Saved under its earlier name, so the choice survives the rename.
+    [JsonPropertyName("ShowLayoutIndicator")]
+    public bool ShowLayoutBadge { get; set; }
 
     // Windows: capture is off while a Direct3D application owns the whole screen.
     public bool PauseInGames { get; set; } = true;

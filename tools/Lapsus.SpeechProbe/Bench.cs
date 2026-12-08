@@ -10,7 +10,7 @@ using Lapsus.Speech;
 // Speech accuracy against fixed FLEURS phrases (google/fleurs, CC BY 4.0), like the sweep is for the correction brain:
 //   bench pin <lang>...                  choose the phrases and write bench/<lang>.tsv (checked in; the audio is not)
 //   bench fetch [<lang>...] [--dir D]    get them from the archive at the pinned commit, every file checked by SHA-256
-//   bench run <model> [<lang>...] [--device gpu|cpu] [--name id] [--dir D] [--compare | --write-baseline]
+//   bench run <model> [<lang>...] [--device gpu|cpu] [--threads N] [--name id] [--dir D] [--compare | --write-baseline]
 // <model> is a model as the app installs it: a Parakeet/FastConformer folder or a Whisper .bin. --compare exits 2 when
 // WER or CER moved more than 0.5 pp the wrong way against bench/baseline/<model>-<device>-<lang>.json; a missing phrase
 // set or baseline exits 1, so nothing passes by having nothing to measure.
@@ -56,7 +56,8 @@ internal static class Bench
                 return 0;
             case "run" when rest.Length > 0:
                 return await MeasureAsync(rest[0], Option(args, "--name"), rest.Length > 1 ? rest[1..] : Pinned(), dir,
-                    Option(args, "--device") ?? "gpu", args.Contains("--compare"), args.Contains("--write-baseline"));
+                    Option(args, "--device") ?? "gpu", Option(args, "--threads") is { } t ? int.Parse(t) : null,
+                    args.Contains("--compare"), args.Contains("--write-baseline"));
             default:
                 return Fail("bench pin|fetch|run …");
         }
@@ -100,7 +101,8 @@ internal static class Bench
     }
 
     private static async Task<int> MeasureAsync(
-        string modelPath, string? name, string[] langs, string dir, string device, bool compare, bool writeBaseline)
+        string modelPath, string? name, string[] langs, string dir, string device, int? threads, bool compare,
+        bool writeBaseline)
     {
         var nemo = Directory.Exists(modelPath);
         // The catalog id: the app keeps each model in a folder named after it.
@@ -112,7 +114,7 @@ internal static class Bench
         ISpeechRecognizer recognizer;
         if (nemo)
         {
-            var parakeet = new NemoRecognizer();
+            var parakeet = threads is { } n ? new NemoRecognizer { Threads = n } : new NemoRecognizer();
             parakeet.Load(modelPath);
             await parakeet.WarmUpAsync();
             recognizer = parakeet;
@@ -121,7 +123,7 @@ internal static class Bench
         {
             var vad = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(modelPath)))!, "vad",
                 "ggml-silero-v6.2.0.bin");
-            var whisper = new WhisperRecognizer();
+            var whisper = threads is { } n ? new WhisperRecognizer { Threads = n } : new WhisperRecognizer();
             whisper.Load(modelPath, File.Exists(vad) ? vad : null, device == "gpu");
             await whisper.WarmUpAsync();
             recognizer = whisper;
@@ -287,7 +289,7 @@ internal static class Bench
     {
         var list = new List<string>();
         for (var i = 0; i < args.Length; i++)
-            if (args[i] is "--dir" or "--device" or "--name")
+            if (args[i] is "--dir" or "--device" or "--name" or "--threads")
                 i++;
             else if (!args[i].StartsWith("--", StringComparison.Ordinal))
                 list.Add(args[i]);

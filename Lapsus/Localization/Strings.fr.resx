@@ -64,11 +64,11 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Lancer à l'ouverture de session</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Afficher la disposition près du curseur</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
-    <value>Un repère indiquant la disposition active près du curseur de texte. Là où un programme ne signale pas de curseur (navigateurs, Electron), il apparaît un instant près du pointeur de la souris quand la disposition change.</value>
+  <data name="Badge_Hint" xml:space="preserve">
+    <value>Une pastille indiquant la disposition active près du curseur de texte. Là où un programme ne signale pas de curseur (navigateurs, Electron), elle apparaît un instant près du pointeur de la souris quand la disposition change.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">
     <value>Raccourci</value>
@@ -911,7 +911,7 @@
     <value>Montrer où un mot a été corrigé automatiquement</value>
   </data>
   <data name="AutoFixSignal_Hint" xml:space="preserve">
-    <value>Le repère de disposition apparaît un instant près du curseur, en bleu.</value>
+    <value>La pastille de disposition apparaît un instant près du curseur, en bleu.</value>
   </data>
   <data name="Stats_Label" xml:space="preserve">
     <value>Ce que Lapsus a corrigé</value>

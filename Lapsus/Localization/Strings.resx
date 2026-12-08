@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Start at login</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Show the layout at the cursor</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>A badge with the active layout next to the text cursor. Where an app shows Lapsus no cursor — browsers, Electron apps — the badge appears by the mouse pointer for a moment when the layout changes.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

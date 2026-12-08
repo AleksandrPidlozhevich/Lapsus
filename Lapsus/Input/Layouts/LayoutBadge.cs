@@ -11,7 +11,7 @@ using static Lapsus.Input.NativeMethods;
 
 namespace Lapsus.Input;
 
-public sealed class LayoutIndicator : IDisposable
+public sealed class LayoutBadge : IDisposable
 {
 
     private static readonly TimeSpan Interval = TimeSpan.FromMilliseconds(120);
@@ -29,7 +29,7 @@ public sealed class LayoutIndicator : IDisposable
     private readonly DispatcherTimer _refreshRetry;
     private readonly WinEventDelegate _winEventProc;
 
-    private CaretIndicatorWindow? _window;
+    private CaretBadgeWindow? _window;
 
     private WindowsFocusProbe? _focus;
 
@@ -40,7 +40,7 @@ public sealed class LayoutIndicator : IDisposable
     private bool _macSampleInFlight;
     private int _macEmptySamples;
 
-    public LayoutIndicator(AppExclusions excludedApps)
+    public LayoutBadge(AppExclusions excludedApps)
     {
         _excludedApps = excludedApps;
 
@@ -417,7 +417,7 @@ public sealed class LayoutIndicator : IDisposable
 
     private void Show(string text, CaretBounds caret, CaretBounds field = default)
     {
-        var window = _window ??= new CaretIndicatorWindow();
+        var window = _window ??= new CaretBadgeWindow();
         window.Text = text;
         window.Highlighted = _flashing;
 

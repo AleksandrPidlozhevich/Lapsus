@@ -121,9 +121,9 @@
                               IsEnabled="{Binding Settings.AutoModeSwitchEnabled}" />
                     <CheckBox Content="{Binding L[AutoFixTypos]}" IsChecked="{Binding Settings.AutoFixTypos}"
                               IsEnabled="{Binding Settings.AutoFixTyposSwitchEnabled}" />
-                    <CheckBox Content="{Binding L[Indicator_Label]}"
-                              IsChecked="{Binding Settings.ShowLayoutIndicator}"
-                              IsVisible="{Binding Settings.IsLayoutIndicatorSupported}" />
+                    <CheckBox Content="{Binding L[Badge_Label]}"
+                              IsChecked="{Binding Settings.ShowLayoutBadge}"
+                              IsVisible="{Binding Settings.IsLayoutBadgeSupported}" />
                 </StackPanel>
                 <TextBlock Classes="point" Text="{Binding L[Onb_More]}" IsVisible="{Binding HasPaidModules}" />
                 <TextBlock Classes="point" Text="{Binding L[Onb_More_Store]}" IsVisible="{Binding !HasPaidModules}" />

@@ -36,7 +36,7 @@ public partial class SettingsViewModel : ViewModelBase
     private readonly bool _supported;
     private readonly Func<Task> _rebuildBrain;
     private readonly IStartupRegistration _startup;
-    private readonly LayoutIndicator _indicator;
+    private readonly LayoutBadge _layoutBadge;
 
     private bool _turningOffTheOtherBrain;
 
@@ -47,11 +47,11 @@ public partial class SettingsViewModel : ViewModelBase
     public SettingsViewModel(
         IInputBackend backend, SettingsStore store, AppSettings settings, bool supported,
         DictionaryStore dictionaryStore, ModelStore modelStore, Func<Task> rebuildBrain,
-        WordExceptions exceptions, AppExclusions excludedApps, LayoutIndicator indicator,
+        WordExceptions exceptions, AppExclusions excludedApps, LayoutBadge layoutBadge,
         AppUpdater updater, LicenseViewModel license, StoreViewModel storeAccess)
     {
         _backend = backend;
-        _indicator = indicator;
+        _layoutBadge = layoutBadge;
         _store = store;
         _settings = settings;
         Stats = new StatsViewModel(settings, () => _store.Save(_settings), () => Voice is { IsSupported: true });
@@ -96,8 +96,8 @@ public partial class SettingsViewModel : ViewModelBase
 
         _skipPasswordFields = settings.SkipPasswordFields;
         _backend.SkipPasswordFields = settings.SkipsPasswordFields();
-        _showLayoutIndicator = settings.ShowLayoutIndicator;
-        _indicator.Enabled = _showLayoutIndicator;
+        _showLayoutBadge = settings.ShowLayoutBadge;
+        _layoutBadge.Enabled = _showLayoutBadge;
         _autoFixSignal = settings.AutoFixSignal;
         Backup = new BackupViewModel(store, settings);
         Pausing = new PauseViewModel(settings, store, () =>
@@ -109,7 +109,7 @@ public partial class SettingsViewModel : ViewModelBase
         _backend.AutoFixApplied += (_, _) =>
         {
             if (AutoFixSignal)
-                _indicator.Flash();
+                _layoutBadge.Flash();
         };
         _backend.AutoMode = _autoMode;
         _backend.AutoFixTypos = _autoFixTypos;
@@ -309,9 +309,9 @@ public partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty] private bool _skipPasswordFields;
 
-    [ObservableProperty] private bool _showLayoutIndicator;
+    [ObservableProperty] private bool _showLayoutBadge;
 
-    public bool IsLayoutIndicatorSupported => LayoutIndicator.IsSupported;
+    public bool IsLayoutBadgeSupported => LayoutBadge.IsSupported;
 
     [ObservableProperty] private bool _runAtStartup;
 
@@ -448,10 +448,10 @@ public partial class SettingsViewModel : ViewModelBase
         _store.Save(_settings);
     }
 
-    partial void OnShowLayoutIndicatorChanged(bool value)
+    partial void OnShowLayoutBadgeChanged(bool value)
     {
-        _settings.ShowLayoutIndicator = value;
-        _indicator.Enabled = value;
+        _settings.ShowLayoutBadge = value;
+        _layoutBadge.Enabled = value;
         _store.Save(_settings);
     }
 
@@ -616,7 +616,7 @@ public partial class SettingsViewModel : ViewModelBase
     {
         Dispatcher.UIThread.Post(() =>
         {
-            _indicator.Refresh();
+            _layoutBadge.Refresh();
             StatusText = L.Format("Status_Corrected", result.Original, result.CorrectedString);
         });
     }

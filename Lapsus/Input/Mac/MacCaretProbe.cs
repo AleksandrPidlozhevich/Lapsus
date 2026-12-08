@@ -37,9 +37,16 @@ internal static class MacCaretProbe
 
         try
         {
-            // Only read, never switched on here: a sample runs every 120 ms, and the accessibility tree costs
-            // the browser CPU for the life of its process. A correction switches it on (MacTextInjection).
-            var chromium = EngineOf(focused) == WebEngineKind.Chromium;
+            // The badge has to show from the first keystroke, so a sample switches the browser's accessibility
+            // tree on (once per process). It costs the browser CPU, which is why only a shown badge or a
+            // correction asks. Electron fills its document tree in only after that, so the element is read again.
+            var chromium = PrepareWebEngine(focused, out var switchedOn) == WebEngineKind.Chromium;
+            if (switchedOn && chromium && TryCopyFocused(out var refreshed))
+            {
+                MacOSNativeMethods.CFRelease(focused);
+                focused = refreshed;
+            }
+
             MacOSNativeMethods.AXUIElementSetMessagingTimeout(
                 focused, chromium ? ChromiumAxTimeoutSeconds : AxTimeoutSeconds);
             var caret = CaretOf(focused);
@@ -76,13 +83,14 @@ internal static class MacCaretProbe
         return true;
     }
 
-    // Electron reports no focused element at all until its accessibility tree is on (after the first
-    // correction there), so the app is asked directly.
+    // Electron reports no focused element at all until its accessibility tree is on, so the request cannot
+    // wait for an element to read the pid from. The tree is built after the flag is set: the first read here
+    // usually still fails and the next sample succeeds.
     private static bool TryCopyFrontmostFocused(out IntPtr focused)
     {
         focused = IntPtr.Zero;
         var pid = MacFrontmost.ProcessId();
-        if (pid <= 0 || WebEngineKindOf(MacProcessNames.ExecutablePath(pid)) == WebEngineKind.None)
+        if (PrepareWebEngine(pid) == WebEngineKind.None)
             return false;
 
         var app = MacOSNativeMethods.AXUIElementCreateApplication(pid);
@@ -113,21 +121,23 @@ internal static class MacCaretProbe
 
     private static readonly object EnhancedGate = new();
 
-    private static WebEngineKind EngineOf(IntPtr focused) =>
-        MacOSNativeMethods.AXUIElementGetPid(focused, out var pid) == 0 && pid > 0
-            ? WebEngineKindOf(MacProcessNames.ExecutablePath(pid))
-            : WebEngineKind.None;
+    internal static WebEngineKind PrepareWebEngine(IntPtr focused) => PrepareWebEngine(focused, out _);
 
-    internal static WebEngineKind PrepareWebEngine(IntPtr focused)
+    internal static WebEngineKind PrepareWebEngine(int pid) => PrepareWebEngine(pid, out _);
+
+    private static WebEngineKind PrepareWebEngine(IntPtr focused, out bool switchedOn)
     {
+        switchedOn = false;
         if (MacOSNativeMethods.AXUIElementGetPid(focused, out var pid) != 0 || pid <= 0)
             return WebEngineKind.None;
 
-        return PrepareWebEngine(pid);
+        return PrepareWebEngine(pid, out switchedOn);
     }
 
-    internal static WebEngineKind PrepareWebEngine(int pid)
+    // switchedOn: this call is the one that turned the engine's accessibility tree on.
+    private static WebEngineKind PrepareWebEngine(int pid, out bool switchedOn)
     {
+        switchedOn = false;
         if (pid <= 0)
             return WebEngineKind.None;
 
@@ -161,6 +171,7 @@ internal static class MacCaretProbe
                 EnhancedPids.Remove(pid);
         }
 
+        switchedOn = enabled;
         return kind;
     }
 

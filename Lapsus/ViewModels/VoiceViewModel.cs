@@ -89,8 +89,13 @@ public partial class VoiceViewModel : ViewModelBase
         _modelReady = modelReady;
         _releaseModel = releaseModel;
         IsSupported = supported;
+#if MAS
+        Server = new ServerConnectionViewModel(settings.DictationServer, () => store.Save(settings),
+            "server-key-dictation", "/audio/transcriptions");
+#else
         Server = new ServerConnectionViewModel(settings.DictationServer, () => store.Save(settings),
             "server-key-dictation", Lapsus.Speech.RemoteSpeechRecognizer.Path, server => Lapsus.Speech.RemoteSpeechRecognizer.ProbeAsync(server));
+#endif
 
         _saveGlossary = new DispatcherTimer { Interval = GlossarySaveDelay };
         _saveGlossary.Tick += (_, _) => SaveGlossary();

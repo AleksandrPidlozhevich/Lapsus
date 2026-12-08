@@ -54,7 +54,11 @@ public sealed partial class ModelsViewModel : ObservableObject
 
         Found.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasFound));
         Server = new ServerConnectionViewModel(settings.NeuralServer, () => store.Save(settings), "server-key-neural",
+#if MAS
+            "/completions", probe: null, sourceChanged: () =>
+#else
             RemoteLlm.Path, server => RemoteLlm.ProbeAsync(server), sourceChanged: () =>
+#endif
             {
                 if (_neuralEnabled() && !Busy)
                     _ = _rebuildBrain();

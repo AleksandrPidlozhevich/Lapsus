@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>로그인 시 시작</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>커서 옆에 레이아웃 표시</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>텍스트 커서 옆에 활성 레이아웃 배지. Lapsus가 커서를 못 보는 앱(브라우저, Electron)에서는 레이아웃이 바뀔 때 마우스 포인터 옆에 잠깐 나타납니다.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

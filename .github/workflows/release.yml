@@ -46,9 +46,6 @@ jobs:
           v="$(tr -d '[:space:]' < VERSION)"
           [ "${GITHUB_REF_NAME}" = "v$v" ] || { echo "Tag ${GITHUB_REF_NAME} != VERSION $v"; exit 1; }
 
-      - name: Install vpk
-        run: dotnet tool install -g vpk --version 1.2.0
-
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh

@@ -64,11 +64,11 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Avvia all'accesso</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Mostra il layout accanto al cursore</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
-    <value>Un indicatore con il layout attivo accanto al cursore di testo. Dove un programma non segnala il cursore (browser, Electron), appare per un istante accanto al puntatore del mouse quando il layout cambia.</value>
+  <data name="Badge_Hint" xml:space="preserve">
+    <value>Un badge con il layout attivo accanto al cursore di testo. Dove un programma non segnala il cursore (browser, Electron), il badge appare per un istante accanto al puntatore del mouse quando il layout cambia.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">
     <value>Tasto di scelta rapida</value>
@@ -911,7 +911,7 @@
     <value>Mostra dove una parola è stata corretta automaticamente</value>
   </data>
   <data name="AutoFixSignal_Hint" xml:space="preserve">
-    <value>L’indicatore del layout appare per un istante accanto al cursore, in blu.</value>
+    <value>Il badge del layout appare per un istante accanto al cursore, in blu.</value>
   </data>
   <data name="Stats_Label" xml:space="preserve">
     <value>Cosa ha corretto Lapsus</value>

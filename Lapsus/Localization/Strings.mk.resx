@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Стартувај при најава</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Прикажи го распоредот кај курсорот</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>Ознака со активниот распоред до текстуалниот курсор. Каде што програмата не го покажува курсорот (прелистувачи, Electron), ознаката накратко се појавува кај покажувачот на глувчето кога распоредот ќе се смени.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

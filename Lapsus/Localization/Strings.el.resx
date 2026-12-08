@@ -64,11 +64,11 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Εκκίνηση κατά τη σύνδεση</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Εμφάνιση της διάταξης δίπλα στον δρομέα</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
-    <value>Ένδειξη με την ενεργή διάταξη δίπλα στον δρομέα κειμένου. Όπου ένα πρόγραμμα δεν δείχνει τον δρομέα (προγράμματα περιήγησης, Electron), η ένδειξη εμφανίζεται για μια στιγμή δίπλα στον δείκτη του ποντικιού όταν αλλάζει η διάταξη.</value>
+  <data name="Badge_Hint" xml:space="preserve">
+    <value>Σήμα με την ενεργή διάταξη δίπλα στον δρομέα κειμένου. Όπου ένα πρόγραμμα δεν δείχνει τον δρομέα (προγράμματα περιήγησης, Electron), το σήμα εμφανίζεται για μια στιγμή δίπλα στον δείκτη του ποντικιού όταν αλλάζει η διάταξη.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">
     <value>Πλήκτρο συντόμευσης</value>
@@ -911,7 +911,7 @@
     <value>Εμφάνιση του σημείου όπου μια λέξη διορθώθηκε αυτόματα</value>
   </data>
   <data name="AutoFixSignal_Hint" xml:space="preserve">
-    <value>Η ένδειξη διάταξης εμφανίζεται για μια στιγμή δίπλα στον δρομέα, με μπλε χρώμα.</value>
+    <value>Το σήμα διάταξης εμφανίζεται για μια στιγμή δίπλα στον δρομέα, με μπλε χρώμα.</value>
   </data>
   <data name="Stats_Label" xml:space="preserve">
     <value>Τι διόρθωσε το Lapsus</value>

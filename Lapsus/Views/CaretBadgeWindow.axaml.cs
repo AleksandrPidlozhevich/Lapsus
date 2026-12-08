@@ -8,7 +8,7 @@ using static Lapsus.Input.NativeMethods;
 
 namespace Lapsus.Views;
 
-public partial class CaretIndicatorWindow : Window
+public partial class CaretBadgeWindow : Window
 {
     private static readonly IBrush Listening = new SolidColorBrush(Color.Parse("#E5484D"));
     private static readonly IBrush Working = new SolidColorBrush(Color.Parse("#8B8D98"));
@@ -18,13 +18,13 @@ public partial class CaretIndicatorWindow : Window
     private readonly Path _micHead;
     private readonly Path _micStand;
 
-    public CaretIndicatorWindow()
+    public CaretBadgeWindow()
     {
         AvaloniaXamlLoader.Load(this);
         _label = this.FindControl<TextBlock>("Label")
-                 ?? throw new InvalidOperationException("CaretIndicatorWindow.axaml has no Label.");
+                 ?? throw new InvalidOperationException("CaretBadgeWindow.axaml has no Label.");
         _mic = this.FindControl<Canvas>("Mic")
-               ?? throw new InvalidOperationException("CaretIndicatorWindow.axaml has no Mic.");
+               ?? throw new InvalidOperationException("CaretBadgeWindow.axaml has no Mic.");
         _micHead = this.FindControl<Path>("MicHead")!;
         _micStand = this.FindControl<Path>("MicStand")!;
     }
@@ -53,7 +53,7 @@ public partial class CaretIndicatorWindow : Window
         }
     }
 
-    // null: the plain text badge (layout indicator); true: the microphone listening; false: working on it.
+    // null: the plain text badge (the layout); true: the microphone listening; false: working on it.
     public bool? Microphone
     {
         set

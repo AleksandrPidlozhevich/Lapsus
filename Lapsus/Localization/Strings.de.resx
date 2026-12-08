@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Beim Anmelden starten</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Layout am Cursor anzeigen</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>Ein Kennzeichen mit dem aktiven Layout neben dem Textcursor. Wo ein Programm keinen Cursor meldet (Browser, Electron), erscheint es kurz am Mauszeiger, wenn das Layout wechselt.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Գործարկել մուտք գործելիս</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Ցույց տալ դասավորությունը կուրսորի մոտ</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>Նշան ակտիվ դասավորությամբ տեքստի կուրսորի կողքին։ Այնտեղ, որտեղ ծրագիրը Lapsus-ին կուրսոր չի ցույց տալիս՝ զննարկիչներ, Electron հավելվածներ — նշանը մի պահ հայտնվում է մկնիկի ցուցիչի մոտ, երբ դասավորությունը փոխվում է։</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>التشغيل عند بدء الجلسة</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>إظهار التخطيط عند المؤشر</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>شارة بالتخطيط النشط بجانب مؤشر النص. حيث لا يُظهر البرنامج المؤشر (المتصفحات، Electron)، تظهر الشارة للحظة عند مؤشر الفأرة عندما يتغير التخطيط.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

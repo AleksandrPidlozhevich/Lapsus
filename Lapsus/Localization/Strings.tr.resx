@@ -64,11 +64,11 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Oturum açıldığında başlat</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Düzeni imlecin yanında göster</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
-    <value>Metin imlecinin yanında etkin düzeni gösteren etiket. Programın imleci bildirmediği yerlerde (tarayıcılar, Electron) etiket, düzen değiştiğinde fare işaretçisinin yanında bir an için görünür.</value>
+  <data name="Badge_Hint" xml:space="preserve">
+    <value>Metin imlecinin yanında etkin düzeni gösteren rozet. Programın imleci bildirmediği yerlerde (tarayıcılar, Electron) rozet, düzen değiştiğinde fare işaretçisinin yanında bir an için görünür.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">
     <value>Kısayol tuşu</value>
@@ -911,7 +911,7 @@
     <value>Bir sözcüğün otomatik düzeltildiği yeri göster</value>
   </data>
   <data name="AutoFixSignal_Hint" xml:space="preserve">
-    <value>Düzen etiketi imlecin yanında bir an için mavi renkte görünür.</value>
+    <value>Düzen rozeti imlecin yanında bir an için mavi renkte görünür.</value>
   </data>
   <data name="Stats_Label" xml:space="preserve">
     <value>Lapsus neleri düzeltti</value>

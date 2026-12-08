@@ -24,21 +24,21 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
     private const int MissesToHide = 3;
 
 
-    private readonly LayoutIndicator? _layoutIndicator;
+    private readonly LayoutBadge? _layoutBadge;
     private readonly Func<string> _listeningHint;
     private readonly Func<bool> _sounds;
     private readonly DispatcherTimer _hideMessage;
     private readonly DispatcherTimer _hideHint;
     private readonly DispatcherTimer _follow;
-    private CaretIndicatorWindow? _window;
+    private CaretBadgeWindow? _window;
     private DictationButtonWindow? _button;
     private int _levelPosted;
     private float _level;
     private bool _listening;
 
-    public DictationIndicator(LayoutIndicator? layoutIndicator, Func<string> listeningHint, Func<bool> sounds)
+    public DictationIndicator(LayoutBadge? layoutBadge, Func<string> listeningHint, Func<bool> sounds)
     {
-        _layoutIndicator = layoutIndicator;
+        _layoutBadge = layoutBadge;
         _listeningHint = listeningHint;
         _sounds = sounds;
         _hideMessage = new DispatcherTimer { Interval = MessageTime };
@@ -162,8 +162,8 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         _button?.ShowState(null, null);
         if (_window is { IsVisible: true })
             _window.Hide();
-        if (_layoutIndicator is not null)
-            _layoutIndicator.Suspended = false;
+        if (_layoutBadge is not null)
+            _layoutBadge.Suspended = false;
     }
 
     // One badge per dictation: at the caret when the field reports one, otherwise the on-screen button says it
@@ -171,10 +171,10 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
     private void Show(bool? microphone, string text)
     {
         _hideMessage.Stop();
-        if (_layoutIndicator is not null)
-            _layoutIndicator.Suspended = true;
+        if (_layoutBadge is not null)
+            _layoutBadge.Suspended = true;
 
-        var window = _window ??= new CaretIndicatorWindow();
+        var window = _window ??= new CaretBadgeWindow();
         if (!_onButton && !_away && !_overFullScreen && !window.IsVisible)
         {
             if (OperatingSystem.IsWindows() && FullScreenOwnsDisplay())
@@ -212,7 +212,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
 
     private (bool? Microphone, string Text) _state;
 
-    private void Render(CaretIndicatorWindow window)
+    private void Render(CaretBadgeWindow window)
     {
         var (microphone, text) = _state;
         window.Microphone = microphone;
@@ -245,7 +245,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         && state is NativeMethods.QUNS_RUNNING_D3D_FULL_SCREEN or NativeMethods.QUNS_PRESENTATION_MODE;
     private bool _sampling;
 
-    private void Place(CaretIndicatorWindow window, bool resized = false)
+    private void Place(CaretBadgeWindow window, bool resized = false)
     {
         var screen = window.Screens?.ScreenFromPoint(new PixelPoint(_anchor.Left, _anchor.Top)) ?? window.Screens?.Primary;
         var scale = screen?.Scaling ?? 1;
@@ -314,7 +314,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
             return;
         }
 
-        if (!OperatingSystem.IsMacOS() || !LayoutIndicator.IsSupported || _sampling)
+        if (!OperatingSystem.IsMacOS() || !LayoutBadge.IsSupported || _sampling)
             return;
 
         _sampling = true;

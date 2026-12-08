@@ -8,11 +8,10 @@ need to be a developer — just follow the steps for your platform.
 1. **.NET SDK 10** — download and install from https://dotnet.microsoft.com/download
    (Lapsus is built against .NET 10, so an older SDK won't do; after installing, check that
    `dotnet --version` prints a `10.` number).
-2. **The `vpk` tool** (Velopack's packaging CLI) — open a terminal and run:
-   ```
-   dotnet tool install -g vpk
-   ```
-   You only need to do this once per machine.
+2. Nothing else to install by hand: the packaging scripts fetch **`vpk`** (Velopack's packaging CLI)
+   themselves, at the version pinned in `dotnet-tools.json`. That version must match the `Velopack`
+   package in `Lapsus/Lapsus.csproj` (a test checks it): update both together. A `vpk` installed
+   globally with `dotnet tool install -g` is not used.
 
 ## macOS
 
@@ -318,9 +317,8 @@ dotnet test Lapsus.Core.Tests --filter TheShippedVerifierNeverThrows
 
 ## Troubleshooting
 
-- **"vpk not found"** — you skipped the `dotnet tool install -g vpk` step above, or opened
-  a new terminal window before the tool was picked up. Close and reopen your terminal and
-  try again.
+- **`dotnet tool restore` fails** — the scripts download `vpk` from NuGet the first time, so that
+  run needs an internet connection. Run `dotnet tool restore` in the project folder to see the error.
 - **"cannot be loaded because running scripts is disabled on this system"** — some
   machines block PowerShell scripts by default. Allow them for this one window and run the
   script again:

@@ -41,7 +41,7 @@ public partial class App : Application
     private SingleInstance? _singleInstance;
     private WordExceptions? _exceptions;
     private AppExclusions? _excludedApps;
-    private LayoutIndicator? _indicator;
+    private LayoutBadge? _layoutBadge;
 #if !MAS
     private DictationEngine? _dictationEngine;
     private DictationSession? _dictation;
@@ -127,7 +127,7 @@ public partial class App : Application
             ThemeApplier.Apply(this, settings.ThemePreference);
             UiScale.Set(settings.UiScale);
             Localizer.Instance.SetLanguage(settings.InterfaceLanguage);
-            _indicator = new LayoutIndicator(_excludedApps);
+            _layoutBadge = new LayoutBadge(_excludedApps);
 
             var licenses = new LicenseStore();
             var licenseStatus = new LicenseStatus(
@@ -141,7 +141,7 @@ public partial class App : Application
 
             _settingsViewModel = new SettingsViewModel(
                 _backend, store, settings, supported, _dictionaryStore, _modelStore,
-                _brain.RebuildAsync, _exceptions, _excludedApps, _indicator, _updater, licenseViewModel,
+                _brain.RebuildAsync, _exceptions, _excludedApps, _layoutBadge, _updater, licenseViewModel,
                 _storeViewModel);
             _brain.Settings = _settingsViewModel;
 
@@ -223,7 +223,7 @@ public partial class App : Application
         _dictationEngine = new DictationEngine(speech, _settingsViewModel.SettingsSnapshot, dictionaries.Installed,
             () => _brain?.LoadedModel);
         string HotkeyName() => HotkeyNames.Format(settings.DictationHotkey);
-        _dictationIndicator = new DictationIndicator(_indicator,
+        _dictationIndicator = new DictationIndicator(_layoutBadge,
             () => Localizer.Instance.Format("Voice_ListeningHint", HotkeyName()),
             () => settings.DictationSounds);
         _dictation = new DictationSession(host, audio, _dictationEngine, _dictationIndicator,
@@ -477,7 +477,7 @@ public partial class App : Application
 
         try
         {
-            _indicator?.Dispose();
+            _layoutBadge?.Dispose();
         }
         catch
         {

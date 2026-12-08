@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Start ved login</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Vis layoutet ved markøren</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>Et mærke med det aktive layout ved tekstmarkøren. Hvor et program ikke oplyser markøren (browsere, Electron), vises mærket et øjeblik ved musemarkøren, når layoutet skifter.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

@@ -11,11 +11,10 @@ BUNDLE_ID="com.lapsus.app"
 RID="${1:-osx-arm64}"
 VERSION="${2:-$(cat "$ROOT/VERSION")}"
 
-export PATH="$PATH:$HOME/.dotnet/tools"
-if ! command -v vpk >/dev/null 2>&1; then
-  echo "vpk not found. Install it with: dotnet tool install -g vpk" >&2
-  exit 1
-fi
+# vpk comes from dotnet-tools.json at the repository root, pinned to the Velopack version Lapsus.csproj
+# references: a vpk of another version packs an update feed that version of the app may not read.
+cd "$ROOT"
+dotnet tool restore >/dev/null
 
 BUILD_DIR="$ROOT/build/macos"
 PUBLISH_DIR="$BUILD_DIR/publish-$RID"
@@ -90,7 +89,7 @@ fi
 
 # --yes: re-running the same version locally while testing is the common case, and this only
 # overwrites local build output (build/ is gitignored) — never anything already uploaded to GitHub.
-vpk pack \
+dotnet vpk pack \
   --packId "$APP_NAME" \
   --packVersion "$VERSION" \
   --packDir "$PUBLISH_DIR" \

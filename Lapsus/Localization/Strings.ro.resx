@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Pornește la autentificare</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Arată aranjamentul lângă cursor</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>Un marcaj cu aranjamentul activ lângă cursorul de text. Unde un program nu arată cursorul (browsere, Electron), marcajul apare pentru o clipă lângă indicatorul mouse-ului când aranjamentul se schimbă.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

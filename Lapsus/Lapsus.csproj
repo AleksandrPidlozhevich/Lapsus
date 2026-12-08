@@ -28,6 +28,23 @@
     </PropertyGroup>
 
     <!--
+      Apple Silicon ships precompiled code instead of starting on the JIT. Measured on an M1 with the ru/uk
+      dictionaries: the first correction after launch 66 → 29 ms, every later word 0.38 → 0.25 ms.
+    -->
+    <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'osx-arm64'">
+        <PublishReadyToRun>true</PublishReadyToRun>
+        <!-- The single-file store build would default to one composite image of the whole runtime: +80 MB. -->
+        <PublishReadyToRunComposite>false</PublishReadyToRunComposite>
+    </PropertyGroup>
+    <!-- Only our own assemblies: precompiling Avalonia, Skia and the rest too added 33 MB. -->
+    <Target Name="ReadyToRunOwnAssembliesOnly" BeforeTargets="_PrepareForReadyToRunCompilation" Condition="'$(PublishReadyToRun)' == 'true'">
+        <ItemGroup>
+            <PublishReadyToRunExclude Include="@(ResolvedFileToPublish->'%(Filename)%(Extension)')"
+                                      Condition="'%(Extension)' == '.dll' and !$([System.String]::Copy('%(Filename)').StartsWith('Lapsus'))" />
+        </ItemGroup>
+    </Target>
+
+    <!--
       Mac App Store build (scripts/package-mas.sh passes -p:MacAppStore=true). The store updates the
       app itself (guideline 2.4.5(vii)), so the self-updater is not shipped. It is the free edition:
       neural correction and voice typing are not compiled in (see AppEdition). Everything else that

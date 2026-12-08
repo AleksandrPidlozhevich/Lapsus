@@ -64,11 +64,11 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Indítás bejelentkezéskor</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Kiosztás megjelenítése a kurzornál</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
-    <value>Jelzés az aktív kiosztással a szövegkurzor mellett. Ahol egy program nem mutatja a kurzort (böngészők, Electron), a jelzés egy pillanatra az egérmutatónál jelenik meg, amikor a kiosztás megváltozik.</value>
+  <data name="Badge_Hint" xml:space="preserve">
+    <value>Jelvény az aktív kiosztással a szövegkurzor mellett. Ahol egy program nem mutatja a kurzort (böngészők, Electron), a jelvény egy pillanatra az egérmutatónál jelenik meg, amikor a kiosztás megváltozik.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">
     <value>Gyorsbillentyű</value>
@@ -911,7 +911,7 @@
     <value>Mutassa, hol javított ki egy szót automatikusan</value>
   </data>
   <data name="AutoFixSignal_Hint" xml:space="preserve">
-    <value>A kiosztás jelzése egy pillanatra megjelenik a kurzornál, kék színnel.</value>
+    <value>A kiosztás jelvénye egy pillanatra megjelenik a kurzornál, kék színnel.</value>
   </data>
   <data name="Stats_Label" xml:space="preserve">
     <value>Mit javított ki a Lapsus</value>

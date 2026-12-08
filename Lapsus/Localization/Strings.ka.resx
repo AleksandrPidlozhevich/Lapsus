@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>გაშვება სისტემაში შესვლისას</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>განლაგების ჩვენება კურსორთან</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>ნიშანი აქტიური განლაგებით ტექსტის კურსორთან. სადაც პროგრამა კურსორს არ აჩვენებს (ბრაუზერები, Electron), ნიშანი წამით ჩნდება მაუსის მაჩვენებელთან, როცა განლაგება იცვლება.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">

@@ -64,11 +64,11 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Запускаць пры ўваходзе</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Паказваць раскладку каля курсора</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
-    <value>Значок актыўнай раскладкі каля тэкставага курсора. Дзе праграма не паказвае курсор (браўзеры, Electron), значок на імгненне з’яўляецца каля ўказальніка мышы, калі раскладка мяняецца.</value>
+  <data name="Badge_Hint" xml:space="preserve">
+    <value>Бэдж актыўнай раскладкі каля тэкставага курсора. Дзе праграма не паказвае курсор (браўзеры, Electron), бэдж на імгненне з’яўляецца каля ўказальніка мышы, калі раскладка мяняецца.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">
     <value>Гарачая клавіша</value>
@@ -911,7 +911,7 @@
     <value>Паказваць, дзе слова выпраўлена аўтаматычна</value>
   </data>
   <data name="AutoFixSignal_Hint" xml:space="preserve">
-    <value>Значок раскладкі на імгненне з’яўляецца каля курсора, сінім.</value>
+    <value>Бэдж раскладкі на імгненне з’яўляецца каля курсора, сінім.</value>
   </data>
   <data name="Stats_Label" xml:space="preserve">
     <value>Што выправіў Lapsus</value>

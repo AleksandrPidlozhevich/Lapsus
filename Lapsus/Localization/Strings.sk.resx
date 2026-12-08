@@ -64,10 +64,10 @@
   <data name="StartAtLogin" xml:space="preserve">
     <value>Spúšťať po prihlásení</value>
   </data>
-  <data name="Indicator_Label" xml:space="preserve">
+  <data name="Badge_Label" xml:space="preserve">
     <value>Zobrazovať rozloženie pri kurzore</value>
   </data>
-  <data name="Indicator_Hint" xml:space="preserve">
+  <data name="Badge_Hint" xml:space="preserve">
     <value>Značka aktívneho rozloženia pri textovom kurzore. Kde program kurzor neukazuje (prehliadače, Electron), značka sa na okamih zobrazí pri ukazovateli myši, keď sa rozloženie zmení.</value>
   </data>
   <data name="Hotkey_Label" xml:space="preserve">
