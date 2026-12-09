@@ -129,6 +129,25 @@ public class StaleLineStateTests
     }
 
     [Fact]
+    public void A_model_brain_fixes_words_on_space_in_the_order_they_were_typed()
+    {
+        var backend = AutoCorrecting(new ScriptedCorrector("cfk", "car") { Async = true });
+
+        backend.Type("cfk cfk ");
+        // The fixes come back to the UI thread, as in the app: pump it until both are in.
+        var deadline = DateTime.UtcNow.AddSeconds(5);
+        Dispatcher.UIThread.RunJobs();
+        while (!backend.AutoFixQueue.IsCompleted && DateTime.UtcNow < deadline)
+        {
+            Thread.Sleep(1);
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        Assert.True(backend.AutoFixQueue.IsCompleted);
+        Assert.Equal([(8, "car cfk "), (4, "car ")], backend.Injected);
+    }
+
+    [Fact]
     public void Auto_mode_corrects_a_word_with_the_punctuation_glued_to_it()
     {
         var backend = AutoCorrecting(new TableCorrector(("pyf.", "знаю")));

@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>მუშაობს განლაგების ავტოშესწორების გარეშეც: მაშინ მხოლოდ ბეჭდვითი შეცდომები სწორდება. ცხელი კლავიში ყოველთვის ორივეს ასწორებს.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>ავტოშესწორება მიუწვდომელია, სანამ ნეირონული გასწორება ჩართულია: მოდელი მხოლოდ ცხელი კლავიშით მუშაობს.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>ისწავლე, რომელ სიტყვებს ვწერ ერთად</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>ამ კომპიუტერზე იმახსოვრებს, რომელი სიტყვის შემდეგ რომელს წერთ, ასე რომ შეცდომა ჰარის შემდეგ იქცევა სიტყვად, რომელსაც ჩვეულებრივ გულისხმობთ. არსად იგზავნება; პაროლები და „მხოლოდ მალსახმობი“ აპები არ ისწავლება.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>ნასწავლის დავიწყება</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>სიტყვის შეთავაზება აკრეფისას</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>კურსორთან აჩვენებს ყველაზე სავარაუდო სიტყვას; Tab მას დაასრულებს. როცა არაფერი ჩანს, Tab ჩვეულებრივ მუშაობს.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>ავტოშესწორება მიუწვდომელია რეჟიმში „მხოლოდ განლაგების შეცვლა“: ლექსიკონების გარეშე სიტყვების შესამოწმებელი არაფერია.</value>

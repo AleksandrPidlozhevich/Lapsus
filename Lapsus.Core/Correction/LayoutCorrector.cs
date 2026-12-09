@@ -55,6 +55,11 @@ public sealed class LayoutCorrector : IPhraseCorrector
         return _scorer.SpellSuggestions(word, script, MaxSpellSuggestions);
     }
 
+    public IReadOnlyList<string> Completions(string prefix, Script script, string? languageCode)
+    {
+        return _scorer.Completions(prefix, script, WordHint.MaxCompletions, languageCode);
+    }
+
     public PhraseCorrection CorrectPhrase(string text)
     {
         if (string.IsNullOrEmpty(text))

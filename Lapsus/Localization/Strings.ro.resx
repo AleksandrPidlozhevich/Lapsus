@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Funcționează și fără corectarea automată a aranjamentului: atunci se corectează doar greșelile de tastare. Tasta rapidă corectează mereu ambele.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Corectarea automată nu este disponibilă cât timp corectarea neuronală este activă: modelul funcționează doar cu tasta rapidă.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Învață ce cuvinte scriu împreună</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Reține pe acest computer ce cuvânt tastați după care, astfel încât o greșeală după spațiu devine cuvântul pe care îl aveți de obicei în minte. Nu se trimite nicăieri; parolele și aplicațiile „doar comandă rapidă” nu sunt învățate.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Uită ce s-a învățat</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Sugerează cuvântul în timp ce scriu</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Arată lângă cursor cel mai probabil cuvânt; Tab îl completează. Când nu se arată nimic, Tab funcționează ca de obicei.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Corectarea automată nu este disponibilă în modul „doar schimbarea aranjamentului”: fără dicționare nu există cu ce verifica cuvintele.</value>

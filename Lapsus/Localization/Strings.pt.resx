@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Funciona também sem a correção automática de layout: nesse caso só os erros de digitação são corrigidos. O atalho corrige sempre os dois.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>A correção automática não está disponível enquanto a correção neuronal estiver ativada: o modelo só funciona com o atalho.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Aprender que palavras escrevo juntas</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Memoriza neste computador que palavra escreve depois de qual, para que um erro após o espaço se torne a palavra que costuma querer dizer. Nunca é enviado; palavras-passe e apps «só atalho» não são aprendidas.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Esquecer o aprendido</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Sugerir a palavra enquanto escrevo</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Mostra junto ao cursor a palavra mais provável; Tab completa-a. Quando nada é mostrado, Tab funciona como sempre.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>A correção automática não está disponível no modo «apenas troca de esquema»: sem dicionários não há com que verificar as palavras.</value>

@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Работи и без автокорекцията на подредбата: тогава се поправят само печатните грешки. Клавишната комбинация винаги поправя и двете.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Автокорекцията не е достъпна, докато е включена невронната поправка: моделът работи само с клавишната комбинация.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Запомняй кои думи пиша заедно</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Запомня на този компютър коя дума пишете след коя, така че грешка след интервал става думата, която обикновено имате предвид. Никога не се изпраща; пароли и приложения „само клавишна комбинация“ не се запомнят.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Забрави наученото</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Подсказвай думата, докато пиша</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Показва до курсора най-вероятната дума; Tab я дописва. Когато нищо не е показано, Tab работи както обикновено.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Автокорекцията не е достъпна в режим „само смяна на подредбата“: без речници няма с какво да се сверят думите.</value>

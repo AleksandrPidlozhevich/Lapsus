@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Werkt ook zonder de automatische indelingscorrectie: dan worden alleen typefouten gecorrigeerd. De sneltoets corrigeert altijd beide.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Automatische correctie is niet beschikbaar zolang neurale correctie aan staat: het model werkt alleen via de sneltoets.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Leren welke woorden ik samen schrijf</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Onthoudt op deze computer welk woord je na welk typt, zodat een typfout na een spatie het woord wordt dat je meestal bedoelt. Wordt nooit verzonden; wachtwoorden en apps met ‘alleen sneltoets’ worden niet geleerd.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Geleerde vergeten</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Woord voorstellen tijdens het typen</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Toont bij de cursor het meest waarschijnlijke woord; Tab maakt het af. Als er niets staat, werkt Tab zoals altijd.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Automatische correctie is niet beschikbaar in de modus ‘Alleen indelingswissel’: zonder woordenboeken is er niets om woorden mee te controleren.</value>

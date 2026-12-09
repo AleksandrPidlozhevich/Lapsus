@@ -56,7 +56,8 @@ Updates come from the tray menu. Nothing else to install.
 ## What it can do
 
 - **Fix the current line** on a hotkey. Press again to cycle other readings, again to restore exactly what you typed.
-- **Fix a word after Space** (opt-in). Leaves `myVar`, URLs, ALL-CAPS and very short words alone — unless the line has already switched, then `d` follows as `в`. Out of the box only layouts switch; typo fixing on the fly is a second switch (a name one letter from a dictionary word is not a typo). Backspace right after a fix restores what you typed; a word you put back three times is left alone from then on.
+- **Fix a word after Space** (opt-in). Leaves `myVar`, URLs, ALL-CAPS and very short words alone — unless the line has already switched, then `d` follows as `в`. Out of the box only layouts switch; typo fixing on the fly is a second switch (a name one letter from a dictionary word is not a typo). Backspace right after a fix restores what you typed; a word you put back three times is left alone from then on. Opt-in, it can learn which word you write after which (kept in `%APPDATA%\Lapsus\pairs.tsv`), so a typo becomes the word you usually mean there.
+- **Word hints** (opt-in). The likeliest word shows by the caret as you type — the commonest one in your layout's language that starts with your letters, or, with learning on, the word you usually write next. Tab types it; with nothing shown, Tab is just Tab. Off in password fields and in apps set to hotkey only.
 - **Undo Caps Lock / Shift slips**: `hELLO HOW ARE YOU` → `Hello how are you`, `HEllo` → `Hello`. Same hotkey; with typo fixing on, also after Space. `iPhone`, `mRNA`, `IDs` stay as they are.
 - **Fix a selection** — any text, any age, even after a mouse click. Clipboard is borrowed and handed back exactly as it was.
 - **Three more selection keys** (no dictionary needed): cycle **case** (UPPER → lower → Sentence → Every Word, Greek final sigma included); **transliterate** Cyrillic/Greek ⇄ Latin (Ukrainian 2010, Bulgarian 2009, Belarusian, Macedonian, Russian, ELOT 743 for Greek); turn a **visually reversed** Hebrew or Arabic line the right way round.
@@ -125,7 +126,7 @@ The **Translation** card at the bottom of the **Hotkeys** tab downloads the mode
 
 ## Privacy
 
-Everything runs on your computer. No telemetry, no account, no cloud for your text. Voice stays in memory until it is typed.
+Everything runs on your computer. No telemetry, no account, no cloud for your text. Voice stays in memory until it is typed. The only typing Lapsus keeps is the word pairs you can let it learn: off by default, never sent, and one click forgets them.
 
 Online only when you download dictionaries or models, check for updates, or activate a license. Full policy: [getlapsus.com/en/privacy/app](https://getlapsus.com/en/privacy/app/).
 

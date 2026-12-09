@@ -64,6 +64,32 @@ public sealed class LexiconTests
     }
 
     [Fact]
+    public void A_slip_one_key_from_an_inflected_form_beats_a_listed_word_two_keys_off()
+    {
+        var words = TestDictionaries.Hunspell("lexicon", "1\nполуниця/B\n", "SET UTF-8\nSFX B Y 1\nSFX B я і я\n");
+        var list = TestDictionaries.Text("lexicon", "полиці 500\nполиця 400\n");
+
+        var withLexicon = new WordScorer(new SpellChecker([new DictionarySource("uk", list, Script.Cyrillic, words)]));
+        var withoutLexicon = new WordScorer(new SpellChecker(
+            [new DictionarySource("uk", list, Script.Cyrillic, words)], lexicon: false));
+
+        Assert.Equal(("полуниці", 1), withLexicon.SpellFix("полунці", Script.Cyrillic, "uk", map: UkMap));
+        Assert.Equal(("полиці", 2), withoutLexicon.SpellFix("полунці", Script.Cyrillic, "uk", map: UkMap));
+    }
+
+    [Fact]
+    public void Completions_are_the_commonest_listed_words_and_never_a_key_that_lost_its_apostrophe()
+    {
+        var words = TestDictionaries.Hunspell("lexicon", "5\nп'ять\nп'ятниця\nполе\nполуниця\nпоряд\n", "SET UTF-8\n");
+        var list = TestDictionaries.Text("lexicon", "пять 400\nполе 300\nполуниця 200\nпоряд 100\nпятниця 50\n");
+        var spell = new SpellChecker([new DictionarySource("uk", list, Script.Cyrillic, words)]);
+
+        Assert.Equal(["поле", "полуниця"], spell.Completions("По", Script.Cyrillic, 2));
+        Assert.Equal(["поле", "полуниця", "поряд"], spell.Completions("п", Script.Cyrillic, 5));
+        Assert.Equal(["п'ять", "п'ятниця"], spell.Completions("п'я", Script.Cyrillic, 5, "uk"));
+    }
+
+    [Fact]
     public void A_wrong_layout_word_only_the_lexicon_knows_switches_to_it()
     {
         var corrector = new LayoutCorrector(Ukrainian(lexicon: true));

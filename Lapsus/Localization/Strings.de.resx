@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Funktioniert auch ohne die Layout-Autokorrektur: dann werden nur Tippfehler korrigiert. Der Hotkey korrigiert immer beides.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Die Autokorrektur ist nicht verfügbar, solange die neuronale Korrektur aktiv ist: Das Modell arbeitet nur per Hotkey.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Lernen, welche Wörter ich zusammen schreibe</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Merkt sich auf diesem Computer, welches Wort Sie nach welchem tippen, sodass ein Tippfehler nach der Leertaste zu dem Wort wird, das Sie meist meinen. Wird nie gesendet; Passwörter und „Nur Tastenkürzel“-Apps werden nicht gelernt.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Gelerntes vergessen</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Wort beim Tippen vorschlagen</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Zeigt am Cursor das wahrscheinlichste Wort; Tab schreibt es fertig. Ist nichts zu sehen, funktioniert Tab wie gewohnt.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Die Autokorrektur ist im Modus „Nur Layoutwechsel“ nicht verfügbar: Ohne Wörterbücher gibt es nichts, woran Wörter geprüft werden könnten.</value>

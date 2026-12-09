@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Deluje tudi brez samodejnega popravka razporeditve: takrat se popravijo samo tipkarske napake. Bližnjica vedno popravi oboje.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Samodejni popravek ni na voljo, dokler je vklopljeno nevronsko popravljanje: model deluje samo z bližnjico.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Uči se, katere besede pišem skupaj</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Na tem računalniku si zapomni, katero besedo tipkate za katero, zato tipkarska napaka po presledku postane beseda, ki jo običajno mislite. Nikoli se ne pošlje; gesla in aplikacije »samo bližnjica« se ne učijo.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Pozabi naučeno</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Predlagaj besedo med tipkanjem</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Ob kazalki pokaže najverjetnejšo besedo; Tab jo dopiše. Ko ni prikazano nič, Tab deluje kot običajno.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Samodejni popravek ni na voljo v načinu »samo zamenjava razporeda«: brez slovarjev ni s čim preveriti besed.</value>

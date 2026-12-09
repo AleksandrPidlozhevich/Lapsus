@@ -1,0 +1,71 @@
+using Lapsus.Core.Correction;
+
+namespace Lapsus.Core.Tests.Correction;
+
+public class WordPairsTests
+{
+    [Fact]
+    public void A_habit_seen_twice_outvotes_the_dictionary_s_pick_and_keeps_the_typed_case()
+    {
+        var pairs = new WordPairs();
+        pairs.Note("in", "The");
+        Assert.Null(pairs.Prefer("in", "Teh", "ten", ["ten", "the"]));
+
+        pairs.Note("In", "the");
+        Assert.Equal("The", pairs.Prefer("in", "Teh", "ten", ["ten", "the"]));
+    }
+
+    [Theory]
+    [InlineData("hello,", "world")]
+    [InlineData("h2o", "is")]
+    [InlineData("", "word")]
+    public void Only_words_are_counted(string previous, string word)
+    {
+        var pairs = new WordPairs();
+        pairs.Note(previous, word);
+        pairs.Note(previous, word);
+
+        Assert.False(pairs.HasFollowers(previous));
+    }
+
+    [Fact]
+    public void Counts_survive_a_save_and_forgetting_empties_them()
+    {
+        var path = TestDictionaries.NewFile("pairs", ".tsv");
+        var pairs = new WordPairs();
+        pairs.Note("добрий", "день");
+        pairs.Note("добрий", "день");
+        pairs.SaveIfChanged(path);
+
+        var loaded = WordPairs.Load(path);
+        Assert.Equal(2, loaded.CountOf("Добрий", "день"));
+
+        loaded.Clear();
+        Assert.False(loaded.HasFollowers("добрий"));
+    }
+
+    [Fact]
+    public void Past_the_cap_counts_fade_and_one_off_pairs_go()
+    {
+        var pairs = new WordPairs();
+        pairs.Note("good", "morning");
+        pairs.Note("good", "morning");
+        for (var i = 0; i < WordPairs.MaxPairs; i++)
+            pairs.Note("w" + ToLetters(i), "x");
+
+        Assert.Equal(1, pairs.CountOf("good", "morning"));
+        Assert.Equal(0, pairs.CountOf("wa", "x"));
+    }
+
+    private static string ToLetters(int n)
+    {
+        var s = "";
+        do
+        {
+            s = (char)('a' + n % 26) + s;
+            n /= 26;
+        } while (n > 0);
+
+        return s;
+    }
+}

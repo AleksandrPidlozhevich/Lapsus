@@ -581,6 +581,25 @@
                                     </StackPanel>
                                     <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding AutoFixTypos}" />
                                 </Grid>
+                                <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
+                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding L[LearnWordPairs]}"
+                                                   VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        <TextBlock Classes="hint" Text="{Binding L[LearnWordPairs_Hint]}" />
+                                        <Button Classes="link" Content="{Binding L[LearnWordPairs_Forget]}"
+                                                Command="{Binding ForgetWordPairsCommand}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding LearnWordPairs}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}"
+                                      IsVisible="{Binding IsLayoutBadgeSupported}">
+                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding L[WordHints]}"
+                                                   VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        <TextBlock Classes="hint" Text="{Binding L[WordHints_Hint]}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" Classes="bare" IsChecked="{Binding WordHints}" />
+                                </Grid>
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding AutoModeSwitchEnabled}"
                                       IsVisible="{Binding IsLayoutBadgeSupported}">
                                     <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">

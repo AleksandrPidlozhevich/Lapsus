@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>레이아웃 자동 교정 없이도 동작합니다. 그때는 오타만 고칩니다. 단축키는 항상 둘 다 고칩니다.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>신경망 교정이 켜져 있으면 자동 교정을 쓸 수 없습니다. 모델은 단축키로만 동작합니다.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>함께 쓰는 단어 배우기</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>이 컴퓨터에서 어떤 단어 다음에 어떤 단어를 입력하는지 기억해, 스페이스 뒤의 오타를 평소 의도한 단어로 고칩니다. 어디에도 전송되지 않으며, 비밀번호와 ‘단축키만’ 앱은 학습하지 않습니다.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>학습한 내용 지우기</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>입력하는 동안 단어 제안</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>커서 옆에 가장 가능성 높은 단어를 보여 주고 Tab으로 완성합니다. 아무것도 표시되지 않으면 Tab은 평소처럼 작동합니다.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>레이아웃 전환만 모드에서는 자동 교정을 쓸 수 없습니다. 사전 없이는 단어를 검사할 기준이 없습니다.</value>

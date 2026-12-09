@@ -25,6 +25,12 @@ public interface IInputBackend : IDisposable
 
     bool AutoFixTypos { get; set; }
 
+    WordPairs? Pairs { get; set; }
+
+    bool WordHints { get; set; }
+
+    event EventHandler<string?>? WordHintChanged;
+
     bool SwitchSystemLayout { get; set; }
 
     /// <summary>With nothing to correct, the hotkey still moves to the next installed layout.</summary>

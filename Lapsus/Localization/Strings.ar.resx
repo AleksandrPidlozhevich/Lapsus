@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>يعمل أيضًا دون التصحيح التلقائي للتخطيط: عندها تُصحَّح الأخطاء المطبعية فقط. مفتاح الاختصار يصحّح الاثنين دائمًا.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>التصحيح التلقائي غير متاح ما دام التصحيح العصبي مفعّلًا: النموذج يعمل بمفتاح الاختصار فقط.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>تعلّم الكلمات التي أكتبها معًا</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>يتذكّر على هذا الحاسوب أي كلمة تكتبها بعد أي كلمة، فيصبح الخطأ المطبعي بعد المسافة الكلمةَ التي تقصدها عادةً. لا يُرسل إلى أي مكان؛ ولا يتعلّم كلمات المرور ولا التطبيقات المضبوطة على «الاختصار فقط».</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>انسَ ما تم تعلّمه</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>اقتراح الكلمة أثناء الكتابة</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>يعرض بجانب المؤشر الكلمة الأرجح؛ ويكملها Tab. عندما لا يظهر شيء يعمل Tab كالمعتاد.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>التصحيح التلقائي غير متاح في وضع «تبديل التخطيط فقط»: بلا قواميس لا يوجد ما تُقارَن به الكلمات.</value>

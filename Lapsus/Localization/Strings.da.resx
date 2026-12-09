@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Virker også uden automatisk layoutretning: så rettes kun tastefejl. Genvejstasten retter altid begge dele.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Autoretning er ikke tilgængelig, mens neural rettelse er slået til: modellen virker kun via genvejstasten.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Lær hvilke ord jeg skriver sammen</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Husker på denne computer, hvilket ord du skriver efter hvilket, så en tastefejl efter mellemrum bliver det ord, du normalt mener. Sendes aldrig nogen steder; adgangskoder og apps med “kun genvej” læres ikke.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Glem det lærte</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Foreslå ordet, mens jeg skriver</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Viser det mest sandsynlige ord ved markøren; Tab skriver det færdigt. Når intet vises, virker Tab som normalt.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Autoretning er ikke tilgængelig i tilstanden »Kun layoutskift«: uden ordbøger er der intet at tjekke ordene mod.</value>

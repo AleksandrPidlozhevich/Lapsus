@@ -40,6 +40,11 @@ public interface IPhraseCorrector
         return [];
     }
 
+    IReadOnlyList<string> Completions(string prefix, Script script, string? languageCode)
+    {
+        return [];
+    }
+
     PhraseCorrection CorrectPhrase(
         string text,
         LayoutSource active,

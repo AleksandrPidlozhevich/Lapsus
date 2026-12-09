@@ -28,6 +28,9 @@ internal sealed class WordScorer(SpellChecker? spell)
 
     public bool CanSpellFix => spell is not null;
 
+    public IReadOnlyList<string> Completions(string prefix, Script script, int max, string? languageCode) =>
+        spell?.Completions(prefix, script, max, languageCode) ?? [];
+
     public IReadOnlyList<string> LanguagesFor(Script script)
     {
         return spell?.LanguagesFor(script) ?? [];

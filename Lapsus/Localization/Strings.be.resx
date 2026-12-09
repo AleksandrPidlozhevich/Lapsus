@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Працуе і без аўтавыпраўлення раскладкі: тады выпраўляюцца толькі абдрукоўкі. Гарачая клавіша заўсёды выпраўляе і тое, і другое.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Аўтавыпраўленне недаступнае, пакуль уключана нейрасеткавае выпраўленне: мадэль працуе толькі па гарачай клавішы.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Запамінаць, якія словы я пішу побач</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Запамінае на гэтым камп'ютары, якое слова вы пішаце пасля якога, таму памылка пасля прабела становіцца словам, якое вы звычайна маеце на ўвазе. Нікуды не адпраўляецца; паролі і праграмы «толькі гарачая клавіша» не запамінаюцца.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Забыць запомненае</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Падказваць слова падчас набору</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Паказвае каля курсора найбольш верагоднае слова; Tab яго дапіша. Калі нічога не паказана, Tab працуе як звычайна.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Аўтавыпраўленне недаступнае ў рэжыме «толькі змена раскладкі»: без слоўнікаў няма з чым звяраць словы.</value>

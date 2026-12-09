@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Աշխատում է նաև դասավորության ինքնուղղման առանց՝ այդ դեպքում ուղղվում են միայն տպագրական սխալները։ Թեժ ստեղնը միշտ ուղղում է երկուսն էլ։</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Ինքնուղղումը հասանելի չէ, քանի դեռ նյարդային ուղղումը միացված է. մոդելը աշխատում է միայն թեժ ստեղնով։</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Սովորել, թե որ բառերն եմ գրում միասին</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Այս համակարգչում հիշում է, թե որ բառից հետո որն եք գրում, ուստի բացատից հետո տառասխալը դառնում է այն բառը, որ սովորաբար նկատի ունեք։ Ոչ մի տեղ չի ուղարկվում. գաղտնաբառերը և «միայն ստեղնակապ» հավելվածները չեն սովորվում։</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Մոռանալ սովորածը</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Առաջարկել բառը մուտքագրելիս</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Կուրսորի մոտ ցույց է տալիս ամենահավանական բառը. Tab-ը լրացնում է այն։ Երբ ոչինչ ցույց չի տրվում, Tab-ը աշխատում է սովորականի պես։</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Ինքնուղղումը հասանելի չէ «միայն դասավորության փոխարկում» ռեժիմում. բառարանների առանց ստուգելու բան չկա։</value>

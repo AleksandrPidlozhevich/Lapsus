@@ -81,6 +81,8 @@ public partial class SettingsViewModel : ViewModelBase
         _enabled = settings.Enabled;
         _autoMode = settings.AutoMode;
         _autoFixTypos = settings.AutoFixTypos;
+        _learnWordPairs = settings.LearnWordPairs;
+        _wordHints = settings.WordHints;
         _switchSystemLayout = settings.SwitchSystemLayout;
         _hotkeyCyclesLayout = settings.HotkeyCyclesLayout;
         _runAtStartup = settings.RunAtStartup;
@@ -113,6 +115,9 @@ public partial class SettingsViewModel : ViewModelBase
         };
         _backend.AutoMode = _autoMode;
         _backend.AutoFixTypos = _autoFixTypos;
+        _backend.Pairs = _learnWordPairs ? WordPairsFile.Load() : null;
+        _backend.WordHints = _wordHints;
+        _backend.WordHintChanged += (_, hint) => Dispatcher.UIThread.Post(() => _layoutBadge.ShowHint(hint));
         _backend.SwitchSystemLayout = _switchSystemLayout;
         _backend.HotkeyCyclesLayout = _hotkeyCyclesLayout;
         _backend.Corrected += OnCorrected;
@@ -303,6 +308,10 @@ public partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty] private bool _autoFixTypos;
 
+    [ObservableProperty] private bool _learnWordPairs;
+
+    [ObservableProperty] private bool _wordHints;
+
     [ObservableProperty] private bool _switchSystemLayout;
 
     [ObservableProperty] private bool _hotkeyCyclesLayout;
@@ -329,11 +338,10 @@ public partial class SettingsViewModel : ViewModelBase
 
     public bool AutoFixTyposSwitchEnabled => AutoModeSwitchEnabled;
 
-    private bool AutoModeAllowed => !NeuralCorrectionEnabled && !PlainLayoutSwitch;
+    private bool AutoModeAllowed => !PlainLayoutSwitch;
 
     public string? AutoModeBlockedHint =>
         !IsSupported ? null
-        : NeuralCorrectionEnabled ? L["AutoCorrect_Blocked_Neural"]
         : PlainLayoutSwitch ? L["AutoCorrect_Blocked_Plain"]
         : null;
 
@@ -366,6 +374,27 @@ public partial class SettingsViewModel : ViewModelBase
         _settings.AutoFixTypos = value;
         _backend.AutoFixTypos = value;
         _store.Save(_settings);
+    }
+
+    partial void OnLearnWordPairsChanged(bool value)
+    {
+        _settings.LearnWordPairs = value;
+        _store.Save(_settings);
+        WordPairsFile.Save(_backend.Pairs);
+        _backend.Pairs = value ? WordPairsFile.Load() : null;
+    }
+
+    partial void OnWordHintsChanged(bool value)
+    {
+        _settings.WordHints = value;
+        _backend.WordHints = value;
+        _store.Save(_settings);
+    }
+
+    [RelayCommand]
+    private void ForgetWordPairs()
+    {
+        WordPairsFile.Forget(_backend.Pairs);
     }
 
     partial void OnNeuralCorrectionEnabledChanged(bool value)

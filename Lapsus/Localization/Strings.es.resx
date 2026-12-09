@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Funciona también sin la autocorrección de distribución: entonces solo se corrigen las erratas. El atajo siempre corrige ambas cosas.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>La autocorrección no está disponible mientras la corrección neuronal esté activada: el modelo solo funciona con el atajo.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Aprender qué palabras escribo juntas</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Recuerda en este equipo qué palabra escribes después de cuál, para que una errata tras el espacio se convierta en la palabra que sueles querer decir. Nunca se envía; las contraseñas y las apps de «solo atajo» no se aprenden.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Olvidar lo aprendido</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Sugerir la palabra mientras escribo</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Muestra junto al cursor la palabra más probable; Tab la completa. Cuando no se muestra nada, Tab funciona como siempre.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>La autocorrección no está disponible en el modo «solo cambio de distribución»: sin diccionarios no hay con qué comprobar las palabras.</value>
