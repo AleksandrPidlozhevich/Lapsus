@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>A kiosztás automatikus javítása nélkül is működik: ilyenkor csak az elgépeléseket javítja. A gyorsbillentyű mindig mindkettőt javítja.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Az automatikus javítás nem érhető el, amíg a neurális javítás be van kapcsolva: a modell csak a gyorsbillentyűre működik.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Tanulja meg, mely szavakat írom együtt</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Ezen a számítógépen megjegyzi, melyik szó után melyiket írja, így a szóköz utáni elütésből az a szó lesz, amire általában gondol. Soha nem kerül elküldésre; a jelszavakat és a „csak billentyűparancs” alkalmazásokat nem tanulja meg.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Tanultak elfelejtése</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Szó javaslata gépelés közben</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>A kurzor mellett megmutatja a legvalószínűbb szót; a Tab beírja. Ha nem látszik semmi, a Tab a szokásos módon működik.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Az automatikus javítás nem érhető el „Csak kiosztásváltás” módban: szótárak nélkül nincs mihez ellenőrizni a szavakat.</value>

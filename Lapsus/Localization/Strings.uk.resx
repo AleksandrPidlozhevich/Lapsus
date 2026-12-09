@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Працює і без автовиправлення розкладки: тоді виправляються лише одруки. Гаряча клавіша завжди виправляє і те, і те.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Автовиправлення недоступне, поки ввімкнено нейромережеве виправлення: модель працює лише за гарячою клавішею.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Запам'ятовувати, які слова я пишу поруч</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Запам'ятовує на цьому комп'ютері, яке слово ви пишете після якого, тож одрук після пробілу стає словом, яке ви зазвичай маєте на увазі. Нікуди не надсилається; паролі й застосунки «лише гаряча клавіша» не запам'ятовуються.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Забути запам'ятоване</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Підказувати слово під час набору</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Показує біля курсора найімовірніше слово; Tab його допише. Коли нічого не показано, Tab працює як завжди.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Автовиправлення недоступне в режимі «лише зміна розкладки»: без словників нема з чим звіряти слова.</value>

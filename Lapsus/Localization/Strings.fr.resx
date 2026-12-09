@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Fonctionne aussi sans la correction automatique de disposition : seules les fautes de frappe sont alors corrigées. Le raccourci corrige toujours les deux.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>La correction automatique est indisponible tant que la correction neuronale est activée : le modèle ne fonctionne qu’avec le raccourci.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Apprendre quels mots j’écris ensemble</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Retient sur cet ordinateur quel mot vous tapez après lequel, pour qu’une faute après Espace devienne le mot que vous voulez dire d’habitude. Jamais envoyé ; les mots de passe et les applis « raccourci seulement » ne sont pas appris.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Oublier ce qui a été appris</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Suggérer le mot pendant la saisie</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Affiche près du curseur le mot le plus probable ; Tab le complète. Quand rien n’est affiché, Tab fonctionne comme d’habitude.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>La correction automatique est indisponible en mode « changement de disposition seul » : sans dictionnaires, rien ne permet de vérifier les mots.</value>

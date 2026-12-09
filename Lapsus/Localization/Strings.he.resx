@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>עובד גם בלי תיקון הפריסה האוטומטי: אז מתוקנות רק שגיאות הקלדה. מקש הקיצור תמיד מתקן את שניהם.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>התיקון האוטומטי אינו זמין כל עוד התיקון הנוירוני פעיל: המודל עובד רק דרך מקש הקיצור.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>ללמוד אילו מילים אני כותב יחד</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>זוכר במחשב הזה איזו מילה אתם מקלידים אחרי איזו, כך ששגיאת הקלדה אחרי רווח הופכת למילה שאתם בדרך כלל מתכוונים אליה. לעולם לא נשלח; סיסמאות ואפליקציות „מקש קיצור בלבד” אינן נלמדות.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>לשכוח את מה שנלמד</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>להציע את המילה בזמן ההקלדה</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>מציג ליד הסמן את המילה הסבירה ביותר; Tab משלים אותה. כשלא מוצג דבר, Tab פועל כרגיל.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>התיקון האוטומטי אינו זמין במצב „החלפת פריסה בלבד“: בלי מילונים אין מול מה לבדוק את המילים.</value>

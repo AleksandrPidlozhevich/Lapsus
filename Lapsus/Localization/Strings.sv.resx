@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Fungerar även utan automatisk layouträttning: då rättas bara stavfel. Snabbtangenten rättar alltid båda.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Autorättning är inte tillgänglig medan neural rättning är på: modellen fungerar bara via snabbtangenten.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Lär dig vilka ord jag skriver tillsammans</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Minns på den här datorn vilket ord du skriver efter vilket, så att ett stavfel efter mellanslag blir ordet du brukar mena. Skickas aldrig någonstans; lösenord och appar med ”bara kortkommando” lärs inte in.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Glöm det inlärda</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Föreslå ordet medan jag skriver</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Visar det mest sannolika ordet vid markören; Tab skriver klart det. När inget visas fungerar Tab som vanligt.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Autorättning är inte tillgänglig i läget ”Endast layoutbyte”: utan ordlistor finns inget att kontrollera orden mot.</value>

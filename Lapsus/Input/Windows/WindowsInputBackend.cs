@@ -576,6 +576,13 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
                 return 1;
             }
 
+            if (vk == VK_TAB && WordHintShowing && !_modifiers.IsShortcutDown && !_modifiers.Shift)
+            {
+                _swallowedKeyDown = vk;
+                _pendingHotkeyAction = AcceptWordHint;
+                return 1;
+            }
+
             if (TryDispatchHotkey(vk, epoch))
             {
                 _swallowedKeyDown = vk;

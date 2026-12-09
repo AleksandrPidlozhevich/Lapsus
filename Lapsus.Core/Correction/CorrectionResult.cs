@@ -17,7 +17,10 @@ public readonly record struct PhraseCorrection(
     KeyboardLayout? TargetLayout,
     string? TargetLayoutId = null,
     IReadOnlyList<TextSpan>? Settled = null,
-    IReadOnlyList<TextSpan>? Kept = null);
+    IReadOnlyList<TextSpan>? Kept = null)
+{
+    public bool SwitchesLayout => TargetLayout is not null || !string.IsNullOrEmpty(TargetLayoutId);
+}
 
 public sealed record LayoutSource(Script? Script, string? LanguageCode, KeyboardMap Map, string? LayoutId = null);
 

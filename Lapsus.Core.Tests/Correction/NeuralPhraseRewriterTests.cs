@@ -135,6 +135,25 @@ public class NeuralPhraseRewriterTests
             Assert.Equal(KeyboardLayout.Uk, result.TargetLayout);
         }
 
+        [Theory]
+        [InlineData(true, null)]
+        [InlineData(false, 0)]
+        public void A_space_fix_without_typo_fixes_or_time_takes_the_dictionary_answer(bool keysOnly, int? budgetMs)
+        {
+            const string typed = "gjk,dfyyz yf rfxjr";
+            var advice = new PhraseCorrection(typed, "полювання на качок", true, KeyboardLayout.Uk, "uk");
+            var llm = new FakeLlm();
+            var rewriter = new NeuralPhraseRewriter(llm, new FakeAdviser(advice, Script.Cyrillic));
+            var hints = new CorrectionHints(KeysOnly: keysOnly,
+                Budget: budgetMs is { } ms ? TimeSpan.FromMilliseconds(ms) : null);
+
+            var result = rewriter.CorrectPhrase(typed, Active, [Active], Candidates, null, hints);
+
+            Assert.True(rewriter.SupportsAutoMode);
+            Assert.Equal("полювання на качок", result.Corrected);
+            Assert.False(llm.Asked);
+        }
+
         [Fact]
         public void A_loaded_model_offers_the_layout_circle_after_its_answer()
         {

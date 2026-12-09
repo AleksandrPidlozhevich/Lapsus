@@ -227,6 +227,14 @@ internal sealed partial class MacOSInputBackend
             return IntPtr.Zero;
         }
 
+        if (keyCode == MacOSNativeMethods.TabKeyCode && WordHintShowing &&
+            MacHotkeys.HeldModifiersOf(flags) == HotkeyModifiers.None && ShouldSwallowHotkey(pid))
+        {
+            _swallowedKeyDown = keyCode;
+            _pendingHotkeyAction = AcceptWordHint;
+            return IntPtr.Zero;
+        }
+
         if (IsCorrectionHotkey(keyCode, flags))
         {
             PostFromTap(epoch, NoteNonModifierInput);

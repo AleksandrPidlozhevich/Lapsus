@@ -22,7 +22,7 @@ public sealed class LayoutBadge : IDisposable
 
     private const int MacIdleAfterEmpty = 4;
 
-    private const double MaxBadgeDip = 80;
+    private const double MaxBadgeDip = 240;
 
     private readonly AppExclusions _excludedApps;
     private readonly DispatcherTimer _timer;
@@ -80,6 +80,29 @@ public sealed class LayoutBadge : IDisposable
         _refreshRetry.Start();
     }
 
+    private string? _hint;
+
+    // Shows even while the badge itself is switched off.
+    public void ShowHint(string? hint)
+    {
+        if (!IsSupported || hint == _hint)
+            return;
+
+        _hint = hint;
+        if (_suspended)
+            return;
+
+        if (hint is null && !_enabled && !_flashing)
+        {
+            Hide();
+            return;
+        }
+
+        Tick();
+        _refreshRetry.Stop();
+        _refreshRetry.Start();
+    }
+
     private void EndFlash()
     {
         _flashEnd.Stop();
@@ -87,7 +110,7 @@ public sealed class LayoutBadge : IDisposable
         if (_window is not null)
             _window.Highlighted = false;
 
-        if (_enabled)
+        if (_enabled || _hint is not null)
             Tick();
         else
             Hide();
@@ -213,7 +236,7 @@ public sealed class LayoutBadge : IDisposable
     private void OnRefreshRetry(object? sender, EventArgs e)
     {
         _refreshRetry.Stop();
-        if (_enabled || _flashing)
+        if (_enabled || _flashing || _hint is not null)
             Tick();
     }
 
@@ -291,7 +314,7 @@ public sealed class LayoutBadge : IDisposable
             .ContinueWith(t => Dispatcher.UIThread.Post(() =>
             {
                 _macSampleInFlight = false;
-                if ((_enabled || _flashing) && t.IsCompletedSuccessfully)
+                if ((_enabled || _flashing || _hint is not null) && t.IsCompletedSuccessfully)
                     Apply(t.Result.ProcessName, t.Result.Caret, t.Result.Field);
             }), TaskScheduler.Default);
     }
@@ -313,6 +336,18 @@ public sealed class LayoutBadge : IDisposable
         var text = LayoutCode();
         var now = Environment.TickCount64;
         _pointerBadge.Note(text, now);
+
+        if (_hint is { } hint && !caret.IsEmpty)
+        {
+            Show(hint + " ⇥", caret, field);
+            return;
+        }
+
+        if (!_enabled && !_flashing)
+        {
+            Hide();
+            return;
+        }
 
         if (caret.IsEmpty)
         {

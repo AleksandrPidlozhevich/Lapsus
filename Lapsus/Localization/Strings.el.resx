@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Λειτουργεί και χωρίς την αυτόματη διόρθωση διάταξης: τότε διορθώνονται μόνο τα τυπογραφικά λάθη. Η συντόμευση διορθώνει πάντα και τα δύο.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Η αυτόματη διόρθωση δεν είναι διαθέσιμη όσο είναι ενεργή η νευρωνική διόρθωση: το μοντέλο λειτουργεί μόνο με τη συντόμευση.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Μάθε ποιες λέξεις γράφω μαζί</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Θυμάται σε αυτόν τον υπολογιστή ποια λέξη πληκτρολογείτε μετά από ποια, ώστε ένα τυπογραφικό λάθος μετά το κενό να γίνεται η λέξη που συνήθως εννοείτε. Δεν αποστέλλεται ποτέ· κωδικοί και εφαρμογές «μόνο συντόμευση» δεν μαθαίνονται.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Ξέχασε όσα έμαθε</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Πρόταση λέξης καθώς γράφω</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Δείχνει δίπλα στον κέρσορα την πιθανότερη λέξη· το Tab τη συμπληρώνει. Όταν δεν φαίνεται τίποτα, το Tab λειτουργεί κανονικά.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Η αυτόματη διόρθωση δεν είναι διαθέσιμη στη λειτουργία «Μόνο αλλαγή διάταξης»: χωρίς λεξικά δεν υπάρχει με τι να ελεγχθούν οι λέξεις.</value>

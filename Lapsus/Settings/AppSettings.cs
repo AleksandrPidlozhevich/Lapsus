@@ -50,6 +50,10 @@ public sealed class AppSettings
 
     public bool AutoFixTypos { get; set; }
 
+    public bool LearnWordPairs { get; set; }
+
+    public bool WordHints { get; set; }
+
     public bool SwitchSystemLayout { get; set; }
 
     public bool HotkeyCyclesLayout { get; set; }

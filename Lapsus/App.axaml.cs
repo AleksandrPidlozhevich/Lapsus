@@ -122,6 +122,10 @@ public partial class App : Application
             _brain = new BrainBuilder(_backend, _dictionaryStore, _modelStore, _exceptions);
             var rejections = new AutoFixRejections(settings, store, _exceptions);
             _backend.AutoFixRejected += (_, word) => rejections.Note(word);
+            // A crash loses at most these minutes of learned pairs.
+            var savePairs = new DispatcherTimer { Interval = TimeSpan.FromMinutes(5) };
+            savePairs.Tick += (_, _) => WordPairsFile.Save(_backend?.Pairs);
+            savePairs.Start();
             var supported = InputBackendFactory.IsSupported(_backend);
 
             ThemeApplier.Apply(this, settings.ThemePreference);
@@ -474,6 +478,7 @@ public partial class App : Application
         ShutdownGuard.Arm();
 
         _licenseReminder?.Stop();
+        WordPairsFile.Save(_backend?.Pairs);
 
         try
         {

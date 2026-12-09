@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Działa też bez autokorekty układu: wtedy poprawiane są tylko literówki. Skrót klawiszowy zawsze poprawia jedno i drugie.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Autokorekta jest niedostępna, gdy włączona jest korekta neuronowa: model działa tylko na skrót klawiszowy.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Ucz się, które słowa piszę razem</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Zapamiętuje na tym komputerze, jakie słowo piszesz po jakim, więc literówka po spacji staje się słowem, które zwykle masz na myśli. Nigdy nie jest wysyłane; hasła i aplikacje „tylko skrót” nie są zapamiętywane.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Zapomnij nauczone</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Podpowiadaj słowo podczas pisania</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Pokazuje przy kursorze najbardziej prawdopodobne słowo; Tab je dopisuje. Gdy nic nie jest pokazane, Tab działa jak zwykle.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Autokorekta jest niedostępna w trybie „tylko zmiana układu”: bez słowników nie ma z czym porównać słów.</value>

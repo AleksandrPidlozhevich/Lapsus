@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Работает и без автоисправления раскладки: тогда исправляются только опечатки. Хоткей всегда исправляет и то, и другое.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Автоисправление недоступно, пока включено нейросетевое исправление: модель работает только по хоткею.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Запоминать, какие слова я пишу рядом</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Запоминает на этом компьютере, какое слово вы пишете после какого, так что опечатка после пробела становится словом, которое вы обычно имеете в виду. Никуда не отправляется; пароли и приложения «только горячая клавиша» не запоминаются.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Забыть запомненное</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Подсказывать слово при наборе</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Показывает у курсора самое вероятное слово; Tab его допишет. Когда ничего не показано, Tab работает как обычно.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Автоисправление недоступно в режиме «только смена раскладки»: без словарей не с чем сверять слова.</value>

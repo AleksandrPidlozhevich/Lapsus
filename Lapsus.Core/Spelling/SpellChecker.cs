@@ -6,7 +6,7 @@ namespace Lapsus.Core.Spelling;
 
 public readonly record struct DictionarySource(string Code, string Path, Script Script, string? WordFormsPath = null);
 
-public sealed class SpellChecker
+public sealed partial class SpellChecker
 {
     // Don't cut to 1 for short words: false crossings come from keys, not two-edit fixes.
     public const int MaxEditDistance = 2;
@@ -291,6 +291,13 @@ public sealed class SpellChecker
                 bestFrequency = frequency;
                 bestTerm = top.term;
             }
+        }
+
+        // Lists lack most inflections: one edit from a Hunspell form beats two from a listed word.
+        if (bestDistance > 1 && LexiconFix(word, script, languageCode, map) is { } form)
+        {
+            bestTerm = form;
+            bestDistance = 1;
         }
 
         if (bestTerm is null)

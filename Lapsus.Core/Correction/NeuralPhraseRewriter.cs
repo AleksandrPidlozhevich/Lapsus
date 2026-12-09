@@ -39,6 +39,8 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
 
     public bool PreferAsync => true;
 
+    public bool SupportsAutoMode => _llm.IsLoaded || _adviser is { SupportsAutoMode: true };
+
     public bool Knows(Script script)
     {
         return _adviser?.Knows(script) ?? false;
@@ -47,6 +49,16 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
     public bool KnowsWord(string word, Script script)
     {
         return _adviser?.KnowsWord(word, script) ?? false;
+    }
+
+    public IReadOnlyList<(string Word, int Edits)> SpellSuggestions(string word, Script script)
+    {
+        return _adviser?.SpellSuggestions(word, script) ?? [];
+    }
+
+    public IReadOnlyList<string> Completions(string prefix, Script script, string? languageCode)
+    {
+        return _adviser?.Completions(prefix, script, languageCode) ?? [];
     }
 
     private bool AdviserStandsIn => !_llm.IsLoaded && _adviser is { IsReady: true };
@@ -78,7 +90,13 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
         if (!_llm.IsLoaded)
             return new PhraseCorrection(text, text, false, null);
 
-        var advice = Advice(text, active, installed, candidates, preferred);
+        var advice = Advice(text, active, installed, candidates, preferred, hints);
+        var fallback = advice?.Correction ?? new PhraseCorrection(text, text, false, null);
+
+        // With typo fixes off only the dictionary may answer: the model respells too.
+        if (hints.KeysOnly || hints.Budget == TimeSpan.Zero)
+            return fallback;
+
         var judgesEverything = JudgesEveryReading(active, candidates);
 
         var trusted = advice is { } candidate &&
@@ -90,14 +108,15 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
             return certain.Correction;
 
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(hints.Cancellation);
-        budget.CancelAfter(_baseBudget + BudgetPerWord * PhraseChunks.Of(text).Count);
+        budget.CancelAfter(hints.Budget ?? _baseBudget + BudgetPerWord * PhraseChunks.Of(text).Count);
         try
         {
-            return AskTheModel(text, active, installed, candidates, preferred, advice, trusted, budget.Token);
+            var answer = AskTheModel(text, active, installed, candidates, preferred, advice, trusted, budget.Token);
+            return hints.TypoOnly && answer.SwitchesLayout ? fallback : answer;
         }
         catch (OperationCanceledException) when (!hints.Cancellation.IsCancellationRequested)
         {
-            return advice?.Correction ?? new PhraseCorrection(text, text, false, null);
+            return fallback;
         }
     }
 
@@ -174,12 +193,13 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
         LayoutSource active,
         IReadOnlyList<LayoutSource> installed,
         IReadOnlyList<LayoutCandidate> candidates,
-        KeyboardLayout? preferred)
+        KeyboardLayout? preferred,
+        CorrectionHints hints)
     {
         if (_adviser is null || !_adviser.IsReady)
             return null;
 
-        var correction = _adviser.CorrectPhrase(text, active, installed, candidates, preferred);
+        var correction = _adviser.CorrectPhrase(text, active, installed, candidates, preferred, hints);
         if (!correction.Changed)
             return null;
 

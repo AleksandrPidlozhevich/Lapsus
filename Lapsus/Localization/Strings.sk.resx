@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Funguje aj bez automatickej opravy rozloženia: vtedy sa opravujú len preklepy. Klávesová skratka vždy opraví oboje.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Automatická oprava nie je dostupná, kým je zapnutá neurónová oprava: model pracuje len na klávesovú skratku.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Učiť sa, ktoré slová píšem spolu</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Pamätá si na tomto počítači, aké slovo píšete po ktorom, takže preklep po medzerníku sa zmení na slovo, ktoré zvyčajne myslíte. Nikam sa neodosiela; heslá a aplikácie „len skratka“ sa neučia.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Zabudnúť naučené</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Napovedať slovo pri písaní</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Pri kurzore ukáže najpravdepodobnejšie slovo; Tab ho dopíše. Keď sa nič neukazuje, Tab funguje ako zvyčajne.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Automatická oprava nie je dostupná v režime „len prepnutie rozloženia“: bez slovníkov nie je s čím slová porovnať.</value>

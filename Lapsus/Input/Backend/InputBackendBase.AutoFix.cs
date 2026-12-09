@@ -39,7 +39,65 @@ internal abstract partial class InputBackendBase<TFocus>
         return _letterDigits.Digits;
     }
 
-    private void AutoCorrect(PendingAutoFix fix)
+    // A model runs off the UI thread and gets this long after Space before the dictionary answers.
+    internal static readonly TimeSpan AutoFixModelBudget = TimeSpan.FromMilliseconds(300);
+
+    // Fixes run in the order their spaces were typed: an earlier word's tail holds the later word.
+    internal Task AutoFixQueue { get; private set; } = Task.CompletedTask;
+
+    private void QueueAutoCorrect(PendingAutoFix fix)
+    {
+        if (!Corrector.PreferAsync)
+        {
+            AutoCorrect(fix, null);
+            UpdateWordHint();
+            return;
+        }
+
+        AutoFixQueue = AfterPrevious(AutoFixQueue, fix);
+
+        async Task AfterPrevious(Task previous, PendingAutoFix next)
+        {
+            await previous.ConfigureAwait(true);
+            AutoCorrect(next, await AskAheadAsync(next).ConfigureAwait(true));
+            UpdateWordHint();
+        }
+    }
+
+    // Asked while the fix stays queued, so keys typed meanwhile still join its tail.
+    private async Task<(PhraseCorrection Phrase, InstalledLayout? Source)?> AskAheadAsync(PendingAutoFix fix)
+    {
+        if (!_pendingAutoFixes.Contains(fix) || !Corrector.IsReady || AutoFixHints(fix.Word) is not { } hints)
+            return null;
+
+        var layouts = ReadLayouts();
+        hints = hints with { Budget = AutoFixModelBudget };
+        try
+        {
+            return await Task.Run(() => (CorrectWith(fix.Word, layouts.Active, layouts.All, hints), layouts.Active))
+                .ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            RaiseDiagnosticFormat("Diag_CorrectionFailed", ex.Message);
+            _pendingAutoFixes.Remove(fix);
+            return null;
+        }
+    }
+
+    private CorrectionHints? AutoFixHints(string word)
+    {
+        var letterDigits = AutoMode ? LetterDigits() : null;
+        if (!AutoCorrectPolicy.IsEligible(word, _lineDirection is not null, letterDigits: letterDigits))
+            return null;
+
+        // A brain that ignores the typo-only hint can still name another layout, so the result is checked below.
+        return AutoMode
+            ? new CorrectionHints(_lineDirection, KeysOnly: AutoCorrectPolicy.KeysOnlyFor(word, !AutoFixTypos))
+            : new CorrectionHints(TypoOnly: true);
+    }
+
+    private void AutoCorrect(PendingAutoFix fix, (PhraseCorrection Phrase, InstalledLayout? Source)? askedAhead)
     {
         // Gone when a reset, a backspace into it, or a focus change ran after its space.
         if (!_pendingAutoFixes.Remove(fix))
@@ -79,16 +137,14 @@ internal abstract partial class InputBackendBase<TFocus>
             : [];
         _skippedRun.Clear();
 
-        // A brain that ignores the typo-only hint can still name another layout, so the result is checked below.
-        var hints = AutoMode
-            ? new CorrectionHints(_lineDirection, KeysOnly: AutoCorrectPolicy.KeysOnlyFor(word, !AutoFixTypos))
-            : new CorrectionHints(TypoOnly: true);
-
         PhraseCorrection phrase;
         InstalledLayout? source;
         try
         {
-            phrase = TryCorrectInstalled(word, hints, out source);
+            if (askedAhead is { } ready)
+                (phrase, source) = ready;
+            else
+                phrase = TryCorrectInstalled(word, AutoFixHints(word)!.Value, out source);
         }
         catch (Exception ex)
         {
@@ -98,6 +154,8 @@ internal abstract partial class InputBackendBase<TFocus>
 
         if (!AutoMode && (phrase.TargetLayout is not null || !string.IsNullOrEmpty(phrase.TargetLayoutId)))
             return;
+
+        phrase = PreferUsersWord(word, tail, phrase);
 
         if (phrase.Changed && !AutoCorrectPolicy.ReadsThrough(word, phrase.Corrected))
             return;
@@ -142,6 +200,22 @@ internal abstract partial class InputBackendBase<TFocus>
         SwitchLayoutIfRequested(phrase.TargetLayout, phrase.TargetLayoutId);
         AutoFixApplied?.Invoke(this, EventArgs.Empty);
         RaiseFixed(phrase.TargetLayout, phrase.TargetLayoutId);
+    }
+
+    private PhraseCorrection PreferUsersWord(string word, string tail, PhraseCorrection phrase)
+    {
+        if (Pairs is not { } pairs || !phrase.Changed || phrase.SwitchesLayout || !word.All(char.IsLetter) ||
+            Scripts.Dominant(word) is not { } script || Scripts.Dominant(phrase.Corrected) != script)
+            return phrase;
+
+        var before = _buffer.Segment[..^(word.Length + 1 + tail.Length)];
+        if (!before.EndsWith(' ') || LastWord(before) is not { } previous || !pairs.HasFollowers(previous))
+            return phrase;
+
+        var spellings = Corrector.SpellSuggestions(word, script).Select(s => s.Word);
+        return pairs.Prefer(previous, word, phrase.Corrected, spellings) is { } preferred
+            ? phrase with { Corrected = preferred }
+            : phrase;
     }
 
     public event EventHandler? AutoFixApplied;
@@ -202,7 +276,9 @@ internal abstract partial class InputBackendBase<TFocus>
             var again = skipped;
             try
             {
-                var hints = new CorrectionHints(direction, KeysOnly: AutoCorrectPolicy.KeysOnlyFor(skipped, !AutoFixTypos));
+                // Runs on the UI thread: a model gets no time here, only the dictionary reads the run again.
+                var hints = new CorrectionHints(direction, KeysOnly: AutoCorrectPolicy.KeysOnlyFor(skipped, !AutoFixTypos),
+                    Budget: TimeSpan.Zero);
                 var phrase = TryCorrectInstalled(skipped, hints, out _);
                 if (phrase.Changed && Scripts.Dominant(phrase.Corrected) == direction &&
                     AutoCorrectPolicy.ReadsThrough(skipped, phrase.Corrected))

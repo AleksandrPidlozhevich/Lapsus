@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Работи и без автокорекција на распоредот: тогаш се поправаат само печатните грешки. Кратенката секогаш ги поправа двете.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Автокорекцијата не е достапна додека е вклучена невронската поправка: моделот работи само со кратенката.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Запомни кои зборови ги пишувам заедно</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Запомнува на овој компјутер кој збор го пишувате по кој, па грешка по празно место станува зборот што обично го мислите. Никогаш не се испраќа; лозинки и апликации „само кратенка“ не се запомнуваат.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Заборави го наученото</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Предлагај го зборот додека пишувам</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Го прикажува најверојатниот збор до курсорот; Tab го допишува. Кога ништо не е прикажано, Tab работи како обично.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Автокорекцијата не е достапна во режимот „само промена на распоредот“: без речници нема со што да се проверат зборовите.</value>

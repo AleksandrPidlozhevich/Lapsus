@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Radi i bez automatske ispravke rasporeda: tada se ispravljaju samo greške u kucanju. Prečica uvek ispravlja oboje.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Automatska ispravka nije dostupna dok je uključena neuronska ispravka: model radi samo na prečicu.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Памти које речи пишем заједно</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Памти на овом рачунару коју реч куцате после које, па грешка после размака постаје реч коју обично мислите. Никада се не шаље; лозинке и апликације „само пречица“ се не памте.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Заборави научено</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Предлажи реч док куцам</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Приказује најверованију реч поред курсора; Tab је допуњује. Када ништа није приказано, Tab ради као и обично.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Automatska ispravka nije dostupna u režimu „samo promena rasporeda“: bez rečnika nema sa čim da se provere reči.</value>

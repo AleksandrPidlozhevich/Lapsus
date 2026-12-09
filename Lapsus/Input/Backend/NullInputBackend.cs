@@ -29,6 +29,9 @@ public sealed class NullInputBackend : IInputBackend
     public bool AutoMode { get; set; }
 
     public bool AutoFixTypos { get; set; }
+
+    public WordPairs? Pairs { get; set; }
+    public bool WordHints { get; set; }
     public bool SwitchSystemLayout { get; set; }
     public bool HotkeyCyclesLayout { get; set; }
     public KeyboardLayout? PreferredLayout { get; set; }
@@ -40,6 +43,7 @@ public sealed class NullInputBackend : IInputBackend
     public event EventHandler<string>? Diagnostic;
     public event EventHandler<string>? AutoFixRejected;
     public event EventHandler? AutoFixApplied;
+    public event EventHandler<string?>? WordHintChanged;
     public event EventHandler<bool>? Fixed;
     public event EventHandler<TranslationShownEventArgs>? TranslationShown;
 #pragma warning restore CS0067

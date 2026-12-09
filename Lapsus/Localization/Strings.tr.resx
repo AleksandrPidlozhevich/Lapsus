@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Düzen otomatik düzeltmesi olmadan da çalışır: o zaman yalnızca yazım hataları düzeltilir. Kısayol her zaman ikisini de düzeltir.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>Sinirsel düzeltme açıkken otomatik düzeltme kullanılamaz: model yalnızca kısayolla çalışır.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Hangi kelimeleri birlikte yazdığımı öğren</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Bu bilgisayarda hangi kelimeden sonra hangisini yazdığınızı hatırlar; böylece boşluktan sonraki yazım hatası genelde kastettiğiniz kelimeye dönüşür. Hiçbir yere gönderilmez; parolalar ve “yalnızca kısayol” uygulamaları öğrenilmez.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Öğrenileni unut</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Yazarken kelimeyi öner</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>İmlecin yanında en olası kelimeyi gösterir; Tab onu tamamlar. Hiçbir şey gösterilmediğinde Tab her zamanki gibi çalışır.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>“Yalnızca düzen değişimi” modunda otomatik düzeltme kullanılamaz: sözlükler olmadan sözcükleri denetleyecek bir şey yok.</value>

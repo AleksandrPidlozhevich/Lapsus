@@ -37,8 +37,20 @@
   <data name="AutoFixTypos_Hint" xml:space="preserve">
     <value>Funziona anche senza la correzione automatica del layout: allora si correggono solo gli errori di battitura. La scorciatoia corregge sempre entrambi.</value>
   </data>
-  <data name="AutoCorrect_Blocked_Neural" xml:space="preserve">
-    <value>La correzione automatica non è disponibile finché è attiva la correzione neurale: il modello funziona solo con la scorciatoia.</value>
+  <data name="LearnWordPairs" xml:space="preserve">
+    <value>Impara quali parole scrivo insieme</value>
+  </data>
+  <data name="LearnWordPairs_Hint" xml:space="preserve">
+    <value>Ricorda su questo computer quale parola scrivi dopo quale, così un refuso dopo lo spazio diventa la parola che intendi di solito. Non viene mai inviato; password e app «solo scorciatoia» non vengono apprese.</value>
+  </data>
+  <data name="LearnWordPairs_Forget" xml:space="preserve">
+    <value>Dimentica ciò che è stato appreso</value>
+  </data>
+  <data name="WordHints" xml:space="preserve">
+    <value>Suggerisci la parola mentre scrivo</value>
+  </data>
+  <data name="WordHints_Hint" xml:space="preserve">
+    <value>Mostra vicino al cursore la parola più probabile; Tab la completa. Quando non è mostrato nulla, Tab funziona come sempre.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>La correzione automatica non è disponibile in modalità «solo cambio di layout»: senza dizionari non c’è nulla con cui verificare le parole.</value>

@@ -69,6 +69,11 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
 
     public void OtherKey() => NoteDictationOtherKey();
 
+    // What the hook does with Tab while a word hint shows.
+    public void Tab() => AcceptWordHint();
+
+    public bool TabTaken => WordHintShowing;
+
     public bool KeepUnreadableFocus { get; set; }
 
     public FakeInputBackend Focused()
@@ -325,11 +330,14 @@ internal sealed class ScriptedCorrector(string from, string to) : IPhraseCorrect
 
     public int Calls { get; private set; }
 
+    // As the neural brain: asked off the UI thread.
+    public bool Async { get; init; }
+
     public bool IsReady => true;
 
     public bool SupportsLayoutCycle => false;
 
-    public bool PreferAsync => false;
+    public bool PreferAsync => Async;
 
     public bool SupportsAutoMode => true;
 

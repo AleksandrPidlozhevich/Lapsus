@@ -280,6 +280,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         _skippedRun.Clear();
         _atWordStart = true;
         _layoutChangedMidWord = false;
+        UpdateWordHint();
     }
 
     protected void EndCorrectionCycle()
@@ -321,6 +322,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         _atWordStart = !_buffer.EndsInsideChunk;
         if (_atWordStart)
             _layoutChangedMidWord = false;
+        UpdateWordHint();
     }
 
     protected void ClearTypingContext(TFocus newOwner)
@@ -430,9 +432,12 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
             {
                 var pending = new PendingAutoFix(completed, BufferOwner);
                 _pendingAutoFixes.Add(pending);
-                Dispatcher.UIThread.Post(() => AutoCorrect(pending));
+                Dispatcher.UIThread.Post(() => QueueAutoCorrect(pending));
             }
         }
+
+        if (ch == ' ' && Pairs is { } pairs && _pendingAutoFixes.Count == 0 && !AutoFixOffHere())
+            LearnPair(pairs);
 
         _bufferGeneration++;
         _buffer.Append(ch);
@@ -440,6 +445,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         _atWordStart = char.IsWhiteSpace(ch);
         if (_atWordStart)
             _layoutChangedMidWord = false;
+        UpdateWordHint();
     }
 
     protected void ApplyCorrection()
