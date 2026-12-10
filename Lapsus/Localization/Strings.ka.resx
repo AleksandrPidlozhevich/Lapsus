@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>დაკავშირებულია. ეს სერვერი მოდელების სიას არ აჩვენებს; დარწმუნდით, რომ მოდელის სახელი სწორია.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>ჩამოტვირთვა და გაგრძელება</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>გამოტოვება</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>თქვენი განლაგებებისთვის ჯერ ლექსიკონი არ არის, ამიტომ კლავიშთა კომბინაცია მხოლოდ სიმბოლოებს ცვლის კლავიშების მიხედვით. ყველა ენა პარამეტრების გვერდზეა „ბიბლიოთეკა“.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>ლექსიკონები ჯერ არ არის</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>სანამ ლექსიკონს ჩამოტვირთავთ, კლავიშთა კომბინაცია მხოლოდ სიმბოლოებს ცვლის კლავიშების მიხედვით, შეცდომების გასწორების გარეშე, ხოლო ჰარის შემდეგ არაფერი სწორდება. ყველა ენა გვერდზეა „ბიბლიოთეკა“.</value>
+  </data>
 </root>

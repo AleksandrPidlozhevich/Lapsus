@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Connesso. Questo server non elenca i suoi modelli; verifica che il nome del modello sia corretto.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Scarica e continua</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Salta</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Non c’è ancora un dizionario per i tuoi layout, quindi la scorciatoia scambia solo i caratteri tasto per tasto. Tutte le lingue sono nella pagina «Libreria» delle impostazioni.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Ancora nessun dizionario</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Finché non scarichi un dizionario, la scorciatoia scambia solo i caratteri tasto per tasto, senza correggere i refusi, e dopo lo spazio non viene corretto nulla. Tutte le lingue sono nella pagina «Libreria».</value>
+  </data>
 </root>

@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>מחובר. השרת לא מציג רשימת מודלים; ודאו ששם המודל נכון.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>להוריד ולהמשיך</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>דילוג</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>עדיין אין רשימת מילים לפריסות שלך, ולכן קיצור המקשים רק מחליף את התווים לפי המקשים. כל השפות נמצאות בדף „ספרייה” בהגדרות.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>עדיין אין מילונים</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>עד שיורד מילון, קיצור המקשים רק מחליף את התווים לפי המקשים, בלי לתקן שגיאות הקלדה, ואחרי רווח שום דבר לא מתוקן. כל השפות נמצאות בדף „ספרייה”.</value>
+  </data>
 </root>

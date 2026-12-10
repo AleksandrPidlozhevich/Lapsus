@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Verbunden. Dieser Server listet seine Modelle nicht auf; prüfen Sie, ob der Modellname stimmt.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Herunterladen und weiter</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Überspringen</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Für Ihre Tastaturlayouts gibt es noch kein Wörterbuch, daher tauscht das Tastenkürzel die Zeichen nur Taste für Taste. Alle Sprachen finden Sie in den Einstellungen unter „Bibliothek“.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Noch keine Wörterbücher</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Bis ein Wörterbuch geladen ist, tauscht das Tastenkürzel die Zeichen nur Taste für Taste, ohne Tippfehler zu korrigieren, und nach dem Leerzeichen wird nichts korrigiert. Alle Sprachen finden Sie unter „Bibliothek“.</value>
+  </data>
 </root>

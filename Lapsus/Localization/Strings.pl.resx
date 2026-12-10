@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Połączono. Ten serwer nie podaje listy modeli; upewnij się, że nazwa modelu jest poprawna.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Pobierz i kontynuuj</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Pomiń</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Dla Twoich układów nie ma jeszcze słownika, więc skrót tylko zamienia znaki według klawiszy. Wszystkie języki są na stronie „Biblioteka” w ustawieniach.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Brak słowników</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Dopóki nie pobierzesz słownika, skrót tylko zamienia znaki według klawiszy, bez poprawiania literówek, a po spacji nic nie jest poprawiane. Wszystkie języki są na stronie „Biblioteka”.</value>
+  </data>
 </root>

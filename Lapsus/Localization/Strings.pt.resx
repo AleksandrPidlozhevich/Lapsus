@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Conectado. Este servidor não lista seus modelos; confira se o nome do modelo está certo.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Transferir e continuar</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Ignorar</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Ainda não há dicionário para os seus esquemas de teclado, por isso o atalho apenas troca os caracteres tecla a tecla. Todos os idiomas estão na página «Biblioteca» das definições.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Ainda sem dicionários</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Até transferir um dicionário, o atalho apenas troca os caracteres tecla a tecla, sem corrigir gralhas, e nada é corrigido após o espaço. Todos os idiomas estão na página «Biblioteca».</value>
+  </data>
 </root>

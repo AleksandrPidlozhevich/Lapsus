@@ -59,8 +59,12 @@ internal sealed class BrainBuilder(
             backend.SetCorrector(new InactiveCorrector(settings.NeuralCorrectionEnabled));
             backend.SkipPasswordFields = settings.SkipsPasswordFields();
 
+            // With no word list the hotkey still swaps characters by key rather than doing nothing.
+            var installed = dictionaryStore.Installed();
+            var plain = settings.PlainLayoutSwitch || installed.Count == 0;
+
 #if MAS
-            if (settings.PlainLayoutSwitch)
+            if (plain)
 #else
             if (!settings.NeuralCorrectionEnabled)
                 UnloadNeural();
@@ -69,14 +73,13 @@ internal sealed class BrainBuilder(
             {
                 corrector = await BuildNeuralAsync(settings, Settings.Models);
             }
-            else if (settings.PlainLayoutSwitch)
+            else if (plain)
 #endif
             {
                 corrector = new PlainLayoutSwitcher(exceptions);
             }
             else
             {
-                var installed = dictionaryStore.Installed();
                 corrector = await Task
                     .Run(() => new LayoutCorrector(new SpellChecker(installed), exceptions: exceptions))
                     .ConfigureAwait(true);

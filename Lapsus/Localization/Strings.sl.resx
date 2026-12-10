@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Povezano. Strežnik ne navaja svojih modelov; preverite, ali je ime modela pravilno.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Prenesi in nadaljuj</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Preskoči</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Za vaše razporeditve še ni slovarja, zato bližnjica le zamenja znake po tipkah. Vsi jeziki so na strani »Knjižnica« v nastavitvah.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Še ni slovarjev</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Dokler ne prenesete slovarja, bližnjica le zamenja znake po tipkah, brez popravljanja tipkarskih napak, po presledku pa se nič ne popravi. Vsi jeziki so na strani »Knjižnica«.</value>
+  </data>
 </root>

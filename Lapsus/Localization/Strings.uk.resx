@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>З'єднано. Сервер не показує список моделей; переконайтеся, що назва моделі правильна.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Завантажити й продовжити</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Пропустити</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Для ваших розкладок поки немає словника, тож гаряча клавіша лише міняє символи за клавішами. Усі мови є на сторінці «Бібліотека» у налаштуваннях.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Словників ще немає</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Поки словник не завантажено, гаряча клавіша лише міняє символи за клавішами, без виправлення помилок, а після пробілу нічого не виправляється. Усі мови є на сторінці «Бібліотека».</value>
+  </data>
 </root>

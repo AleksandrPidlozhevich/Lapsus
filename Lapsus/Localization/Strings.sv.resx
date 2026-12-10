@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Ansluten. Servern listar inte sina modeller; kontrollera att modellnamnet stämmer.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Ladda ned och fortsätt</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Hoppa över</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Det finns ännu ingen ordlista för dina tangentbordslayouter, så kortkommandot byter bara tecknen tangent för tangent. Alla språk finns på sidan ”Bibliotek” i inställningarna.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Inga ordlistor än</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Tills en ordlista har laddats ned byter kortkommandot bara tecknen tangent för tangent, utan att rätta stavfel, och inget rättas efter blanksteg. Alla språk finns på sidan ”Bibliotek”.</value>
+  </data>
 </root>

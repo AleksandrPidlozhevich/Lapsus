@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Свързано. Сървърът не показва списък с модели; уверете се, че името на модела е вярно.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Изтегли и продължи</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Пропусни</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Все още няма речник за вашите подредби, затова клавишната комбинация само разменя знаците по клавиши. Всички езици са на страницата „Библиотека“ в настройките.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Все още няма речници</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Докато не изтеглите речник, клавишната комбинация само разменя знаците по клавиши, без да поправя грешки, и нищо не се поправя след интервал. Всички езици са на страницата „Библиотека“.</value>
+  </data>
 </root>

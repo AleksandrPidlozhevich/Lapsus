@@ -5,6 +5,7 @@ using Lapsus.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Lapsus.ViewModels;
 
@@ -53,6 +54,14 @@ public sealed partial class OnboardingViewModel : ObservableObject
         _finish = finish;
         _steps = StepsFor(settings.OnboardingPending);
         Sample = SampleFor(layoutLanguages);
+        settings.Dictionaries.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(DictionariesViewModel.HasSuggestion))
+            {
+                OnPropertyChanged(nameof(NextText));
+                OnPropertyChanged(nameof(CanSkip));
+            }
+        };
     }
 
     internal static IReadOnlyList<OnboardingStep> StepsFor(bool permissionsPending)
@@ -104,15 +113,28 @@ public sealed partial class OnboardingViewModel : ObservableObject
 
     public bool CanGoBack => Index > 0;
 
+    // Past the word-list step the main button downloads; skipping is the quieter way on.
+    public bool CanSkip => IsDictionaries && Settings.Dictionaries.HasSuggestion;
+
     public string StepText => L.Format("Onb_Step", Index + 1, _steps.Count);
 
     public string TryText => L.Format("Onb_Try_Body", Sample, Settings.Shortcuts.SelectedHotkey.Name);
 
-    public string NextText => L[IsPrivacy ? "Onb_Continue" : Index == _steps.Count - 1 ? "Onb_Done" : "Onb_Next"];
+    public string NextText => L[IsPrivacy ? "Onb_Continue"
+        : CanSkip ? "Onb_Dict_DownloadNext"
+        : Index == _steps.Count - 1 ? "Onb_Done" : "Onb_Next"];
 
     [RelayCommand]
-    private void Next()
+    private async Task Next()
     {
+        if (CanSkip)
+        {
+            await Settings.Dictionaries.AddSuggestedCommand.ExecuteAsync(null);
+            // A failed download stays on this step; the status line under it says why.
+            if (Settings.Dictionaries.HasSuggestion)
+                return;
+        }
+
         // Past the explanation macOS may ask for its permissions, and capture starts.
         if (IsPrivacy)
             Settings.CompleteOnboarding();
@@ -121,6 +143,12 @@ public sealed partial class OnboardingViewModel : ObservableObject
             _finish();
         else
             Index++;
+    }
+
+    [RelayCommand]
+    private void Skip()
+    {
+        Index++;
     }
 
     [RelayCommand]

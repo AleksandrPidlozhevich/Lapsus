@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Bağlandı. Bu sunucu modellerini listelemiyor; model adının doğru olduğundan emin olun.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>İndir ve devam et</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Atla</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Klavye düzenleriniz için henüz bir sözlük yok, bu yüzden kısayol karakterleri yalnızca tuş tuş değiştirir. Tüm diller ayarlardaki “Kitaplık” sayfasında.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Henüz sözlük yok</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Bir sözlük indirilene kadar kısayol karakterleri yalnızca tuş tuş değiştirir, yazım hatalarını düzeltmez ve boşluktan sonra hiçbir şey düzeltilmez. Tüm diller “Kitaplık” sayfasında.</value>
+  </data>
 </root>

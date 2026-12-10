@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Connecté. Ce serveur ne liste pas ses modèles ; vérifiez le nom du modèle.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Télécharger et continuer</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Passer</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Aucun dictionnaire n’existe encore pour vos dispositions, le raccourci ne fait donc qu’échanger les caractères touche par touche. Toutes les langues sont sur la page « Bibliothèque » des réglages.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Aucun dictionnaire pour l’instant</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Tant qu’aucun dictionnaire n’est téléchargé, le raccourci ne fait qu’échanger les caractères touche par touche, sans corriger les fautes, et rien n’est corrigé après Espace. Toutes les langues sont sur la page « Bibliothèque ».</value>
+  </data>
 </root>

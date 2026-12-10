@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Povezano. Server ne navodi svoje modele; proverite da li je naziv modela tačan.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Preuzmi i nastavi</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Preskoči</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Za vaše rasporede još nema rečnika, pa prečica samo menja znakove po tasterima. Svi jezici su na stranici „Biblioteka“ u podešavanjima.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Još nema rečnika</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Dok ne preuzmete rečnik, prečica samo menja znakove po tasterima, bez ispravljanja grešaka, a posle razmaka se ništa ne ispravlja. Svi jezici su na stranici „Biblioteka“.</value>
+  </data>
 </root>

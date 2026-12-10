@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Conectat. Serverul nu își listează modelele; verificați dacă numele modelului este corect.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Descarcă și continuă</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Omite</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Încă nu există dicționar pentru aranjamentele tale, așa că scurtătura doar schimbă caracterele tastă cu tastă. Toate limbile sunt pe pagina „Bibliotecă” din setări.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Încă nu există dicționare</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Până descarci un dicționar, scurtătura doar schimbă caracterele tastă cu tastă, fără a corecta greșelile, iar după spațiu nu se corectează nimic. Toate limbile sunt pe pagina „Bibliotecă”.</value>
+  </data>
 </root>

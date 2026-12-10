@@ -74,13 +74,9 @@
                 <TextBlock Classes="heading" Text="{Binding L[Onb_Dict_Title]}" />
                 <TextBlock Classes="point" Text="{Binding L[Onb_Dict_Body]}" />
 
-                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Settings.Dictionaries.HasSuggestion}">
-                    <TextBlock Grid.Column="0" Classes="point" VerticalAlignment="Center"
-                               Text="{Binding Settings.Dictionaries.Suggestion}" />
-                    <Button Grid.Column="1" Classes="notice" Margin="8,0,0,0" VerticalAlignment="Center"
-                            Content="{Binding L[Dict_SuggestAdd]}"
-                            Command="{Binding Settings.Dictionaries.AddSuggestedCommand}" />
-                </Grid>
+                <TextBlock Classes="point" FontWeight="SemiBold"
+                           IsVisible="{Binding Settings.Dictionaries.HasSuggestion}"
+                           Text="{Binding Settings.Dictionaries.Suggestion}" />
 
                 <TextBlock Classes="point" Text="{Binding L[Onb_Dict_Ready]}">
                     <TextBlock.IsVisible>
@@ -91,7 +87,7 @@
                     </TextBlock.IsVisible>
                 </TextBlock>
 
-                <TextBlock Classes="point" Text="{Binding L[Dict_Empty]}">
+                <TextBlock Classes="point" Text="{Binding L[Onb_Dict_None]}">
                     <TextBlock.IsVisible>
                         <MultiBinding Converter="{x:Static BoolConverters.And}">
                             <Binding Path="!Settings.Dictionaries.HasInstalled" />
@@ -131,8 +127,12 @@
 
             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                 <TextBlock Grid.Column="0" Classes="quiet" VerticalAlignment="Center" Text="{Binding StepText}" />
-                <Button Grid.Column="1" Content="{Binding L[Onb_Back]}" Command="{Binding BackCommand}"
-                        IsVisible="{Binding CanGoBack}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button Content="{Binding L[Onb_Back]}" Command="{Binding BackCommand}"
+                            IsVisible="{Binding CanGoBack}" />
+                    <Button Content="{Binding L[Onb_Skip]}" Command="{Binding SkipCommand}"
+                            IsVisible="{Binding CanSkip}" />
+                </StackPanel>
                 <Button Grid.Column="2" Classes="notice" Content="{Binding NextText}"
                         Command="{Binding NextCommand}" IsDefault="True" />
             </Grid>

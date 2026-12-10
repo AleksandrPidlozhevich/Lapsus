@@ -555,10 +555,33 @@
                     </StackPanel>
                 </TabItem.Header>
 
-                <ScrollViewer x:Name="GeneralScroll"
+                <ScrollViewer x:Name="GeneralScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
 
-                    <StackPanel x:Name="GeneralList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="GeneralList" Spacing="12">
+
+                        <Border Classes="card">
+                            <Border.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                    <Binding Path="!Dictionaries.HasInstalled" />
+                                    <Binding Path="!PlainLayoutSwitch" />
+                                </MultiBinding>
+                            </Border.IsVisible>
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="sectionTitle" Text="{Binding L[NoDict_Title]}" />
+                                <TextBlock Classes="hint" Text="{Binding L[NoDict_Body]}" />
+                                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Dictionaries.HasSuggestion}">
+                                    <TextBlock Grid.Column="0" Text="{Binding Dictionaries.Suggestion}"
+                                               VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    <Button Grid.Column="1" Classes="notice" Content="{Binding L[Dict_SuggestAdd]}"
+                                            Margin="8,0,0,0" VerticalAlignment="Center"
+                                            Command="{Binding Dictionaries.AddSuggestedCommand}" />
+                                </Grid>
+                                <ProgressBar IsIndeterminate="True" Height="3" IsVisible="{Binding Dictionaries.Busy}" />
+                                <TextBlock Classes="hint" Text="{Binding Dictionaries.Status}"
+                                           IsVisible="{Binding Dictionaries.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+                        </Border>
 
                         <Border Classes="card">
                             <StackPanel Spacing="8">
@@ -693,9 +716,9 @@
                     </StackPanel>
                 </TabItem.Header>
 
-                <ScrollViewer x:Name="HotkeysScroll"
+                <ScrollViewer x:Name="HotkeysScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="HotkeysList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="HotkeysList" Spacing="12">
 
                         <Border Classes="card">
                             <StackPanel Spacing="8">
@@ -904,9 +927,9 @@
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Apps]}" />
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer x:Name="AppsScroll"
+                <ScrollViewer x:Name="AppsScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="AppsList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="AppsList" Spacing="12">
                         <Border Classes="card">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
@@ -1016,9 +1039,9 @@
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Library]}" />
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer x:Name="LibraryScroll"
+                <ScrollViewer x:Name="LibraryScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="LibraryList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="LibraryList" Spacing="12">
 
                         <Border Classes="card">
                             <StackPanel Spacing="6">
@@ -1181,9 +1204,9 @@
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Ai]}" />
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer x:Name="AiScroll"
+                <ScrollViewer x:Name="AiScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="AiList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="AiList" Spacing="12">
 
                         <Border Classes="card">
                             <StackPanel Spacing="8">
@@ -1350,9 +1373,9 @@
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Voice]}" />
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer x:Name="VoiceScroll"
+                <ScrollViewer x:Name="VoiceScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="VoiceList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="VoiceList" Spacing="12">
 
                         <Border Classes="card">
                             <StackPanel Spacing="8">
@@ -1635,9 +1658,9 @@
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Stats]}" />
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer x:Name="StatsScroll"
+                <ScrollViewer x:Name="StatsScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="StatsList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="StatsList" Spacing="12">
                         <Border Classes="card">
                             <StackPanel Spacing="14">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
@@ -1763,9 +1786,9 @@
                         <TextBlock Classes="tabLabel" Text="{Binding L[Tab_Appearance]}" />
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer x:Name="AppearanceScroll"
+                <ScrollViewer x:Name="AppearanceScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="AppearanceList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="AppearanceList" Spacing="12">
                         <Border Classes="card">
                             <StackPanel Spacing="10">
                                 <Grid ColumnDefinitions="*,Auto">
@@ -1839,9 +1862,9 @@
                                    IsVisible="{Binding Store.IsStoreBuild}" />
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer x:Name="LicenseScroll"
+                <ScrollViewer x:Name="LicenseScroll" Margin="0,12"
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="LicenseList" Spacing="12" Margin="0,12">
+                    <StackPanel x:Name="LicenseList" Spacing="12">
 
                         <Border Classes="card" IsVisible="{Binding Store.IsStoreBuild}">
                             <StackPanel Spacing="6">

@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Поврзано. Серверот не прикажува список на модели; проверете дали името на моделот е точно.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Преземи и продолжи</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Прескокни</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Сè уште нема речник за вашите распореди, па кратенката само ги заменува знаците по копчиња. Сите јазици се на страницата „Библиотека“ во поставките.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Сè уште нема речници</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Додека не преземете речник, кратенката само ги заменува знаците по копчиња, без да поправа грешки, а по празно место ништо не се поправа. Сите јазици се на страницата „Библиотека“.</value>
+  </data>
 </root>

@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>تم الاتصال. لا يعرض هذا الخادم قائمة نماذجه؛ تأكّد من صحة اسم النموذج.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>تنزيل ومتابعة</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>تخطٍّ</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>لا توجد بعد قائمة كلمات لتخطيطات لوحة المفاتيح لديك، لذا يكتفي الاختصار بتبديل الأحرف حسب المفاتيح. كل اللغات موجودة في صفحة «المكتبة» في الإعدادات.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>لا توجد قواميس بعد</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>إلى أن يُنزَّل قاموس، يكتفي الاختصار بتبديل الأحرف حسب المفاتيح دون تصحيح الأخطاء الإملائية، ولا يُصحَّح شيء بعد المسافة. كل اللغات موجودة في صفحة «المكتبة».</value>
+  </data>
 </root>

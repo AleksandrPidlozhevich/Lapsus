@@ -174,8 +174,7 @@ public partial class App : Application
 
             var nothingToCorrectWith =
                 installed.Count == 0 && !settings.NeuralCorrectionEnabled && !settings.PlainLayoutSwitch;
-            if (!nothingToCorrectWith)
-                _ = _brain.RebuildAsync();
+            _ = _brain.RebuildAsync();
 
             // An install that already has settings was here before the introduction existed: it is not
             // shown one unasked.

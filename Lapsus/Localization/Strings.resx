@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Connected. This server does not list its models; make sure the model name is right.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Download and continue</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>There is no word list for your layouts yet, so the hotkey only swaps the characters key by key. The Library page in Settings has every language.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>No dictionaries yet</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Until one is downloaded, the hotkey only swaps the characters key by key, without fixing typos, and nothing is corrected after Space. Every language is on the Library page.</value>
+  </data>
 </root>

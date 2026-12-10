@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Соединено. Сервер не показывает список моделей; убедитесь, что название модели верное.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Скачать и продолжить</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Пропустить</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Для ваших раскладок пока нет словаря, поэтому горячая клавиша только меняет символы по клавишам. Все языки есть на странице «Библиотека» в настройках.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Словарей пока нет</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Пока словарь не скачан, горячая клавиша только меняет символы по клавишам, без исправления опечаток, а после пробела ничего не исправляется. Все языки есть на странице «Библиотека».</value>
+  </data>
 </root>

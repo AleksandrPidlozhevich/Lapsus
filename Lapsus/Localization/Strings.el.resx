@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Συνδέθηκε. Ο διακομιστής δεν δείχνει λίστα μοντέλων· βεβαιωθείτε ότι το όνομα του μοντέλου είναι σωστό.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Λήψη και συνέχεια</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Παράλειψη</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Δεν υπάρχει ακόμη λεξικό για τις διατάξεις σας, οπότε η συντόμευση απλώς αλλάζει τους χαρακτήρες πλήκτρο προς πλήκτρο. Όλες οι γλώσσες βρίσκονται στη σελίδα «Βιβλιοθήκη» των ρυθμίσεων.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμη λεξικά</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Μέχρι να γίνει λήψη ενός λεξικού, η συντόμευση απλώς αλλάζει τους χαρακτήρες πλήκτρο προς πλήκτρο, χωρίς διόρθωση τυπογραφικών λαθών, και τίποτα δεν διορθώνεται μετά το κενό. Όλες οι γλώσσες βρίσκονται στη σελίδα «Βιβλιοθήκη».</value>
+  </data>
 </root>

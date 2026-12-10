@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Conectado. Este servidor no lista sus modelos; asegúrese de que el nombre del modelo sea correcto.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Descargar y continuar</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Omitir</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Todavía no hay diccionario para tus distribuciones, así que el atajo solo cambia los caracteres tecla por tecla. Todos los idiomas están en la página «Biblioteca» de los ajustes.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Aún no hay diccionarios</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Hasta que descargues un diccionario, el atajo solo cambia los caracteres tecla por tecla, sin corregir erratas, y no se corrige nada tras el espacio. Todos los idiomas están en la página «Biblioteca».</value>
+  </data>
 </root>

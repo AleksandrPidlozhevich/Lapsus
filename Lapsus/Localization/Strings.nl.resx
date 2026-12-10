@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Verbonden. Deze server toont geen lijst van modellen; controleer of de modelnaam klopt.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Downloaden en doorgaan</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Overslaan</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Voor je toetsenbordindelingen is nog geen woordenlijst, dus de sneltoets wisselt de tekens alleen per toets. Alle talen staan op de pagina ‘Bibliotheek’ in de instellingen.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Nog geen woordenboeken</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Tot er een woordenboek is gedownload, wisselt de sneltoets de tekens alleen per toets, zonder typfouten te verbeteren, en na een spatie wordt niets verbeterd. Alle talen staan op de pagina ‘Bibliotheek’.</value>
+  </data>
 </root>

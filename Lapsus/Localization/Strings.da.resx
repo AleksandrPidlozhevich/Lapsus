@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Forbundet. Serveren viser ikke sine modeller; kontrollér, at modelnavnet er rigtigt.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Hent og fortsæt</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Spring over</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Der er endnu ingen ordliste til dine tastaturlayouts, så genvejen bytter kun tegnene tast for tast. Alle sprog findes på siden “Bibliotek” i indstillingerne.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Ingen ordbøger endnu</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Indtil en ordbog er hentet, bytter genvejen kun tegnene tast for tast uden at rette slåfejl, og intet rettes efter mellemrum. Alle sprog findes på siden “Bibliotek”.</value>
+  </data>
 </root>

@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Připojeno. Server neuvádí své modely; ověřte, že název modelu je správný.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Stáhnout a pokračovat</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Přeskočit</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Pro vaše rozložení zatím není slovník, takže zkratka jen zaměňuje znaky podle kláves. Všechny jazyky najdete na stránce „Knihovna“ v nastavení.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Zatím žádné slovníky</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Dokud nestáhnete slovník, zkratka jen zaměňuje znaky podle kláves, bez opravy překlepů, a po mezeře se nic neopravuje. Všechny jazyky najdete na stránce „Knihovna“.</value>
+  </data>
 </root>

@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Kapcsolódva. Ez a szerver nem listázza a modelljeit; ellenőrizze, hogy a modell neve helyes-e.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Letöltés és tovább</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Kihagyás</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>A billentyűzetkiosztásaidhoz még nincs szólista, ezért a gyorsbillentyű csak billentyűnként cseréli a karaktereket. Minden nyelv megtalálható a beállítások „Könyvtár” oldalán.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Még nincs szótár</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Amíg nem töltesz le szótárt, a gyorsbillentyű csak billentyűnként cseréli a karaktereket, elírásokat nem javít, és szóköz után semmi sem javul. Minden nyelv megtalálható a(z) „Könyvtár” oldalon.</value>
+  </data>
 </root>

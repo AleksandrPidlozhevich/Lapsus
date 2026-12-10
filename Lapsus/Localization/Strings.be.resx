@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Злучана. Сервер не паказвае спіс мадэляў; пераканайцеся, што назва мадэлі правільная.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Спампаваць і працягнуць</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Прапусціць</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Для вашых раскладак пакуль няма слоўніка, таму гарачая клавіша толькі мяняе сімвалы па клавішах. Усе мовы ёсць на старонцы «Бібліятэка» у наладах.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Слоўнікаў пакуль няма</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Пакуль слоўнік не спампаваны, гарачая клавіша толькі мяняе сімвалы па клавішах, без выпраўлення памылак, а пасля прабелу нічога не выпраўляецца. Усе мовы ёсць на старонцы «Бібліятэка».</value>
+  </data>
 </root>

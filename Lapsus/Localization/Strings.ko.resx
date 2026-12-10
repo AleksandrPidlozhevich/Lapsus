@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>연결됨. 이 서버는 모델 목록을 제공하지 않습니다. 모델 이름이 맞는지 확인하세요.</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>다운로드하고 계속</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>건너뛰기</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>사용 중인 자판에 맞는 단어 목록이 아직 없어서 단축키는 키 위치대로 글자만 바꿉니다. 모든 언어는 설정의 '라이브러리' 페이지에 있습니다.</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>아직 사전이 없습니다</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>사전을 내려받기 전까지 단축키는 오타를 고치지 않고 키 위치대로 글자만 바꾸며, 스페이스 뒤에는 아무것도 고치지 않습니다. 모든 언어는 '라이브러리' 페이지에 있습니다.</value>
+  </data>
 </root>

@@ -1282,4 +1282,19 @@
   <data name="Server_NoModelList" xml:space="preserve">
     <value>Միացված է։ Այս սերվերը չի ցուցադրում իր մոդելների ցանկը․ համոզվեք, որ մոդելի անունը ճիշտ է։</value>
   </data>
+  <data name="Onb_Dict_DownloadNext" xml:space="preserve">
+    <value>Ներբեռնել և շարունակել</value>
+  </data>
+  <data name="Onb_Skip" xml:space="preserve">
+    <value>Բաց թողնել</value>
+  </data>
+  <data name="Onb_Dict_None" xml:space="preserve">
+    <value>Ձեր դասավորությունների համար դեռ բառարան չկա, ուստի ստեղնային համակցությունը միայն փոխում է նշաններն ըստ ստեղների։ Բոլոր լեզուները կարգավորումների «Գրադարան» էջում են։</value>
+  </data>
+  <data name="NoDict_Title" xml:space="preserve">
+    <value>Բառարաններ դեռ չկան</value>
+  </data>
+  <data name="NoDict_Body" xml:space="preserve">
+    <value>Քանի դեռ բառարան չի ներբեռնվել, ստեղնային համակցությունը միայն փոխում է նշաններն ըստ ստեղների՝ առանց տառասխալներն ուղղելու, իսկ բացատից հետո ոչինչ չի ուղղվում։ Բոլոր լեզուները «Գրադարան» էջում են։</value>
+  </data>
 </root>
