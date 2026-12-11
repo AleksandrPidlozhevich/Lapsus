@@ -2,6 +2,7 @@ using Lapsus.Core.Correction;
 using Lapsus.Core.Layout;
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Lapsus.Input;
 
@@ -18,6 +19,52 @@ internal abstract partial class InputBackendBase<TFocus>
             pairs.Note(words[^3], words[^2]);
     }
 
+    // A line ended: what stands in it is what the user meant, after every fix and hotkey press. A word the brain
+    // would still change is no evidence; one whose fix the user keeps taking back goes on the leave-alone list.
+    private void LearnKeptWords(WordPairs pairs, string line)
+    {
+        var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(TrimToLetters)
+            .Where(word => word.Length > 0)
+            .ToArray();
+        if (words.Length == 0)
+            return;
+
+        // Off the UI thread, as the fix after Space asks ahead: a line's words must not hold up the next keys.
+        var (active, all) = ReadLayouts();
+        LearningKeptWords = Task.Run(() =>
+        {
+            try
+            {
+                // The model is left out: a dictionary's word on whether the word stands is enough.
+                foreach (var word in words)
+                    if (!CorrectWith(word, active, all, new CorrectionHints(Budget: TimeSpan.Zero)).Changed)
+                        pairs.NoteKept(word);
+            }
+            catch (Exception ex)
+            {
+                RaiseDiagnosticFormat("Diag_CorrectionFailed", ex.Message);
+            }
+        });
+    }
+
+    internal Task LearningKeptWords { get; private set; } = Task.CompletedTask;
+
+    // "goat," and "(goat" are the word goat.
+    private static string TrimToLetters(string word)
+    {
+        var start = 0;
+        var end = word.Length;
+        while (start < end && !char.IsLetter(word[start]))
+            start++;
+        while (end > start && !char.IsLetter(word[end - 1]))
+            end--;
+        return word[start..end];
+    }
+
+    // Shows in the badge in place of a word hint, and Tab takes it.
+    private const string OfferMark = "→ ";
+
     public bool WordHints { get; set; }
 
     // Raised on the thread that typed.
@@ -28,13 +75,16 @@ internal abstract partial class InputBackendBase<TFocus>
     // Read by the keyboard hook.
     private volatile string? _wordHintRest;
 
-    protected bool WordHintShowing => _wordHintRest is not null;
+    protected bool WordHintShowing => _wordHintRest is not null || _offer is not null;
 
     private void UpdateWordHint()
     {
         var typed = 0;
-        var hint = WordHints ? NextWordHint(out typed) : null;
-        _wordHintRest = hint?[typed..];
+        // An offered fix holds the badge and Tab; no hint competes with it.
+        var hint = _offer is { } offer ? OfferMark + offer.Phrase.Corrected
+            : WordHints ? NextWordHint(out typed)
+            : null;
+        _wordHintRest = _offer is null ? hint?[typed..] : null;
         if (hint == _wordHint)
             return;
 
@@ -75,6 +125,12 @@ internal abstract partial class InputBackendBase<TFocus>
     // The hint may be gone by the time the hook's Tab arrives: then the Tab goes through.
     protected void AcceptWordHint()
     {
+        if (_offer is { } offer)
+        {
+            AcceptOffer(offer);
+            return;
+        }
+
         var rest = _wordHintRest;
         if (rest is null || TypingBlockedReason() is not null)
         {

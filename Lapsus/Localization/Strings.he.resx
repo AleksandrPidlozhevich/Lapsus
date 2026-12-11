@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>תיקון אוטומטי אחרי רווח</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>לא למה שהתכוונתם? Backspace או Ctrl+Z ‏(⌘Z) מיד אחר כך מחזירים את המילה שלכם. מאז Lapsus רק מציע את התיקון הזה (Tab מקבל אותו), ואחרי שלוש דחיות מפסיק.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>לתקן שגיאות הקלדה אחרי רווח</value>
   </data>
@@ -41,7 +44,7 @@
     <value>ללמוד אילו מילים אני כותב יחד</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>זוכר במחשב הזה איזו מילה אתם מקלידים אחרי איזו, כך ששגיאת הקלדה אחרי רווח הופכת למילה שאתם בדרך כלל מתכוונים אליה. לעולם לא נשלח; סיסמאות ואפליקציות „מקש קיצור בלבד” אינן נלמדות.</value>
+    <value>זוכר במחשב הזה את המילים שאתם כותבים ואיזו מילה אתם מקלידים אחרי איזו, כך ששגיאת הקלדה אחרי רווח הופכת למילה שאתם בדרך כלל מתכוונים אליה, והמילים שלכם לא מועברות לפריסה אחרת. לעולם לא נשלח; סיסמאות ואפליקציות „מקש קיצור בלבד” אינן נלמדות.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>לשכוח את מה שנלמד</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>התיקון האוטומטי אינו זמין במצב „החלפת פריסה בלבד“: בלי מילונים אין מול מה לבדוק את המילים.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>לתיקון אוטומטי נדרש מילון של השפה שלכם או מודל נוירוני טעון: בלעדיהם אין מול מה לבדוק את המילים. מקש הקיצור ממשיך להחליף תווים לפי המקשים.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>החלפת פריסה בלבד, ללא מילונים</value>
@@ -995,7 +1001,7 @@
     <value>מה יקרה מעצמו</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>מקש הקיצור פועל תמיד. המתגים האלה מתקנים מילה ברגע שלוחצים על רווח; Backspace מיד אחר כך מחזיר את מה שהקלדתם.</value>
+    <value>מקש הקיצור פועל תמיד. המתגים האלה מתקנים מילה ברגע שלוחצים על רווח; Backspace מיד אחר כך מחזיר את מה שהקלדתם. Lapsus זוכר את זה: בפעם הבאה הוא רק מציע את התיקון (Tab מקבל אותו), ואחרי שלוש דחיות הוא מניח למילה.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>בהגדרות יש עוד: מקשים לטקסט מסומן (אותיות גדולות וקטנות, תעתיק), הקלדה בקול, מודל בינה מלאכותית מקומי. הסמל שבמגש המערכת פותח אותן.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>עד שיורד מילון, קיצור המקשים רק מחליף את התווים לפי המקשים, בלי לתקן שגיאות הקלדה, ואחרי רווח שום דבר לא מתוקן. כל השפות נמצאות בדף „ספרייה”.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>המודל הנוירוני כבר מתקן מילים שהוקלדו בפריסה הלא נכונה — במקש הקיצור ואחרי רווח. לתיקון שגיאות הקלדה נדרש מילון של השפה: כל השפות נמצאות בדף „ספרייה”.</value>
   </data>
 </root>

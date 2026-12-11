@@ -381,6 +381,9 @@ internal sealed partial class MacOSInputBackend
 
         if (MacHotkeys.HasMeaningfulModifiers(flags))
         {
+            if (keyCode == MacOSNativeMethods.ZKeyCode && (flags & MacOSNativeMethods.EventFlagMaskCommand) != 0 &&
+                (flags & MacOSNativeMethods.EventFlagMaskShift) == 0)
+                NoteUndoShortcut();
             ResetTypingBuffer();
             return;
         }

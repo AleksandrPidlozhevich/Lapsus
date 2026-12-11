@@ -157,11 +157,23 @@ public sealed class AppSettings
     // Apps where the fix after Space is off but the hotkey works.
     public string[] AutoFixOffApps { get; set; } = [];
 
-    // How many times each word's auto fix was taken back with Backspace (AutoFixRejections).
+    // How many times each word's auto fix was taken back or an offered fix declined (AutoFixRejections).
     public Dictionary<string, int> RejectedAutoFixes { get; set; } = [];
+
+    // The reading the user picked in the hotkey's circle instead of the first one offered, per word.
+    public Dictionary<string, ChosenReadingSetting> ChosenReadings { get; set; } = [];
 
     // Languages whose missing dictionary was already announced from the tray.
     public string[] SuggestedDictionaries { get; set; } = [];
+}
+
+public sealed class ChosenReadingSetting
+{
+    public string Text { get; set; } = string.Empty;
+
+    public string? LayoutId { get; set; }
+
+    public int Count { get; set; }
 }
 
 public sealed class ServerConnection

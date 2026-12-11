@@ -73,6 +73,39 @@ internal static class TestFixtures
         return failed ? 1 : 0;
     }
 
+    public static async Task<int> BuildNgramsAsync(string outDir, string cacheDir, IReadOnlySet<string> only)
+    {
+        System.Text.Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        Directory.CreateDirectory(cacheDir);
+        Directory.CreateDirectory(outDir);
+
+        var failed = false;
+        foreach (var descriptor in DictionaryCatalog.Available)
+        {
+            if (only.Count > 0 && !only.Contains(descriptor.Code))
+                continue;
+
+            var list = await InstallAsync(descriptor, cacheDir);
+            var spell = new SpellChecker([new DictionarySource(descriptor.Code, list, descriptor.Script)], lexicon: false);
+            if (spell.NgramsOf(descriptor.Code) is not { } model)
+            {
+                Console.Error.WriteLine($"{descriptor.Code}: the list teaches no model");
+                failed = true;
+                continue;
+            }
+
+            var target = Path.Combine(outDir, $"{descriptor.Code}.ngrams.gz");
+            await using (var file = File.Create(target))
+            await using (var zipped = new System.IO.Compression.GZipStream(file, System.IO.Compression.CompressionLevel.SmallestSize))
+            await using (var writer = new StreamWriter(zipped, new UTF8Encoding(false)))
+                model.Write(writer);
+
+            Console.WriteLine($"{descriptor.Code}: {model.TrainedWords} words → {target} ({new FileInfo(target).Length / 1024} KB)");
+        }
+
+        return failed ? 1 : 0;
+    }
+
     // As DictionaryStore.DownloadAsync, without the Hunspell files the fixtures do not use.
     private static async Task<string> InstallAsync(DictionaryDescriptor descriptor, string cacheDir)
     {

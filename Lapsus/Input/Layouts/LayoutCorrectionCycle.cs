@@ -13,14 +13,23 @@ internal sealed class LayoutCorrectionCycle
 
     private readonly List<LayoutCycleOption> _options;
 
-    private LayoutCorrectionCycle(KeyboardLayout? originalLayout, List<LayoutCycleOption> options)
+    private LayoutCorrectionCycle(
+        KeyboardLayout? originalLayout, List<LayoutCycleOption> options, string typed, bool autoFixed)
     {
         OriginalLayout = originalLayout;
         _options = options;
+        Typed = typed;
+        AutoFixed = autoFixed;
         Index = 0;
     }
 
     public KeyboardLayout? OriginalLayout { get; }
+
+    // The text the circle started from.
+    public string Typed { get; }
+
+    // It walks a word fixed after Space, rather than one the hotkey was pressed on.
+    public bool AutoFixed { get; }
 
     public int Index { get; private set; }
 
@@ -29,6 +38,19 @@ internal sealed class LayoutCorrectionCycle
     public bool MatchesCurrentText(string text)
     {
         return string.Equals(text, Current.Text, StringComparison.Ordinal);
+    }
+
+    // The reading this user keeps picking for the word goes first.
+    public void Prefer(string text)
+    {
+        var at = _options.FindIndex(option => option.Text.TrimEnd(' ') == text);
+        if (at <= 0)
+            return;
+
+        var preferred = _options[at];
+        _options.RemoveAt(at);
+        _options.Insert(0, preferred);
+        Index = 0;
     }
 
     public LayoutCycleOption MoveNext()
@@ -54,7 +76,7 @@ internal sealed class LayoutCorrectionCycle
             .ToArray();
 
         var first = corrector.CorrectPhrase(segment, activeSource, sources, candidates, preferred);
-        return FromReading(segment, first, corrector, active, installed, candidates, "");
+        return FromReading(segment, first, corrector, active, installed, candidates);
     }
 
     public static LayoutCorrectionCycle? StartAuto(
@@ -68,7 +90,7 @@ internal sealed class LayoutCorrectionCycle
             return null;
 
         var candidates = InstalledLayoutCorrection.BuildCandidates(installed);
-        return FromReading(chunk, first, corrector, active, installed, candidates, " ");
+        return FromReading(chunk, first, corrector, active, installed, candidates, autoFixed: true);
     }
 
     public static LayoutCorrectionCycle? StartFromAnswer(
@@ -82,7 +104,7 @@ internal sealed class LayoutCorrectionCycle
             return null;
 
         var candidates = InstalledLayoutCorrection.BuildCandidates(installed);
-        return FromReading(segment, first, corrector, active, installed, candidates, "");
+        return FromReading(segment, first, corrector, active, installed, candidates);
     }
 
     private static LayoutCorrectionCycle? FromReading(
@@ -92,8 +114,10 @@ internal sealed class LayoutCorrectionCycle
         InstalledLayout active,
         IReadOnlyList<InstalledLayout> installed,
         IReadOnlyList<LayoutCandidate> candidates,
-        string suffix)
+        bool autoFixed = false)
     {
+        // A word fixed after Space is walked with the space that fixed it.
+        var suffix = autoFixed ? " " : "";
         var options = new List<LayoutCycleOption>();
 
         if (corrector.SupportsLayoutCycle)
@@ -127,7 +151,7 @@ internal sealed class LayoutCorrectionCycle
             for (var i = 0; i < options.Count; i++)
                 options[i] = options[i] with { Text = options[i].Text + suffix };
 
-        return new LayoutCorrectionCycle(active.Target, options);
+        return new LayoutCorrectionCycle(active.Target, options, segment, autoFixed);
     }
 
     private static List<KeyboardMap> ResolveSourceMaps(

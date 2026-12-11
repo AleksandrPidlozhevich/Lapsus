@@ -107,6 +107,7 @@ internal static class NativeMethods
     internal const uint VK_DOWN = 0x28;
     internal const uint VK_INSERT = 0x2D;
     internal const uint VK_DELETE = 0x2E;
+    internal const uint VK_Z = 0x5A;
     internal const byte VK_SHIFT = 0x10;
     internal const byte VK_CONTROL = 0x11;
     internal const byte VK_MENU = 0x12;

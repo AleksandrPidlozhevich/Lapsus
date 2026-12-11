@@ -4,7 +4,9 @@ using SymSpellEngine = SymSpell;
 
 namespace Lapsus.Core.Spelling;
 
-public readonly record struct DictionarySource(string Code, string Path, Script Script, string? WordFormsPath = null);
+// LookupOnly: a list too short to respell from; its words are known, but a word it lacks is no typo of one it has.
+public readonly record struct DictionarySource(
+    string Code, string Path, Script Script, string? WordFormsPath = null, bool LookupOnly = false);
 
 public sealed partial class SpellChecker
 {
@@ -41,16 +43,20 @@ public sealed partial class SpellChecker
             Source: source,
             Ok: DictionaryFiles.TryLoad(source.Path, source.Script, source.Code, suggestionIndexSize, out var loaded),
             Loaded: loaded,
-            Words: lexicon && source.WordFormsPath is { } wordForms ? DictionaryFiles.TryLoadLexicon(wordForms) : null
+            Words: lexicon && source.WordFormsPath is { } wordForms ? DictionaryFiles.TryLoadLexicon(wordForms) : null,
+            // How a word of it looks is judged by the model of its full list, not of these few words: n-grams of
+            // 3,000 English words flipped "repo" to куда.
+            BuiltIn: source.LookupOnly ? CharNgramModel.BuiltInFor(source.Code) : null
         )).ToList();
 
         // The typo indexes once the lists are in: built during the load they fought it for the CPU and the GC (1.2 s
         // became 2.6 s); after it, side by side, all three are ready ~1 s later.
-        var indexes = read.Where(r => r.Ok && !r.Loaded.Index.IsValueCreated).Select(r => r.Loaded.Index).ToArray();
+        var indexes = read.Where(r => r.Ok && !r.Source.LookupOnly && !r.Loaded.Index.IsValueCreated)
+            .Select(r => r.Loaded.Index).ToArray();
         if (indexes.Length > 0)
             ThreadPool.QueueUserWorkItem(_ => Parallel.ForEach(indexes, index => _ = index.Value));
 
-        foreach (var (source, ok, loaded, words) in read)
+        foreach (var (source, ok, loaded, words, builtIn) in read)
         {
             if (!ok)
                 continue;
@@ -63,10 +69,12 @@ public sealed partial class SpellChecker
                 lexicons.Add(words);
             }
 
-            _byLanguage[source.Code] = loaded;
+            var dictionary = source.LookupOnly ? loaded with { Ngrams = builtIn, LookupOnly = true } : loaded;
+
+            _byLanguage[source.Code] = dictionary;
             if (!_byScript.TryGetValue(source.Script, out var engines))
                 _byScript[source.Script] = engines = [];
-            engines.Add(loaded);
+            engines.Add(dictionary);
 
             if (!_codesByScript.TryGetValue(source.Script, out var codes))
                 _codesByScript[source.Script] = codes = [];
@@ -76,6 +84,11 @@ public sealed partial class SpellChecker
 
     public bool HasDictionaries => _byLanguage.Count > 0;
 
+    public CharNgramModel? NgramsOf(string languageCode)
+    {
+        return _byLanguage.TryGetValue(languageCode, out var loaded) ? loaded.Ngrams : null;
+    }
+
     public bool HasLexicon(string languageCode)
     {
         return _lexiconByLanguage.ContainsKey(languageCode);
@@ -84,6 +97,12 @@ public sealed partial class SpellChecker
     public bool Has(Script script)
     {
         return _byScript.TryGetValue(script, out var engines) && engines.Count > 0;
+    }
+
+    // A list that can vouch for a word it lacks being no word of the script; a lookup-only one cannot.
+    public bool HasFullList(Script script)
+    {
+        return _byScript.TryGetValue(script, out var engines) && engines.Exists(l => !l.LookupOnly);
     }
 
     public bool HasNgrams(Script script)
@@ -113,6 +132,19 @@ public sealed partial class SpellChecker
             if (score > best)
                 best = score;
         }
+
+        return best;
+    }
+
+    public double? Plausibility(string word, Script script, string? languageCode = null)
+    {
+        if (!_ngrams || string.IsNullOrEmpty(word))
+            return null;
+
+        double? best = null;
+        foreach (var loaded in EnginesFor(languageCode, script))
+            if (loaded.Ngrams is { } model && model.Plausibility(loaded.Key(word)) is var score && (best is null || score > best))
+                best = score;
 
         return best;
     }
@@ -261,6 +293,9 @@ public sealed partial class SpellChecker
 
         foreach (var loaded in EnginesFor(languageCode, script))
         {
+            if (loaded.LookupOnly)
+                continue;
+
             var hits = loaded.Engine.Lookup(loaded.Key(word),
                 map is null ? SymSpellEngine.Verbosity.Top : SymSpellEngine.Verbosity.Closest, MaxEditDistance);
             if (hits.Count == 0)
@@ -318,11 +353,16 @@ public sealed partial class SpellChecker
 
         var found = new List<(string Term, int Distance, double Frequency)>();
         foreach (var loaded in EnginesFor(languageCode, script))
+        {
+            if (loaded.LookupOnly)
+                continue;
+
             // "All", not "Closest": for a word the list already holds, Closest returns only the word itself (distance 0).
             foreach (var hit in loaded.Engine.Lookup(loaded.Key(word), SymSpellEngine.Verbosity.All,
                          MaxEditDistance))
                 if (hit.distance > 0 && !found.Exists(f => f.Term == hit.term))
                     found.Add((hit.term, hit.distance, loaded.Normalise(hit.count)));
+        }
 
         // Only the nearest spellings, as Closest gave for a word the list does not hold.
         if (found.Count > 0)

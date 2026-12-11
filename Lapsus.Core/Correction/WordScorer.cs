@@ -46,6 +46,12 @@ internal sealed class WordScorer(SpellChecker? spell)
         return spell?.Has(script) ?? false;
     }
 
+    // Built-in lists know only the commonest words: a word they lack may still be the script's own.
+    public bool HasFullDictionaryFor(Script script)
+    {
+        return spell?.HasFullList(script) ?? false;
+    }
+
     public double FrequencyOf(string word, Script script, string? languageCode = null)
     {
         var core = WordScanner.TrimToLetters(word, script);
@@ -180,6 +186,18 @@ internal sealed class WordScorer(SpellChecker? spell)
             ? 0.0
             : spell.Naturalness(core, script, languageCode);
     }
+
+    // How likely the letters are in the script's languages, on the models' own scale; null with no model.
+    public double? Plausibility(string word, Script script, string? languageCode = null)
+    {
+        var core = WithoutInternalMarks(WordScanner.TrimToLetters(word, script), script);
+        if (spell is null || core.Length == 0)
+            return null;
+
+        return Orthography.IsPossibleWord(core, script) ? spell.Plausibility(core, script, languageCode) : ImplausibleWord;
+    }
+
+    private const double ImplausibleWord = -10;
 
     public double? LanguageFit(string word, Script script, string? languageCode)
     {

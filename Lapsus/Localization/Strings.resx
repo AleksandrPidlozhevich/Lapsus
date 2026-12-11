@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Auto-correct after Space</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Not what you meant? Backspace or Ctrl+Z (⌘Z) right after puts your word back. Then Lapsus only suggests that fix (Tab takes it), and after three noes it stops.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Fix typos automatically after space</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Learn which words I write together</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Remembers on this computer which word you type after which, so a typo after Space becomes the word you usually mean. Never sent anywhere; passwords and “hotkey only” apps are not learned.</value>
+    <value>Remembers on this computer the words you write and which word you type after which, so a typo after Space becomes the word you usually mean and your own words are not switched to another layout. Never sent anywhere; passwords and “hotkey only” apps are not learned.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Forget what was learned</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Automatic fixes are unavailable in layout-switch-only mode: without dictionaries there is nothing to check words against.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Automatic fixes need a dictionary for your language or a loaded neural model: without either there is nothing to check words against. The hotkey still swaps the keys.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Layout switch only, no dictionaries</value>
@@ -995,7 +1001,7 @@
     <value>How much should happen by itself</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>The hotkey always works. These fix a word the moment you press Space; Backspace right after puts back what you typed.</value>
+    <value>The hotkey always works. These fix a word the moment you press Space; Backspace right after puts back what you typed. Lapsus remembers that: next time it only suggests the fix (Tab takes it), and after three noes it leaves the word alone.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>There is more in Settings: keys for a selection (case, transliteration), typing by voice, a local AI model. The tray icon opens it.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Until one is downloaded, the hotkey only swaps the characters key by key, without fixing typos, and nothing is corrected after Space. Every language is on the Library page.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>The neural model already fixes words typed in the wrong layout, by hotkey and after Space. Typos need a dictionary for the language: every language is on the Library page.</value>
   </data>
 </root>

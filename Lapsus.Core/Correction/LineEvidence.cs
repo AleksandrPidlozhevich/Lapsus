@@ -223,7 +223,7 @@ internal sealed class LineEvidence(WordScorer scorer, PhraseContext.ReadInScript
     public bool IsBlindTo(in TokenReading token, Script direction)
     {
         return Orthography.IsPossibleWord(token.Typed, token.Source.Script) &&
-               !scorer.HasDictionaryFor(token.Source.Script) &&
+               !scorer.HasFullDictionaryFor(token.Source.Script) &&
                Scripts.IsBlindPair(token.Source.Script, direction);
     }
     public int CrossingsInto(Script direction)

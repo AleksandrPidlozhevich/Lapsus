@@ -87,8 +87,53 @@ internal sealed class PhraseContext(
             FollowNeighbours(held, false, listedOnly: true);
 
         FollowRuns();
+        FollowIntoUnlistedScripts();
 
         return Tokens;
+    }
+
+    // With no list for the script the line crossed into, nothing can vouch for "мир", so "ghbdtn vbh" would
+    // stop at "привет vbh". A word its own list does not know either goes with the crossing, key for key.
+    private void FollowIntoUnlistedScripts()
+    {
+        ScoredWord? crossing = null;
+        foreach (var token in Tokens)
+        {
+            if (!token.IsWord || !token.Chosen.Changed || token.Edits != 0 || token.ChosenScript is not { } script ||
+                script == token.Source.Script || scorer.HasFullDictionaryFor(script))
+                continue;
+
+            // Two layouts crossed into: no single answer to follow.
+            if (crossing is { } seen && seen.TargetLayoutId != token.Chosen.TargetLayoutId)
+                return;
+            crossing = token.Chosen;
+        }
+
+        if (crossing is not { } into)
+            return;
+
+        for (var i = 0; i < Tokens.Count; i++)
+        {
+            var token = Tokens[i];
+            if (!token.IsWord || token.Chosen.Changed || token.IsException ||
+                !scorer.HasFullDictionaryFor(token.Source.Script) || WordScorer.IsDictionaryHit(token.Baseline))
+                continue;
+
+            foreach (var candidate in token.Source.Candidates)
+            {
+                if (candidate.LayoutId != into.TargetLayoutId || candidate.Target != into.Target)
+                    continue;
+
+                var text = LayoutTranscoder.Transcode(token.Typed, token.Source.Map, candidate.Map);
+                if (text != token.Typed)
+                    Tokens[i] = token with
+                    {
+                        Chosen = new ScoredWord(text, candidate.Target, candidate.LayoutId, token.Baseline, true),
+                        ChosenScript = candidate.ScoringScript
+                    };
+                break;
+            }
+        }
     }
 
     // A short word both languages know goes the way of the words typed next to it on the same keys: in

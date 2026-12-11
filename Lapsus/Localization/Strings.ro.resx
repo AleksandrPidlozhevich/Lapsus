@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Corectare automată după spațiu</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Nu asta ați vrut? Backspace sau Ctrl+Z (⌘Z) imediat după aceea readuce cuvântul dvs. Apoi Lapsus doar propune corectura (Tab o acceptă), iar după trei refuzuri se oprește.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Corectează greșelile de tastare după spațiu</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Învață ce cuvinte scriu împreună</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Reține pe acest computer ce cuvânt tastați după care, astfel încât o greșeală după spațiu devine cuvântul pe care îl aveți de obicei în minte. Nu se trimite nicăieri; parolele și aplicațiile „doar comandă rapidă” nu sunt învățate.</value>
+    <value>Reține pe acest computer cuvintele pe care le scrieți și ce cuvânt tastați după care, astfel încât o greșeală după spațiu devine cuvântul pe care îl aveți de obicei în minte, iar cuvintele dvs. nu sunt trecute pe alt aspect de tastatură. Nu se trimite nicăieri; parolele și aplicațiile „doar comandă rapidă” nu sunt învățate.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Uită ce s-a învățat</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Corectarea automată nu este disponibilă în modul „doar schimbarea aranjamentului”: fără dicționare nu există cu ce verifica cuvintele.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Corectarea automată are nevoie de un dicționar al limbii dvs. sau de un model neural încărcat: fără ele nu există cu ce verifica cuvintele. Scurtătura schimbă în continuare caracterele tastă cu tastă.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Doar schimbarea aranjamentului, fără dicționare</value>
@@ -995,7 +1001,7 @@
     <value>Ce să se întâmple de la sine</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Scurtătura funcționează întotdeauna. Aceste comutatoare corectează un cuvânt imediat ce apăsați Spațiu; Backspace imediat după aceea readuce ce ați tastat.</value>
+    <value>Scurtătura funcționează întotdeauna. Aceste comutatoare corectează un cuvânt imediat ce apăsați Spațiu; Backspace imediat după aceea readuce ce ați tastat. Lapsus ține minte: data viitoare doar propune corectura (Tab o acceptă), iar după trei refuzuri lasă cuvântul în pace.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>În Setări găsiți mai mult: taste pentru o selecție (majuscule, transliterare), dictare vocală, un model AI local. Pictograma din zona de notificare le deschide.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Până descarci un dicționar, scurtătura doar schimbă caracterele tastă cu tastă, fără a corecta greșelile, iar după spațiu nu se corectează nimic. Toate limbile sunt pe pagina „Bibliotecă”.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Modelul neural corectează deja cuvintele tastate în aranjamentul greșit, cu scurtătura și după spațiu. Pentru greșelile de tastare e nevoie de un dicționar al limbii: toate limbile sunt pe pagina „Bibliotecă”.</value>
   </data>
 </root>

@@ -120,8 +120,7 @@ public partial class App : Application
             _backend = InputBackendFactory.CreateForCurrentPlatform(
                 new LayoutCorrector(new SpellChecker(), exceptions: _exceptions), _excludedApps);
             _brain = new BrainBuilder(_backend, _dictionaryStore, _modelStore, _exceptions);
-            var rejections = new AutoFixRejections(settings, store, _exceptions);
-            _backend.AutoFixRejected += (_, word) => rejections.Note(word);
+            _backend.Memory = new AutoFixRejections(settings, store, _exceptions);
             // A crash loses at most these minutes of learned pairs.
             var savePairs = new DispatcherTimer { Interval = TimeSpan.FromMinutes(5) };
             savePairs.Tick += (_, _) => WordPairsFile.Save(_backend?.Pairs);

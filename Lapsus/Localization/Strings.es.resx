@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Autocorrección tras el espacio</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>¿No era lo que querías? Retroceso o Ctrl+Z (⌘Z) justo después devuelve tu palabra. Después, Lapsus solo sugiere esa corrección (Tab la acepta) y, tras tres negativas, deja de hacerla.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Corregir erratas después del espacio</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Aprender qué palabras escribo juntas</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Recuerda en este equipo qué palabra escribes después de cuál, para que una errata tras el espacio se convierta en la palabra que sueles querer decir. Nunca se envía; las contraseñas y las apps de «solo atajo» no se aprenden.</value>
+    <value>Recuerda en este equipo las palabras que escribes y qué palabra escribes después de cuál, para que una errata tras el espacio se convierta en la palabra que sueles querer decir y tus propias palabras no se cambien a otra distribución. Nunca se envía; las contraseñas y las apps de «solo atajo» no se aprenden.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Olvidar lo aprendido</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>La autocorrección no está disponible en el modo «solo cambio de distribución»: sin diccionarios no hay con qué comprobar las palabras.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>La autocorrección necesita un diccionario de tu idioma o un modelo neuronal cargado: sin ellos no hay con qué comprobar las palabras. El atajo sigue cambiando los caracteres tecla por tecla.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Solo cambio de distribución, sin diccionarios</value>
@@ -995,7 +1001,7 @@
     <value>Qué debe ocurrir por sí solo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>El atajo funciona siempre. Estos interruptores corrigen una palabra en cuanto pulsas Espacio; Retroceso justo después devuelve lo que escribiste.</value>
+    <value>El atajo funciona siempre. Estos interruptores corrigen una palabra en cuanto pulsas Espacio; Retroceso justo después devuelve lo que escribiste. Lapsus lo recuerda: la próxima vez solo sugiere la corrección (Tab la acepta) y, tras tres negativas, deja la palabra en paz.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>En Ajustes hay más: teclas para una selección (mayúsculas, transliteración), dictado por voz, un modelo de IA local. El icono de la bandeja los abre.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Hasta que descargues un diccionario, el atajo solo cambia los caracteres tecla por tecla, sin corregir erratas, y no se corrige nada tras el espacio. Todos los idiomas están en la página «Biblioteca».</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>El modelo neuronal ya corrige las palabras escritas con la distribución equivocada, con el atajo y tras el espacio. Las erratas necesitan un diccionario del idioma: todos los idiomas están en la página «Biblioteca».</value>
   </data>
 </root>

@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Rätta automatiskt efter mellanslag</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Inte det du menade? Backsteg eller Ctrl+Z (⌘Z) direkt efteråt ger tillbaka ditt ord. Sedan föreslår Lapsus bara rättelsen (Tab tar den), och efter tre nej slutar den.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Rätta stavfel efter mellanslag</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Lär dig vilka ord jag skriver tillsammans</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Minns på den här datorn vilket ord du skriver efter vilket, så att ett stavfel efter mellanslag blir ordet du brukar mena. Skickas aldrig någonstans; lösenord och appar med ”bara kortkommando” lärs inte in.</value>
+    <value>Minns på den här datorn orden du skriver och vilket ord du skriver efter vilket, så att ett stavfel efter mellanslag blir ordet du brukar mena och dina egna ord inte byts till en annan layout. Skickas aldrig någonstans; lösenord och appar med ”bara kortkommando” lärs inte in.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Glöm det inlärda</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Autorättning är inte tillgänglig i läget ”Endast layoutbyte”: utan ordlistor finns inget att kontrollera orden mot.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Autorättning kräver en ordlista för ditt språk eller en inläst neural modell: utan dem finns inget att kontrollera orden mot. Snabbtangenten byter fortfarande tecken tangent för tangent.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Endast layoutbyte, utan ordlistor</value>
@@ -995,7 +1001,7 @@
     <value>Vad som ska hända av sig självt</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Snabbtangenten fungerar alltid. De här reglagen rättar ett ord så fort du trycker på mellanslag; Backsteg direkt efteråt ger tillbaka det du skrev.</value>
+    <value>Snabbtangenten fungerar alltid. De här reglagen rättar ett ord så fort du trycker på mellanslag; Backsteg direkt efteråt ger tillbaka det du skrev. Lapsus minns det: nästa gång föreslår den bara rättelsen (Tab tar den), och efter tre nej låter den ordet vara.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Det finns mer i Inställningar: tangenter för markerad text (versaler och gemener, translitterering), diktering, en lokal AI-modell. Ikonen i meddelandefältet öppnar dem.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Tills en ordlista har laddats ned byter kortkommandot bara tecknen tangent för tangent, utan att rätta stavfel, och inget rättas efter blanksteg. Alla språk finns på sidan ”Bibliotek”.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Den neurala modellen rättar redan ord skrivna med fel layout — med snabbtangenten och efter mellanslag. Stavfel kräver en ordlista för språket: alla språk finns på sidan ”Bibliotek”.</value>
   </data>
 </root>
