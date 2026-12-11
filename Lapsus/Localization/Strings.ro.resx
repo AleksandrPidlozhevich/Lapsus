@@ -899,7 +899,7 @@
     <value>Setările au fost exportate.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Setările au fost importate. Închideți Lapsus și porniți-l din nou pentru a le aplica.</value>
+    <value>Setările au fost importate. Lapsus repornește pentru a le aplica.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Fișierul nu a putut fi scris.</value>

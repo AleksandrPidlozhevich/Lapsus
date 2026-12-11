@@ -26,7 +26,9 @@ internal sealed class SingleInstance : IDisposable
         _showEvent = showEvent;
     }
 
-    public static SingleInstance? TryAcquire()
+    public const string RestartArg = "--restart";
+
+    public static SingleInstance? TryAcquire(bool waitForPrevious = false)
     {
         // .NET keeps named mutexes under /tmp/.dotnet/shm, which the sandbox denies. Launch Services
         // refuses a second copy instead (LSMultipleInstancesProhibited in the bundle's Info.plist).
@@ -34,6 +36,18 @@ internal sealed class SingleInstance : IDisposable
             return new SingleInstance(new Mutex(true), null);
 
         var mutex = new Mutex(true, MutexName, out var createdNew);
+
+        if (!createdNew && waitForPrevious)
+        {
+            try
+            {
+                createdNew = mutex.WaitOne(TimeSpan.FromSeconds(6));
+            }
+            catch (AbandonedMutexException)
+            {
+                createdNew = true;
+            }
+        }
 
         if (!createdNew)
         {

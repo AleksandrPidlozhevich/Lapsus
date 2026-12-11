@@ -899,7 +899,7 @@
     <value>Impostazioni esportate.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Impostazioni importate. Chiudi Lapsus e riavvialo per applicarle.</value>
+    <value>Impostazioni importate. Lapsus si sta riavviando per applicarle.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Impossibile scrivere il file.</value>

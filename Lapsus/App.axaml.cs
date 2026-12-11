@@ -180,7 +180,7 @@ public partial class App : Application
             // shown one unasked.
             if (firstRun || _settingsViewModel.OnboardingPending)
                 Dispatcher.UIThread.Post(ShowOnboarding, DispatcherPriority.Loaded);
-            else if (nothingToCorrectWith)
+            else if (nothingToCorrectWith || Environment.GetCommandLineArgs().Contains(SingleInstance.RestartArg))
                 Dispatcher.UIThread.Post(ShowWindow, DispatcherPriority.Loaded);
             else
                 Dispatcher.UIThread.Post(
@@ -602,6 +602,17 @@ public partial class App : Application
 
         _window.Show();
         _window.Activate();
+    }
+
+    internal void Restart()
+    {
+        if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop ||
+            Environment.ProcessPath is not { } exe)
+            return;
+
+        PerformExitCleanup();
+        System.Diagnostics.Process.Start(exe, SingleInstance.RestartArg);
+        desktop.Shutdown();
     }
 
     internal void ShowOnboarding()

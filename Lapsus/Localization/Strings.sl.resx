@@ -899,7 +899,7 @@
     <value>Nastavitve so izvožene.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Nastavitve so uvožene. Zaprite Lapsus in ga znova zaženite, da začnejo veljati.</value>
+    <value>Nastavitve so uvožene. Lapsus se znova zaganja, da začnejo veljati.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Datoteke ni bilo mogoče zapisati.</value>

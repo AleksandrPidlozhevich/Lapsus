@@ -899,7 +899,7 @@
     <value>ההגדרות יוצאו.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>ההגדרות יובאו. צאו מ-Lapsus והפעילו אותו מחדש כדי להחיל אותן.</value>
+    <value>ההגדרות יובאו. Lapsus מופעל מחדש כדי להחיל אותן.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>לא ניתן היה לכתוב את הקובץ.</value>

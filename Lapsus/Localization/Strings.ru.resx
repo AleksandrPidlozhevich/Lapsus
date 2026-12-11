@@ -899,7 +899,7 @@
     <value>Настройки экспортированы.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Настройки импортированы. Закройте Lapsus и запустите снова, чтобы они вступили в силу.</value>
+    <value>Настройки импортированы. Lapsus перезапускается, чтобы они вступили в силу.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Не удалось записать файл.</value>

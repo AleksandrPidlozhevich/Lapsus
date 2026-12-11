@@ -899,7 +899,7 @@
     <value>Podešavanja su izvezena.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Podešavanja su uvezena. Zatvorite Lapsus i pokrenite ga ponovo da bi počela da važe.</value>
+    <value>Podešavanja su uvezena. Lapsus se ponovo pokreće da bi počela da važe.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Datoteka nije mogla da se upiše.</value>

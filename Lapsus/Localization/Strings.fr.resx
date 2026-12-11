@@ -899,7 +899,7 @@
     <value>Réglages exportés.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Réglages importés. Quittez Lapsus et relancez-le pour les appliquer.</value>
+    <value>Réglages importés. Lapsus redémarre pour les appliquer.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Le fichier n’a pas pu être écrit.</value>

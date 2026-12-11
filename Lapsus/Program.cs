@@ -27,7 +27,7 @@ internal sealed class Program
         velopack.Run();
 #endif
 
-        using var instance = SingleInstance.TryAcquire();
+        using var instance = SingleInstance.TryAcquire(Array.IndexOf(args, SingleInstance.RestartArg) >= 0);
         if (instance is null)
             return 0;
 

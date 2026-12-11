@@ -899,7 +899,7 @@
     <value>Definições exportadas.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Definições importadas. Feche o Lapsus e volte a abri-lo para as aplicar.</value>
+    <value>Definições importadas. O Lapsus está a reiniciar para as aplicar.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Não foi possível gravar o ficheiro.</value>

@@ -899,7 +899,7 @@
     <value>A beállítások exportálva.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>A beállítások importálva. Lépjen ki a Lapsusból, és indítsa újra, hogy érvénybe lépjenek.</value>
+    <value>A beállítások importálva. A Lapsus újraindul, hogy érvénybe lépjenek.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>A fájlt nem sikerült írni.</value>

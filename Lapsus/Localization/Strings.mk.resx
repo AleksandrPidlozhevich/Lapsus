@@ -899,7 +899,7 @@
     <value>Поставките се извезени.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Поставките се увезени. Затворете го Lapsus и стартувајте го повторно за да важат.</value>
+    <value>Поставките се увезени. Lapsus се рестартира за да важат.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Датотеката не можеше да се запише.</value>
