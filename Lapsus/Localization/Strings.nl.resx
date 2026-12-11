@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Automatisch corrigeren na spatie</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Niet wat je bedoelde? Backspace of Ctrl+Z (⌘Z) direct daarna zet je woord terug. Daarna stelt Lapsus die verbetering alleen voor (Tab neemt die over), en na drie keer nee stopt het.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Typefouten na de spatie corrigeren</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Leren welke woorden ik samen schrijf</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Onthoudt op deze computer welk woord je na welk typt, zodat een typfout na een spatie het woord wordt dat je meestal bedoelt. Wordt nooit verzonden; wachtwoorden en apps met ‘alleen sneltoets’ worden niet geleerd.</value>
+    <value>Onthoudt op deze computer de woorden die je schrijft en welk woord je na welk typt, zodat een typfout na een spatie het woord wordt dat je meestal bedoelt en je eigen woorden niet naar een andere indeling worden omgezet. Wordt nooit verzonden; wachtwoorden en apps met ‘alleen sneltoets’ worden niet geleerd.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Geleerde vergeten</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Automatische correctie is niet beschikbaar in de modus ‘Alleen indelingswissel’: zonder woordenboeken is er niets om woorden mee te controleren.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Automatische correctie heeft een woordenboek voor je taal of een geladen neuraal model nodig: zonder die is er niets om woorden mee te controleren. De sneltoets wisselt de tekens nog steeds per toets.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Alleen indelingswissel, zonder woordenboeken</value>
@@ -995,7 +1001,7 @@
     <value>Wat er vanzelf moet gebeuren</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>De sneltoets werkt altijd. Deze schakelaars verbeteren een woord zodra je op de spatiebalk drukt; Backspace direct daarna zet terug wat je typte.</value>
+    <value>De sneltoets werkt altijd. Deze schakelaars verbeteren een woord zodra je op de spatiebalk drukt; Backspace direct daarna zet terug wat je typte. Lapsus onthoudt dat: de volgende keer stelt het de verbetering alleen voor (Tab neemt die over), en na drie keer nee laat het het woord met rust.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>In Instellingen staat meer: toetsen voor geselecteerde tekst (hoofdletters, transliteratie), typen met je stem, een lokaal AI-model. Het pictogram in het systeemvak opent ze.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Tot er een woordenboek is gedownload, wisselt de sneltoets de tekens alleen per toets, zonder typfouten te verbeteren, en na een spatie wordt niets verbeterd. Alle talen staan op de pagina ‘Bibliotheek’.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Het neurale model verbetert al woorden die in de verkeerde indeling zijn getypt — met de sneltoets en na een spatie. Voor typfouten is een woordenboek van de taal nodig: alle talen staan op de pagina ‘Bibliotheek’.</value>
   </data>
 </root>

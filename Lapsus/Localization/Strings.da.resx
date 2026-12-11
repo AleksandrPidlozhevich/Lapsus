@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Ret automatisk efter mellemrum</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Ikke det, du mente? Backspace eller Ctrl+Z (⌘Z) lige efter giver dit ord tilbage. Derefter foreslår Lapsus kun rettelsen (Tab tager imod den), og efter tre nej holder den op.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Ret tastefejl efter mellemrum</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Lær hvilke ord jeg skriver sammen</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Husker på denne computer, hvilket ord du skriver efter hvilket, så en tastefejl efter mellemrum bliver det ord, du normalt mener. Sendes aldrig nogen steder; adgangskoder og apps med “kun genvej” læres ikke.</value>
+    <value>Husker på denne computer de ord, du skriver, og hvilket ord du skriver efter hvilket, så en tastefejl efter mellemrum bliver det ord, du normalt mener, og dine egne ord ikke skiftes til et andet layout. Sendes aldrig nogen steder; adgangskoder og apps med “kun genvej” læres ikke.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Glem det lærte</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Autoretning er ikke tilgængelig i tilstanden »Kun layoutskift«: uden ordbøger er der intet at tjekke ordene mod.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Autoretning kræver en ordbog til dit sprog eller en indlæst neural model: uden dem er der intet at tjekke ordene mod. Genvejstasten bytter stadig tegnene tast for tast.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Kun layoutskift, uden ordbøger</value>
@@ -995,7 +1001,7 @@
     <value>Hvad der skal ske af sig selv</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Genvejstasten virker altid. Disse kontakter retter et ord, så snart du trykker på mellemrum; Backspace lige efter giver dig det skrevne tilbage.</value>
+    <value>Genvejstasten virker altid. Disse kontakter retter et ord, så snart du trykker på mellemrum; Backspace lige efter giver dig det skrevne tilbage. Lapsus husker det: næste gang foreslår den kun rettelsen (Tab tager imod den), og efter tre nej lader den ordet være.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Der er mere i Indstillinger: taster til markeret tekst (store og små bogstaver, translitteration), diktering, en lokal AI-model. Ikonet i meddelelsesområdet åbner dem.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Indtil en ordbog er hentet, bytter genvejen kun tegnene tast for tast uden at rette slåfejl, og intet rettes efter mellemrum. Alle sprog findes på siden “Bibliotek”.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Den neurale model retter allerede ord skrevet med forkert layout — med genvejstasten og efter mellemrum. Tastefejl kræver en ordbog til sproget: alle sprog findes på siden “Bibliotek”.</value>
   </data>
 </root>

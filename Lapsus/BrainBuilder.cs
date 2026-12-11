@@ -7,6 +7,7 @@ using Lapsus.Neural;
 using Lapsus.Settings;
 using Lapsus.ViewModels;
 using System;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -80,8 +81,12 @@ internal sealed class BrainBuilder(
             }
             else
             {
+                // shortcut: words learned this session count from the next rebuild (start, a settings change); rebuild on the pairs' save if that lag matters.
+                var languages = Settings.LayoutLanguages().ToArray();
+                var kept = backend.Pairs?.KeptWords();
                 corrector = await Task
-                    .Run(() => new LayoutCorrector(new SpellChecker(installed), exceptions: exceptions))
+                    .Run(() => new LayoutCorrector(
+                        new SpellChecker(dictionaryStore.ForCorrection(languages, kept)), exceptions: exceptions))
                     .ConfigureAwait(true);
             }
 
@@ -137,7 +142,7 @@ internal sealed class BrainBuilder(
             _loadedModel = null;
             await Task.Run(llm.Unload).ConfigureAwait(true);
             models.ReportNeedsModel();
-            return new NeuralPhraseRewriter(llm, await BuildAdviserAsync(), exceptions);
+            return await WithoutModelAsync(llm);
         }
 
         var path = modelStore.PathFor(modelId);
@@ -172,7 +177,7 @@ internal sealed class BrainBuilder(
             await Task.Run(llm.Unload).ConfigureAwait(true);
             models.ReportLoadFailed(ex.Message);
 
-            return new NeuralPhraseRewriter(llm, await BuildAdviserAsync(), exceptions);
+            return await WithoutModelAsync(llm);
         }
     }
 
@@ -186,15 +191,22 @@ internal sealed class BrainBuilder(
                 ServerMessages.Describe(error, server, RemoteLlm.Path)));
     }
 
+    // No model and no word list: swap characters by key instead of leaving the hotkey dead.
+    private async Task<IPhraseCorrector> WithoutModelAsync(ILocalLlm llm)
+    {
+        return await BuildAdviserAsync() is { } adviser
+            ? new NeuralPhraseRewriter(llm, adviser, exceptions)
+            : new PlainLayoutSwitcher(exceptions);
+    }
+
     private async Task<IPhraseCorrector?> BuildAdviserAsync()
     {
-        var installed = dictionaryStore.Installed();
-        if (installed.Count == 0)
-            return null;
-
+        var languages = Settings?.LayoutLanguages().ToArray() ?? [];
+        var kept = backend.Pairs?.KeptWords();
         return await Task
-            .Run(IPhraseCorrector () =>
-                new LayoutCorrector(new SpellChecker(installed), exceptions: exceptions))
+            .Run(IPhraseCorrector? () => dictionaryStore.ForCorrection(languages, kept) is { Count: > 0 } sources
+                ? new LayoutCorrector(new SpellChecker(sources), exceptions: exceptions)
+                : null)
             .ConfigureAwait(true);
     }
 #endif

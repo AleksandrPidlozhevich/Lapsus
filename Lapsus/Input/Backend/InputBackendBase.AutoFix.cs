@@ -118,6 +118,15 @@ internal abstract partial class InputBackendBase<TFocus>
         if (!Corrector.IsReady || !_buffer.Segment.EndsWith(word + " " + tail, StringComparison.Ordinal))
             return;
 
+        // The fixed word erased and this one typed in its place as it was: the fix was not wanted, nor is it now.
+        var erased = _erasedFix;
+        _erasedFix = null;
+        if (erased is { } wasFixed && wasFixed.Word == word && IsStillFocused(wasFixed.Owner))
+        {
+            RejectFix(word);
+            return;
+        }
+
         // Without layout switching a digit stays a digit.
         var letterDigits = AutoMode ? LetterDigits() : null;
         if (!AutoCorrectPolicy.IsEligible(word, _lineDirection is not null, letterDigits: letterDigits))
@@ -156,9 +165,16 @@ internal abstract partial class InputBackendBase<TFocus>
             return;
 
         phrase = PreferUsersWord(word, tail, phrase);
+        phrase = UsersChoice(word, phrase, source);
 
         if (phrase.Changed && !AutoCorrectPolicy.ReadsThrough(word, phrase.Corrected))
             return;
+
+        if (phrase.Changed && (Memory?.Doubts(word) == true || IsUnvouched(word, phrase.Corrected)))
+        {
+            Offer(new OfferedFix(word, phrase, source, BufferOwner) { Tail = tail });
+            return;
+        }
 
         var crossedInto = _lineDirection is null && phrase.Changed &&
                           Scripts.Dominant(phrase.Corrected) is { } into && into != Scripts.Dominant(word)
@@ -182,6 +198,7 @@ internal abstract partial class InputBackendBase<TFocus>
         if (_buffer.TryReplaceTrailing(original, replacement))
         {
             _committedLength = _buffer.Length - replacement.Length;
+            _recentFix = new RecentFix(word, (phrase.Corrected + " ").Length, BufferOwner) { Tail = tail };
             if (tail.Length == 0)
                 _lastAutoFix = new AppliedAutoFix(
                     word, original, replacement, source, BufferOwner,
@@ -200,6 +217,34 @@ internal abstract partial class InputBackendBase<TFocus>
         SwitchLayoutIfRequested(phrase.TargetLayout, phrase.TargetLayoutId);
         AutoFixApplied?.Invoke(this, EventArgs.Empty);
         RaiseFixed(phrase.TargetLayout, phrase.TargetLayoutId);
+    }
+
+    // A word moved into another script that no list there has: only the letter models chose it, and they are wrong
+    // often enough to ask first. A script with no list at all says nothing either way.
+    private bool IsUnvouched(string typed, string corrected)
+    {
+        return Scripts.Dominant(corrected) is { } into && into != Scripts.Dominant(typed) &&
+               Corrector.Knows(into) && !Corrector.KnowsWord(corrected, into);
+    }
+
+    // A reading the user picked in the hotkey's circle for this word, often enough to be a habit, comes first.
+    private PhraseCorrection UsersChoice(string word, PhraseCorrection phrase, InstalledLayout? source)
+    {
+        if (Memory?.ChoiceFor(word) is not { } choice || choice.Text == word)
+            return phrase;
+
+        var layout = choice.LayoutId is null ? null : Layouts?.FirstOrDefault(l => l.LayoutId == choice.LayoutId);
+        var switches = layout is not null && layout.LayoutId != source?.LayoutId;
+        if (switches && !AutoMode)
+            return phrase;
+
+        return phrase with
+        {
+            Corrected = choice.Text,
+            Changed = true,
+            TargetLayout = switches ? layout!.Target : null,
+            TargetLayoutId = switches ? layout!.LayoutId : null
+        };
     }
 
     private PhraseCorrection PreferUsersWord(string word, string tail, PhraseCorrection phrase)
@@ -236,6 +281,151 @@ internal abstract partial class InputBackendBase<TFocus>
 
     public event EventHandler<string>? AutoFixRejected;
 
+    public ICorrectionMemory? Memory { get; set; }
+
+    // undone: a fix that was made, taken back; an offer declined was never made, and the stats count only the former.
+    private void RejectFix(string word, bool undone = true)
+    {
+        Memory?.Rejected(word);
+        if (undone)
+            AutoFixRejected?.Invoke(this, word);
+    }
+
+    // The last fix made after Space, until it is erased: then the word typed again in its place is compared.
+    private RecentFix? _recentFix;
+
+    private (string Word, TFocus Owner)? _erasedFix;
+
+    private sealed class RecentFix(string word, int fixedLength, TFocus owner)
+    {
+        public string Word { get; } = word;
+
+        public TFocus Owner { get; } = owner;
+
+        // Keys of the fixed word and its space not yet erased.
+        public int FixedLeft { get; set; } = fixedLength;
+
+        public string Tail { get; set; } = string.Empty;
+    }
+
+    // Keys erased: from the tail first, then from the fixed word; with the whole word gone, it was erased.
+    private void EraseFromRecentFix(bool wholeWord)
+    {
+        if (_recentFix is not { } recent)
+            return;
+
+        if (wholeWord ? recent.Tail.Trim().Length == 0 : recent.Tail.Length == 0 && recent.FixedLeft <= 1)
+        {
+            _erasedFix = (recent.Word, recent.Owner);
+            _recentFix = null;
+            return;
+        }
+
+        if (wholeWord)
+            _recentFix = null;
+        else if (recent.Tail.Length > 0)
+            recent.Tail = recent.Tail[..^1];
+        else
+            recent.FixedLeft--;
+    }
+
+    // A fix offered, not made: Tab takes it while the next word is being typed; that word's end declines it.
+    private OfferedFix? _offer;
+
+    private sealed class OfferedFix(string word, PhraseCorrection phrase, InstalledLayout? source, TFocus owner)
+    {
+        public string Word { get; } = word;
+
+        public PhraseCorrection Phrase { get; } = phrase;
+
+        public InstalledLayout? Source { get; } = source;
+
+        public TFocus Owner { get; } = owner;
+
+        public string Tail { get; set; } = string.Empty;
+    }
+
+    private void Offer(OfferedFix offer)
+    {
+        DropOffer(declined: _offer is not null);
+        _offer = offer;
+        UpdateWordHint();
+    }
+
+    private void DropOffer(bool declined)
+    {
+        if (_offer is not { } offer)
+            return;
+
+        _offer = null;
+        UpdateWordHint();
+        if (declined)
+            RejectFix(offer.Word, undone: false);
+    }
+
+    // A key typed while a fix is offered: a space that ends a further word, or Enter, declines it.
+    private void NoteKeyForOffer(char ch)
+    {
+        if (_offer is not { } offer)
+            return;
+
+        if (char.IsControl(ch) || (ch == ' ' && offer.Tail.Trim().Length > 0))
+            DropOffer(declined: true);
+        else
+            offer.Tail += ch;
+    }
+
+    private void BackspaceIntoOffer()
+    {
+        if (_offer is not { } offer)
+            return;
+
+        if (offer.Tail.Length > 0)
+            offer.Tail = offer.Tail[..^1];
+        else
+            DropOffer(declined: false);
+    }
+
+    private void AcceptOffer(OfferedFix offer)
+    {
+        DropOffer(declined: false);
+        var typed = offer.Word + " " + offer.Tail;
+        if (!IsStillFocused(offer.Owner) || InputBlockedReason() is not null ||
+            !_buffer.Segment.EndsWith(typed, StringComparison.Ordinal))
+            return;
+
+        var replacement = offer.Phrase.Corrected + " " + offer.Tail;
+        if (!TryInject(typed.Length, replacement))
+            return;
+
+        _bufferGeneration++;
+        if (!_buffer.TryReplaceTrailing(typed, replacement))
+            ResetTypingBuffer();
+
+        Memory?.Accepted(offer.Word);
+        RaiseCorrected(offer.Word, offer.Phrase.Corrected, offer.Source?.Target, offer.Phrase.TargetLayout);
+        SwitchLayoutIfRequested(offer.Phrase.TargetLayout, offer.Phrase.TargetLayoutId);
+        RaiseFixed(offer.Phrase.TargetLayout, offer.Phrase.TargetLayoutId);
+    }
+
+    // Where the hotkey's circle came to rest says what the user wanted: back to the typed word is a no to the fix
+    // after Space; any other reading of one word is a choice.
+    private void SettleCycle()
+    {
+        if (_cycle is not { Index: > 0 } cycle || Memory is not { } memory)
+            return;
+
+        var text = cycle.Current.Text.TrimEnd(' ');
+        var typed = cycle.Typed.Trim();
+        if (typed.Length == 0 || typed.Any(char.IsWhiteSpace))
+            return;
+
+        if (cycle.AutoFixed && text == typed)
+            RejectFix(typed);
+        else if (text != typed)
+            memory.Chose(typed, new ChosenReading(text, cycle.Current.TargetLayoutId));
+    }
+
     // Runs after the Backspace itself: the field and the buffer have both lost the trailing space by now.
     private void UndoAutoFix(AppliedAutoFix fix)
     {
@@ -255,6 +445,7 @@ internal abstract partial class InputBackendBase<TFocus>
         }
 
         _cycle = null;
+        _recentFix = null;
         _committedLength = _buffer.Length - fix.Typed.Length;
         _lineDirection = null;
         _skippedRun.Clear();
@@ -264,7 +455,7 @@ internal abstract partial class InputBackendBase<TFocus>
         if (fix.SwitchedLayout && fix.Source is { } source)
             SwitchLayoutIfRequested(source.Target, source.LayoutId);
 
-        AutoFixRejected?.Invoke(this, fix.Word);
+        RejectFix(fix.Word);
     }
 
     private string ReadRunAgain(string[] run, Script direction)

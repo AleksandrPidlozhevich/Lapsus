@@ -9,6 +9,9 @@ internal readonly record struct LoadedDictionary(
     Dictionary<string, long> Counts, Lazy<SymSpellEngine> Index, double LogMaxCount, CharNgramModel? Ngrams,
     Script Script, bool CommaBelow)
 {
+    // A short list: its words are known, but nothing is respelled from it.
+    public bool LookupOnly { get; init; }
+
     public SymSpellEngine Engine => Index.Value;
 
     public string Key(string word)

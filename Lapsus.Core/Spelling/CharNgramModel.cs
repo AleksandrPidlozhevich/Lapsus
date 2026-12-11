@@ -19,16 +19,18 @@ public sealed class CharNgramModel
 
     private readonly double _hi;
     private readonly double _lo;
+    private readonly double _ceiling;
 
     private CharNgramModel(
         Dictionary<long, double> trigrams, Dictionary<int, double> contexts, int alphabet, double hi, double lo,
-        int trainedWords)
+        int trainedWords, double ceiling = 1.0)
     {
         _trigrams = trigrams;
         _contexts = contexts;
         _alphabet = alphabet;
         _hi = hi;
         _lo = lo;
+        _ceiling = ceiling;
         TrainedWords = trainedWords;
     }
 
@@ -88,13 +90,82 @@ public sealed class CharNgramModel
         return new CharNgramModel(trigrams, contexts, model._alphabet, hi, lo, trained.Count);
     }
 
+    // Trigram weights, alphabet and calibration; context sums follow from the trigrams. Rounded weights: the
+    // built-in models (tools/Lapsus.Lexicons --ngrams) are a quarter the size and score the same.
+    public void Write(TextWriter writer)
+    {
+        var invariant = System.Globalization.CultureInfo.InvariantCulture;
+        writer.Write(string.Create(invariant, $"{_alphabet} {_hi:R} {_lo:R} {TrainedWords}\n"));
+        foreach (var (key, weight) in _trigrams.OrderBy(e => e.Key))
+        {
+            writer.Write((char)(key >> 32));
+            writer.Write((char)((key >> 16) & 0xFFFF));
+            writer.Write((char)(key & 0xFFFF));
+            writer.Write(string.Create(invariant, $" {Math.Round(weight, 1)}\n"));
+        }
+    }
+
+    public static CharNgramModel? Read(TextReader reader, double ceiling = 1.0)
+    {
+        var invariant = System.Globalization.CultureInfo.InvariantCulture;
+        if (reader.ReadLine()?.Split(' ') is not [var alphabet, var hi, var lo, var trained])
+            return null;
+
+        var trigrams = new Dictionary<long, double>();
+        var contexts = new Dictionary<int, double>();
+        while (reader.ReadLine() is { } line)
+        {
+            if (line.Length < 5 || line[3] != ' ')
+                return null;
+
+            var weight = double.Parse(line.AsSpan(4), invariant);
+            Add(trigrams, Key(line[0], line[1], line[2]), weight);
+            Add(contexts, Key(line[0], line[1]), weight);
+        }
+
+        return new CharNgramModel(trigrams, contexts, int.Parse(alphabet, invariant), double.Parse(hi, invariant),
+            double.Parse(lo, invariant), int.Parse(trained, invariant), ceiling);
+    }
+
+    // Measured on full lists: at the full ceiling English words typed right were read as Russian twice as often;
+    // at 0.15 no more than without a model, while Ukrainian misread as Russian fell from 80 to 47 in 300.
+    private const double BuiltInCeiling = 0.15;
+
+    private static readonly Dictionary<string, CharNgramModel?> BuiltIn = new(StringComparer.OrdinalIgnoreCase);
+
+    // Learned from the language's full list, as an installed list would teach it; null when none ships.
+    public static CharNgramModel? BuiltInFor(string languageCode)
+    {
+        lock (BuiltIn)
+        {
+            if (BuiltIn.TryGetValue(languageCode, out var cached))
+                return cached;
+
+            var name = $"Lapsus.Core.Spelling.Data.{languageCode.ToLowerInvariant()}.ngrams.gz";
+            using var stream = typeof(CharNgramModel).Assembly.GetManifestResourceStream(name);
+            CharNgramModel? model = null;
+            if (stream is not null)
+            {
+                using var unzipped = new System.IO.Compression.GZipStream(stream, System.IO.Compression.CompressionMode.Decompress);
+                using var reader = new StreamReader(unzipped, System.Text.Encoding.UTF8);
+                model = Read(reader, BuiltInCeiling);
+            }
+
+            return BuiltIn[languageCode] = model;
+        }
+    }
+
     public double Score(string word)
     {
-        if (string.IsNullOrEmpty(word))
-            return 0.0;
+        return Math.Clamp(Plausibility(word) / _ceiling, 0.0, 1.0);
+    }
 
-        var lower = word.ToLowerInvariant();
-        return Math.Clamp((AverageLogProb(lower) - _lo) / (_hi - _lo), 0.0, 1.0);
+    // 0 where a reversed word of the language sits, 1 where a real one does; unclamped, so two readings compare.
+    public double Plausibility(string word)
+    {
+        return string.IsNullOrEmpty(word)
+            ? double.NegativeInfinity
+            : (AverageLogProb(word.ToLowerInvariant()) - _lo) / (_hi - _lo);
     }
 
     public double AverageLogProb(string word)

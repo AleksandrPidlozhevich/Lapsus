@@ -131,6 +131,7 @@ internal static class MacOSNativeMethods
 
     public const int SpaceKeyCode = 0x31;
     public const int DeleteKeyCode = 0x33;
+    public const int ZKeyCode = 0x06;
     public const int ForwardDeleteKeyCode = 0x75;
 
     public const int TabKeyCode = 0x30;

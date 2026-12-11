@@ -137,7 +137,11 @@ public partial class SettingsViewModel : ViewModelBase
         Exclusions = new ExclusionsViewModel(exceptions, excludedApps);
 
         Dictionaries = new DictionariesViewModel(dictionaryStore, _rebuildBrain, LayoutLanguages);
-        Dictionaries.Installed.CollectionChanged += (_, _) => BuildPreferences(_settings.PreferredLayout);
+        Dictionaries.Installed.CollectionChanged += (_, _) =>
+        {
+            BuildPreferences(_settings.PreferredLayout);
+            RefreshAutoModeSwitch();
+        };
 
         Models = new ModelsViewModel(
             modelStore, settings, store, _rebuildBrain,
@@ -145,7 +149,10 @@ public partial class SettingsViewModel : ViewModelBase
         Models.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(ModelsViewModel.IsModelLoaded))
+            {
                 UpdateStatus();
+                RefreshAutoModeSwitch();
+            }
         };
 
         License = license;
@@ -338,12 +345,28 @@ public partial class SettingsViewModel : ViewModelBase
 
     public bool AutoFixTyposSwitchEnabled => AutoModeSwitchEnabled;
 
-    private bool AutoModeAllowed => !PlainLayoutSwitch;
+    private bool AutoModeAllowed => !PlainLayoutSwitch && CanJudgeWords;
+
+    // Without a dictionary or a loaded model the brain only swaps keys, and a fix after Space would do nothing.
+    private bool CanJudgeWords => Dictionaries.HasInstalled || (NeuralCorrectionEnabled && Models.IsModelLoaded);
 
     public string? AutoModeBlockedHint =>
         !IsSupported ? null
         : PlainLayoutSwitch ? L["AutoCorrect_Blocked_Plain"]
+        : !CanJudgeWords ? L["AutoCorrect_Blocked_NoBrain"]
         : null;
+
+    // With a model loaded the hotkey and the fix after Space already read the layout; only typos wait for a list.
+    public string NoDictionaryBody =>
+        L[NeuralCorrectionEnabled && Models.IsModelLoaded ? "NoDict_Body_Neural" : "NoDict_Body"];
+
+    private void RefreshAutoModeSwitch()
+    {
+        OnPropertyChanged(nameof(NoDictionaryBody));
+        OnPropertyChanged(nameof(AutoModeSwitchEnabled));
+        OnPropertyChanged(nameof(AutoFixTyposSwitchEnabled));
+        OnPropertyChanged(nameof(AutoModeBlockedHint));
+    }
 
     public string CaptureLabel => L[!Enabled ? "Capture_Off" : Pausing.IsPaused ? "Capture_Paused" : "Capture_On"];
 
@@ -439,9 +462,7 @@ public partial class SettingsViewModel : ViewModelBase
         _store.Save(_settings);
         _backend.AutoMode = AutoMode;
         _backend.SkipPasswordFields = _settings.SkipsPasswordFields();
-        OnPropertyChanged(nameof(AutoModeSwitchEnabled));
-        OnPropertyChanged(nameof(AutoFixTyposSwitchEnabled));
-        OnPropertyChanged(nameof(AutoModeBlockedHint));
+        RefreshAutoModeSwitch();
         UpdateStatus();
         if (!_skipBrainRebuild)
             _ = _rebuildBrain();
@@ -514,6 +535,7 @@ public partial class SettingsViewModel : ViewModelBase
         Models.RefreshLabels();
         Updates.RefreshLabels();
         OnPropertyChanged(nameof(AutoModeBlockedHint));
+        OnPropertyChanged(nameof(NoDictionaryBody));
 
         UpdateStatus();
         Stats.Refresh();

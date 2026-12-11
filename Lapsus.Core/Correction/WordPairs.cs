@@ -14,8 +14,15 @@ public sealed class WordPairs
 
     private const int MaxWordLength = 30;
 
+    // Words left standing at a line's end, the user's own vocabulary; past this many every count is halved too.
+    private const int MaxKept = 20_000;
+
+    // Kept this often, a word is known as a short list knows its words.
+    private const int MinKept = 3;
+
     private readonly Lock _gate = new();
     private readonly Dictionary<string, Dictionary<string, int>> _after = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> _kept = new(StringComparer.Ordinal);
     private int _pairs;
     private bool _dirty;
 
@@ -42,6 +49,35 @@ public sealed class WordPairs
 
             _dirty = true;
         }
+    }
+
+    public void NoteKept(string word)
+    {
+        if (Normalize(word) is not { } kept)
+            return;
+
+        lock (_gate)
+        {
+            _kept[kept] = _kept.GetValueOrDefault(kept) + 1;
+            if (_kept.Count > MaxKept)
+                Halve(_kept);
+            _dirty = true;
+        }
+    }
+
+    public int KeptCount(string word)
+    {
+        if (Normalize(word) is not { } kept)
+            return 0;
+
+        lock (_gate)
+            return _kept.GetValueOrDefault(kept);
+    }
+
+    public IReadOnlyList<string> KeptWords()
+    {
+        lock (_gate)
+            return _kept.Where(e => e.Value >= MinKept).Select(e => e.Key).Order(StringComparer.Ordinal).ToList();
     }
 
     public int CountOf(string previous, string word)
@@ -106,6 +142,7 @@ public sealed class WordPairs
         lock (_gate)
         {
             _after.Clear();
+            _kept.Clear();
             _pairs = 0;
             _dirty = true;
         }
@@ -124,7 +161,17 @@ public sealed class WordPairs
             {
                 var parts = line.Split('\t');
                 if (parts.Length != 3 || !int.TryParse(parts[2], out var count) || count <= 0 ||
-                    Normalize(parts[0]) is not { } before || Normalize(parts[1]) is not { } next)
+                    Normalize(parts[1]) is not { } next)
+                    continue;
+
+                // A kept word: no word before it. Older versions skip such lines.
+                if (parts[0].Length == 0)
+                {
+                    pairs._kept[next] = count;
+                    continue;
+                }
+
+                if (Normalize(parts[0]) is not { } before)
                     continue;
 
                 if (!pairs._after.TryGetValue(before, out var followers))
@@ -155,6 +202,8 @@ public sealed class WordPairs
             foreach (var (before, followers) in _after)
                 foreach (var (next, count) in followers)
                     sb.Append(before).Append('\t').Append(next).Append('\t').Append(count).Append('\n');
+            foreach (var (word, count) in _kept)
+                sb.Append('\t').Append(word).Append('\t').Append(count).Append('\n');
             text = sb.ToString();
             _dirty = false;
         }
@@ -171,19 +220,24 @@ public sealed class WordPairs
         foreach (var before in _after.Keys.ToList())
         {
             var followers = _after[before];
-            foreach (var next in followers.Keys.ToList())
-            {
-                var halved = followers[next] / 2;
-                if (halved == 0)
-                    followers.Remove(next);
-                else
-                    followers[next] = halved;
-            }
+            Halve(followers);
 
             if (followers.Count == 0)
                 _after.Remove(before);
             else
                 _pairs += followers.Count;
+        }
+    }
+
+    private static void Halve(Dictionary<string, int> counts)
+    {
+        foreach (var key in counts.Keys.ToList())
+        {
+            var halved = counts[key] / 2;
+            if (halved == 0)
+                counts.Remove(key);
+            else
+                counts[key] = halved;
         }
     }
 

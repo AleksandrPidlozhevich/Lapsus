@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Boşluktan sonra otomatik düzelt</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Kastettiğiniz bu değil mi? Hemen ardından Backspace veya Ctrl+Z (⌘Z) sözcüğünüzü geri getirir. Ardından Lapsus bu düzeltmeyi yalnızca önerir (Tab kabul eder) ve üç reddedişten sonra bırakır.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Yazım hatalarını boşluktan sonra düzelt</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Hangi kelimeleri birlikte yazdığımı öğren</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Bu bilgisayarda hangi kelimeden sonra hangisini yazdığınızı hatırlar; böylece boşluktan sonraki yazım hatası genelde kastettiğiniz kelimeye dönüşür. Hiçbir yere gönderilmez; parolalar ve “yalnızca kısayol” uygulamaları öğrenilmez.</value>
+    <value>Bu bilgisayarda yazdığınız kelimeleri ve hangi kelimeden sonra hangisini yazdığınızı hatırlar; böylece boşluktan sonraki yazım hatası genelde kastettiğiniz kelimeye dönüşür ve kendi kelimeleriniz başka bir düzene çevrilmez. Hiçbir yere gönderilmez; parolalar ve “yalnızca kısayol” uygulamaları öğrenilmez.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Öğrenileni unut</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>“Yalnızca düzen değişimi” modunda otomatik düzeltme kullanılamaz: sözlükler olmadan sözcükleri denetleyecek bir şey yok.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Otomatik düzeltme için dilinizin sözlüğü veya yüklenmiş bir sinir ağı modeli gerekir: bunlar olmadan sözcükleri denetleyecek bir şey yok. Kısayol yine de karakterleri tuş tuş değiştirir.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Yalnızca düzen değişimi, sözlüksüz</value>
@@ -995,7 +1001,7 @@
     <value>Neler kendiliğinden olsun</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Kısayol her zaman çalışır. Bu anahtarlar, Boşluk tuşuna bastığınız anda sözcüğü düzeltir; hemen ardından Geri Al tuşu yazdığınızı geri getirir.</value>
+    <value>Kısayol her zaman çalışır. Bu anahtarlar, Boşluk tuşuna bastığınız anda sözcüğü düzeltir; hemen ardından Geri Al tuşu yazdığınızı geri getirir. Lapsus bunu hatırlar: bir dahaki sefer düzeltmeyi yalnızca önerir (Tab kabul eder) ve üç reddedişten sonra sözcüğe dokunmaz.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Ayarlar’da daha fazlası var: seçili metin için tuşlar (büyük/küçük harf, harf çevirisi), sesle yazma, yerel bir yapay zekâ modeli. Bildirim alanındaki simge bunları açar.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Bir sözlük indirilene kadar kısayol karakterleri yalnızca tuş tuş değiştirir, yazım hatalarını düzeltmez ve boşluktan sonra hiçbir şey düzeltilmez. Tüm diller “Kitaplık” sayfasında.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Sinir ağı modeli yanlış düzende yazılmış sözcükleri zaten düzeltiyor; kısayolla ve boşluktan sonra. Yazım hataları için dilin sözlüğü gerekir: tüm diller “Kitaplık” sayfasında.</value>
   </data>
 </root>

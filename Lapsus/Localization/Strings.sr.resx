@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Automatska ispravka posle razmaka</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Nije ono što ste mislili? Backspace ili Ctrl+Z (⌘Z) odmah posle toga vraća vašu reč. Zatim Lapsus samo predlaže tu ispravku (Tab je prihvata), a posle tri odbijanja prestaje.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Ispravljaj greške u kucanju posle razmaka</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Памти које речи пишем заједно</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Памти на овом рачунару коју реч куцате после које, па грешка после размака постаје реч коју обично мислите. Никада се не шаље; лозинке и апликације „само пречица“ се не памте.</value>
+    <value>Памти на овом рачунару речи које пишете и коју реч куцате после које, па грешка после размака постаје реч коју обично мислите, а ваше сопствене речи се не пребацују на други распоред. Никада се не шаље; лозинке и апликације „само пречица“ се не памте.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Заборави научено</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Automatska ispravka nije dostupna u režimu „samo promena rasporeda“: bez rečnika nema sa čim da se provere reči.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Za automatsku ispravku potreban je rečnik vašeg jezika ili učitan neuronski model: bez njih nema sa čim da se provere reči. Prečica i dalje menja znakove po tasterima.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Samo promena rasporeda, bez rečnika</value>
@@ -995,7 +1001,7 @@
     <value>Šta treba da se dešava samo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Prečica radi uvek. Ovi prekidači ispravljaju reč čim pritisnete razmak; Backspace odmah posle toga vraća otkucano.</value>
+    <value>Prečica radi uvek. Ovi prekidači ispravljaju reč čim pritisnete razmak; Backspace odmah posle toga vraća otkucano. Lapsus to pamti: sledeći put samo predlaže ispravku (Tab je prihvata), a posle tri odbijanja više ne dira reč.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>U podešavanjima ima još: tasteri za izabrani tekst (velika i mala slova, transliteracija), kucanje glasom, lokalni AI model. Otvara ih ikona u sistemskoj traci.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Dok ne preuzmete rečnik, prečica samo menja znakove po tasterima, bez ispravljanja grešaka, a posle razmaka se ništa ne ispravlja. Svi jezici su na stranici „Biblioteka“.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Neuronski model već ispravlja reči otkucane u pogrešnom rasporedu — prečicom i posle razmaka. Za ispravljanje grešaka u kucanju potreban je rečnik jezika: svi jezici su na stranici „Biblioteka“.</value>
   </data>
 </root>

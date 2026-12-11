@@ -110,6 +110,13 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
         ResetTypingBuffer();
     }
 
+    // As the hooks on Ctrl+Z (⌘Z): noted, then the line is dropped like any shortcut.
+    public void UndoShortcut()
+    {
+        NoteUndoShortcut();
+        ResetTypingBuffer();
+    }
+
     public void Backspace(bool withModifier = false)
     {
         EndCorrectionCycle();

@@ -10,10 +10,14 @@ public sealed class CorrectionCycleTests : IDisposable
     private readonly string _enPath = WriteTemp("en", "hello 900", "text 800");
     private readonly string _ukPath = WriteTemp("uk", "привет 900");
 
+    private readonly List<string> _settingsFiles = [];
+
     public void Dispose()
     {
         File.Delete(_enPath);
         File.Delete(_ukPath);
+        foreach (var path in _settingsFiles)
+            File.Delete(path);
     }
 
     [Fact]
@@ -888,41 +892,216 @@ public sealed class CorrectionCycleTests : IDisposable
     }
 
     [Fact]
-    public void A_word_whose_fix_is_taken_back_three_times_is_left_alone_from_then_on()
+    public void A_fix_taken_back_once_is_offered_and_after_three_noes_the_word_is_left_alone()
     {
-        var settingsPath = Path.Combine(Path.GetTempPath(), $"lapsus-rejections-{Guid.NewGuid():N}.json");
+        var (settings, exceptions, memory) = Memory();
+        var backend = new FakeInputBackend(RealBrain(exceptions)).Listening().Focused();
+        backend.AutoMode = true;
+        backend.Memory = memory;
+        var offers = new List<string?>();
+        backend.WordHintChanged += (_, hint) => offers.Add(hint);
+
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        backend.Backspace();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.Equal(1, settings.RejectedAutoFixes["ghbdtn"]);
+
+        var injected = backend.Injected.Count;
+        backend.DiscardLine();
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.Equal(injected, backend.Injected.Count);
+        Assert.Equal("→ привет", offers[^1]);
+        Assert.True(backend.TabTaken);
+
+        backend.Type("hello ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.Null(offers[^1]);
+        Assert.Equal(2, settings.RejectedAutoFixes["ghbdtn"]);
+
+        backend.DiscardLine();
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        backend.Type("\r");
+
+        Assert.True(exceptions.Contains("ghbdtn"));
+        Assert.Empty(settings.RejectedAutoFixes);
+
+        injected = backend.Injected.Count;
+        backend.DiscardLine();
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.Equal(injected, backend.Injected.Count);
+    }
+
+    [Fact]
+    public void Tab_takes_an_offered_fix_and_lifts_the_doubt()
+    {
+        var (settings, _, memory) = Memory();
+        settings.RejectedAutoFixes["ghbdtn"] = 1;
+        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening().Focused();
+        backend.AutoMode = true;
+        backend.Memory = memory;
+
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.Empty(backend.Injected);
+
+        backend.Tab();
+
+        Assert.Equal((7, "привет "), Assert.Single(backend.Injected));
+        Assert.Empty(settings.RejectedAutoFixes);
+    }
+
+    [Fact]
+    public void Ctrl_z_right_after_a_fix_counts_as_taking_it_back()
+    {
+        var (settings, _, memory) = Memory();
+        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening().Focused();
+        backend.AutoMode = true;
+        backend.Memory = memory;
+
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        backend.UndoShortcut();
+
+        Assert.Equal(1, settings.RejectedAutoFixes["ghbdtn"]);
+    }
+
+    [Fact]
+    public void A_fixed_word_erased_and_typed_again_as_it_was_is_not_fixed_again()
+    {
+        var (settings, _, memory) = Memory();
+        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening().Focused();
+        backend.AutoMode = true;
+        backend.Memory = memory;
+
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        backend.Backspace(withModifier: true);
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.Single(backend.Injected);
+        Assert.Equal(1, settings.RejectedAutoFixes["ghbdtn"]);
+    }
+
+    [Fact]
+    public void The_hotkey_walking_a_fix_back_to_the_typed_word_counts_as_taking_it_back()
+    {
+        var (settings, _, memory) = Memory();
+        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening().Focused();
+        backend.AutoMode = true;
+        backend.Memory = memory;
+
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        backend.PressHotkey();
+        Assert.Equal("ghbdtn ", backend.Injected[^1].Text);
+
+        backend.Type("x");
+
+        Assert.Equal(1, settings.RejectedAutoFixes["ghbdtn"]);
+    }
+
+    [Fact]
+    public void A_reading_picked_twice_in_the_hotkey_circle_becomes_the_word_s_own()
+    {
+        var (settings, _, memory) = Memory();
+        var backend = new FakeInputBackend(new CyclingCorrector()).Listening().Focused();
+        backend.InstalledLayouts = [FakeInputBackend.En, FakeInputBackend.Ru];
+        backend.Memory = memory;
+
+        for (var time = 0; time < AutoFixRejections.ChoicesToHabit; time++)
+        {
+            backend.DiscardLine();
+            backend.Type("ghbdtn");
+            backend.PressHotkey();
+            Assert.Equal("ПРИВЕТ", backend.Injected[^1].Text);
+            backend.PressHotkey();
+            Assert.Equal("привет", backend.Injected[^1].Text);
+            backend.Type(" ");
+        }
+
+        Assert.Equal(new ChosenReading("привет", FakeInputBackend.Ru.LayoutId), memory.ChoiceFor("ghbdtn"));
+
+        backend.DiscardLine();
+        backend.Type("ghbdtn");
+        backend.PressHotkey();
+        Assert.Equal("привет", backend.Injected[^1].Text);
+
+        backend.AutoMode = true;
+        backend.DiscardLine();
+        backend.Type("ghbdtn ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.Equal("привет ", backend.Injected[^1].Text);
+    }
+
+    [Fact]
+    public void A_fix_into_a_language_whose_list_lacks_the_word_is_offered_not_made()
+    {
+        var ru = WriteTemp("ru-core", "привет 900", "как 800");
         try
         {
-            var exceptions = new WordExceptions();
-            var settings = new Lapsus.Settings.AppSettings();
-            var rejections = new Lapsus.Input.AutoFixRejections(
-                settings, new Lapsus.Settings.SettingsStore(settingsPath), exceptions);
-            var backend = new FakeInputBackend(RealBrain(exceptions)).Listening().Focused();
+            var brain = new LayoutCorrector(new SpellChecker(
+            [
+                new DictionarySource("en", _enPath, Script.Latin),
+                new DictionarySource("ru", ru, Script.Cyrillic, LookupOnly: true)
+            ]));
+            var backend = new FakeInputBackend(brain).Listening().Focused();
+            backend.InstalledLayouts = [FakeInputBackend.En, FakeInputBackend.Ru];
             backend.AutoMode = true;
-            backend.AutoFixRejected += (_, word) => rejections.Note(word);
+            var offers = new List<string?>();
+            backend.WordHintChanged += (_, hint) => offers.Add(hint);
 
-            for (var time = 0; time < Lapsus.Input.AutoFixRejections.Limit; time++)
-            {
-                Assert.False(exceptions.Contains("ghbdtn"));
-                backend.DiscardLine();
-                backend.Type("ghbdtn ");
-                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-                backend.Backspace();
-                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-            }
-
-            Assert.True(exceptions.Contains("ghbdtn"));
-            Assert.Empty(settings.RejectedAutoFixes);
-
-            var before = backend.Injected.Count;
-            backend.DiscardLine();
             backend.Type("ghbdtn ");
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-            Assert.Equal(before, backend.Injected.Count);
+            Assert.Equal("привет ", backend.Injected[^1].Text);
+
+            var injected = backend.Injected.Count;
+            backend.DiscardLine();
+            backend.Type("ntrcn ");
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.Equal(injected, backend.Injected.Count);
+            Assert.Equal("→ текст", offers[^1]);
         }
         finally
         {
-            File.Delete(settingsPath);
+            File.Delete(ru);
+        }
+    }
+
+    private (Lapsus.Settings.AppSettings Settings, WordExceptions Exceptions, AutoFixRejections Memory) Memory()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"lapsus-rejections-{Guid.NewGuid():N}.json");
+        _settingsFiles.Add(path);
+        var settings = new Lapsus.Settings.AppSettings();
+        var exceptions = new WordExceptions();
+        return (settings, exceptions, new AutoFixRejections(settings, new Lapsus.Settings.SettingsStore(path), exceptions));
+    }
+
+    // Answers in capitals, so the layout's own reading of the keys is a second, different option.
+    private sealed class CyclingCorrector : IPhraseCorrector
+    {
+        public bool IsReady => true;
+
+        public bool SupportsLayoutCycle => true;
+
+        public bool PreferAsync => false;
+
+        public bool SupportsAutoMode => true;
+
+        public PhraseCorrection CorrectPhrase(
+            string text,
+            LayoutSource active,
+            IReadOnlyList<LayoutSource> installed,
+            IReadOnlyList<LayoutCandidate> candidates,
+            KeyboardLayout? preferred = null)
+        {
+            return text.Trim() == "ghbdtn"
+                ? new PhraseCorrection(text, "ПРИВЕТ", true, KeyboardLayout.Ru, FakeInputBackend.Ru.LayoutId)
+                : new PhraseCorrection(text, text, false, null);
         }
     }
 

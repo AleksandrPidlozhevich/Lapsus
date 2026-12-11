@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Samodejni popravek po preslednici</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Niste mislili tega? Backspace ali Ctrl+Z (⌘Z) takoj zatem vrne vašo besedo. Nato Lapsus ta popravek le predlaga (Tab ga sprejme), po treh zavrnitvah pa preneha.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Popravljaj tipkarske napake po presledku</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Uči se, katere besede pišem skupaj</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Na tem računalniku si zapomni, katero besedo tipkate za katero, zato tipkarska napaka po presledku postane beseda, ki jo običajno mislite. Nikoli se ne pošlje; gesla in aplikacije »samo bližnjica« se ne učijo.</value>
+    <value>Na tem računalniku si zapomni besede, ki jih pišete, in katero besedo tipkate za katero, zato tipkarska napaka po presledku postane beseda, ki jo običajno mislite, vaše lastne besede pa se ne preklopijo v drugo razporeditev. Nikoli se ne pošlje; gesla in aplikacije »samo bližnjica« se ne učijo.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Pozabi naučeno</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Samodejni popravek ni na voljo v načinu »samo zamenjava razporeda«: brez slovarjev ni s čim preveriti besed.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Samodejni popravek potrebuje slovar vašega jezika ali naložen nevronski model: brez njiju ni s čim preveriti besed. Bližnjica še naprej zamenja znake po tipkah.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Samo zamenjava razporeda, brez slovarjev</value>
@@ -995,7 +1001,7 @@
     <value>Kaj naj se zgodi samo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Bližnjica deluje vedno. Ta stikala popravijo besedo takoj, ko pritisnete presledek; Backspace takoj zatem vrne vtipkano.</value>
+    <value>Bližnjica deluje vedno. Ta stikala popravijo besedo takoj, ko pritisnete presledek; Backspace takoj zatem vrne vtipkano. Lapsus si to zapomni: naslednjič popravek le predlaga (Tab ga sprejme), po treh zavrnitvah pa besede ne spreminja več.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>V nastavitvah je še več: tipke za izbrano besedilo (velike in male črke, prečrkovanje), narekovanje, lokalni model UI. Odpre jih ikona v opravilni vrstici.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Dokler ne prenesete slovarja, bližnjica le zamenja znake po tipkah, brez popravljanja tipkarskih napak, po presledku pa se nič ne popravi. Vsi jeziki so na strani »Knjižnica«.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Nevronski model že popravlja besede, natipkane v napačni razporeditvi — z bližnjico in po presledku. Za popravljanje tipkarskih napak je potreben slovar jezika: vsi jeziki so na strani »Knjižnica«.</value>
   </data>
 </root>

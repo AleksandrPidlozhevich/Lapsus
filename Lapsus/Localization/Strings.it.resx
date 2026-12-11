@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Correzione automatica dopo lo spazio</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Non era quello che intendevi? Backspace o Ctrl+Z (⌘Z) subito dopo ripristina la tua parola. Poi Lapsus si limita a proporre quella correzione (Tab la accetta) e dopo tre rifiuti smette.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Correggi gli errori di battitura dopo lo spazio</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Impara quali parole scrivo insieme</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Ricorda su questo computer quale parola scrivi dopo quale, così un refuso dopo lo spazio diventa la parola che intendi di solito. Non viene mai inviato; password e app «solo scorciatoia» non vengono apprese.</value>
+    <value>Ricorda su questo computer le parole che scrivi e quale parola scrivi dopo quale, così un refuso dopo lo spazio diventa la parola che intendi di solito e le tue parole non vengono passate a un altro layout. Non viene mai inviato; password e app «solo scorciatoia» non vengono apprese.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Dimentica ciò che è stato appreso</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>La correzione automatica non è disponibile in modalità «solo cambio di layout»: senza dizionari non c’è nulla con cui verificare le parole.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>La correzione automatica richiede un dizionario della tua lingua o un modello neurale caricato: senza di essi non c’è nulla con cui verificare le parole. La scorciatoia continua a scambiare i caratteri tasto per tasto.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Solo cambio di layout, senza dizionari</value>
@@ -995,7 +1001,7 @@
     <value>Che cosa deve accadere da solo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>La scorciatoia funziona sempre. Questi interruttori correggono una parola appena premi Spazio; Backspace subito dopo ripristina ciò che avevi scritto.</value>
+    <value>La scorciatoia funziona sempre. Questi interruttori correggono una parola appena premi Spazio; Backspace subito dopo ripristina ciò che avevi scritto. Lapsus se lo ricorda: la volta successiva si limita a proporre la correzione (Tab la accetta) e dopo tre rifiuti lascia stare la parola.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Nelle Impostazioni c’è altro: tasti per una selezione (maiuscole, traslitterazione), dettatura vocale, un modello di IA locale. Le apre l’icona nell’area di notifica.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Finché non scarichi un dizionario, la scorciatoia scambia solo i caratteri tasto per tasto, senza correggere i refusi, e dopo lo spazio non viene corretto nulla. Tutte le lingue sono nella pagina «Libreria».</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Il modello neurale corregge già le parole digitate con il layout sbagliato, con la scorciatoia e dopo lo spazio. Per i refusi serve un dizionario della lingua: tutte le lingue sono nella pagina «Libreria».</value>
   </data>
 </root>

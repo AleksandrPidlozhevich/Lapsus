@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Space 후 자동 교정</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>원하던 결과가 아닌가요? 바로 Backspace나 Ctrl+Z(⌘Z)를 누르면 입력한 단어가 돌아옵니다. 그 뒤로 Lapsus는 그 교정을 제안만 하고(Tab으로 적용), 세 번 거절하면 멈춥니다.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>스페이스 후 오타 자동 수정</value>
   </data>
@@ -41,7 +44,7 @@
     <value>함께 쓰는 단어 배우기</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>이 컴퓨터에서 어떤 단어 다음에 어떤 단어를 입력하는지 기억해, 스페이스 뒤의 오타를 평소 의도한 단어로 고칩니다. 어디에도 전송되지 않으며, 비밀번호와 ‘단축키만’ 앱은 학습하지 않습니다.</value>
+    <value>이 컴퓨터에서 입력하는 단어와 어떤 단어 다음에 어떤 단어를 입력하는지 기억해, 스페이스 뒤의 오타를 평소 의도한 단어로 고치고 직접 쓰는 단어가 다른 자판으로 바뀌지 않게 합니다. 어디에도 전송되지 않으며, 비밀번호와 ‘단축키만’ 앱은 학습하지 않습니다.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>학습한 내용 지우기</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>레이아웃 전환만 모드에서는 자동 교정을 쓸 수 없습니다. 사전 없이는 단어를 검사할 기준이 없습니다.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>자동 교정에는 사용 언어의 사전이나 불러온 신경망 모델이 필요합니다. 둘 다 없으면 단어를 검사할 기준이 없습니다. 단축키는 계속 키 단위로 문자를 바꿉니다.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>레이아웃만 전환, 사전 없음</value>
@@ -995,7 +1001,7 @@
     <value>얼마나 자동으로 할지</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>단축키는 항상 동작합니다. 아래는 Space를 누르는 순간 단어를 고칩니다. 바로 Backspace를 누르면 입력한 내용이 돌아옵니다.</value>
+    <value>단축키는 항상 동작합니다. 아래는 Space를 누르는 순간 단어를 고칩니다. 바로 Backspace를 누르면 입력한 내용이 돌아옵니다. Lapsus는 이를 기억합니다. 다음에는 교정을 제안만 하고(Tab으로 적용), 세 번 거절하면 그 단어는 더 이상 고치지 않습니다.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>설정에 더 있습니다. 선택 영역용 키(대소문자, 음역), 음성 입력, 로컬 AI 모델. 트레이 아이콘으로 엽니다.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>사전을 내려받기 전까지 단축키는 오타를 고치지 않고 키 위치대로 글자만 바꾸며, 스페이스 뒤에는 아무것도 고치지 않습니다. 모든 언어는 '라이브러리' 페이지에 있습니다.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>신경망 모델이 이미 잘못된 자판으로 입력한 단어를 단축키와 스페이스 뒤에 고칩니다. 오타를 고치려면 해당 언어의 사전이 필요합니다. 모든 언어는 '라이브러리' 페이지에 있습니다.</value>
   </data>
 </root>

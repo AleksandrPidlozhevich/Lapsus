@@ -117,6 +117,8 @@
                               IsEnabled="{Binding Settings.AutoModeSwitchEnabled}" />
                     <CheckBox Content="{Binding L[AutoFixTypos]}" IsChecked="{Binding Settings.AutoFixTypos}"
                               IsEnabled="{Binding Settings.AutoFixTyposSwitchEnabled}" />
+                    <TextBlock Classes="quiet" TextWrapping="Wrap" Text="{Binding Settings.AutoModeBlockedHint}"
+                               IsVisible="{Binding Settings.AutoModeBlockedHint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                     <CheckBox Content="{Binding L[Badge_Label]}"
                               IsChecked="{Binding Settings.ShowLayoutBadge}"
                               IsVisible="{Binding Settings.IsLayoutBadgeSupported}" />

@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Corrigir automaticamente após o espaço</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Não era o que queria? Retrocesso ou Ctrl+Z (⌘Z) logo a seguir repõe a sua palavra. Depois o Lapsus apenas sugere essa correção (Tab aceita-a) e, após três recusas, deixa de a fazer.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Corrigir erros de digitação após o espaço</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Aprender que palavras escrevo juntas</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Memoriza neste computador que palavra escreve depois de qual, para que um erro após o espaço se torne a palavra que costuma querer dizer. Nunca é enviado; palavras-passe e apps «só atalho» não são aprendidas.</value>
+    <value>Memoriza neste computador as palavras que escreve e que palavra escreve depois de qual, para que um erro após o espaço se torne a palavra que costuma querer dizer e as suas próprias palavras não passem para outro esquema de teclado. Nunca é enviado; palavras-passe e apps «só atalho» não são aprendidas.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Esquecer o aprendido</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>A correção automática não está disponível no modo «apenas troca de esquema»: sem dicionários não há com que verificar as palavras.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>A correção automática precisa de um dicionário do seu idioma ou de um modelo neural carregado: sem eles não há com que verificar as palavras. O atalho continua a trocar os caracteres tecla a tecla.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Apenas troca de esquema, sem dicionários</value>
@@ -995,7 +1001,7 @@
     <value>O que deve acontecer sozinho</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>O atalho funciona sempre. Estes interruptores corrigem uma palavra assim que prime Espaço; Retrocesso logo a seguir repõe o que escreveu.</value>
+    <value>O atalho funciona sempre. Estes interruptores corrigem uma palavra assim que prime Espaço; Retrocesso logo a seguir repõe o que escreveu. O Lapsus memoriza isso: da próxima vez apenas sugere a correção (Tab aceita-a) e, após três recusas, deixa a palavra em paz.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Há mais nas Definições: teclas para uma seleção (maiúsculas, transliteração), ditado por voz, um modelo de IA local. O ícone na área de notificação abre-as.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Até transferir um dicionário, o atalho apenas troca os caracteres tecla a tecla, sem corrigir gralhas, e nada é corrigido após o espaço. Todos os idiomas estão na página «Biblioteca».</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>O modelo neural já corrige palavras escritas no esquema errado, com o atalho e após o espaço. Os erros de digitação precisam de um dicionário do idioma: todos os idiomas estão na página «Biblioteca».</value>
   </data>
 </root>

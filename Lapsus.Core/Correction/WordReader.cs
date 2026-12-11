@@ -24,6 +24,10 @@ internal sealed class WordReader
     // The most a word no list knows can score (naturalness × WordScorer's unknown-word penalty).
     private const double UnknownWordCeiling = 0.6;
 
+    // How much likelier, on the language models' scale (0 a reversed word, 1 a typical one), an unknown reading
+    // into a script without a full list must be than the unknown word typed.
+    private const double MinLikelihoodLead = 0.25;
+
     private const int MinWordToKeepPunctuation = 3;
 
     private const int MinWordToKeepSentencePunctuation = 2;
@@ -323,6 +327,9 @@ internal sealed class WordReader
 
         var blindSource = Scripts.IsScoringBlind(source.Script) && writableAsTyped;
 
+        // The likeliest reading no list knows either, kept even on a tie: clamped scores tie wherever both look fine.
+        ScoredWord? unknownRival = null;
+
         void Consider(string text, Script script, KeyboardLayout? target, string? languageCode,
             string? layoutId, int edits, bool requireDictionaryHit = false)
         {
@@ -347,6 +354,12 @@ internal sealed class WordReader
                 return;
 
             var score = raw - EditPenalty * edits;
+            // Only into a script with no full list: where one exists, a reading it lacks is no word, and a typo of
+            // one's own language must not cross on how its letters look.
+            if (edits == 0 && raw < WordScorer.StemHitFloor && !_scorer.HasFullDictionaryFor(script) &&
+                (unknownRival is not { } rival || score > rival.Score))
+                unknownRival = new ScoredWord(text, target, layoutId, score, true);
+
             var incumbentIsPreferred = preferred is not null && best.Changed && best.Target == preferred;
             var breaksTie = best.Changed && SameEvidence(score, best.Score) &&
                             target == preferred && best.Target != preferred;
@@ -361,7 +374,7 @@ internal sealed class WordReader
         {
             var sameScript = candidate.ScoringScript == source.Script;
 
-            if (writableAsTyped && !_scorer.HasDictionaryFor(source.Script) &&
+            if (writableAsTyped && !_scorer.HasFullDictionaryFor(source.Script) &&
                 Scripts.IsBlindPair(source.Script, candidate.ScoringScript))
                 continue;
 
@@ -390,6 +403,19 @@ internal sealed class WordReader
                                 best.Score > baseline + _switchThreshold &&
                                 WordScorer.IsDictionaryHit(best.Score);
 
+        // Neither the word nor any reading listed: one comparison of how likely each is, not two clamped scores.
+        // Asked again after the respell below, which may give the word a listed reading after all.
+        bool NoListedReading() => !best.Changed || (best.Edits == 0 && best.Score < WordScorer.StemHitFloor);
+
+        var unknownLead = baseline < WordScorer.StemHitFloor && NoListedReading() &&
+                          unknownRival is { } likeliest && LikelihoodLead(word, source, likeliest) is { } lead
+            ? lead
+            : (double?)null;
+
+        // A reading likelier than the word typed beats a respell of it too: "ыучн" is "sexy", not a slip for "учн".
+        if (unknownLead > MinLikelihoodLead)
+            return KeysAsTheyStand(word, source, unknownRival!.Value);
+
         if (_scorer.CanSpellFix && !crossScriptSwitch)
         {
             var (fixedSame, edits) = _scorer.SpellFix(
@@ -402,6 +428,9 @@ internal sealed class WordReader
                      best.Score <= _scorer.Score(fixedSame, source.Script, source.LanguageCode) - EditPenalty * edits)
                 return ScoredWord.AsTyped(word, baseline);
         }
+
+        if (unknownLead is not null && NoListedReading())
+            return ScoredWord.AsTyped(word, baseline);
 
         if (!best.Changed || best.Score <= baseline + _switchThreshold)
             return ScoredWord.AsTyped(word, baseline);
@@ -468,6 +497,16 @@ internal sealed class WordReader
 
         var natural = _scorer.NaturalnessOf(plain, candidate.ScoringScript, candidate.LanguageCode);
         return natural >= MinNaturalnessToFollowTheLine ? best with { Text = plain } : best;
+    }
+
+    private double? LikelihoodLead(string word, WordSource source, ScoredWord reading)
+    {
+        if (CandidateOf(reading, source) is not { } candidate ||
+            _scorer.Plausibility(word, source.Script, source.LanguageCode) is not { } typed ||
+            _scorer.Plausibility(reading.Text, candidate.ScoringScript, candidate.LanguageCode) is not { } read)
+            return null;
+
+        return read - typed;
     }
 
     private static bool DifferOnlyByMarks(string a, string b, Script script)

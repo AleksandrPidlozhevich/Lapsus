@@ -274,6 +274,9 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         _buffer.Reset();
         _pendingAutoFixes.Clear();
         _lastAutoFix = null;
+        _recentFix = null;
+        DropOffer(declined: false);
+        SettleCycle();
         _cycle = null;
         _committedLength = 0;
         _lineDirection = null;
@@ -288,6 +291,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         if (_cycle is null)
             return;
 
+        SettleCycle();
         _cycle = null;
         _committedLength = _buffer.Length;
     }
@@ -303,9 +307,13 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         CancelTranslation();
         if (withModifier)
         {
+            EraseFromRecentFix(wholeWord: true);
             ResetTypingBuffer();
             return;
         }
+
+        EraseFromRecentFix(wholeWord: false);
+        BackspaceIntoOffer();
 
         if (_lastAutoFix is { } rejected)
         {
@@ -327,6 +335,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected void ClearTypingContext(TFocus newOwner)
     {
+        _erasedFix = null;
         ResetTypingBuffer();
         BufferOwner = newOwner;
     }
@@ -412,8 +421,14 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
             LearnFromCorrection();
 
         // Enter must ResetTypingBuffer (not buffer alone), or leftover _committedLength blinds the next line.
+        NoteKeyForOffer(ch);
+        if (_recentFix is { } recent)
+            recent.Tail += ch;
+
         if (char.IsControl(ch))
         {
+            if (Pairs is { } learner && _pendingAutoFixes.Count == 0 && !AutoFixOffHere())
+                LearnKeptWords(learner, _buffer.Segment);
             ResetTypingBuffer();
             return;
         }
@@ -458,6 +473,16 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
         if (UndoDictation())
             return;
+
+        // The hotkey right after an offered fix takes it, as Tab does; once the next word is under way it is that
+        // word's hotkey, and the offer goes.
+        if (_offer is { Tail.Length: 0 } offer)
+        {
+            AcceptOffer(offer);
+            return;
+        }
+
+        DropOffer(declined: false);
 
         _lastAutoFix = null;
         _lineDirection = null;
@@ -678,7 +703,21 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         var source = ActiveInstalledLayout();
         return source is null
             ? null
-            : LayoutCorrectionCycle.Start(Corrector, segment, source, Layouts!, PreferredLayout);
+            : WithUsersChoice(LayoutCorrectionCycle.Start(Corrector, segment, source, Layouts!, PreferredLayout), segment);
+    }
+
+    private LayoutCorrectionCycle? WithUsersChoice(LayoutCorrectionCycle? cycle, string segment)
+    {
+        if (cycle is not null && Memory?.ChoiceFor(segment.Trim()) is { } choice)
+            cycle.Prefer(choice.Text);
+        return cycle;
+    }
+
+    // Ctrl+Z (⌘Z) right after a fix made after Space: the app takes it back itself, Lapsus only notes the no.
+    protected void NoteUndoShortcut()
+    {
+        if (_lastAutoFix is { } fix && _buffer.Segment.EndsWith(fix.Applied, StringComparison.Ordinal))
+            RejectFix(fix.Word);
     }
 
     private InstalledLayout? ActiveInstalledLayout()

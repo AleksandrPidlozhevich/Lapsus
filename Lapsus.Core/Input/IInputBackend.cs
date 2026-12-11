@@ -27,8 +27,12 @@ public interface IInputBackend : IDisposable
 
     WordPairs? Pairs { get; set; }
 
+    // Rejections and choices the user made before; null learns nothing.
+    ICorrectionMemory? Memory { get; set; }
+
     bool WordHints { get; set; }
 
+    // The badge's text: a word hint, or "→ fix" for a fix offered instead of made; Tab takes either.
     event EventHandler<string?>? WordHintChanged;
 
     bool SwitchSystemLayout { get; set; }
@@ -58,6 +62,6 @@ public interface IInputBackend : IDisposable
     /// <summary>A word was fixed after Space, unasked.</summary>
     event EventHandler? AutoFixApplied;
 
-    /// <summary>The user took an auto fix back with Backspace; the argument is the word as typed.</summary>
+    /// <summary>The user took an auto fix back; the argument is the word as typed.</summary>
     event EventHandler<string>? AutoFixRejected;
 }

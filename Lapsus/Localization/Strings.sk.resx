@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Automatická oprava po medzerníku</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Nemysleli ste to tak? Backspace alebo Ctrl+Z (⌘Z) hneď potom vráti vaše slovo. Lapsus potom túto opravu len ponúka (Tab ju prijme) a po troch odmietnutiach prestane.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Opravovať preklepy po medzerníku</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Učiť sa, ktoré slová píšem spolu</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Pamätá si na tomto počítači, aké slovo píšete po ktorom, takže preklep po medzerníku sa zmení na slovo, ktoré zvyčajne myslíte. Nikam sa neodosiela; heslá a aplikácie „len skratka“ sa neučia.</value>
+    <value>Pamätá si na tomto počítači slová, ktoré píšete, a aké slovo píšete po ktorom, takže preklep po medzerníku sa zmení na slovo, ktoré zvyčajne myslíte, a vaše vlastné slová sa neprepnú do iného rozloženia. Nikam sa neodosiela; heslá a aplikácie „len skratka“ sa neučia.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Zabudnúť naučené</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Automatická oprava nie je dostupná v režime „len prepnutie rozloženia“: bez slovníkov nie je s čím slová porovnať.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Automatická oprava potrebuje slovník vášho jazyka alebo načítaný neurónový model: bez nich nie je s čím slová porovnať. Klávesová skratka naďalej prepisuje znaky podľa klávesov.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Len prepnutie rozloženia, bez slovníkov</value>
@@ -995,7 +1001,7 @@
     <value>Čo sa má diať samo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Klávesová skratka funguje vždy. Tieto prepínače opravia slovo hneď, ako stlačíte medzerník; Backspace hneď potom vráti napísané.</value>
+    <value>Klávesová skratka funguje vždy. Tieto prepínače opravia slovo hneď, ako stlačíte medzerník; Backspace hneď potom vráti napísané. Lapsus si to pamätá: nabudúce opravu len ponúkne (Tab ju prijme) a po troch odmietnutiach slovo nechá tak.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>V nastaveniach je toho viac: klávesy pre vybraný text (veľkosť písmen, prepis), písanie hlasom, lokálny model AI. Otvára ich ikona v oblasti oznámení.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Kým nestiahnete slovník, skratka len zamieňa znaky podľa klávesov, bez opravy preklepov, a po medzere sa nič neopravuje. Všetky jazyky nájdete na stránke „Knižnica“.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Neurónový model už opravuje slová napísané v nesprávnom rozložení — skratkou aj po medzerníku. Na opravu preklepov je potrebný slovník jazyka: všetky jazyky sú na stránke „Knižnica“.</value>
   </data>
 </root>

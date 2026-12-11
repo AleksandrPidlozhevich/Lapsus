@@ -1,3 +1,5 @@
+using System.Linq;
+using Lapsus.Core.Layout;
 using Lapsus.Core.Spelling;
 using Lapsus.Localization;
 using System;
@@ -114,6 +116,77 @@ public sealed class DictionaryStore
         }
 
         return sources;
+    }
+
+    // A layout whose language has no list yet gets a short built-in one, so a word of it typed on another layout
+    // crosses back ("еру" is "the", not ему). Never with no list at all: then the hotkey only swaps keys. Only the
+    // keyboard's languages: every language's list at once would read a Russian word as some Latin language's word.
+    // keptWords: the user's own (WordPairs.KeptWords), known like a short list, one per script.
+    public IReadOnlyList<DictionarySource> ForCorrection(
+        IEnumerable<string?> layoutLanguages, IReadOnlyCollection<string>? keptWords = null)
+    {
+        var installed = Installed();
+        if (installed.Count == 0)
+            return installed;
+
+        var sources = new List<DictionarySource>(installed);
+        foreach (var descriptor in DictionaryCatalog.MissingFor(layoutLanguages, IsInstalled))
+            if (BuiltInPath(descriptor.Code) is { } path)
+                sources.Add(new DictionarySource(descriptor.Code, path, descriptor.Script, LookupOnly: true));
+
+        foreach (var group in (keptWords ?? []).GroupBy(Scripts.Dominant))
+            if (group.Key is { } script && UserWordsPath(script, group) is { } path)
+                sources.Add(new DictionarySource($"user-{script}", path, script, LookupOnly: true));
+
+        return sources;
+    }
+
+    // Rewritten only when the words changed, so the list cache keeps the loaded one otherwise.
+    private string? UserWordsPath(Script script, IEnumerable<string> words)
+    {
+        var path = Path.Combine(Directory, $"user-{script}.words.txt");
+        var text = string.Concat(words.Select(word => word + " 1\n"));
+        try
+        {
+            if (!File.Exists(path) || File.ReadAllText(path) != text)
+            {
+                System.IO.Directory.CreateDirectory(Directory);
+                File.WriteAllText(path, text, new UTF8Encoding(false));
+            }
+
+            return path;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            CrashLog.Log(ex, $"writing the learned {script} words");
+            return null;
+        }
+    }
+
+    private string? BuiltInPath(string code)
+    {
+        var path = Path.Combine(Directory, code + ".builtin.txt");
+        try
+        {
+            using var stream = typeof(SpellChecker).Assembly
+                .GetManifestResourceStream($"Lapsus.Core.Spelling.Data.{code}.core.txt");
+            if (stream is null)
+                return null;
+
+            if (!File.Exists(path) || new FileInfo(path).Length != stream.Length)
+            {
+                System.IO.Directory.CreateDirectory(Directory);
+                using var file = File.Create(path);
+                stream.CopyTo(file);
+            }
+
+            return path;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            CrashLog.Log(ex, $"writing the built-in {code} list");
+            return null;
+        }
     }
 
     public async Task DownloadAsync(DictionaryDescriptor descriptor, CancellationToken ct = default)

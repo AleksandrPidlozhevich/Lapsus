@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Correction automatique après l'espace</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Ce n’est pas ce que vous vouliez ? Retour arrière ou Ctrl+Z (⌘Z) juste après rétablit votre mot. Lapsus ne fait ensuite que proposer cette correction (Tab l’accepte), et après trois refus il arrête.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Corriger les fautes de frappe après l’espace</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Apprendre quels mots j’écris ensemble</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Retient sur cet ordinateur quel mot vous tapez après lequel, pour qu’une faute après Espace devienne le mot que vous voulez dire d’habitude. Jamais envoyé ; les mots de passe et les applis « raccourci seulement » ne sont pas appris.</value>
+    <value>Retient sur cet ordinateur les mots que vous écrivez et quel mot vous tapez après lequel, pour qu’une faute après Espace devienne le mot que vous voulez dire d’habitude et que vos propres mots ne passent pas dans une autre disposition. Jamais envoyé ; les mots de passe et les applis « raccourci seulement » ne sont pas appris.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Oublier ce qui a été appris</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>La correction automatique est indisponible en mode « changement de disposition seul » : sans dictionnaires, rien ne permet de vérifier les mots.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>La correction automatique a besoin d’un dictionnaire de votre langue ou d’un modèle neuronal chargé : sans eux, rien ne permet de vérifier les mots. Le raccourci continue d’échanger les caractères touche par touche.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Changement de disposition seul, sans dictionnaires</value>
@@ -995,7 +1001,7 @@
     <value>Ce qui doit se faire tout seul</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Le raccourci fonctionne toujours. Ces options corrigent un mot dès que vous appuyez sur Espace ; Retour arrière juste après rétablit ce que vous aviez tapé.</value>
+    <value>Le raccourci fonctionne toujours. Ces options corrigent un mot dès que vous appuyez sur Espace ; Retour arrière juste après rétablit ce que vous aviez tapé. Lapsus s’en souvient : la fois suivante, il ne fait que proposer la correction (Tab l’accepte), et après trois refus il laisse le mot tranquille.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Les réglages offrent davantage : des touches pour une sélection (casse, translittération), la dictée vocale, un modèle d’IA local. L’icône de la zone de notification les ouvre.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Tant qu’aucun dictionnaire n’est téléchargé, le raccourci ne fait qu’échanger les caractères touche par touche, sans corriger les fautes, et rien n’est corrigé après Espace. Toutes les langues sont sur la page « Bibliothèque ».</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Le modèle neuronal corrige déjà les mots tapés dans la mauvaise disposition, par raccourci et après Espace. Les fautes de frappe demandent un dictionnaire de la langue : toutes les langues sont sur la page « Bibliothèque ».</value>
   </data>
 </root>

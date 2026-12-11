@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Automatikus javítás szóköz után</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Nem erre gondolt? A közvetlenül utána lenyomott Backspace vagy Ctrl+Z (⌘Z) visszaadja a szavát. Ezután a Lapsus ezt a javítást csak felajánlja (Tab elfogadja), három elutasítás után pedig abbahagyja.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Elgépelések javítása szóköz után</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Tanulja meg, mely szavakat írom együtt</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Ezen a számítógépen megjegyzi, melyik szó után melyiket írja, így a szóköz utáni elütésből az a szó lesz, amire általában gondol. Soha nem kerül elküldésre; a jelszavakat és a „csak billentyűparancs” alkalmazásokat nem tanulja meg.</value>
+    <value>Ezen a számítógépen megjegyzi a szavakat, amelyeket ír, és hogy melyik szó után melyiket írja, így a szóköz utáni elütésből az a szó lesz, amire általában gondol, a saját szavai pedig nem váltanak át másik kiosztásra. Soha nem kerül elküldésre; a jelszavakat és a „csak billentyűparancs” alkalmazásokat nem tanulja meg.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Tanultak elfelejtése</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Az automatikus javítás nem érhető el „Csak kiosztásváltás” módban: szótárak nélkül nincs mihez ellenőrizni a szavakat.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Az automatikus javításhoz a nyelve szótára vagy egy betöltött neurális modell kell: ezek nélkül nincs mihez ellenőrizni a szavakat. A gyorsbillentyű továbbra is billentyűnként cseréli a karaktereket.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Csak kiosztásváltás, szótárak nélkül</value>
@@ -995,7 +1001,7 @@
     <value>Mi történjen magától</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>A gyorsbillentyű mindig működik. Ezek a kapcsolók a szóköz lenyomásakor rögtön kijavítják a szót; a közvetlenül utána lenyomott Backspace visszaadja, amit beírt.</value>
+    <value>A gyorsbillentyű mindig működik. Ezek a kapcsolók a szóköz lenyomásakor rögtön kijavítják a szót; a közvetlenül utána lenyomott Backspace visszaadja, amit beírt. A Lapsus ezt megjegyzi: legközelebb csak felajánlja a javítást (Tab elfogadja), három elutasítás után pedig békén hagyja a szót.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>A Beállításokban több is van: billentyűk a kijelölt szöveghez (kis- és nagybetű, átírás), diktálás, helyi MI-modell. A tálcaikon nyitja meg őket.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Amíg nem töltesz le szótárt, a gyorsbillentyű csak billentyűnként cseréli a karaktereket, elírásokat nem javít, és szóköz után semmi sem javul. Minden nyelv megtalálható a(z) „Könyvtár” oldalon.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>A neurális modell már javítja a rossz kiosztással beírt szavakat, gyorsbillentyűvel és szóköz után is. Az elütések javításához a nyelv szótára kell: minden nyelv megtalálható a(z) „Könyvtár” oldalon.</value>
   </data>
 </root>

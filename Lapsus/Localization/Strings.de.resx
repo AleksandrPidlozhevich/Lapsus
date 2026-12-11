@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Automatisch nach Leertaste korrigieren</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Nicht gemeint? Die Rücktaste oder Strg+Z (⌘Z) gleich danach stellt Ihr Wort wieder her. Danach schlägt Lapsus diese Korrektur nur noch vor (Tab übernimmt sie), und nach drei Ablehnungen hört es auf.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Tippfehler nach der Leertaste korrigieren</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Lernen, welche Wörter ich zusammen schreibe</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Merkt sich auf diesem Computer, welches Wort Sie nach welchem tippen, sodass ein Tippfehler nach der Leertaste zu dem Wort wird, das Sie meist meinen. Wird nie gesendet; Passwörter und „Nur Tastenkürzel“-Apps werden nicht gelernt.</value>
+    <value>Merkt sich auf diesem Computer die Wörter, die Sie schreiben, und welches Wort Sie nach welchem tippen, sodass ein Tippfehler nach der Leertaste zu dem Wort wird, das Sie meist meinen, und Ihre eigenen Wörter nicht auf ein anderes Layout umgestellt werden. Wird nie gesendet; Passwörter und „Nur Tastenkürzel“-Apps werden nicht gelernt.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Gelerntes vergessen</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Die Autokorrektur ist im Modus „Nur Layoutwechsel“ nicht verfügbar: Ohne Wörterbücher gibt es nichts, woran Wörter geprüft werden könnten.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>Die Autokorrektur braucht ein Wörterbuch Ihrer Sprache oder ein geladenes neuronales Modell: Ohne beides gibt es nichts, woran Wörter geprüft werden könnten. Die Taste tauscht die Zeichen weiterhin Taste für Taste.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Nur Layoutwechsel, ohne Wörterbücher</value>
@@ -995,7 +1001,7 @@
     <value>Was von selbst geschehen soll</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Die Taste funktioniert immer. Diese Schalter korrigieren ein Wort, sobald Sie die Leertaste drücken; die Rücktaste gleich danach stellt das Getippte wieder her.</value>
+    <value>Die Taste funktioniert immer. Diese Schalter korrigieren ein Wort, sobald Sie die Leertaste drücken; die Rücktaste gleich danach stellt das Getippte wieder her. Lapsus merkt sich das: Beim nächsten Mal wird die Korrektur nur vorgeschlagen (Tab übernimmt sie), und nach drei Ablehnungen bleibt das Wort unangetastet.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>In den Einstellungen gibt es mehr: Tasten für markierten Text (Groß-/Kleinschreibung, Transliteration), Diktieren, ein lokales KI-Modell. Das Symbol im Infobereich öffnet sie.</value>
@@ -1296,5 +1302,8 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Bis ein Wörterbuch geladen ist, tauscht das Tastenkürzel die Zeichen nur Taste für Taste, ohne Tippfehler zu korrigieren, und nach dem Leerzeichen wird nichts korrigiert. Alle Sprachen finden Sie unter „Bibliothek“.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Das neuronale Modell korrigiert bereits Wörter, die im falschen Layout getippt wurden – per Taste und nach der Leertaste. Für Tippfehler braucht es ein Wörterbuch der Sprache: Alle Sprachen finden Sie unter „Bibliothek“.</value>
   </data>
 </root>

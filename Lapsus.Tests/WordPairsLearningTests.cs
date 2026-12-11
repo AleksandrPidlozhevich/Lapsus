@@ -74,4 +74,29 @@ public class WordPairsLearningTests
                 : new PhraseCorrection(text, text, false, null);
         }
     }
+
+    [Fact]
+    public void Enter_teaches_the_words_left_standing_but_not_one_the_brain_would_still_change()
+    {
+        var backend = new FakeInputBackend(new TypoCorrector()).Listening().Focused();
+        backend.Pairs = new WordPairs();
+
+        backend.Type("my goat, teh end\r");
+        backend.LearningKeptWords.GetAwaiter().GetResult();
+
+        Assert.Equal(1, backend.Pairs.KeptCount("goat"));
+        Assert.Equal(1, backend.Pairs.KeptCount("end"));
+        Assert.Equal(0, backend.Pairs.KeptCount("teh"));
+    }
+
+    [Fact]
+    public void Nothing_is_learned_at_a_line_end_unless_learning_is_on()
+    {
+        var backend = new FakeInputBackend(new TypoCorrector()).Listening().Focused();
+
+        backend.Type("my goat\r");
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Null(backend.Pairs);
+    }
 }
