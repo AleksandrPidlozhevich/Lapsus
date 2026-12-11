@@ -899,7 +899,7 @@
     <value>Nastavení bylo exportováno.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Nastavení bylo importováno. Ukončete Lapsus a spusťte ho znovu, aby se projevilo.</value>
+    <value>Nastavení bylo importováno. Lapsus se restartuje, aby se projevilo.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Soubor se nepodařilo zapsat.</value>

@@ -158,8 +158,8 @@ public partial class SettingsWindow : Window
             AllowMultiple = false,
             FileTypeFilter = [SettingsFile]
         });
-        if (files.Count > 0 && files[0].TryGetLocalPath() is { } path)
-            ViewModel?.Backup.Import(path);
+        if (files.Count > 0 && files[0].TryGetLocalPath() is { } path && ViewModel?.Backup.Import(path) == true)
+            (Application.Current as App)?.Restart();
     }
 
     private void OnShowIntroductionClick(object? sender, RoutedEventArgs e)

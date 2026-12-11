@@ -899,7 +899,7 @@
     <value>პარამეტრები ექსპორტირებულია.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>პარამეტრები იმპორტირებულია. დახურეთ Lapsus და ხელახლა გაუშვით, რომ ამოქმედდეს.</value>
+    <value>პარამეტრები იმპორტირებულია. Lapsus გადაიტვირთება, რომ ამოქმედდეს.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>ფაილის ჩაწერა ვერ მოხერხდა.</value>

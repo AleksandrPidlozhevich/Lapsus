@@ -899,7 +899,7 @@
     <value>설정을 내보냈습니다.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>설정을 가져왔습니다. 적용하려면 Lapsus를 종료했다가 다시 시작하세요.</value>
+    <value>설정을 가져왔습니다. 적용을 위해 Lapsus를 다시 시작합니다.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>파일을 쓸 수 없습니다.</value>

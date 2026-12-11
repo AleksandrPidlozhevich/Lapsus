@@ -899,7 +899,7 @@
     <value>تم تصدير الإعدادات.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>تم استيراد الإعدادات. أغلق Lapsus وشغّله من جديد لتطبيقها.</value>
+    <value>تم استيراد الإعدادات. يُعاد تشغيل Lapsus لتطبيقها.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>تعذّرت كتابة الملف.</value>

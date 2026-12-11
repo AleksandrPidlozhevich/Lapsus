@@ -899,7 +899,7 @@
     <value>Налады экспартаваны.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Налады імпартаваны. Закрыйце Lapsus і запусціце зноў, каб яны пачалі дзейнічаць.</value>
+    <value>Налады імпартаваны. Lapsus перазапускаецца, каб яны пачалі дзейнічаць.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Не ўдалося запісаць файл.</value>

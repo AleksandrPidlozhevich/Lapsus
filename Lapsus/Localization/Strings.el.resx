@@ -899,7 +899,7 @@
     <value>Οι ρυθμίσεις εξήχθησαν.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Οι ρυθμίσεις εισήχθησαν. Κλείστε το Lapsus και ανοίξτε το ξανά για να εφαρμοστούν.</value>
+    <value>Οι ρυθμίσεις εισήχθησαν. Το Lapsus επανεκκινείται για να εφαρμοστούν.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η εγγραφή του αρχείου.</value>

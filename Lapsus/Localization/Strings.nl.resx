@@ -899,7 +899,7 @@
     <value>Instellingen geëxporteerd.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Instellingen geïmporteerd. Sluit Lapsus af en start het opnieuw om ze toe te passen.</value>
+    <value>Instellingen geïmporteerd. Lapsus wordt opnieuw gestart om ze toe te passen.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Het bestand kon niet worden geschreven.</value>

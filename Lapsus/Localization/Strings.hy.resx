@@ -899,7 +899,7 @@
     <value>Կարգավորումները արտահանված են։</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Կարգավորումները ներմուծված են։ Փակեք Lapsus-ը և կրկին գործարկեք՝ կիրառելու համար։</value>
+    <value>Կարգավորումները ներմուծված են։ Lapsus-ը վերագործարկվում է՝ դրանք կիրառելու համար։</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Ֆայլը չհաջողվեց գրել։</value>

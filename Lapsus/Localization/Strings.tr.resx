@@ -899,7 +899,7 @@
     <value>Ayarlar dışa aktarıldı.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Ayarlar içe aktarıldı. Uygulanmaları için Lapsus’tan çıkıp yeniden başlatın.</value>
+    <value>Ayarlar içe aktarıldı. Uygulanmaları için Lapsus yeniden başlatılıyor.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Dosya yazılamadı.</value>
