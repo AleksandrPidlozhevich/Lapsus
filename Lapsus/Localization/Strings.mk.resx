@@ -1142,7 +1142,7 @@
     <value>Превод</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Преведува офлајн, на овој компјутер, со Tencent Hy-MT3 (Apache-2.0). Доделете копче за „Преведи“ погоре.</value>
+    <value>Преведува офлајн, на овој компјутер, со Tencent Hy-MT3 (Apache-2.0). Доделете копче за „Преведи“ на страницата „Копчиња“.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Преведувај на</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Невронскиот модел веќе ги поправа зборовите напишани со погрешен распоред — со копчето и по празно место. За поправка на грешки е потребен речник на јазикот: сите јазици се на страницата „Библиотека“.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Зачувано</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Спореди модели</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Кликнете повторно за потврда</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Приватност и игри</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Врати ја оваа страница на стандардно</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Заборави го наученото ({0})</value>
   </data>
 </root>

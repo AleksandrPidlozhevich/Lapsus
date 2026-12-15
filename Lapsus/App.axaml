@@ -20,6 +20,7 @@
                     <SolidColorBrush x:Key="LapsusAccentBrush" Color="#df5338" />
 
                     <SolidColorBrush x:Key="LapsusSelectionBrush" Color="#2563eb" />
+                    <SolidColorBrush x:Key="LapsusRaisedBrush" Color="#ffffff" />
 
                     <SolidColorBrush x:Key="LapsusHintBrush" Color="#5f5a51" />
 
@@ -45,6 +46,7 @@
                     <SolidColorBrush x:Key="LapsusBorderBrush" Color="#38352f" />
                     <SolidColorBrush x:Key="LapsusAccentBrush" Color="#df5338" />
                     <SolidColorBrush x:Key="LapsusSelectionBrush" Color="#5b9cff" />
+                    <SolidColorBrush x:Key="LapsusRaisedBrush" Color="#3d3a34" />
 
                     <SolidColorBrush x:Key="LapsusHintBrush" Color="#a49a88" />
 
@@ -68,7 +70,7 @@
     <Application.Styles>
         <FluentTheme>
             <FluentTheme.Palettes>
-                <ColorPaletteResources x:Key="Light"
+                <ColorPaletteResources x:Key="Light" Accent="#2563eb"
                                        RegionColor="#f4f1ea"
                                        ListLow="#f4f1ea"
                                        ListMedium="#f4f1ea"
@@ -76,7 +78,7 @@
                                        AltMediumLow="#f4f1ea"
                                        BaseLow="#f4f1ea"
                                        ChromeLow="#f4f1ea" />
-                <ColorPaletteResources x:Key="Dark"
+                <ColorPaletteResources x:Key="Dark" Accent="#2563eb"
                                        RegionColor="#1a1916"
                                        ListLow="#1a1916"
                                        ListMedium="#1a1916"

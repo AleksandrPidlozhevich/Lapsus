@@ -44,7 +44,7 @@ public sealed partial class DictionariesViewModel : ObservableObject
                 Insert(Available, descriptor, d => d.DisplayName);
         }
 
-        _selectedAvailable = Available.FirstOrDefault();
+        _selectedAvailable = null;
         Installed.CollectionChanged += (_, _) =>
         {
             OnPropertyChanged(nameof(HasInstalled));
@@ -88,7 +88,7 @@ public sealed partial class DictionariesViewModel : ObservableObject
             added = true;
         }
 
-        SelectedAvailable = Available.FirstOrDefault();
+        SelectedAvailable = null;
         if (added)
             await _rebuildBrain();
     }
@@ -138,7 +138,7 @@ public sealed partial class DictionariesViewModel : ObservableObject
         {
             Available.Remove(descriptor);
             Insert(Installed, new InstalledDictionary(descriptor, false), d => d.Descriptor.DisplayName);
-            SelectedAvailable = Available.FirstOrDefault();
+            SelectedAvailable = null;
             await _rebuildBrain();
         }
     }

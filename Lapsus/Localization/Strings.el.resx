@@ -1142,7 +1142,7 @@
     <value>Μετάφραση</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Μεταφράζει εκτός σύνδεσης, σε αυτόν τον υπολογιστή, με το Tencent Hy-MT3 (Apache-2.0). Ορίστε πλήκτρο για τη Μετάφραση παραπάνω.</value>
+    <value>Μεταφράζει εκτός σύνδεσης, σε αυτόν τον υπολογιστή, με το Tencent Hy-MT3 (Apache-2.0). Ορίστε πλήκτρο για τη Μετάφραση στη σελίδα «Πλήκτρα».</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Μετάφραση σε</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Το νευρωνικό μοντέλο ήδη διορθώνει λέξεις που γράφτηκαν σε λάθος διάταξη, με τη συντόμευση και μετά το κενό. Για τα τυπογραφικά λάθη χρειάζεται λεξικό της γλώσσας: όλες οι γλώσσες είναι στη σελίδα «Βιβλιοθήκη».</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Αποθηκεύτηκε</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Σύγκριση μοντέλων</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Κάντε ξανά κλικ για επιβεβαίωση</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Απόρρητο και παιχνίδια</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Επαναφορά αυτής της σελίδας στις προεπιλογές</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Ξέχασε όσα έμαθε ({0})</value>
   </data>
 </root>

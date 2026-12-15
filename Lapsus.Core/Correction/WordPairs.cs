@@ -137,6 +137,15 @@ public sealed class WordPairs
         }
     }
 
+    public int Count
+    {
+        get
+        {
+            lock (_gate)
+                return _pairs;
+        }
+    }
+
     public void Clear()
     {
         lock (_gate)

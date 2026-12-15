@@ -1142,7 +1142,7 @@
     <value>Tłumaczenie</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Tłumaczy offline, na tym komputerze, modelem Tencent Hy-MT3 (Apache-2.0). Przypisz klawisz do „Przetłumacz” powyżej.</value>
+    <value>Tłumaczy offline, na tym komputerze, modelem Tencent Hy-MT3 (Apache-2.0). Przypisz klawisz do „Przetłumacz” na stronie „Klawisze”.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Tłumacz na</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Model neuronowy już poprawia słowa wpisane w złym układzie — skrótem i po spacji. Do poprawiania literówek potrzebny jest słownik języka: wszystkie języki są na stronie „Biblioteka”.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Zapisano</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Porównaj modele</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Kliknij ponownie, aby potwierdzić</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Prywatność i gry</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Przywróć domyślne ustawienia tej strony</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Zapomnij nauczone ({0})</value>
   </data>
 </root>
