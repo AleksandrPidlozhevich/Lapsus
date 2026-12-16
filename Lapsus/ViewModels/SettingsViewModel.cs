@@ -105,6 +105,7 @@ public partial class SettingsViewModel : ViewModelBase
         Pausing = new PauseViewModel(settings, store, () =>
         {
             OnPropertyChanged(nameof(CaptureLabel));
+            ApplyLayoutBadge();
             if (Enabled)
                 ApplyEnabled();
         });
@@ -596,9 +597,12 @@ public partial class SettingsViewModel : ViewModelBase
     partial void OnShowLayoutBadgeChanged(bool value)
     {
         _settings.ShowLayoutBadge = value;
-        _layoutBadge.Enabled = value;
+        ApplyLayoutBadge();
         _store.Save(_settings);
     }
+
+    // A pause (by hand or for a game) takes the badge off the screen too.
+    private void ApplyLayoutBadge() => _layoutBadge.Enabled = ShowLayoutBadge && !Pausing.IsPaused;
 
     partial void OnRunAtStartupChanged(bool value)
     {
