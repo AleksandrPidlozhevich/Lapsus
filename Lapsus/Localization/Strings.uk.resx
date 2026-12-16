@@ -1142,7 +1142,7 @@
     <value>Переклад</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Перекладає офлайн, на цьому комп'ютері, моделлю Tencent Hy-MT3 (Apache-2.0). Призначте клавішу для «Перекласти» вище.</value>
+    <value>Перекладає офлайн, на цьому комп'ютері, моделлю Tencent Hy-MT3 (Apache-2.0). Призначте клавішу для «Перекласти» на сторінці «Клавіші».</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Перекладати на</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Нейромодель уже виправляє слова, набрані не в тій розкладці, — гарячою клавішею і після пробілу. Для виправлення помилок потрібен словник мови: усі мови є на сторінці «Бібліотека».</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Збережено</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Порівняти моделі</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Натисніть ще раз, щоб підтвердити</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Приватність та ігри</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Скинути цю сторінку до типових</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Забути запам'ятоване ({0})</value>
   </data>
 </root>

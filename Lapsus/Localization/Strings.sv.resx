@@ -1142,7 +1142,7 @@
     <value>Översättning</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Översätter offline, på den här datorn, med Tencent Hy-MT3 (Apache-2.0). Ge Översätt en tangent ovan.</value>
+    <value>Översätter offline, på den här datorn, med Tencent Hy-MT3 (Apache-2.0). Ge Översätt en tangent på sidan Tangenter.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Översätt till</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Den neurala modellen rättar redan ord skrivna med fel layout — med snabbtangenten och efter mellanslag. Stavfel kräver en ordlista för språket: alla språk finns på sidan ”Bibliotek”.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Sparat</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Jämför modeller</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Klicka igen för att bekräfta</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Integritet och spel</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Återställ den här sidan till standard</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Glöm det inlärda ({0})</value>
   </data>
 </root>

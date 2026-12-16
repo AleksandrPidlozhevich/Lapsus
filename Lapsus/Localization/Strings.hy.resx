@@ -1142,7 +1142,7 @@
     <value>Թարգմանություն</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Թարգմանում է անցանց՝ այս համակարգչում, Tencent Hy-MT3 մոդելով (Apache-2.0)։ Վերևում ստեղն նշանակեք «Թարգմանել»-ի համար։</value>
+    <value>Թարգմանում է անցանց՝ այս համակարգչում, Tencent Hy-MT3 մոդելով (Apache-2.0)։ «Թեժ ստեղներ» էջում ստեղն նշանակեք «Թարգմանել»-ի համար։</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Թարգմանել այս լեզվով</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Նեյրոնային մոդելն արդեն ուղղում է սխալ դասավորությամբ մուտքագրված բառերը՝ թեժ ստեղնով և բացատից հետո։ Տառասխալների համար անհրաժեշտ է լեզվի բառարան. բոլոր լեզուները «Գրադարան» էջում են։</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Պահպանված է</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Համեմատել մոդելները</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Սեղմեք կրկին՝ հաստատելու համար</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Գաղտնիություն և խաղեր</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Վերականգնել այս էջի լռելյայն կարգավորումները</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Մոռանալ սովորածը ({0})</value>
   </data>
 </root>

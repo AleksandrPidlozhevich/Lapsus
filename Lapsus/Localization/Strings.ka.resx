@@ -1142,7 +1142,7 @@
     <value>თარგმანი</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>თარგმნის ხაზგარეშე, ამ კომპიუტერზე, Tencent Hy-MT3-ით (Apache-2.0). ზემოთ მიანიჭეთ კლავიში „თარგმნას“.</value>
+    <value>თარგმნის ხაზგარეშე, ამ კომპიუტერზე, Tencent Hy-MT3-ით (Apache-2.0). „კლავიშები“ გვერდზე მიანიჭეთ კლავიში „თარგმნას“.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>თარგმნა ენაზე</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>ნეირონული მოდელი უკვე ასწორებს არასწორ განლაგებაზე აკრეფილ სიტყვებს — ცხელი ღილაკით და ჰარის შემდეგ. შეცდომების გასასწორებლად საჭიროა ენის ლექსიკონი: ყველა ენა არის გვერდზე „ბიბლიოთეკა“.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>შენახულია</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>მოდელების შედარება</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>დასადასტურებლად კიდევ ერთხელ დააწკაპუნეთ</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>კონფიდენციალურობა და თამაშები</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>ამ გვერდის ნაგულისხმევზე დაბრუნება</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>ნასწავლის დავიწყება ({0})</value>
   </data>
 </root>

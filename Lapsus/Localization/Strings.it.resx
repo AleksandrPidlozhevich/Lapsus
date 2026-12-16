@@ -1142,7 +1142,7 @@
     <value>Traduzione</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Traduce offline, su questo computer, con Tencent Hy-MT3 (Apache-2.0). Assegna un tasto a Traduci qui sopra.</value>
+    <value>Traduce offline, su questo computer, con Tencent Hy-MT3 (Apache-2.0). Assegna un tasto a Traduci nella pagina Tasti.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Traduci in</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Il modello neurale corregge già le parole digitate con il layout sbagliato, con la scorciatoia e dopo lo spazio. Per i refusi serve un dizionario della lingua: tutte le lingue sono nella pagina «Libreria».</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Salvato</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Confronta i modelli</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Fai di nuovo clic per confermare</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Privacy e giochi</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Ripristina questa pagina ai valori predefiniti</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Dimentica ciò che è stato appreso ({0})</value>
   </data>
 </root>

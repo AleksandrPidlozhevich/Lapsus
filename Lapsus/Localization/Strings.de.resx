@@ -1142,7 +1142,7 @@
     <value>Übersetzung</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Übersetzt offline, auf diesem Computer, mit Tencent Hy-MT3 (Apache-2.0). Weise „Übersetzen“ oben eine Taste zu.</value>
+    <value>Übersetzt offline, auf diesem Computer, mit Tencent Hy-MT3 (Apache-2.0). Weise „Übersetzen“ auf der Seite „Tasten“ eine Taste zu.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Übersetzen in</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Das neuronale Modell korrigiert bereits Wörter, die im falschen Layout getippt wurden – per Taste und nach der Leertaste. Für Tippfehler braucht es ein Wörterbuch der Sprache: Alle Sprachen finden Sie unter „Bibliothek“.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Gespeichert</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Modelle vergleichen</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Zum Bestätigen erneut klicken</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Privatsphäre und Spiele</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Diese Seite auf Standard zurücksetzen</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Gelerntes vergessen ({0})</value>
   </data>
 </root>

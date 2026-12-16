@@ -1,8 +1,11 @@
 using Avalonia;
+using Avalonia.Animation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
@@ -10,6 +13,7 @@ using Avalonia.Threading;
 using Lapsus.Localization;
 using Lapsus.ViewModels;
 using System;
+using System.Linq;
 
 namespace Lapsus.Views;
 
@@ -30,6 +34,17 @@ public partial class SettingsWindow : Window
         PinToViewport(StatsScroll, StatsList);
         PinToViewport(AppearanceScroll, AppearanceList);
         PinToViewport(LicenseScroll, LicenseList);
+        GlideSegmentPills();
+        Tabs.TemplateApplied += (_, e) =>
+        {
+            _indicator = e.NameScope.Find<Border>("PART_Indicator");
+            if (e.NameScope.Find<TextBox>("PART_Search") is { } search)
+                search.TextChanged += (_, _) => FilterSections(search);
+        };
+        // "Saved" shows only for the user's own change, not for saves the app makes in the background.
+        AddHandler(PointerReleasedEvent, (_, _) => _lastInput = DateTime.UtcNow, RoutingStrategies.Tunnel, true);
+        AddHandler(KeyUpEvent, (_, _) => _lastInput = DateTime.UtcNow, RoutingStrategies.Tunnel, true);
+        Tabs.LayoutUpdated += (_, _) => MoveIndicator();
 
         KeyDown += (_, e) =>
         {
@@ -67,7 +82,48 @@ public partial class SettingsWindow : Window
         base.OnOpened(e);
         ApplyScale();
         ViewModel?.OnWindowReopened();
+        if (ViewModel is { } viewModel)
+        {
+            viewModel.SettingsSaved += OnSettingsSaved;
+            Closed += (_, _) => viewModel.SettingsSaved -= OnSettingsSaved;
+        }
     }
+
+    private DateTime _lastInput;
+
+    private void OnSettingsSaved() => Dispatcher.UIThread.Post(() =>
+    {
+        if (IsActive && DateTime.UtcNow - _lastInput < TimeSpan.FromSeconds(1.5))
+            ViewModel?.FlashSaved();
+    });
+
+    // Keeps only the sections whose words contain the query and opens the first of them.
+    private void FilterSections(TextBox search)
+    {
+        var query = search.Text?.Trim() ?? "";
+        var sections = Tabs.Items.OfType<TabItem>().ToList();
+        var found = query.Length == 0
+            ? sections
+            : sections.Where(s => s.IsVisible && Mentions(s, query)).ToList();
+
+        search.Classes.Set("nomatch", found.Count == 0);
+        foreach (var section in sections)
+            section.Classes.Set("filteredOut", found.Count > 0 && !found.Contains(section));
+        if (found.Count > 0 && !found.Contains(Tabs.SelectedItem))
+            Tabs.SelectedItem = found[0];
+    }
+
+    private static bool Mentions(TabItem section, string query) =>
+        section.GetLogicalDescendants().Prepend(section).Any(node => node switch
+        {
+            TextBlock text => Contains(text.Text, query),
+            ContentControl { Content: string content } => Contains(content, query),
+            TextBox box => Contains(box.PlaceholderText, query),
+            _ => false
+        });
+
+    private static bool Contains(string? text, string query) =>
+        text?.Contains(query, StringComparison.CurrentCultureIgnoreCase) == true;
 
     private void ApplyScale()
     {
@@ -82,6 +138,10 @@ public partial class SettingsWindow : Window
         Root.LayoutTransform = UiScale.Transform(scale);
         Width = _designWidth * scale;
         Height = Math.Min(_designHeight * scale, usableHeight);
+        // Only taller: the layout is designed for this width, a taller window just scrolls less.
+        MinWidth = MaxWidth = Width;
+        MinHeight = Height;
+        MaxHeight = double.IsFinite(usableHeight) ? Math.Max(usableHeight, Height) : double.PositiveInfinity;
     }
 
     private void KeepOnScreen()
@@ -117,6 +177,81 @@ public partial class SettingsWindow : Window
     }
 
     private AboutWindow? _about;
+
+    // Each switch track gets one raised pill behind its options that slides to the checked one.
+    private void GlideSegmentPills()
+    {
+        foreach (var track in this.GetLogicalDescendants().OfType<Border>().Where(b => b.Classes.Contains("track")).ToList())
+        {
+            if (track.Child is not Panel options)
+                continue;
+            var pill = new Border
+            {
+                Classes = { "pill" },
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top,
+                IsHitTestVisible = false,
+                RenderTransform = new TranslateTransform()
+            };
+            track.Child = null;
+            track.Child = new Panel { Children = { pill, options } };
+
+            options.LayoutUpdated += (_, _) => PlacePill(pill, options);
+            foreach (var option in options.Children.OfType<ToggleButton>())
+                option.IsCheckedChanged += (_, _) => Dispatcher.UIThread.Post(() => PlacePill(pill, options));
+        }
+    }
+
+    private static void PlacePill(Border pill, Panel options)
+    {
+        var on = options.Children.OfType<ToggleButton>().FirstOrDefault(o => o.IsChecked == true);
+        pill.IsVisible = on is not null;
+        if (on is null || on.Bounds.Width <= 0 || pill.RenderTransform is not TranslateTransform shift)
+            return;
+        if (shift.X == on.Bounds.X && pill.Width == on.Bounds.Width && pill.Height == on.Bounds.Height)
+            return;
+
+        shift.X = on.Bounds.X;
+        pill.Width = on.Bounds.Width;
+        pill.Height = on.Bounds.Height;
+        // Added after the first placement, so a page opens with its pills already in place.
+        if (shift.Transitions is null)
+        {
+            var glide = TimeSpan.FromMilliseconds(220);
+            var ease = new Avalonia.Animation.Easings.CubicEaseOut();
+            shift.Transitions = new Transitions { new DoubleTransition { Property = TranslateTransform.XProperty, Duration = glide, Easing = ease } };
+            pill.Transitions = new Transitions { new DoubleTransition { Property = WidthProperty, Duration = glide, Easing = ease } };
+        }
+    }
+
+    private Border? _indicator;
+
+    private void MoveIndicator()
+    {
+        if (_indicator is not { Parent: Visual host, RenderTransform: TranslateTransform shift }
+            || Tabs.ContainerFromIndex(Tabs.SelectedIndex) is not Control item
+            || item.TranslatePoint(default, host) is not { } at)
+            return;
+
+        _indicator.IsVisible = item.IsVisible;
+        if (shift.Y == at.Y && _indicator.Height == item.Bounds.Height)
+            return;
+
+        _indicator.Height = item.Bounds.Height;
+        shift.Y = at.Y;
+        // Added after the first placement, so the window opens with the highlight already in place.
+        shift.Transitions ??= new Transitions
+        {
+            new DoubleTransition
+            {
+                Property = TranslateTransform.YProperty,
+                Duration = TimeSpan.FromMilliseconds(220),
+                Easing = new Avalonia.Animation.Easings.CubicEaseOut()
+            }
+        };
+    }
+
+    private void OnAddModelClick(object? sender, RoutedEventArgs e) => AiTab.IsSelected = true;
 
     private void OnAboutClick(object? sender, RoutedEventArgs e)
     {
@@ -170,7 +305,8 @@ public partial class SettingsWindow : Window
 
     private static void PinToViewport(ScrollViewer scroll, Control content)
     {
-        scroll.Margin = new Thickness(0, 0, -PageScrollBarGutter, 0);
+        // Keep the XAML top/bottom margin so the page lines up with the sidebar.
+        scroll.Margin = new Thickness(0, scroll.Margin.Top, -PageScrollBarGutter, scroll.Margin.Bottom);
         content.HorizontalAlignment = HorizontalAlignment.Left;
         scroll.SizeChanged += (_, e) =>
         {

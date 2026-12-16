@@ -1142,7 +1142,7 @@
     <value>Vertaling</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Vertaalt offline, op deze computer, met Tencent Hy-MT3 (Apache-2.0). Geef Vertalen hierboven een toets.</value>
+    <value>Vertaalt offline, op deze computer, met Tencent Hy-MT3 (Apache-2.0). Geef Vertalen een toets op de pagina Toetsen.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Vertalen naar</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Het neurale model verbetert al woorden die in de verkeerde indeling zijn getypt — met de sneltoets en na een spatie. Voor typfouten is een woordenboek van de taal nodig: alle talen staan op de pagina ‘Bibliotheek’.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Opgeslagen</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Modellen vergelijken</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Klik nogmaals om te bevestigen</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Privacy en games</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Deze pagina terugzetten naar standaard</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Geleerde vergeten ({0})</value>
   </data>
 </root>

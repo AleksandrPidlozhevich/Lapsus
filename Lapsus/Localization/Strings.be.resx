@@ -1142,7 +1142,7 @@
     <value>Пераклад</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Перакладае афлайн, на гэтым камп'ютары, мадэллю Tencent Hy-MT3 (Apache-2.0). Прызначце клавішу для «Перакласці» вышэй.</value>
+    <value>Перакладае афлайн, на гэтым камп'ютары, мадэллю Tencent Hy-MT3 (Apache-2.0). Прызначце клавішу для «Перакласці» на старонцы «Клавішы».</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Перакладаць на</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Нейрамадэль ужо выпраўляе словы, набраныя не ў той раскладцы, — гарачай клавішай і пасля прабелу. Для выпраўлення памылак патрэбны слоўнік мовы: усе мовы ёсць на старонцы «Бібліятэка».</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Захавана</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Параўнаць мадэлі</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Націсніце яшчэ раз, каб пацвердзіць</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Прыватнасць і гульні</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Скінуць гэту старонку да прадвызначаных</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Забыць запомненае ({0})</value>
   </data>
 </root>

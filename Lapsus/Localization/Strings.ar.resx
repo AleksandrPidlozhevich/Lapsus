@@ -1142,7 +1142,7 @@
     <value>الترجمة</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>يترجم دون اتصال، على هذا الحاسوب، باستخدام Tencent Hy-MT3 (Apache-2.0). عيّن مفتاحًا لأمر ترجمة أعلاه.</value>
+    <value>يترجم دون اتصال، على هذا الحاسوب، باستخدام Tencent Hy-MT3 (Apache-2.0). عيّن مفتاحًا لأمر ترجمة في صفحة «المفاتيح».</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>الترجمة إلى</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>يصحّح النموذج العصبي بالفعل الكلمات المكتوبة بالتخطيط الخطأ، بمفتاح الاختصار وبعد المسافة. أما الأخطاء المطبعية فتحتاج إلى قاموس للغة: كل اللغات موجودة في صفحة «المكتبة».</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>تم الحفظ</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>قارن النماذج</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>انقر مرة أخرى للتأكيد</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>الخصوصية والألعاب</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>إعادة هذه الصفحة إلى الإعدادات الافتراضية</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>انسَ ما تم تعلّمه ({0})</value>
   </data>
 </root>

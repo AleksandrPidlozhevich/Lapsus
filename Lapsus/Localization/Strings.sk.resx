@@ -1142,7 +1142,7 @@
     <value>Preklad</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Prekladá offline, na tomto počítači, modelom Tencent Hy-MT3 (Apache-2.0). Priraďte kláves akcii Preložiť vyššie.</value>
+    <value>Prekladá offline, na tomto počítači, modelom Tencent Hy-MT3 (Apache-2.0). Priraďte kláves akcii Preložiť na stránke Klávesy.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Prekladať do</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Neurónový model už opravuje slová napísané v nesprávnom rozložení — skratkou aj po medzerníku. Na opravu preklepov je potrebný slovník jazyka: všetky jazyky sú na stránke „Knižnica“.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Uložené</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Porovnať modely</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Kliknite znova na potvrdenie</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Súkromie a hry</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Obnoviť predvolené nastavenia tejto stránky</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Zabudnúť naučené ({0})</value>
   </data>
 </root>

@@ -1142,7 +1142,7 @@
     <value>Translation</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Translates offline, on this computer, with Tencent Hy-MT3 (Apache-2.0). Give Translate a key above.</value>
+    <value>Translates offline, on this computer, with Tencent Hy-MT3 (Apache-2.0). Give Translate a key on the Hotkeys page.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Translate into</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>The neural model already fixes words typed in the wrong layout, by hotkey and after Space. Typos need a dictionary for the language: every language is on the Library page.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Compare models</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Click again to confirm</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Privacy and games</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Reset this page to defaults</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Forget what was learned ({0})</value>
   </data>
 </root>

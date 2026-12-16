@@ -1142,7 +1142,7 @@
     <value>Prevod</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Prevaja brez povezave, na tem računalniku, z modelom Tencent Hy-MT3 (Apache-2.0). Zgoraj dodelite tipko za Prevedi.</value>
+    <value>Prevaja brez povezave, na tem računalniku, z modelom Tencent Hy-MT3 (Apache-2.0). Na strani Tipke dodelite tipko za Prevedi.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Prevajaj v</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Nevronski model že popravlja besede, natipkane v napačni razporeditvi — z bližnjico in po presledku. Za popravljanje tipkarskih napak je potreben slovar jezika: vsi jeziki so na strani »Knjižnica«.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Shranjeno</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Primerjaj modele</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Kliknite znova za potrditev</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Zasebnost in igre</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Ponastavi to stran na privzeto</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Pozabi naučeno ({0})</value>
   </data>
 </root>

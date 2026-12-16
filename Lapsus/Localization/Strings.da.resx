@@ -1142,7 +1142,7 @@
     <value>Oversættelse</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Oversætter offline, på denne computer, med Tencent Hy-MT3 (Apache-2.0). Giv Oversæt en tast ovenfor.</value>
+    <value>Oversætter offline, på denne computer, med Tencent Hy-MT3 (Apache-2.0). Giv Oversæt en tast på siden Taster.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Oversæt til</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Den neurale model retter allerede ord skrevet med forkert layout — med genvejstasten og efter mellemrum. Tastefejl kræver en ordbog til sproget: alle sprog findes på siden “Bibliotek”.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Gemt</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Sammenlign modeller</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Klik igen for at bekræfte</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Privatliv og spil</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Nulstil denne side til standard</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Glem det lærte ({0})</value>
   </data>
 </root>

@@ -1142,7 +1142,7 @@
     <value>번역</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>이 컴퓨터에서 오프라인으로 Tencent Hy-MT3(Apache-2.0)로 번역합니다. 위에서 번역에 키를 지정하세요.</value>
+    <value>이 컴퓨터에서 오프라인으로 Tencent Hy-MT3(Apache-2.0)로 번역합니다. 단축키 페이지에서 번역에 키를 지정하세요.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>번역할 언어</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>신경망 모델이 이미 잘못된 자판으로 입력한 단어를 단축키와 스페이스 뒤에 고칩니다. 오타를 고치려면 해당 언어의 사전이 필요합니다. 모든 언어는 '라이브러리' 페이지에 있습니다.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>저장됨</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>모델 비교</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>확인하려면 다시 클릭하세요</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>개인정보 및 게임</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>이 페이지를 기본값으로 재설정</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>학습한 내용 지우기 ({0})</value>
   </data>
 </root>

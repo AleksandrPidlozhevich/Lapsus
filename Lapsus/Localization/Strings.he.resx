@@ -1142,7 +1142,7 @@
     <value>תרגום</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>מתרגם במצב לא מקוון, במחשב הזה, עם Tencent Hy-MT3 (Apache-2.0). הקצו מקש לתרגום למעלה.</value>
+    <value>מתרגם במצב לא מקוון, במחשב הזה, עם Tencent Hy-MT3 (Apache-2.0). הקצו מקש לתרגום בדף מקשים.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>לתרגם לשפה</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>המודל הנוירוני כבר מתקן מילים שהוקלדו בפריסה הלא נכונה — במקש הקיצור ואחרי רווח. לתיקון שגיאות הקלדה נדרש מילון של השפה: כל השפות נמצאות בדף „ספרייה”.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>נשמר</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>השוואת מודלים</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>לחצו שוב לאישור</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>פרטיות ומשחקים</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>איפוס הדף הזה לברירת המחדל</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>לשכוח את מה שנלמד ({0})</value>
   </data>
 </root>

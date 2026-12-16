@@ -1142,7 +1142,7 @@
     <value>Çeviri</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Bu bilgisayarda, çevrimdışı olarak Tencent Hy-MT3 (Apache-2.0) ile çevirir. Yukarıda Çevir için bir tuş atayın.</value>
+    <value>Bu bilgisayarda, çevrimdışı olarak Tencent Hy-MT3 (Apache-2.0) ile çevirir. Tuşlar sayfasında Çevir için bir tuş atayın.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Çevrilecek dil</value>
@@ -1305,5 +1305,23 @@
   </data>
   <data name="NoDict_Body_Neural" xml:space="preserve">
     <value>Sinir ağı modeli yanlış düzende yazılmış sözcükleri zaten düzeltiyor; kısayolla ve boşluktan sonra. Yazım hataları için dilin sözlüğü gerekir: tüm diller “Kitaplık” sayfasında.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Kaydedildi</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Modelleri karşılaştır</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Onaylamak için tekrar tıklayın</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Gizlilik ve oyunlar</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Bu sayfayı varsayılana sıfırla</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Öğrenileni unut ({0})</value>
   </data>
 </root>
