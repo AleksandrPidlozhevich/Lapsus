@@ -57,8 +57,7 @@ internal sealed partial class MacOSInputBackend
 
         try
         {
-            // CFRunLoopStop is lost if it lands before the loop runs, and tap creation can take
-            // seconds, so the loop also wakes on its own to see whether its session was stopped.
+            // CFRunLoopStop is lost if it lands before the loop runs, so the loop also wakes on its own
             while (Volatile.Read(ref _tapEpoch) == sessionEpoch)
             {
                 if (MacOSNativeMethods.CFRunLoopRunInMode(
@@ -98,7 +97,7 @@ internal sealed partial class MacOSInputBackend
             Volatile.Write(ref _runLoop, IntPtr.Zero);
     }
 
-    // Exception across the CGEventTap callback kills process keyboard; catch, log, pass through.
+    // an exception across the CGEventTap callback kills keyboard input
     private IntPtr EventTapHandler(IntPtr proxy, int type, IntPtr @event, IntPtr userInfo)
     {
         try
@@ -112,8 +111,7 @@ internal sealed partial class MacOSInputBackend
         }
     }
 
-    // Tap thread: swallow only. Shared buffer state is posted to the UI thread with the epoch captured
-    // at the start of this call, so a stop that lands mid-callback cannot apply the key to a new session.
+    // posted with the epoch captured here so a stop mid-callback can't reach a new session
     private IntPtr EventTapHandlerCore(IntPtr proxy, int type, IntPtr @event, IntPtr userInfo)
     {
         var epoch = Volatile.Read(ref _tapEpoch);
@@ -158,8 +156,7 @@ internal sealed partial class MacOSInputBackend
         if (MacOSNativeMethods.CGEventGetIntegerValueField(@event, MacOSNativeMethods.EventSourceUserData)
             == MacOSNativeMethods.InjectedMarker)
         {
-            // WebKit and Chromium drop an event that still carries our marker, and the marker
-            // is what keeps the key out of the typing buffer.
+            // WebKit and Chromium drop an event that still carries our marker
             MacOSNativeMethods.CGEventSetIntegerValueField(
                 @event, MacOSNativeMethods.EventSourceUserData, 0);
             return @event;
@@ -209,7 +206,6 @@ internal sealed partial class MacOSInputBackend
             case HeldKeyDown.Repeat:
                 return IntPtr.Zero;
             case HeldKeyDown.LostKeyUp:
-                // Do what the missing key-up would have done, then treat this press as new.
                 _swallowedKeyDown = null;
                 var stale = _pendingHotkeyAction;
                 _pendingHotkeyAction = null;
@@ -263,7 +259,6 @@ internal sealed partial class MacOSInputBackend
             if (!ShouldSwallowHotkey(pid))
                 return @event;
 
-            // Starts on the key going down, so it can be held while speaking; letting go is the release.
             _swallowedKeyDown = keyCode;
             PostFromTap(epoch, press);
             _pendingHotkeyAction = () => RaiseDictationReleased();
@@ -290,7 +285,7 @@ internal sealed partial class MacOSInputBackend
         });
     }
 
-    // Capture is off, but an in-flight injection must still lose its marker or Chromium drops the key.
+    // an in-flight injection must still lose its marker or Chromium drops the key
     private static IntPtr PassThrough(IntPtr @event)
     {
         if (@event != IntPtr.Zero
@@ -328,7 +323,6 @@ internal sealed partial class MacOSInputBackend
 
     private void CaptureKey(ushort keyCode, ulong flags, bool autoRepeat, string typed, int pid)
     {
-        // Only a plain keystroke on the same layout may complete a dead key; every other path drops it.
         var pendingDeadKey = _deadKeyState;
         _deadKeyState = 0;
 
@@ -346,7 +340,7 @@ internal sealed partial class MacOSInputBackend
             return;
         }
 
-        // Secure Event Input (password fields / Terminal): the tap sees no keys.
+        // Secure Event Input: the tap sees no keys
         if (SkipPasswordFields && IsSecureInputEnabled())
         {
             ResetTypingBuffer();
@@ -390,7 +384,7 @@ internal sealed partial class MacOSInputBackend
 
         NoteKeystrokeLayout(layoutToken);
 
-        // The event's own string knows nothing of a pending dead key: after ; on Greek it reports α, not ά.
+        // the event's own string ignores a pending dead key
         var state = pendingDeadKey;
         if (source.TranslateKeyDown(keyCode, flags, autoRepeat, ref state, _translated, out var length))
         {

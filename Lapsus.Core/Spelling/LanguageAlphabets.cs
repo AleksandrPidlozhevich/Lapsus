@@ -4,7 +4,6 @@ namespace Lapsus.Core.Spelling;
 
 public static class LanguageAlphabets
 {
-    // Serbian omitted on purpose: the offered list is Latin-script.
     private static readonly Dictionary<string, HashSet<char>> ByLanguage = new(StringComparer.OrdinalIgnoreCase)
     {
         ["uk"] = Set("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"),
@@ -14,7 +13,6 @@ public static class LanguageAlphabets
         ["mk"] = Set("абвгдѓежзѕијклљмнњопрстќуфхцчџшѐѝ"),
         ["el"] = Set("αβγδεζηθικλμνξοπρστυφχψωςάέήίόύώϊϋΐΰ"),
 
-        // Arabic alphabet excludes Persian/Urdu extras corpora sometimes carry.
         ["he"] = Set("אבגדהוזחטיכךלמםנןסעפףצץקרשת"),
         ["ar"] = Set("ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإآؤئةى")
     };

@@ -235,7 +235,7 @@ public class NeuralPhraseRewriterTests
         [Fact]
         public void A_slip_on_the_wrong_layout_is_switched_and_spell_fixed_together()
         {
-            // n for the m beside it: the keys spell "возтми", the dictionary knows "возьми".
+            // n typed for m: the keys spell "возтми"
             var dictionary = new Dictionary(Script.Cyrillic, "возьми", "данные", "из")
             {
                 Suggestions = { ["возтми"] = [("возьми", 1)] }
@@ -280,7 +280,6 @@ public class NeuralPhraseRewriterTests
         [Fact]
         public void A_word_spell_fixed_in_place_on_a_switched_line_may_still_switch()
         {
-            // The dictionary moved "fix the" to English but read "لاعل" as an Arabic slip for "لاعب".
             var arabic = new LayoutSource(Script.Arabic, "ar", BundledKeyboardMaps.Ar, "ar");
             LayoutCandidate[] candidates =
             [
@@ -487,7 +486,6 @@ public class NeuralPhraseRewriterTests
         }
     }
 
-    // Cannot score, as a runtime without logits: ScoreAsync answers null.
     private sealed class FakeLlm : ILocalLlm
     {
         public bool Asked { get; private set; }

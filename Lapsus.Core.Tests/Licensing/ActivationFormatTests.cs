@@ -2,7 +2,7 @@ using Lapsus.Core.Licensing;
 
 namespace Lapsus.Core.Tests.Licensing;
 
-// Golden token from the TypeScript issuer (throwaway pair); regenerate via issue() with this pair.
+// golden token from the TypeScript issuer, throwaway pair
 public class ActivationFormatTests
 {
     private const string PublicKey =

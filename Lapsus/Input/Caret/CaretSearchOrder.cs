@@ -1,7 +1,6 @@
 namespace Lapsus.Input;
 
-// Electron's focused element is a group. The document web area is often not among the first
-// children, so a walk that keeps source order spends its budget on the sidebar.
+// Electron's document web area is often not among the first children of its focused group
 internal static class CaretSearchOrder
 {
     internal static int Rank(string role)

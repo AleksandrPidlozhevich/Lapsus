@@ -6,8 +6,6 @@ using System;
 
 namespace Lapsus.ViewModels;
 
-// A break from correcting: asked for from the tray, or a full-screen game. The capture itself is switched
-// by whoever owns it, through onChanged.
 public sealed partial class PauseViewModel : ObservableObject
 {
     private readonly AppSettings _settings;
@@ -24,13 +22,11 @@ public sealed partial class PauseViewModel : ObservableObject
         _onChanged = onChanged;
         _inGames = settings.PauseInGames;
 
-        // A pause runs out, a game starts or ends, and nothing else says so.
         _ = new DispatcherTimer(TimeSpan.FromSeconds(3), DispatcherPriority.Background, (_, _) => Check());
     }
 
     public bool IsPaused => _pause.IsPaused;
 
-    // The tray menu follows this.
     public event EventHandler? Changed;
 
     public bool IsGameSupported => GameDetector.IsSupported;
@@ -44,7 +40,6 @@ public sealed partial class PauseViewModel : ObservableObject
         Check();
     }
 
-    // null: until Resume.
     public void For(TimeSpan? duration)
     {
         _pause.For(duration);

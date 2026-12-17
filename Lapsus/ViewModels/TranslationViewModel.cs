@@ -39,7 +39,7 @@ public sealed partial class TranslationAppRule : ObservableObject
 
     [ObservableProperty] private VoiceLanguageOption _language;
 
-    // Rebuilding the language list briefly sets null.
+    // rebuilding the language list briefly sets null
     partial void OnLanguageChanged(VoiceLanguageOption value)
     {
         if (value is not null)
@@ -101,7 +101,6 @@ public partial class TranslationViewModel : ViewModelBase
 
     [ObservableProperty] private VoiceLanguageOption? _selectedLanguage;
 
-    // First entry (null code): the first layout's language.
     public ObservableCollection<VoiceLanguageOption> BackOptions { get; } = [];
 
     [ObservableProperty] private VoiceLanguageOption? _selectedBack;

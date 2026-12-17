@@ -68,7 +68,6 @@ public sealed class DictionaryCleaningTests
     [Fact]
     public void A_name_of_its_own_does_not_keep_the_neighbour_s_common_word()
     {
-        // Только (name form) must not keep Russian только ("only").
         var ukrainian = WordList.CreateFromWords(["Только"]);
         var russian = WordList.CreateFromWords(["только"]);
 

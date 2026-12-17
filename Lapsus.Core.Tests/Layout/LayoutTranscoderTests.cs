@@ -128,7 +128,7 @@ public class LayoutTranscoderTests
     [Fact]
     public void Spans_outside_the_line_are_clipped_not_thrown()
     {
-        // Built on the keyboard-hook thread, where a throw would unwind into the OS hook.
+        // runs on the keyboard-hook thread; a throw would unwind into the OS hook
         Assert.Equal("руддщ", LayoutTranscoder.TranscodeIntoScript(
             "hello", [BundledKeyboardMaps.En], BundledKeyboardMaps.Ru, Script.Cyrillic,
             [new TextSpan(-4, 3), new TextSpan(90, 5), new TextSpan(2, -1)]));

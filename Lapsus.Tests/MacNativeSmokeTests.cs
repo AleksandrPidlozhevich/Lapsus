@@ -4,8 +4,6 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Tests;
 
-// Calls the real macOS APIs the capture path depends on, so a wrong signature or a crash shows up in
-// the test run instead of on a user's machine. On other systems these tests return immediately.
 [SupportedOSPlatform("macos")]
 public class MacNativeSmokeTests
 {
@@ -65,8 +63,7 @@ public class MacNativeSmokeTests
         if (!OperatingSystem.IsMacOS())
             return;
 
-        // A plain thread, joined: an awaited task would resume the test run on another thread, and
-        // every later test would then be off the thread that owns Dispatcher.UIThread.
+        // plain joined thread: an awaited task would move later tests off the Dispatcher.UIThread thread
         var pids = new List<int>();
         var worker = new Thread(() =>
         {
@@ -108,8 +105,6 @@ public class MacNativeSmokeTests
         if (!OperatingSystem.IsMacOS())
             return;
 
-        // Electron (Cursor) must be recognized; a native Apple app (Safari) must not. A missing app
-        // is skipped rather than failing, since the test machine decides what is installed.
         const string electron = "/Applications/Cursor.app/Contents/MacOS/Cursor";
         const string native = "/Applications/Safari.app/Contents/MacOS/Safari";
 
@@ -143,8 +138,6 @@ public class MacNativeSmokeTests
         }
     }
 
-    // The store build reads the same platform UUID through IOKit that earlier versions read from
-    // ioreg; an empty fingerprint would make every activation fail.
     [Fact]
     public void The_machine_fingerprint_is_read_in_process()
     {
@@ -163,7 +156,7 @@ public class MacNativeSmokeTests
         _ = MacOSNativeMethods.CGPreflightPostEventAccess();
     }
 
-    // Only reads the login item state: registering one from a test would add a real login item.
+    // read only: registering would add a real login item
     [Fact]
     public void The_sandboxed_login_item_state_can_be_read()
     {

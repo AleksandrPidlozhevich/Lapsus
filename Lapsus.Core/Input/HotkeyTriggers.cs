@@ -38,8 +38,6 @@ public enum HotkeyModifiers
     Meta = 8
 }
 
-// A modifier only changes what is held, a named key (F-keys, Pause, Insert...) may stand alone, a typing key
-// needs a modifier so it cannot hijack typing.
 public enum HotkeyKeyKind
 {
     Modifier,
@@ -58,8 +56,7 @@ public enum HotkeyCaptureKind
 
 public readonly record struct HotkeyCaptureEvent(HotkeyCaptureKind Kind, HotkeyModifiers Held, int Trigger);
 
-// A key pressed with modifiers, packed above the plain key codes. The bits used here are free: the
-// double-tap flag is 0x0200_0000 and MacHotkeys.CtrlOptionSpace is 0x0100_0031.
+// Bits clear of the double-tap flag 0x0200_0000 and MacHotkeys.CtrlOptionSpace.
 public static class HotkeyCombo
 {
     private const int ModifierShift = 26;
@@ -88,7 +85,6 @@ public static class HotkeyCombo
         return (HotkeyModifiers)((trigger & ModifierMask) >> ModifierShift);
     }
 
-    // A combo fires only with exactly its own modifiers held, so Ctrl+K never fires for Ctrl+Shift+K.
     public static bool Triggers(int trigger, int key, HotkeyModifiers held)
     {
         return IsCombo(trigger) && KeyOf(trigger) == key && ModifiersOf(trigger) == held;

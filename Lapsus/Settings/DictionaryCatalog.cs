@@ -101,7 +101,6 @@ public static class DictionaryCatalog
             $"{FrequencyWordsLicense}\n{WordFormsLicense}", version);
     }
 
-    // Catalog languages among the keyboard's layouts that have no word list yet.
     public static IReadOnlyList<DictionaryDescriptor> MissingFor(
         IEnumerable<string?> layoutLanguages, Func<string, bool> isInstalled)
     {

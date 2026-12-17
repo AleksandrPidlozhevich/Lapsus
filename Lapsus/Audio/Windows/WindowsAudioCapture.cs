@@ -7,16 +7,14 @@ using System.Threading;
 
 namespace Lapsus.Audio;
 
-// Asking the wave mapper for 16 kHz mono 16-bit makes Windows do the resampling, so Whisper gets its format with no converter of ours.
 [SupportedOSPlatform("windows")]
 internal sealed class WindowsAudioCapture : IAudioCapture
 {
     private const int SampleRate = 16000;
 
-    // Five minutes is the dictation's own limit; this only keeps a stuck recording from eating memory.
     private const int MaxSamples = SampleRate * 60 * 6;
 
-    // -1 is WAVE_MAPPER: the device Windows uses by default, following the user's choice in Sound settings.
+    // -1 is WAVE_MAPPER
     private const int DefaultDevice = -1;
 
     private readonly object _gate = new();
@@ -30,7 +28,7 @@ internal sealed class WindowsAudioCapture : IAudioCapture
         _device = device;
     }
 
-    // WinMM names are cut to 31 characters by WinMM itself.
+    // WinMM cuts names to 31 characters
     public static IReadOnlyList<string> Microphones()
     {
         var names = new List<string>();
@@ -47,7 +45,6 @@ internal sealed class WindowsAudioCapture : IAudioCapture
         return names;
     }
 
-    // A device chosen by name that is gone (unplugged headset) falls back to the default one.
     private static int DeviceNumber(string? name)
     {
         if (string.IsNullOrEmpty(name))
@@ -131,7 +128,6 @@ internal sealed class WindowsAudioCapture : IAudioCapture
             try
             {
                 input.StopRecording();
-                // The last buffers arrive before RecordingStopped; wait for them so the end of a phrase is kept.
                 stopped?.Wait(TimeSpan.FromMilliseconds(500));
             }
             finally

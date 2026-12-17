@@ -5,7 +5,6 @@ namespace Lapsus.Core.Spelling;
 
 internal static class LookupKeys
 {
-    // Lookups fold marks; written-back text keeps the user's spelling. Hebrew keeps geresh.
     public static string For(string word, Script script)
     {
         var key = Scripts.FoldMarks(word.ToLowerInvariant(), script);
@@ -19,13 +18,11 @@ internal static class LookupKeys
         return key;
     }
 
-    // The keyboard types the ligature և; Unilex and the Hunspell list spell it out.
     private static string SpellOutLigature(string word)
     {
         return word.Replace("և", "եւ");
     }
 
-    // Romanian lists alone: ş/ţ (cedilla) → ș/ț (comma); Turkish ş is its own letter.
     public static string FoldCedilla(string key)
     {
         return key.Replace('ş', 'ș').Replace('ţ', 'ț');
@@ -66,7 +63,6 @@ internal static class LookupKeys
 
     public static bool InLexicon(WordList lexicon, string word)
     {
-        // Keyboard apostrophe / cedilla / Armenian ligature variants must match dictionary spellings.
         return lexicon.Check(word) ||
                (word.Contains('ʼ') && lexicon.Check(word.Replace('ʼ', '\''))) ||
                (word.Contains('և') && lexicon.Check(SpellOutLigature(word))) ||

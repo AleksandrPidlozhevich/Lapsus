@@ -5,11 +5,6 @@ using Lapsus.Core.Text;
 
 namespace Lapsus.Core.Speech;
 
-// A rough spelling of how a word sounds, in Latin letters, so that an English term and the way Whisper wrote
-// it in another script meet: "request" and «реквест» both become "rekvest", "merge" and «мердж» "merJ",
-// "rebase" and «ребейс» "rebeis". Upper-case letters mark sounds Latin spells in two letters:
-// J = dʒ/ʒ, S = ʃ, C = tʃ. It is deliberately coarse — no stress, z = s, h dropped — and only ever compared
-// together with the consonant skeleton and the last sound (see TermRestorer).
 public static partial class PhoneticKey
 {
     public static string English(string word)
@@ -19,7 +14,6 @@ public static partial class PhoneticKey
             return "";
 
         w = w.Replace("dge", "J").Replace("dg", "J").Replace("gg", "G");
-        // Soft g only where English is near-regular: merge, stage-s/-d/-r, staging, engine.
         w = SoftG().Replace(w, "J");
         w = w.Replace('j', 'J');
         w = MagicE(w);
@@ -54,8 +48,7 @@ public static partial class PhoneticKey
         if (script is Script.Georgian or Script.Armenian)
             return "";
 
-        // No language on purpose: the general Cyrillic table reads Ukrainian «г» in «гітхаб» as g, which is what
-        // it stands for in a borrowed English word.
+        // No language on purpose: the general table reads Ukrainian г as g, as in borrowed English words.
         var latin = Transliterator.Convert(word.ToLowerInvariant()).ToLowerInvariant();
         latin = latin.Replace("dzh", "J").Replace("shch", "S").Replace("zh", "J").Replace("sh", "S")
                      .Replace("ch", "C").Replace("kh", "h").Replace('j', 'y');
@@ -63,7 +56,6 @@ public static partial class PhoneticKey
         return Finish(latin);
     }
 
-    // Consonants only, in order: the part of a word sound survives best between scripts.
     public static string Skeleton(string key)
     {
         var sb = new StringBuilder(key.Length);
@@ -75,7 +67,6 @@ public static partial class PhoneticKey
 
     public static bool IsVowel(char c) => c is 'a' or 'e' or 'i' or 'o' or 'u';
 
-    // rebase → rebeis, file → fail, code → kod: a single vowel before consonant + final e says its name.
     private static string MagicE(string w)
     {
         if (w.Length < 4 || w[^1] != 'e' || IsVowel(w[^2]))
@@ -102,7 +93,6 @@ public static partial class PhoneticKey
         w = w.Replace("x", "ks").Replace('w', 'v').Replace('q', 'k').Replace('z', 's').Replace('c', 'k')
              .Replace('G', 'g').Replace("h", "");
 
-        // y: a consonant before a vowel at the start, a vowel (i) everywhere else.
         var sb = new StringBuilder(w.Length);
         for (var i = 0; i < w.Length; i++)
         {

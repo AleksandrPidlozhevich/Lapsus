@@ -33,7 +33,6 @@ public sealed partial class AboutViewModel : ObservableObject
 
     public string AppVersion { get; }
 
-    // Not in the App Store edition: a payment outside the store is not allowed there (guideline 3.1.1).
     public bool ShowDonate => !_license.HasLicense && !_license.ShowLicenseNotice && !MacSandbox.IsSandboxed;
 
     public IReadOnlyList<ComponentCredit> Components { get; } =

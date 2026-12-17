@@ -98,10 +98,10 @@ public class AutoCorrectPolicyTests
     }
 
     [Theory]
-    [InlineData("qarTuli")] // Shift+T is თ
-    [InlineData("Zalian")] // Shift+Z is ძ
-    [InlineData("bavSvi")] // Shift+S is შ
-    [InlineData("haJi")] // Shift+J is a letter on Arabic and Georgian
+    [InlineData("qarTuli")]
+    [InlineData("Zalian")]
+    [InlineData("bavSvi")]
+    [InlineData("haJi")]
     public void Eligible_when_the_internal_capital_is_a_shifted_level_letter(string word)
     {
         Assert.True(AutoCorrectPolicy.IsEligible(word));

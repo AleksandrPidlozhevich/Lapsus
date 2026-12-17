@@ -3,8 +3,6 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Input;
 
-// Only the App Nap part is requested: the "allowing idle system sleep" variant, so the Mac still sleeps normally.
-// Begin and End must be called on the UI thread.
 [SupportedOSPlatform("macos")]
 internal static class MacActivity
 {
@@ -41,7 +39,7 @@ internal static class MacActivity
             if (activity == IntPtr.Zero)
                 return;
 
-            // beginActivity returns an autoreleased token; keep our own reference until End.
+            // beginActivity returns an autoreleased token
             _token = ObjC.Send(activity, ObjC.Selector("retain"));
             _processInfo = processInfo;
         }

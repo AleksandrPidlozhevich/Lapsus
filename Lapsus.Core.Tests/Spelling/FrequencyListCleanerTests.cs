@@ -43,7 +43,6 @@ public sealed class FrequencyListCleanerTests
     [Fact]
     public void Abjads_are_never_cleaned()
     {
-        // A Hebrew entry with a Latin letter spans two alphabets, so the rule alone would remove it.
         var list = TestDictionaries.Text("clean", "ובtest 900\nשחבר 800\n");
 
         Assert.Equal(0, FrequencyListCleaner.CleanFile(list, Script.Hebrew));

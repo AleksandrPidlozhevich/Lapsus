@@ -3,8 +3,6 @@ using System.Text.RegularExpressions;
 
 namespace Lapsus.Core.Speech;
 
-// Drops hesitation fillers Whisper and Parakeet write as words ("э", "эм", "uh", "um"). Off by default: a real
-// "э" said as the letter name would go too. The list is in Data/fillers.txt.
 public static partial class FillerWords
 {
     private static readonly Lazy<HashSet<string>> Tokens = new(Load);
@@ -39,7 +37,6 @@ public static partial class FillerWords
             else
             {
                 var mark = m.Value;
-                // A comma that only hung off a dropped filler ("э, привет") has nothing to attach to.
                 if (kept.Length == 0 && IsClosingPunctuation(mark[0]))
                     continue;
                 if (kept.Length > 0 && lastWasSpace && IsClosingPunctuation(mark[0]))
@@ -63,7 +60,6 @@ public static partial class FillerWords
         return set;
     }
 
-    // word | runs of spaces | everything else (punctuation kept as-is).
     [GeneratedRegex(@"(?<word>[\p{L}\p{N}']+)|(?<space>\s+)|.", RegexOptions.CultureInvariant)]
     private static partial Regex Token();
 }

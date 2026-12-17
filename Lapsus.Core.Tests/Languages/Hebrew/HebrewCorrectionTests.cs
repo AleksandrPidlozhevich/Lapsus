@@ -167,11 +167,9 @@ public sealed class HebrewCorrectionTests
     }
 
     [Theory]
-    // ת is the comma key: the word under a clitic the list lacks, read off its listed stem.
+    // ת is the comma key
     [InlineData("vvdsru,", "ההגדרות")]
-    // "seu" is a scrap in the English list; the reading with the comma as ת is far commoner.
     [InlineData("seu,", "דקות")]
-    // A real English word keeps its comma against a reading only ten times commoner.
     [InlineData("muse,", "muse,")]
     [InlineData("hello,", "hello,")]
     public void The_comma_key_is_a_final_tav_only_where_the_longer_word_earns_it(string typed, string expected)

@@ -3,7 +3,6 @@ using Lapsus.Core.Models;
 using Lapsus.Core.Speech;
 using Lapsus.Neural;
 
-// Experiment: TermRestorer.Guesses judged by the neural brain's model, on an eval log's raw/want pairs.
 internal static class TermGuessRun
 {
     public static int Run(string modelDir, string dictDir, string logPath, string lang)

@@ -4,9 +4,6 @@ using System.Collections.Generic;
 
 namespace Lapsus.Input;
 
-// A word whose auto fix the user takes back is not a slip. Once, and the fix is only offered from then on; at the
-// Limit it goes on the leave-alone list, where the Apps tab shows it and it can be removed. A reading picked in
-// the hotkey's circle twice becomes the word's own.
 internal sealed class AutoFixRejections(AppSettings settings, SettingsStore store, WordExceptions exceptions)
     : ICorrectionMemory
 {

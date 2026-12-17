@@ -26,8 +26,6 @@ internal static class WordSources
         return end;
     }
 
-    // Letterless keys take the active layout's script, but "'[" cannot be typed on the Russian layout at all:
-    // the layout that types them is the one they were typed on.
     public static WordSource KeysSource(
         string chunk, Func<char, WordSource> sourceFor, IReadOnlyList<LayoutSource>? installed)
     {

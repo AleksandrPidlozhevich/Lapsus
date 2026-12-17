@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 
 namespace Lapsus.Licensing;
 
-// License check is a reminder, never a feature gate.
 public sealed class LicenseStatus
 {
     public const int EvaluationDays = 30;

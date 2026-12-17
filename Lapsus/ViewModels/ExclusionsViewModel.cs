@@ -13,7 +13,6 @@ public sealed partial class AppRule(string name, bool hotkeyOnly, Action<string,
 {
     public string Name { get; } = name;
 
-    // The row is rebuilt from the lists after a change, so this setter only has to report it.
     [ObservableProperty] private bool _hotkeyOnly = hotkeyOnly;
 
     partial void OnHotkeyOnlyChanged(bool value) => changed(Name, value);
@@ -71,7 +70,6 @@ public sealed partial class ExclusionsViewModel : ObservableObject
         OnPropertyChanged(nameof(HasExcludedWords));
     }
 
-    // Off in an app altogether, or only the fix after Space (the hotkey still works there).
     public ObservableCollection<AppRule> ExcludedApps { get; } = [];
 
     private void SetHotkeyOnly(string name, bool hotkeyOnly)
@@ -126,7 +124,6 @@ public sealed partial class ExclusionsViewModel : ObservableObject
         foreach (var name in full)
             ExcludedApps.Add(new AppRule(name, false, SetHotkeyOnly));
 
-        // An app on both lists, as an imported file can leave it, counts as off altogether.
         foreach (var name in _excludedApps.AutoFixOff.Snapshot())
             if (!full.Contains(name))
                 ExcludedApps.Add(new AppRule(name, true, SetHotkeyOnly));

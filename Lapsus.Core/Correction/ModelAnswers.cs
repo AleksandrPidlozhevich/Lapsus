@@ -4,7 +4,6 @@ namespace Lapsus.Core.Correction;
 
 internal static class ModelAnswers
 {
-    // A letter in a script the user neither typed nor has a layout for is a translation, not a repair.
     public static bool WritesOnlyTypableScripts(
         string text, string rewritten, LayoutSource active, IReadOnlyList<LayoutCandidate> candidates)
     {

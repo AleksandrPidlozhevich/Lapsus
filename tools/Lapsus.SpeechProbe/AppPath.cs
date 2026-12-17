@@ -1,8 +1,6 @@
 using Lapsus.Core.Speech;
 using Lapsus.Speech;
 
-// The app's own recogniser (WhisperRecognizer, VAD, window choice) and its filter, so a sample shows what would be typed.
-// Each sample is scaled by --gain and framed by --pad seconds of quiet, as a press-speak-release recording is.
 static class AppPath
 {
     public static async Task<int> RunAsync(string model, string vad, string samplesDir, string[] args)
@@ -36,7 +34,6 @@ static class AppPath
             var pcm = quiet.Concat(sample.Pcm.Select(s => s * gain)).Concat(quiet).ToArray();
             clock.Restart();
             var result = await recognizer.TranscribeAsync(pcm, new SpeechRequest(lang, null, among));
-            // DictationEngine's retry: without detection an unsure decode is tried in the next language.
             if (!recognizer.FullWindowIsCheap && result.MeanTokenProbability < 0.75f
                 && result.SpeechSeconds >= WhisperRecognizer.OneWord.TotalSeconds
                 && among.FirstOrDefault(l => l != result.Language) is { } other)

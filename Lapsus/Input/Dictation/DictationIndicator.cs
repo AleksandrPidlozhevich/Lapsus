@@ -54,7 +54,6 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         _follow.Tick += (_, _) => Follow();
     }
 
-    // Set once the session exists.
     public Action? ButtonClicked { get; set; }
     public PixelPoint? ButtonSpot { get; set; }
     public Action<PixelPoint>? ButtonMoved { get; set; }
@@ -91,7 +90,6 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
     public void SetLevel(float level)
     {
         Volatile.Write(ref _level, level);
-        // At most one repaint queued: the capture thread reports twenty blocks a second.
         if (Interlocked.Exchange(ref _levelPosted, 1) == 1)
             return;
 
@@ -136,7 +134,6 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
     {
         _listening = false;
         _hideHint.Stop();
-        // The on-screen button, when shown, takes the message: a sentence at the caret would cover the text.
         if (_button is { IsVisible: true })
         {
             _onButton = true;
@@ -166,8 +163,6 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
             _layoutBadge.Suspended = false;
     }
 
-    // One badge per dictation: at the caret when the field reports one, otherwise the on-screen button says it
-    // all (when it is shown), and only without either does a badge follow the mouse pointer.
     private void Show(bool? microphone, string text)
     {
         _hideMessage.Stop();
@@ -359,7 +354,6 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
             else if (field == _field && textBelow == _textBelow
                      && CaretBadgePlacement.Settled(_anchor, caret, _placedWidth))
             {
-                // Measured only after its text changed: the size Show placed it with may be stale.
                 if (window.Bounds.Size != _placedSize)
                     Place(window, resized: true);
                 return;

@@ -10,7 +10,6 @@ internal static class TestFixtures
 {
     private const int Top = 1500;
 
-    // English is every other language's partner in the tests, so it gets a longer list.
     private const int EnglishTop = 3000;
 
     private const string ExtrasFile = "words.extra.tsv";
@@ -106,7 +105,6 @@ internal static class TestFixtures
         return failed ? 1 : 0;
     }
 
-    // As DictionaryStore.DownloadAsync, without the Hunspell files the fixtures do not use.
     private static async Task<string> InstallAsync(DictionaryDescriptor descriptor, string cacheDir)
     {
         var list = Path.Combine(cacheDir, $"{descriptor.Code}.installed.txt");
@@ -134,7 +132,6 @@ internal static class TestFixtures
         return WordList.CreateFromFiles(words, affix);
     }
 
-    // Pinned URLs never change, so a download is kept and reused.
     private static async Task<string> FetchAsync(string url, string cacheDir)
     {
         var name = new StringBuilder();

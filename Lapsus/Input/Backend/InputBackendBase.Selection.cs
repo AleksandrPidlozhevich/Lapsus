@@ -44,7 +44,6 @@ internal abstract partial class InputBackendBase<TFocus>
             Translator.Prepare();
         }
 
-        // A typed line is translated in place; caret moves, clicks and shortcuts clear it, so it never meets a selection.
         if (action == SelectionAction.Translate && TypedLine() is { } line)
         {
             _selectionActionRunning = true;
@@ -218,7 +217,7 @@ internal abstract partial class InputBackendBase<TFocus>
             return;
         }
 
-        // Typing cancels the request, so a result means the line is unchanged.
+        // typing cancels the request, so a result means the line is unchanged
         if (await RunTranslationAsync(line) is not { } translated)
             return;
         if (string.Equals(translated, line, StringComparison.Ordinal))
@@ -241,7 +240,6 @@ internal abstract partial class InputBackendBase<TFocus>
         _committedLength = _buffer.Length;
     }
 
-    // Cancelled by any input that changes the buffer (keys, caret moves, clicks, focus changes).
     private CancellationTokenSource? _translationRequest;
 
     private void CancelTranslation() => _translationRequest?.Cancel();

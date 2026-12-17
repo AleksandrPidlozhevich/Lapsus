@@ -19,7 +19,6 @@ public sealed class HotkeyCapture(IInputBackend backend, Func<bool> isEnabled, A
         {
             try
             {
-                // Same threading as ApplyEnabled: Start on macOS can take seconds, Windows needs the UI thread.
                 if (OperatingSystem.IsMacOS())
                     await Task.Run(() => backend.Start()).ConfigureAwait(true);
                 else

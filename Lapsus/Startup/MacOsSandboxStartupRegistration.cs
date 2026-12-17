@@ -5,8 +5,7 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Startup;
 
-// The sandbox cannot write ~/Library/LaunchAgents or run launchctl.
-// The user can switch the login item off in System Settings, so IsEnabled asks the system rather than our settings.
+// the user can turn the login item off in System Settings, so ask the system
 [SupportedOSPlatform("macos13.0")]
 internal sealed class MacOsSandboxStartupRegistration : IStartupRegistration
 {
@@ -20,7 +19,6 @@ internal sealed class MacOsSandboxStartupRegistration : IStartupRegistration
 
     public bool IsSupported => FrameworkLoaded && MainAppService() != IntPtr.Zero;
 
-    // Requires approval counts as on: the item is registered and the user has been asked.
     public bool IsEnabled => Status() is StatusEnabled or StatusRequiresApproval;
 
     public void SetEnabled(bool enabled)

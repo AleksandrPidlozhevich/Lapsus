@@ -50,9 +50,9 @@ public sealed class ArabicCorrectionTests
     }
 
     [Theory]
-    [InlineData("Hkh", "أنا")] // أ = Shift+H
-    [InlineData("Ygn", "إلى")] // إ = Shift+Y
-    [InlineData("Nov", "آخر")] // آ = Shift+N
+    [InlineData("Hkh", "أنا")]
+    [InlineData("Ygn", "إلى")]
+    [InlineData("Nov", "آخر")]
     public void Shifted_level_letters_are_recovered(string typed, string expected)
     {
         var result = _corrector.CorrectPhrase(
@@ -122,7 +122,7 @@ public sealed class ArabicCorrectionTests
         Assert.Equal("لا", LayoutTranscoder.Transcode("b", BundledKeyboardMaps.En, BundledKeyboardMaps.Ar));
         Assert.Equal("لا", LayoutTranscoder.Transcode("gh", BundledKeyboardMaps.En, BundledKeyboardMaps.Ar));
 
-        // لا maps back to two keys, not B; landing on "b" would break the hotkey circle.
+        // لا maps back to two keys, not B
         Assert.Equal("gh", LayoutTranscoder.Transcode("لا", BundledKeyboardMaps.Ar, BundledKeyboardMaps.En));
 
         Assert.Equal("خلال", LayoutTranscoder.Transcode("obg", BundledKeyboardMaps.En, BundledKeyboardMaps.Ar));
@@ -131,7 +131,6 @@ public sealed class ArabicCorrectionTests
     [Fact]
     public void Read_as_the_key_that_types_it_lam_alef_is_b()
     {
-        // The other reading of the same letters, for a judge that weighs both: "bug", not "ghug".
         Assert.Equal("bug", LayoutTranscoder.TranscodeLigaturesAsKeys("لاعل", BundledKeyboardMaps.Ar, BundledKeyboardMaps.En));
         Assert.Equal("about", LayoutTranscoder.TranscodeLigaturesAsKeys(
             LayoutTranscoder.Transcode("about", BundledKeyboardMaps.En, BundledKeyboardMaps.Ar),
@@ -192,14 +191,12 @@ public sealed class ArabicCorrectionTests
 
         Assert.True(result.Changed);
 
-        // Fold is for lookup only; write back the typed spelling.
         Assert.Equal("مدرسه", result.Corrected);
     }
 
     [Fact]
     public void Alef_maqsura_is_not_folded_to_ya()
     {
-        // Alef maqsura is not folded to ya; folding was measured and loses more than it gains.
         var result = KeysOnly("hgd");
 
         Assert.False(result.Changed);

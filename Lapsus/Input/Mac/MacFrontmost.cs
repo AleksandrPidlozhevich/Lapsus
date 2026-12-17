@@ -3,8 +3,6 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Input;
 
-// Hardware key events report the event source, which is not the app being typed into, so
-// Chromium detection cannot use that pid.
 [SupportedOSPlatform("macos")]
 internal static class MacFrontmost
 {
@@ -15,7 +13,7 @@ internal static class MacFrontmost
 
     public static int ProcessId()
     {
-        // The caret sampler asks from a pool thread, which has no autorelease pool of its own.
+        // pool threads have no autorelease pool of their own
         var pool = ObjC.PushPool();
         try
         {

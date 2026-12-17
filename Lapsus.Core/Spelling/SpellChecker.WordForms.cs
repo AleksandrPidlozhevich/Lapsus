@@ -6,7 +6,7 @@ namespace Lapsus.Core.Spelling;
 
 public sealed partial class SpellChecker
 {
-    // Every one-edit spelling is checked: Hunspell's Suggest took 80–160 ms a word whatever its time limit.
+    // Every one-edit spelling is checked: Hunspell's Suggest is too slow whatever its time limit.
     private string? LexiconFix(string word, Script script, string? languageCode, KeyboardMap? map)
     {
         // In an abjad nearly any string of letters is one edit from some form: an English word's keys would cross.
@@ -42,7 +42,6 @@ public sealed partial class SpellChecker
     private string TryLetters(WordList lexicon) => _tryLetters.GetOrAdd(lexicon, l =>
         new string(l.Affix.TryString.Where(char.IsLetter).Select(char.ToLowerInvariant).Distinct().ToArray()));
 
-    // No TRY line: the keyboard's letters.
     private static string KeyLetters(KeyboardMap? map) => map is null ? string.Empty
         : new string(Enumerable.Range(0, map.SlotCount).Select(map.CharAtSlot).Where(char.IsLetter).Distinct().ToArray());
 
@@ -69,8 +68,7 @@ public sealed partial class SpellChecker
     private readonly ConcurrentDictionary<Dictionary<string, long>, string[]> _sortedKeys =
         new(ReferenceEqualityComparer.Instance);
 
-    // Only the language's own list: Ukrainian typed must not finish as Russian.
-    // shortcut: Cyrillic keys drop the apostrophe, so one still to come is never offered ("п" → "п'ять"); keep list spellings if missed.
+    // Cyrillic keys drop the apostrophe, so a word with one still to come is never offered.
     public IReadOnlyList<string> Completions(string prefix, Script script, int max, string? languageCode = null)
     {
         if (prefix.Length == 0 || max <= 0 || !_byScript.TryGetValue(script, out var engines))

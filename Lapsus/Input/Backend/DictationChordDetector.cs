@@ -4,10 +4,8 @@ using System;
 
 namespace Lapsus.Input;
 
-// A dictation hotkey of modifiers alone (Ctrl+Win, ⌃⌥): hold to talk, a quick tap toggles. UI thread only.
 internal sealed class DictationChordDetector(Func<int> hotkey, Action pressed, Action<bool> released)
 {
-    // Held this long before the microphone opens, so Ctrl+Win+→ and the like never flash it.
     private static readonly TimeSpan ChordDelay = TimeSpan.FromMilliseconds(150);
 
     private HotkeyModifiers _lastHeld;
@@ -28,7 +26,6 @@ internal sealed class DictationChordDetector(Func<int> hotkey, Action pressed, A
         return chord != HotkeyModifiers.None && held != previous && held == chord && (previous & ~chord) == 0;
     }
 
-    // Every modifier going down or up, with the whole set held now. True when this completed the chord.
     public bool NoteModifiers(HotkeyModifiers held)
     {
         var previous = _lastHeld;
@@ -76,7 +73,6 @@ internal sealed class DictationChordDetector(Func<int> hotkey, Action pressed, A
         return false;
     }
 
-    // While the chord is held, another key makes it a different shortcut.
     public void NoteOtherKey()
     {
         if (!_chordHeld || _chordSpoiled)

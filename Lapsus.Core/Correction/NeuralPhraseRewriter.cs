@@ -9,15 +9,10 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
     private readonly ReadingRanker _ranker;
     private readonly TimeSpan _baseBudget;
 
-    // Past its time budget the model is cut off and the dictionary's answer goes out instead: a hotkey
-    // that hangs is worse than one that does what the dictionary brain would. The budget grows with the
-    // text, so a selected paragraph still gets read.
     private static readonly TimeSpan DefaultBudget = TimeSpan.FromSeconds(2);
 
     private static readonly TimeSpan BudgetPerWord = TimeSpan.FromMilliseconds(100);
 
-    // spellingLanguages: where the model may choose among spellings of a slip (SpellingLanguages.For);
-    // null for every language.
     public NeuralPhraseRewriter(
         ILocalLlm llm,
         IPhraseCorrector? adviser = null,
@@ -33,8 +28,6 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
 
     public bool IsReady => _llm.IsLoaded || AdviserStandsIn;
 
-    // The answer is built from per-layout readings, so pressing again walks the same circle the dictionary
-    // brain offers — the line through each other layout, then the text as typed — without asking again.
     public bool SupportsLayoutCycle => _llm.IsLoaded || _adviser is { SupportsLayoutCycle: true };
 
     public bool PreferAsync => true;
@@ -134,7 +127,6 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
         if (ranked is { } answered)
             return FromRanking(text, answered.Text, active, candidates, preferred, advice, trusted);
 
-        // The model cannot score: the dictionary's answer, as when it runs past its time.
         return advice?.Correction ?? new PhraseCorrection(text, text, false, null);
     }
 
@@ -161,8 +153,7 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
     }
 
 
-    // A word moved into a script the dictionary reads must be a word it knows; on a phonetic layout the
-    // remap of correct English is a transliteration, and the model is happy to pick it.
+    // On a phonetic layout the remap of correct English is a transliteration the model happily picks.
     private bool MovesOnlyIntoKnownWords(string text, string rewritten)
     {
         if (_adviser is not { IsReady: true } adviser)

@@ -62,8 +62,6 @@ internal sealed partial class MacOSInputBackend
 
     private bool ShouldSwallowHotkey(int eventPid)
     {
-        // With nothing excluded there is nothing to classify: do not make the hotkey wait on a
-        // pid snapshot that only exists to answer "is this app excluded".
         if (ExcludedApps.IsEmpty)
             return true;
 
@@ -96,8 +94,7 @@ internal sealed partial class MacOSInputBackend
 
     private bool _secureInputEnabled;
 
-    // UI thread only. Secure Event Input flips when focus enters or leaves a password field, so a
-    // short cache is enough and the tap does not ask the system on every key.
+    // Secure Event Input only flips on focus changes, so a short cache is enough
     private bool IsSecureInputEnabled()
     {
         var now = Environment.TickCount64;
@@ -117,7 +114,7 @@ internal sealed partial class MacOSInputBackend
             return Localizer.Instance.Format("Diag_FocusChanged", ForegroundAppName());
         }
 
-        // The app still holds the accent as marked text; no injection path is known to replace around it safely.
+        // the app holds the accent as marked text; no known safe way to replace around it
         if (_deadKeyState != 0)
             return Localizer.Instance["Diag_DeadKeyPending"];
 

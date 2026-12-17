@@ -16,7 +16,6 @@ namespace Lapsus.Input;
 
 internal abstract partial class InputBackendBase<TFocus>
 {
-    // A backspace into a queued word's space removes that word: its correction no longer has the space it was queued for.
     private void TrimPendingAutoFixes()
     {
         for (var i = _pendingAutoFixes.Count - 1; i >= 0; i--)
@@ -39,10 +38,8 @@ internal abstract partial class InputBackendBase<TFocus>
         return _letterDigits.Digits;
     }
 
-    // A model runs off the UI thread and gets this long after Space before the dictionary answers.
     internal static readonly TimeSpan AutoFixModelBudget = TimeSpan.FromMilliseconds(300);
 
-    // Fixes run in the order their spaces were typed: an earlier word's tail holds the later word.
     internal Task AutoFixQueue { get; private set; } = Task.CompletedTask;
 
     private void QueueAutoCorrect(PendingAutoFix fix)
@@ -64,7 +61,6 @@ internal abstract partial class InputBackendBase<TFocus>
         }
     }
 
-    // Asked while the fix stays queued, so keys typed meanwhile still join its tail.
     private async Task<(PhraseCorrection Phrase, InstalledLayout? Source)?> AskAheadAsync(PendingAutoFix fix)
     {
         if (!_pendingAutoFixes.Contains(fix) || !Corrector.IsReady || AutoFixHints(fix.Word) is not { } hints)
@@ -91,7 +87,6 @@ internal abstract partial class InputBackendBase<TFocus>
         if (!AutoCorrectPolicy.IsEligible(word, _lineDirection is not null, letterDigits: letterDigits))
             return null;
 
-        // A brain that ignores the typo-only hint can still name another layout, so the result is checked below.
         return AutoMode
             ? new CorrectionHints(_lineDirection, KeysOnly: AutoCorrectPolicy.KeysOnlyFor(word, !AutoFixTypos))
             : new CorrectionHints(TypoOnly: true);
@@ -99,7 +94,6 @@ internal abstract partial class InputBackendBase<TFocus>
 
     private void AutoCorrect(PendingAutoFix fix, (PhraseCorrection Phrase, InstalledLayout? Source)? askedAhead)
     {
-        // Gone when a reset, a backspace into it, or a focus change ran after its space.
         if (!_pendingAutoFixes.Remove(fix))
             return;
 
@@ -109,12 +103,10 @@ internal abstract partial class InputBackendBase<TFocus>
         if (!IsStillFocused(fix.Owner))
             return;
 
-        // The hook keeps letters typed while a field's password check is still pending; nothing may be
-        // injected into that field until the check has cleared it.
+        // letters typed while a password check is pending must not be injected into that field
         if (InputBlockedReason() is not null)
             return;
 
-        // The line must still read "word<space>tail"; a hotkey or a neural rewrite since the space changes it.
         if (!Corrector.IsReady || !_buffer.Segment.EndsWith(word + " " + tail, StringComparison.Ordinal))
             return;
 
@@ -127,7 +119,6 @@ internal abstract partial class InputBackendBase<TFocus>
             return;
         }
 
-        // Without layout switching a digit stays a digit.
         var letterDigits = AutoMode ? LetterDigits() : null;
         if (!AutoCorrectPolicy.IsEligible(word, _lineDirection is not null, letterDigits: letterDigits))
         {
@@ -138,7 +129,6 @@ internal abstract partial class InputBackendBase<TFocus>
             return;
         }
 
-        // The run is read again only if this word settles the direction, and only while the line still holds it.
         var run = _skippedRun.Count > 0 && AutoMode && _lineDirection is null &&
                   _buffer.Segment.EndsWith(string.Concat(_skippedRun.Select(w => w + " ")) + word + " " + tail,
                       StringComparison.Ordinal)
@@ -189,7 +179,6 @@ internal abstract partial class InputBackendBase<TFocus>
         if (lead.Length == 0)
             original = word + " " + tail;
 
-        // The tail was typed into the field already; it is retyped after the corrected word so the caret ends where it was.
         var replacement = lead + phrase.Corrected + " " + tail;
         if (!TryInject(original.Length, replacement))
             return;
@@ -204,7 +193,6 @@ internal abstract partial class InputBackendBase<TFocus>
                     word, original, replacement, source, BufferOwner,
                     phrase.TargetLayout is not null || !string.IsNullOrEmpty(phrase.TargetLayoutId));
 
-            // A cycle walks the corrected word alone, which is only the whole segment while nothing followed it.
             if (tail.Length == 0 && source is not null && Layouts is not null)
                 _cycle = LayoutCorrectionCycle.StartAuto(word, phrase, source, Layouts, Corrector);
         }
@@ -267,13 +255,11 @@ internal abstract partial class InputBackendBase<TFocus>
 
     public event EventHandler<bool>? Fixed;
 
-    // Once per correction, where Corrected also fires for every step of the hotkey's circle.
     private void RaiseFixed(KeyboardLayout? target, string? layoutId)
     {
         Fixed?.Invoke(this, target is not null || !string.IsNullOrEmpty(layoutId));
     }
 
-    // The auto fix the caret still stands right after: the next key, if it is Backspace, takes it back.
     private AppliedAutoFix? _lastAutoFix;
 
     private sealed record AppliedAutoFix(
@@ -426,7 +412,6 @@ internal abstract partial class InputBackendBase<TFocus>
             memory.Chose(typed, new ChosenReading(text, cycle.Current.TargetLayoutId));
     }
 
-    // Runs after the Backspace itself: the field and the buffer have both lost the trailing space by now.
     private void UndoAutoFix(AppliedAutoFix fix)
     {
         var left = fix.Applied[..^1];
@@ -467,7 +452,6 @@ internal abstract partial class InputBackendBase<TFocus>
             var again = skipped;
             try
             {
-                // Runs on the UI thread: a model gets no time here, only the dictionary reads the run again.
                 var hints = new CorrectionHints(direction, KeysOnly: AutoCorrectPolicy.KeysOnlyFor(skipped, !AutoFixTypos),
                     Budget: TimeSpan.Zero);
                 var phrase = TryCorrectInstalled(skipped, hints, out _);
@@ -495,7 +479,6 @@ internal abstract partial class InputBackendBase<TFocus>
 
         public TFocus Owner { get; } = owner;
 
-        // What was typed after the word's space while its correction waited for the UI thread.
         public string Tail { get; set; } = string.Empty;
     }
 

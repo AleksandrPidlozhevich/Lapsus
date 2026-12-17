@@ -30,7 +30,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     private readonly WindowsFocusProbe _focus = new();
 
-    // Keep the hook delegate alive for process life (otherwise GC → crash).
+    // keep the hook delegate alive or GC collects it under the hook
     private readonly LowLevelKeyboardProc _proc;
     private readonly LowLevelMouseProc _mouseProc;
     private readonly WinEventDelegate _winEventProc;
@@ -106,7 +106,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         _hookWatchdog = new Timer(_ => CheckHookAlive(), null,
             CaptureWatchdogPolicy.PeriodMs, CaptureWatchdogPolicy.PeriodMs);
 
-        // Out-of-context WinEvents arrive asynchronously, so leaving them on the UI thread holds no other app.
+        // out-of-context WinEvents arrive async, so the UI thread holds no other app
         _foregroundEventHook = SetWinEventHook(
             EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND,
             IntPtr.Zero, _winEventProc, 0, 0, WINEVENT_OUTOFCONTEXT);
@@ -265,7 +265,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return layouts.FirstOrDefault(l => l.Hkl == activeHkl);
     }
 
-    // shortcut: 200 is a guess, not measured; tune it once long dictation in Firefox has been timed.
+    // 200 is a guess, not measured
     private const int PasteFromChars = 200;
 
     private const int SnapshotWaitMs = 300;
@@ -286,11 +286,9 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return false;
     }
 
-    // A browser runs page scripts, the editor and the spell checker for every injected key, and drops characters
-    // when hundreds arrive at once; one paste is one edit. The user's clipboard is put back afterwards.
+    // browsers drop characters when hundreds of keys arrive at once; one paste is one edit
     private bool TryPasteIntoBrowser(string text)
     {
-        // The snapshot can wait on the clipboard owner rendering its data; typing is the fallback, not a stall.
         var capture = Task.Run(WindowsClipboard.CaptureSnapshot);
         if (!capture.Wait(SnapshotWaitMs))
             return false;
@@ -309,14 +307,12 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return true;
     }
 
-    // Long enough for a page that is busy loading; past it the promise stays and the old contents are not put back.
     private const int PasteReadTimeoutMs = 5000;
 
-    // A target may read the clipboard twice for one paste (formats, then data); the second read must still get the text.
+    // a target may read the clipboard twice for one paste, formats then data
     private const int AfterReadMs = 500;
 
-    // Restored only once the target has read the pasted text, and only if nobody has copied anything since.
-    // Not read in time means the paste may still land: the user's old contents would go into the field, so they stay out.
+    // restore only after the target read the text, or the old contents could land in the field
     private static async Task RestoreAfterReadAsync(WindowsClipboard.Snapshot? saved, Task<WindowsClipboard.PasteOutcome> read)
     {
         if (await Task.WhenAny(read, Task.Delay(PasteReadTimeoutMs)).ConfigureAwait(true) != read
@@ -362,7 +358,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return null;
     }
 
-    // Korean is the one IME language Lapsus reads, and a selection needs no keystrokes rebuilt.
     protected override string? SelectionBlockedReason()
     {
         if (!InstalledLayouts.IsKoreanLanguage(ForegroundKeyboardLayout()))
@@ -435,7 +430,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         if (WindowsTextInjection.SendCtrlChord(VK_V))
             return Task.FromResult(true);
 
-        // Nothing was pasted, so nothing can land late: the old contents may go straight back.
         _pasteRead = null;
         RaiseDiagnosticFormat("Diag_ClipboardFailed", Marshal.GetLastWin32Error().ToString());
         return Task.FromResult(false);
@@ -460,7 +454,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             return;
         }
 
-        // Only the selection was copied; nothing is being pasted that the old contents could replace.
         await Task.Delay(RestoreDelayMs).ConfigureAwait(true);
         await Task.Run(() => WindowsClipboard.RestoreSnapshot(saved)).ConfigureAwait(true);
 
@@ -493,7 +486,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return focus.Active == ownerAtStart.Active;
     }
 
-    // Exception across the WH_KEYBOARD_LL callback unwinds into user32; catch, log, pass through.
+    // an exception across the WH_KEYBOARD_LL callback unwinds into user32
     private IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
         Volatile.Write(ref _lastHookEventTick, (uint)Environment.TickCount);
@@ -536,8 +529,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             {
                 var held = _modifiers.Held();
 
-                // Win let go after Ctrl+Win would open Start; an unassigned key in between tells Windows it was a chord.
-                // Done here, not on the UI thread: by the time a posted job ran, Win could already be up.
+                // unassigned key keeps Win's release from opening Start; must happen here, Win may be up by the time a posted job runs
                 if (CompletesDictationChord(_chordHeldSeen, held) && _modifiers.Win)
                     WindowsTextInjection.MaskStartMenu();
                 _chordHeldSeen = held;
@@ -550,7 +542,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             }
         }
 
-        // A held key repeats its key-down.
         if (isDown && _swallowedKeyDown == vk)
             return 1;
 
@@ -589,8 +580,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
                 return 1;
             }
 
-            // Win alone types nothing; buffering it would wipe the line under Ctrl+Win, the dictation hotkey.
-            // Layout and modifiers are read now: by the time the UI thread gets the key they may have moved on.
+            // layout and modifiers read now, they may have moved on by the time the UI thread gets the key
             if (!isWin)
             {
                 var key = new CapturedKey(vk, data.scanCode, ForegroundKeyboardLayout(),
@@ -670,7 +660,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         if (IsExcludedApp(out _))
             return false;
 
-        // Dictation starts on key-down so it can be held while speaking.
         if (dictation is not null)
             PostFromHook(epoch, dictation);
         _pendingHotkeyAction = run;
@@ -690,8 +679,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
             return;
         }
 
-        // Not IsPassword: a pending check fails closed and would drop letters in an ordinary field.
-        // The hotkey path stays fail-closed; this stops tracking only once the field is confirmed protected.
+        // not IsPassword: a pending check fails closed and would drop letters in an ordinary field
         if (_focus.IsConfirmedPassword(BufferOwner.Focus))
         {
             ResetTypingBuffer();

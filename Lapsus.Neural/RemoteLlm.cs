@@ -47,7 +47,7 @@ public sealed class RemoteLlm(Func<ServerTarget?> target, Action<ServerException
     private bool BackingOff(ServerTarget server) =>
         _failure is { } failure && failure.Target == server && _now() < failure.Until;
 
-    // shortcut: "ends" scores a trailing line break, not the model's end token; switch if rankings drift.
+    // "ends" scores a trailing line break, not the model's end token.
     public async Task<IReadOnlyList<double>?> ScoreAsync(
         string context, IReadOnlyList<string> texts, bool ends, CancellationToken cancellationToken = default)
     {

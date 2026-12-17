@@ -8,7 +8,6 @@ using System.Linq;
 
 namespace Lapsus.ViewModels;
 
-// The Statistics tab: fixes or dictated words, this week by day or since installing by month.
 public sealed partial class StatsViewModel(AppSettings settings, Action save, Func<bool> hasVoice) : ObservableObject
 {
     private readonly UsageStats _stats = new();
@@ -111,7 +110,6 @@ public sealed partial class StatsViewModel(AppSettings settings, Action save, Fu
         Refresh();
     }
 
-    // The fix just counted was taken back with Backspace.
     public void Undo()
     {
         _stats.Undo();

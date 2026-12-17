@@ -77,7 +77,7 @@ public static class Orthography
 
     private static bool IsPossibleCyrillic(ReadOnlySpan<char> word)
     {
-        // No word begins with ы or ь. ъ omitted: Bulgarian ъгъл.
+        // ъ left out: Bulgarian words can start with it.
         if (char.ToLowerInvariant(word[0]) is 'ы' or 'ь')
             return false;
 

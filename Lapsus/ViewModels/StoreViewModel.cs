@@ -11,9 +11,6 @@ using System.Threading.Tasks;
 
 namespace Lapsus.ViewModels;
 
-// Lapsus Plus: neural correction and features added after it, bought through the App Store. No build
-// sells it at the moment (the App Store edition ships without those modules, see AppEdition), so Access
-// gates nothing.
 public sealed partial class StoreViewModel : ObservableObject
 {
     private static readonly TimeSpan RecheckInterval = TimeSpan.FromHours(1);
@@ -41,11 +38,10 @@ public sealed partial class StoreViewModel : ObservableObject
         Localizer.Instance.LanguageChanged += (_, _) => Dispatcher.UIThread.Post(() =>
         {
             RaiseTextChanged();
-            // The trial length is spelled out by the App Store side in the language it was asked for.
             _ = LoadProductsAsync();
         });
 
-        // An expiry is not always announced as a transaction update, so entitlements are re-read.
+        // an expiry isn't always a transaction update, so re-read entitlements
         _recheck = new DispatcherTimer { Interval = RecheckInterval };
         _recheck.Tick += (_, _) => _ = RefreshAsync();
         _recheck.Start();
@@ -71,7 +67,6 @@ public sealed partial class StoreViewModel : ObservableObject
         }
     }
 
-    // Raised on the UI thread.
     public event EventHandler? AccessChanged;
 
     public bool PaidFeatures => Access.PaidFeatures;
@@ -101,12 +96,10 @@ public sealed partial class StoreViewModel : ObservableObject
         _ => L["Store_Detail"]
     };
 
-    // Lifetime is still offered to a subscriber: it replaces the subscription for good.
     public bool CanSubscribe => Access.Kind == StoreAccessKind.Free;
 
     public bool CanBuyLifetime => Access.Kind is not StoreAccessKind.Lifetime;
 
-    // The trial is already the subscription, so it is cancelled in the same place.
     public bool IsSubscribed => Access.Kind is StoreAccessKind.Subscription or StoreAccessKind.Trial;
 
     public bool IsTrial => Access.Kind == StoreAccessKind.Trial;
@@ -134,7 +127,6 @@ public sealed partial class StoreViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            // StoreKit answers from its own cache offline; this is a broken bridge, not a network blip.
             CrashLog.Log(ex, "App Store entitlements");
         }
 
@@ -236,7 +228,6 @@ public sealed partial class StoreViewModel : ObservableObject
             if (result.Status == StorePurchaseStatus.Purchased)
             {
                 await RefreshAsync().ConfigureAwait(true);
-                // Starting the trial uses it up; a later subscription is offered at full price.
                 await LoadProductsAsync().ConfigureAwait(true);
             }
         }

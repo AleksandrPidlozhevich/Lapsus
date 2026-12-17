@@ -14,7 +14,6 @@ public class KeyNeighboursTests
     [Fact]
     public void Neighbours_follow_the_key_not_what_it_prints()
     {
-        // а sits where f does on ЙЦУКЕН.
         Assert.Equal(["к", "е", "в", "п", "с", "м"],
             KeyNeighbours.Of('а', BundledKeyboardMaps.Ru).Select(c => c.ToString()).ToArray());
         Assert.True(KeyNeighbours.AreNeighbours('а', 'п', BundledKeyboardMaps.Ru));

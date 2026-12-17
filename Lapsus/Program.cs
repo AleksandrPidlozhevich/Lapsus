@@ -18,7 +18,7 @@ internal sealed class Program
         CrashLog.Install();
 
 #if !MAS
-        // Must run before the single-instance mutex or UI: Velopack re-invokes this exe with hook args.
+        // before the mutex: Velopack re-invokes this exe with hook args
         var velopack = VelopackApp.Build();
 
         if (OperatingSystem.IsWindows())
@@ -61,8 +61,7 @@ internal sealed class Program
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
-            // Metal can keep drawing at the old size after SizeToContent resizes the window, leaving
-            // a blank strip below the content (AvaloniaUI/Avalonia#22424). macOS only reads this.
+            // Metal can leave a blank strip after SizeToContent resizes (AvaloniaUI/Avalonia#22424)
             .With(new AvaloniaNativePlatformOptions
             {
                 RenderingMode = [AvaloniaNativeRenderingMode.OpenGl, AvaloniaNativeRenderingMode.Software]

@@ -5,8 +5,6 @@ using System.Globalization;
 
 namespace Lapsus.ViewModels;
 
-// One column of the chart: a day, or a month on the all-time chart. Heights are pixels; zero stays empty so a quiet day is just its name.
-// On the voice chart Layout holds the day's dictated words and Typos stays zero.
 public sealed class StatBar(DateOnly date, int layout, int typos, double layoutHeight, double typoHeight, bool isToday,
     bool voice = false, bool month = false)
 {

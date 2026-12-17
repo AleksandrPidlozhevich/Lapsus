@@ -5,9 +5,6 @@ using Lapsus.Input;
 
 namespace Lapsus.Tests;
 
-// The line is typed in the active language and ends in one word typed on its keys but meant in another
-// script ("…бери ымп" for "svg"). No step of the circle may re-encode the rest, including words missing
-// from the list ("скриншоты") and words too short to settle it ("из").
 public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists lists)
     : IClassFixture<CycleAcrossLanguagesTests.Lists>
 {
@@ -81,7 +78,6 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
             $"a step re-encoded the typed words: {text}\nwalk: {walk}"));
     }
 
-    // "и" is "b" on English keys; the other combinations have nothing that short to trip on.
     public static TheoryData<string, string, string> CombinationsWithAShortTrap()
     {
         var data = new TheoryData<string, string, string>();
@@ -97,8 +93,6 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
         return data;
     }
 
-    // "и что лучше в каком случае …": "и" and "в" are words on English keys too, but the line around them is
-    // Russian. Neither the first press nor any later step may turn them into "b", "d".
     [Theory]
     [MemberData(nameof(CombinationsWithAShortTrap))]
     public void A_short_word_that_spells_a_word_on_another_layout_stays(
@@ -118,8 +112,6 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
         AssertNoStepReEncodes(seen, kept);
     }
 
-    // The line is right and ends in a word of another script that no list knows ("… выбирать CN№"): the brain
-    // leaves it all alone, and the steps that re-type the line on another layout must still spare the typed words.
     [Theory]
     [MemberData(nameof(CombinationsWithAShortTrap))]
     public void With_nothing_to_fix_no_step_re_encodes_the_typed_words(
@@ -186,7 +178,6 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
                 continue;
 
             var onKeys = LayoutTranscoder.Transcode(word, meant.Map, typed.Map);
-            // Plain keys only: a word that needs Shift on the other layout ("الآن" is "hgNk") is another case.
             if (onKeys == word || !IsAllLetters(onKeys, typed.Script) || onKeys.Any(char.IsUpper) ||
                 LayoutTranscoder.Transcode(onKeys, typed.Map, meant.Map) != word ||
                 installed.Any(l => lists.Of(l).Knows(onKeys)))
@@ -223,13 +214,10 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
 
     public sealed class Words(List<string> listed, List<string> unlisted, List<string> shortWords, HashSet<string> all)
     {
-        // Commonest first, three letters or more: these settle the line on their own.
         public List<string> Listed { get; } = listed;
 
-        // Ordinary words taken off the list, as a real list lacks "скриншоты".
         public List<string> Unlisted { get; } = unlisted;
 
-        // One or two letters: listed, but too short to settle the line.
         public List<string> Short { get; } = shortWords;
 
         public bool Knows(string word)
@@ -254,9 +242,7 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
                 var entries = full[language.Code];
                 var others = Languages.Where(l => l.Script != language.Script).ToArray();
 
-                // Ordinary words with no listed word two edits away in any list of the script (they are pooled: a
-                // Bulgarian "затвора" is a neighbour of the Ukrainian "завтра"), so the typo fix has nothing to
-                // respell them into, and that no other script spells as a word.
+                // no listed word two edits away in any list of the script (lists are pooled), and no word in another script
                 var words = entries.Select(e => e.Word).ToList();
                 var sameScript = Languages.Where(l => l.Script == language.Script)
                     .SelectMany(l => full[l.Code].Select(e => e.Word)).Distinct().ToList();
@@ -298,8 +284,6 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
                 File.Delete(path);
         }
 
-        // Edits with a swap of two neighbouring letters counted as one, as the typo fix counts them ("завтра" is
-        // two edits from "затвора").
         private static int Distance(string a, string b)
         {
             var d = new int[a.Length + 1, b.Length + 1];

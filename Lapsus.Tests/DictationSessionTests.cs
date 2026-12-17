@@ -121,7 +121,6 @@ public class DictationSessionTests
         public readonly Queue<string> Answers = new();
         public TaskCompletionSource<string>? Answering;
         public DictationRequest? LastRequest;
-        // Runs inside each recognition: a test moves the clock here to make one slow.
         public Action? Recognising;
 
         public string? PreparedFor;
@@ -293,7 +292,6 @@ public class DictationSessionTests
         Assert.Contains(rig.Host.Reports, r => r.Contains("boom"));
     }
 
-    // Speech, then a stream tick: each call hands the engine the part so far and takes its next answer.
     private static void SpeakAndStream(Rig rig)
     {
         rig.Now += TimeSpan.FromMilliseconds(100);
@@ -426,8 +424,6 @@ public class DictationSessionTests
         rig.Now += DictationSession.ShortPauseEndsPart + TimeSpan.FromMilliseconds(50);
         rig.Session.Tick();
 
-        // Live words typed "Закинул pull"; only a part that ended types the rest (a short one just starts its early
-        // recognition and waits for PauseEndsPart).
         Assert.Equal(cut, string.Join(' ', rig.Host.Typed).EndsWith("request.", StringComparison.Ordinal));
         Assert.Equal(DictationSession.State.Listening, rig.Session.Current);
     }
@@ -512,7 +508,6 @@ public class DictationSessionTests
         Assert.Equal(["Закинул pull request."], rig.Host.Typed);
     }
 
-    // Speak past PartAfter, then pause past PauseEndsPart: the part said so far is cut off.
     private static async Task SayAPartAsync(Rig rig)
     {
         rig.Mic.Hear(0.1f);
@@ -523,7 +518,6 @@ public class DictationSessionTests
         await rig.Session.Pending!;
     }
 
-    // Speak past PartAfter, then fall quiet past EarlyAfter (not yet PauseEndsPart) and let the watchdog look.
     private static void PauseBrieflyAfterAPart(Rig rig)
     {
         rig.Mic.Hear(0.1f);
@@ -596,7 +590,6 @@ public class DictationSessionTests
         rig.Mic.Hear(0.2f);
         rig.Now += DictationSession.PartAfter + TimeSpan.FromSeconds(1);
         rig.Mic.Hear(0.2f);
-        // Above the fixed speech level, but a fifth of the voice: a fan, or the microphone's gain between words.
         for (var i = 0; i < 16; i++)
         {
             rig.Now += TimeSpan.FromMilliseconds(50);
@@ -648,7 +641,6 @@ public class DictationSessionTests
         Assert.Equal("en", rig.Engine.Requests[1].Language);
         Assert.Equal(["en"], rig.Engine.Requests[1].Languages);
 
-        // A new dictation detects again.
         rig.Host.PressHotkey();
         rig.Mic.Hear(0.1f);
         rig.Host.PressHotkey();
@@ -1056,7 +1048,6 @@ public class DictationSessionTests
         await rig.DictateAsync();
         Assert.Equal("Вчера я сказал коллеге, что", rig.Engine.LastRequest!.PreviousText);
 
-        // The typed line already holds the last dictation; the remembered one is only for a cleared line.
         rig.Host.Before = "Новая строка";
         await rig.DictateAsync();
         Assert.Equal("Новая строка", rig.Engine.LastRequest!.PreviousText);

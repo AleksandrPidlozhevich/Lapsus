@@ -20,7 +20,6 @@ internal sealed partial class MacOSInputBackend
 
     protected override async Task<string?> CopySelectionAsync()
     {
-        // A correction may already be holding the user's clipboard for a delayed restore.
         _clipboardEpoch++;
         if (!_clipboardDirty)
             _savedClipboard = MacClipboard.CaptureSnapshot();
@@ -56,7 +55,6 @@ internal sealed partial class MacOSInputBackend
         return Task.FromResult(PasteInto(MacFrontmost.ProcessId(), text));
     }
 
-    // pid 0 sends the paste chord through the HID tap to the key window.
     private bool PasteInto(int pid, string text)
     {
         if (!MacClipboard.SetText(text))
@@ -65,7 +63,6 @@ internal sealed partial class MacOSInputBackend
             return false;
         }
 
-        // Swallow our own write so that only a later, foreign change counts when restoring.
         MacClipboard.WasModified();
         _clipboardDirty = true;
         _clipboardEpoch++;

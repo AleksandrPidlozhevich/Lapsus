@@ -27,8 +27,6 @@ public static class CaseCycle
         if (hasUpper && !hasLower)
             return FinalSigma(text.ToLowerInvariant());
 
-        // lower → Sentence → Every Word → UPPER → lower. No state is kept: the text says where it is, so
-        // one word, where Sentence and Every Word look the same, goes straight on to UPPER.
         var sentence = FinalSigma(Capitalise(text, everyWord: false));
         if (hasLower && !hasUpper && !string.Equals(sentence, text, StringComparison.Ordinal))
             return sentence;
@@ -85,7 +83,6 @@ public static class CaseCycle
             }
 
             result.Append(ch);
-            // "5th" is a word already begun, not "5Th".
             if (everyWord && char.IsLetterOrDigit(ch))
                 atSentenceStart = false;
 

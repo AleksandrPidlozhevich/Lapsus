@@ -3,13 +3,10 @@ using System.Text;
 
 namespace Lapsus.Core.Correction;
 
-// Opt-in and local only: the context a frequency list cannot give.
 public sealed class WordPairs
 {
-    // Past this many pairs every count is halved and the ones left at zero go: old habits fade, new ones stay.
     internal const int MaxPairs = 50_000;
 
-    // One pair typed once is no habit; a slip the user let stand must not outvote the dictionary.
     internal const int MinEvidence = 2;
 
     private const int MaxWordLength = 30;
@@ -157,7 +154,6 @@ public sealed class WordPairs
         }
     }
 
-    // Lines of "previous⇥word⇥count"; an unreadable file starts afresh.
     public static WordPairs Load(string path)
     {
         var pairs = new WordPairs();
@@ -198,7 +194,6 @@ public sealed class WordPairs
         return pairs;
     }
 
-    // Written aside and moved in, so a crash never leaves half a file.
     public void SaveIfChanged(string path)
     {
         string text;

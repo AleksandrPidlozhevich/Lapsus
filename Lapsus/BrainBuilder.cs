@@ -34,8 +34,6 @@ internal sealed class BrainBuilder(
 
     public SettingsViewModel? Settings { get; set; }
 
-    // The neural brain's model while it is loaded, for dictation to judge doubtful terms with; it serializes its runs.
-    // The App Store edition has no neural brain, so dictation never asks it to rank terms.
 #if MAS
     public ILocalLlm? LoadedModel => null;
 #else
@@ -51,7 +49,6 @@ internal sealed class BrainBuilder(
         await _gate.WaitAsync().ConfigureAwait(true);
         try
         {
-            // Lists installed before cleaning existed are cleaned before any brain reads them. Gated by version: no-op after the first run.
             await Task.Run(dictionaryStore.CleanOutdatedLists).ConfigureAwait(true);
 
             var settings = Settings.SettingsSnapshot();
@@ -60,7 +57,6 @@ internal sealed class BrainBuilder(
             backend.SetCorrector(new InactiveCorrector(settings.NeuralCorrectionEnabled));
             backend.SkipPasswordFields = settings.SkipsPasswordFields();
 
-            // With no word list the hotkey still swaps characters by key rather than doing nothing.
             var installed = dictionaryStore.Installed();
             var plain = settings.PlainLayoutSwitch || installed.Count == 0;
 
@@ -100,7 +96,7 @@ internal sealed class BrainBuilder(
         }
     }
 
-    // Native threads may still be decoding at exit, so the model is abandoned rather than freed.
+    // abandoned, not freed: native threads may still be decoding at exit
     public void AbandonForShutdown()
     {
         _shutDown = true;

@@ -4,7 +4,6 @@ namespace Lapsus.Core.Correction;
 
 public static class AutoCorrectPolicy
 {
-    // Short chunks alone flood false crossings; need a line direction.
     public const int MinLength = 3;
 
     private static readonly HashSet<char> LayerLetterKeys = BuildLayerLetterKeys();
@@ -14,9 +13,7 @@ public static class AutoCorrectPolicy
         var keys = new HashSet<char>();
         foreach (var script in Enum.GetValues<Script>())
         {
-            // shortcut: Korean's Shift letters (Q W E R T O P) are left out, or iPhone would stop being camelCase
-            // for everyone; auto mode skips "dkQk" (아빠) and the hotkey fixes it. Take the installed layouts,
-            // as LetterDigits does, when typing under the Korean IME gets auto mode.
+            // Korean Shift letters left out, or iPhone would stop reading as camelCase.
             if (!Scripts.IsCaseless(script) || script == Script.Hangul)
                 continue;
 
@@ -30,7 +27,6 @@ public static class AutoCorrectPolicy
         return keys;
     }
 
-    // Digit keys that type a letter on one of these layouts (Armenian Phonetic: 8 = ր).
     public static IReadOnlySet<char> LetterDigits(IEnumerable<KeyboardMap> maps)
     {
         var digits = new HashSet<char>();
@@ -42,13 +38,11 @@ public static class AutoCorrectPolicy
         return digits;
     }
 
-    // A typo fix on a word with digits rewrites tokens like h2o or mp3; such a word may only switch layout.
     public static bool KeysOnlyFor(string word, bool keysOnly)
     {
         return keysOnly || HasDigit(word);
     }
 
-    // A word with digits is fixed only when its digit keys read as letters too: x86 is not ղ86.
     public static bool ReadsThrough(string word, string corrected)
     {
         return !HasDigit(word) || !HasDigit(corrected);
@@ -64,7 +58,6 @@ public static class AutoCorrectPolicy
     {
         var core = TrimSurroundingPunctuation(word);
 
-        // Letterless OEM chunk is a word once the line has crossed.
         if (core.Length == 0 && lineHasDirection && word.Length > 0)
             return word.All(LayoutOemKeys.IsLatinLayoutOem);
 
@@ -98,7 +91,6 @@ public static class AutoCorrectPolicy
             hasLetter = true;
             if (char.IsUpper(c))
             {
-                // Mid-word capital is camelCase unless this key's shift layer is a letter.
                 if (i > 0 && !LayerLetterKeys.Contains(c))
                     hasUpperAfterFirst = true;
             }
@@ -114,7 +106,6 @@ public static class AutoCorrectPolicy
         if (!hasLower)
             return false;
 
-        // "пРИВІТ" and "ПРивіт" are slips of Caps Lock and Shift, not camelCase.
         if (hasUpperAfterFirst && !CapsSlip.LooksLikeOne(core))
             return false;
 

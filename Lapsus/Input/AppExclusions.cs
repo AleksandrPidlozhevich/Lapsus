@@ -11,8 +11,6 @@ public sealed class AppExclusions
 
     public event EventHandler? Changed;
 
-    // Apps where only the unasked fix after Space is off: the hotkey and the selection keys still work there.
-    // Made when first asked for, so a list of these has no list of its own to build.
     private readonly Lazy<AppExclusions> _autoFixOff = new(() => new AppExclusions());
 
     public AppExclusions AutoFixOff => _autoFixOff.Value;
@@ -28,8 +26,7 @@ public sealed class AppExclusions
                 _names.Add(normalized);
     }
 
-    // Cheap and lock-free enough to read from the macOS tap callback: with nothing excluded, a
-    // hotkey needs no pid classification at all to know it is not excluded.
+    // read from the macOS tap callback, so it must stay lock-free
     public bool IsEmpty
     {
         get

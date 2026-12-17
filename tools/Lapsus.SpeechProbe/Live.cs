@@ -2,9 +2,6 @@ using System.Diagnostics;
 using Lapsus.Core.Speech;
 using Lapsus.Speech;
 
-// What live words cost: each recording is replayed as the app hears it, its audio so far recognised every
-// <every> ms of audio, as DictationSession does within a part. Reports wall time and the process's CPU time
-// (which counts threads spinning while idle) per second of speech.
 static class Live
 {
     public static async Task<int> RunAsync(string modelDir, string samplesDir, string[] args)
@@ -15,7 +12,6 @@ static class Live
             {
                 case "--threads": threads = int.Parse(args[i + 1]); break;
                 case "--every": every = int.Parse(args[i + 1]); break;
-                // Only the last this-many ms: the ceiling of what cutting confirmed audio could save.
                 case "--window": window = int.Parse(args[i + 1]); break;
                 default: throw new ArgumentException($"unknown option {args[i]}");
             }
@@ -43,7 +39,6 @@ static class Live
                 await recognizer.TranscribeAsync(s.Pcm.AsMemory(from, to - from), new SpeechRequest("ru"));
                 wall += sw.Elapsed.TotalSeconds;
                 calls++;
-                // Real time between recognitions: the threads sit idle (or spin) while the user speaks.
                 var gap = every / 1000.0 - sw.Elapsed.TotalSeconds;
                 if (gap > 0)
                     await Task.Delay(TimeSpan.FromSeconds(gap));

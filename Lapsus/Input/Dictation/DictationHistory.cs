@@ -4,8 +4,6 @@ using System.Linq;
 
 namespace Lapsus.Input.Dictation;
 
-// The last dictations' text, so one that never reached its field can still be copied. Kept in memory only, never
-// written anywhere, and each entry is forgotten after Keep. UI thread.
 internal sealed class DictationHistory(Func<DateTime> now)
 {
     public static readonly TimeSpan Keep = TimeSpan.FromMinutes(30);
@@ -21,7 +19,6 @@ internal sealed class DictationHistory(Func<DateTime> now)
         Changed?.Invoke();
     }
 
-    // Newest first.
     public IReadOnlyList<string> Recent()
     {
         Prune();

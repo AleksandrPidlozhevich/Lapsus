@@ -49,8 +49,6 @@ internal static class LayoutLanguageResolver
         };
     }
 
-    // Any language Windows knows, for offering a dictionary. FromWindowsLangId names only the languages
-    // correction treats on their own; a German or Polish layout has no code there.
     public static string? IsoLanguageOf(IntPtr hkl)
     {
         try

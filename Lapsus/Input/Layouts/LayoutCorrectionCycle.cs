@@ -8,7 +8,6 @@ namespace Lapsus.Input;
 
 internal sealed class LayoutCorrectionCycle
 {
-    // As PhraseEmitter settles a line: shorter words ("ye", "по") are too easily both languages'.
     private const int MinKnownWordLetters = 3;
 
     private readonly List<LayoutCycleOption> _options;
@@ -200,8 +199,6 @@ internal sealed class LayoutCorrectionCycle
 
         IReadOnlyList<TextSpan> spans = [.. first.Settled ?? [], .. KnownWords(segment, corrector)];
 
-        // Words the brain read best as typed ("великолепный" a short list lacks) are spared while something else
-        // is left to flip ("ГЧ"); with nothing else, they are what the press flips.
         if (first.Kept is { Count: > 0 } kept &&
             !TextSpans.CoversEveryLetter(segment, [.. spans, .. kept]))
             return [.. spans, .. kept];
@@ -216,8 +213,6 @@ internal sealed class LayoutCorrectionCycle
         return absolute.Length == 0 ? null : absolute;
     }
 
-    // Whatever the brain reported, a word the dictionary knows as typed ("пройдись") is never flipped into
-    // another layout's gibberish; the whole line still flips once every word is known.
     private static List<TextSpan> KnownWords(string segment, IPhraseCorrector corrector)
     {
         var spans = new List<TextSpan>();
@@ -256,7 +251,6 @@ internal sealed class LayoutCorrectionCycle
             i = end;
         }
 
-        // "и", "по" alone could be keys meant for "b", "gj"; beside a known word of their script they are not.
         foreach (var (span, script) in shortWords)
             if (settledScripts.Contains(script))
                 spans.Add(span);

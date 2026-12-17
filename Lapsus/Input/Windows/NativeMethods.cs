@@ -229,6 +229,21 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     internal static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
 
+    internal delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+
+    internal const uint WM_NULL = 0x0000;
+
+    internal const uint SMTO_ABORTIFHUNG = 0x0002;
+
+    [DllImport("user32.dll", SetLastError = true)]
+    internal static extern IntPtr SendMessageTimeout(
+        IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam,
+        uint fuFlags, uint uTimeout, out IntPtr lpdwResult);
+
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetGUIThreadInfo(uint idThread, ref GUITHREADINFO lpgui);
@@ -406,33 +421,8 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
 
-    [DllImport("user32.dll")]
-    internal static extern IntPtr ActivateKeyboardLayout(IntPtr hkl, uint flags);
-
-    internal const uint KLF_ACTIVATE = 0x00000001;
-
-    internal const uint KLF_REORDER = 0x00000008;
-
-    internal const uint SMTO_ABORTIFHUNG = 0x0002;
-
-    internal const uint LayoutSwitchTimeoutMs = 50;
-
-    [DllImport("user32.dll", SetLastError = true)]
-    internal static extern IntPtr SendMessageTimeout(
-        IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam,
-        uint fuFlags, uint uTimeout, out IntPtr lpdwResult);
-
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    internal static extern bool AttachThreadInput(uint idAttach, uint idAttachTo,
-        [MarshalAs(UnmanagedType.Bool)] bool fAttach);
-
     [DllImport("kernel32.dll")]
     internal static extern uint GetCurrentThreadId();
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    internal static extern bool IsHungAppWindow(IntPtr hwnd);
 
     internal const uint WM_QUIT = 0x0012;
 

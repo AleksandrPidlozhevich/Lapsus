@@ -150,7 +150,6 @@ public sealed class CyrillicCorrectionTests
         Assert.Contains(result.Settled ?? [], span => span.Length == "п'ять".Length);
     }
 
-    // The hotkey's "whole line to English" step keeps settled words; "и", "в" must not turn into "b", "d".
     [Fact]
     public void Short_russian_words_beside_settled_ones_are_settled_too()
     {

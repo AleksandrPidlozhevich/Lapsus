@@ -2,7 +2,7 @@ using System;
 
 namespace Lapsus.Audio;
 
-// 16 kHz mono samples in [-1, 1], from Start to Stop.
+// 16 kHz mono samples in [-1, 1]
 internal interface IAudioCapture : IDisposable
 {
     void Start();
@@ -13,10 +13,8 @@ internal interface IAudioCapture : IDisposable
 
     bool IsRecording { get; }
 
-    // Raised on a capture thread.
     event Action<float>? Level;
 
-    // Windows answers per device at Start, so it reports Granted here.
     MicrophoneAccess Access => MicrophoneAccess.Granted;
 
     void RequestAccess()
@@ -39,14 +37,12 @@ internal sealed class AudioCaptureException(string message, Exception? inner = n
 
 internal static class AudioCaptureFactory
 {
-    // device: the microphone's name as Microphones() lists it, read at every Start; null is the system default.
     public static IAudioCapture CreateForCurrentPlatform(Func<string?>? device = null)
     {
 #if WINDOWS_AUDIO
         if (OperatingSystem.IsWindows())
             return new WindowsAudioCapture(device ?? (() => null));
 #endif
-        // macOS records from the system's input device; picking another one is not offered there yet.
         if (OperatingSystem.IsMacOS())
             return new MacAudioCapture();
         return new NullAudioCapture();

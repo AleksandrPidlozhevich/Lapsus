@@ -136,7 +136,6 @@ internal sealed class FrequencyList
 
         for (var i = 0; i < _words.Count; i++)
         {
-            // Skip the top 500 so OOV samples are rare words.
             if (i > 500 && i % n == 0)
                 heldOut.Add(_words[i]);
             else

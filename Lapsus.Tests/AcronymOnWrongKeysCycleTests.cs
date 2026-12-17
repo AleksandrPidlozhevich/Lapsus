@@ -5,8 +5,6 @@ using Lapsus.Input;
 
 namespace Lapsus.Tests;
 
-// "…специалист по ГЧ": UX typed on the Russian keys at the end of a Russian line. The acronym is no slip for
-// the letter "ч", and the short "по" beside it stays Russian like the rest of the line.
 public sealed class AcronymOnWrongKeysCycleTests : IDisposable
 {
     private readonly List<string> _paths = [];
@@ -31,8 +29,6 @@ public sealed class AcronymOnWrongKeysCycleTests : IDisposable
         Assert.Equal("пройдись внимательно как великолепный дизайнер и специалист по UX", cycle.Current.Text);
     }
 
-    // The toast "…по Ч/ → ghjlbcm внимательно как dtkbrjktgysq … UX": the brain left two listed words out of
-    // the ones it vouched for, and the next press flipped them. A word the dictionary knows stays as typed.
     [Fact]
     public void Next_press_never_flips_a_word_the_dictionary_knows()
     {
@@ -66,7 +62,6 @@ public sealed class AcronymOnWrongKeysCycleTests : IDisposable
         public PhraseCorrection CorrectPhrase(string text, LayoutSource active, IReadOnlyList<LayoutSource> installed,
             IReadOnlyList<LayoutCandidate> candidates, KeyboardLayout? preferred = null)
         {
-            // Vouches for every word but пройдись and великолепный.
             TextSpan Span(string word) => new(typed.IndexOf(word, StringComparison.Ordinal), word.Length);
             return new PhraseCorrection(text, text.Replace("ГЧ", "Ч"), true, null, null,
                 [Span("внимательно"), Span("как"), Span("дизайнер"), Span("специалист")], [Span("по")]);

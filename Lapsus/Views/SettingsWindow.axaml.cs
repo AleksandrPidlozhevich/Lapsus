@@ -70,7 +70,6 @@ public partial class SettingsWindow : Window
             Localizer.Instance.LanguageChanged -= OnLanguageChanged;
         };
 
-        // A recording swallows key presses system-wide, so it ends as soon as the window stops being the active one.
         Deactivated += (_, _) => ViewModel?.CancelHotkeyRecording();
     }
 

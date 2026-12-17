@@ -8,20 +8,14 @@ internal sealed class WordReader
 {
     private const double EditPenalty = 0.12;
 
-    // Share of the commonest end of the list a one-edit fix must reach to replace keys no dictionary accepts.
     private const double MinFrequencyToFixPlainKeys = 0.4;
 
-    // A word typed in its own script is respelled through one slip (a neighbour, a swap, a letter dropped or
-    // extra) into any listed word; through a dearer one (a key from across the board, two slips) only into a
-    // word this common. Measured on the Russian lists: such real fixes ("кароче") land on 0.55 and up, unknown
-    // words wrongly respelled ("ревью" → речью) on 0.43 and down.
     private const double MaxCheapSlipCost = TypoCost.Extra;
 
     private const double MaxSlipCostToRespell = 1.6;
 
     private const double MinFrequencyToRespell = 0.5;
 
-    // The most a word no list knows can score (naturalness × WordScorer's unknown-word penalty).
     private const double UnknownWordCeiling = 0.6;
 
     // How much likelier, on the language models' scale (0 a reversed word, 1 a typical one), an unknown reading
@@ -32,17 +26,12 @@ internal sealed class WordReader
 
     private const int MinWordToKeepSentencePunctuation = 2;
 
-    // Below 5 letters a clitic is most of the word.
     private const int MinLettersToCrossOnClitic = 5;
 
-    // Trigram alone may follow a settled line; never with no direction.
     private const int MinLettersToFollowTheLine = 4;
 
-    // Enough for a word no list has to follow a line already known to be in this script.
     private bool LooksLikeAWordOf(string word, LayoutCandidate candidate)
     {
-        // No trigram reads Korean. What tells keys meant as Korean from keys that were not is whether every
-        // one of them found its place in a syllable: "rkwlrk" is 가지가, "hello" is ㅗ디ㅣㅐ.
         if (candidate.ScoringScript == Script.Hangul)
             return word.Length >= 2 && word.All(Hangul.IsSyllable);
 
@@ -51,9 +40,6 @@ internal sealed class WordReader
                MinNaturalnessToFollowTheLine;
     }
 
-    // A listed stem under a clitic or a particle is evidence only in the scripts that build words that way,
-    // and only on a word too long to be an accident: five letters of an abjad, three Korean syllables (a
-    // stem of two and its particle).
     private static bool IsLongEnoughToCrossOnAStem(string word, Script script)
     {
         var letters = WordScanner.TrimToLetters(word, script).Length;
@@ -75,8 +61,6 @@ internal sealed class WordReader
         _punctuationHeadStart = punctuationHeadStart;
     }
 
-    // "don't" typed on another layout: the apostrophe key ends the word there ("δον'τ", "גםמ,א"), and each
-    // half would be read alone. The halves are one word only when together they spell a listed contraction.
     public int EndOfContraction(string text, int wordStart, int wordEnd, WordSource source)
     {
         if (source.Script == Script.Latin || wordEnd + 1 >= text.Length || !char.IsLetter(text[wordEnd + 1]) ||
@@ -114,15 +98,11 @@ internal sealed class WordReader
             : 0;
         var plainIsWord = letters >= MinWordToKeepPunctuation;
 
-        // A listed word left as typed keeps its mark unless the longer reading is far commoner: the lists
-        // hold foreign scraps ("seu"), and "seu," is דקות to anyone typing Hebrew.
         var plainAsTyped = plainIsWord && !best.Changed;
 
-        // As BestWord: the keys alone may cross into an abjad on a clitic's stem (ההגדרות off הגדרות).
         var word = text[wordStart..wordEnd];
         var cliticAlone = !(Scripts.IsScoringBlind(source.Script) && Orthography.IsPossibleWord(word, source.Script));
 
-        // Two-letter hit gives up "."/"," only to a commoner word; never "]" / ";" (often letters).
         var weighsSentencePunctuation = letters >= MinWordToKeepSentencePunctuation;
 
         for (var end = runEnd; end > wordEnd; end--)
@@ -146,9 +126,6 @@ internal sealed class WordReader
         return (best, wordEnd);
     }
 
-    // A word that crossed takes the letter keys after it whatever the list says: to someone typing Russian
-    // ";" "'" "[" "]" are ж э х ъ, never punctuation ("vbyf;" is минаж, not мина;). A full stop, comma or
-    // digit is still the list's call: "x86" is not ղրւ.
     private static ScoredWord? LetterKeysAfterACrossing(ScoredWord best, string tail, WordSource source)
     {
         if (!best.Changed || CandidateOf(best, source) is not { } candidate || candidate.ScoringScript == source.Script ||
@@ -169,8 +146,6 @@ internal sealed class WordReader
             var longerWord = _scorer.LogCountOf(longer.Text, script, LanguageOf(longer, source));
             var shorterWord = _scorer.LogCountOf(best.Text, ScriptOf(best, source), LanguageOf(best, source) ?? source.LanguageCode);
 
-            // A switched word gives the mark up to a reading up to the head start rarer. A word standing as
-            // typed gives it up only to one about thirty times commoner: "muse," and "dvd]" are English.
             return longerWord - shorterWord > (plainAsTyped ? 2 * _punctuationHeadStart : -_punctuationHeadStart);
         }
 
@@ -214,8 +189,6 @@ internal sealed class WordReader
 
             var score = _scorer.Score(switched, candidate.ScoringScript, candidate.LanguageCode);
 
-            // Clitic evidence only with a settled line direction, or where the caller crosses on the keys
-            // alone as BestWord does (cliticAlone); otherwise it must not pick a script.
             var clitic = (only is not null || cliticAlone) && WordScorer.IsWeakDictionaryHit(score) &&
                          IsLongEnoughToCrossOnAStem(switched, candidate.ScoringScript);
 
@@ -225,7 +198,6 @@ internal sealed class WordReader
             if (!WordScorer.IsDictionaryHit(score) && !clitic && !followsTheLine)
                 continue;
 
-            // A word only the line carries across, one edit from a common listed word, is a slip.
             var edits = 0;
             if (followsTheLine && _scorer.CanSpellFix)
             {
@@ -266,7 +238,6 @@ internal sealed class WordReader
                Math.Abs(a - b) <= WordScorer.FrequencySpan;
     }
 
-    // Same-script unknown-word tie: prefer the preferred layout, else the better language-fit model.
     private bool WinsUnknownTie(
         string text, Script script, KeyboardLayout? target, string? languageCode, double score,
         ScoredWord incumbent, WordSource source, KeyboardLayout? preferred)
@@ -316,9 +287,6 @@ internal sealed class WordReader
     {
         var baseline = _scorer.Score(word, source.Script, source.LanguageCode);
 
-        // "];f" spells "f" once its leading keys are trimmed, but as typed it is no word: those keys are letters
-        // elsewhere (їжа). It scores as an unknown word, so a listed reading can cross it. A leading apostrophe
-        // is English's own ('s, 'll), not such a key.
         if (word.Length > 0 && !char.IsLetter(word[0]) && word[0] is not ('\'' or '’'))
             baseline = Math.Min(baseline, UnknownWordCeiling);
         var best = ScoredWord.AsTyped(word, baseline);
@@ -336,9 +304,7 @@ internal sealed class WordReader
             if (text == word)
                 return;
 
-            // An edit-requiring candidate must never outscore and overwrite an earlier edit-free one:
-            // that would veto the whole word down to the untouched original below, instead of the
-            // plain keys-only reading still sitting in `best`.
+            // An edit-requiring candidate must not overwrite an earlier edit-free one, or the word falls back to the original.
             if (keysOnly && edits > 0)
                 return;
 
@@ -346,7 +312,6 @@ internal sealed class WordReader
 
             var needsDictionary = requireDictionaryHit || blindSource || Scripts.IsScoringBlind(script);
 
-            // Abjad clitic stand-in: keys alone, never on the way out.
             var clitic = edits == 0 && !blindSource && !requireDictionaryHit &&
                          WordScorer.IsWeakDictionaryHit(raw) && IsLongEnoughToCrossOnAStem(text, script);
 
@@ -395,9 +360,7 @@ internal sealed class WordReader
                 candidate.LayoutId, edits);
         }
 
-        // Skip same-script spell-fix once a keys-alone cross-script switch clears the threshold — but only
-        // for a dictionary word: an unknown typo scores near zero, so mere naturalness ("apartmnt" as
-        // фзфкеьте) would clear it too and lock out the one-edit fix.
+        // Dictionary words only: an unknown typo scores near zero, so naturalness alone would lock out the one-edit fix.
         var crossScriptSwitch = best.Changed && best.Edits == 0 &&
                                 (best.Target is not null || !string.IsNullOrEmpty(best.TargetLayoutId)) &&
                                 best.Score > baseline + _switchThreshold &&
@@ -422,8 +385,6 @@ internal sealed class WordReader
                 word, source.Script, source.LanguageCode, typedInScript: true, source.Map);
             if (edits == 0 || IsASlipOfACommonWord(word, fixedSame, source))
                 Consider(fixedSame, source.Script, null, source.LanguageCode, null, edits);
-            // A respell declined still says the word is of its own script: another layout must beat the
-            // respell it would have been, or the word stays as typed.
             else if (!keysOnly && best.Changed &&
                      best.Score <= _scorer.Score(fixedSame, source.Script, source.LanguageCode) - EditPenalty * edits)
                 return ScoredWord.AsTyped(word, baseline);
@@ -438,9 +399,6 @@ internal sealed class WordReader
         return KeysAsTheyStand(word, source, best);
     }
 
-    // A word the lists lack, typed in its own script, is respelled only as far as a finger slip could have made
-    // it: "сегодя" is сегодня, but "вкусняшки" (a key across the board) is no slip for the rare "вкусняшка",
-    // nor "созвон" for "позвоню".
     private bool IsASlipOfACommonWord(string typed, string fixedWord, WordSource source)
     {
         var cost = TypoCost.Between(Bare(typed), Bare(fixedWord), source.Map);
@@ -448,8 +406,6 @@ internal sealed class WordReader
                cost <= MaxSlipCostToRespell &&
                _scorer.FrequencyOf(fixedWord, source.Script, source.LanguageCode) >= MinFrequencyToRespell;
 
-        // An accent left off ("νεο" for νερό) is how people type, not a key missed. Not in Cyrillic, where й, ї
-        // and ў have keys of their own.
         string Bare(string word)
         {
             if (source.Script == Script.Cyrillic)
@@ -465,8 +421,7 @@ internal sealed class WordReader
         }
     }
 
-    // Keys no list, stem or Hunspell form accepts, one edit from a common listed word: a slip, not a rare word.
-    // shortcut: measured on Ukrainian only; the same rule costs 3-40 pp of rare-word recovery in the other languages.
+    // Tuned on Ukrainian only; in other languages it costs rare-word recovery.
     private bool IsASlipNotARareWord(string fixedWord, string plain, LayoutCandidate candidate)
     {
         return candidate.LanguageCode == "uk" && _scorer.HasLexiconFor("uk") &&
@@ -487,7 +442,6 @@ internal sealed class WordReader
             WordScanner.TrimToLetters(plain, candidate.ScoringScript).Length < MinLettersToFollowTheLine)
             return best;
 
-        // Keep mark-only edits (e.g. Greek tonos); bare keys are the same word.
         if (DifferOnlyByMarks(plain, best.Text, candidate.ScoringScript))
             return best;
 
@@ -534,7 +488,6 @@ internal sealed class WordReader
         }
         catch (ArgumentException)
         {
-            // Unpaired surrogates; nothing to strip.
             return folded;
         }
         catch (PlatformNotSupportedException)
@@ -553,8 +506,6 @@ internal sealed class WordReader
             var left = BestWord(word[..i], source, preferred, keysOnly);
             var right = BestWord(word[i..], source, preferred, keysOnly);
 
-            // A split is for two exact words typed on two layouts ("audiorfdf" is audioкава). Typo fixes glued back
-            // together only mangle a word the list lacks: "something" would come out "sothing" or "съмthing".
             if ((!SwitchesLayout(left) && !SwitchesLayout(right)) || !IsExactWord(left) || !IsExactWord(right))
                 continue;
 

@@ -7,9 +7,6 @@ using static Lapsus.Input.NativeMethods;
 
 namespace Lapsus.Input;
 
-// The focused field and its caret as UI Automation sees them. GetGUIThreadInfo only knows windows and the system
-// caret: a browser's text box is no window of its own, Chrome keeps no system caret, and Qt (Telegram) puts its
-// caret off the drawn text. UIA knows the box and the caret in Chrome, Edge, Electron, Qt, Office and WPF.
 [SupportedOSPlatform("windows")]
 internal static class WindowsUiAutomation
 {
@@ -208,8 +205,7 @@ internal static class WindowsUiAutomation
         private long _inFlightSince;
         private nint _inFlightOwner;
 
-        // A query into a hung app may never return. Once the user is in another window, a new one is allowed so
-        // the badge recovers; the same hung window is not asked again, so blocked pool threads cannot pile up.
+        // a query into a hung app may never return; the same hung window is not asked again
         private const long AbandonAfterMs = 3000;
 
         public Focused? For(nint owner)
@@ -261,7 +257,7 @@ internal static class WindowsUiAutomation
         }
     }
 
-    // An MSAA or UIA client query makes Chromium and Firefox switch their accessibility engine on for the session.
+    // an MSAA or UIA query switches Chromium and Firefox accessibility on for the session
     internal static bool IsBrowserEngineWindow(nint hwnd) => IsBrowserEngine(ClassOf(hwnd));
 
     private static bool IsBrowserEngine(string className) =>

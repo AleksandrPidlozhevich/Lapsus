@@ -113,7 +113,7 @@ public sealed class LexiconTests
     [Fact]
     public void Reads_a_dictionary_in_its_own_legacy_encoding()
     {
-        // el_GR is ISO 8859-7; .NET needs the code-page provider registered.
+        // el_GR is ISO 8859-7, which needs the code-page provider
         var words = TestDictionaries.NewFile("lexicon", ".dic");
         var greek = Encoding.GetEncoding("ISO-8859-7", EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
         File.WriteAllBytes(words, greek.GetBytes("1\nκαλός\n"));
@@ -139,7 +139,6 @@ public sealed class LexiconTests
     [Fact]
     public void A_short_abjad_form_the_lexicon_knows_is_not_respelled_where_it_stands()
     {
-        // Four letters: under the abjad floor that guards layout collisions, which a word typed in Arabic has none of.
         var words = TestDictionaries.Hunspell("lexicon", "1\nجسرا\n", "SET UTF-8\n");
         var list = TestDictionaries.Text("lexicon", "سرا 1401\n");
         var scorer = new WordScorer(new SpellChecker([new DictionarySource("ar", list, Script.Arabic, words)]));

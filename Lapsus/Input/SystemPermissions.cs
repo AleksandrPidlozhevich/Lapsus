@@ -29,7 +29,6 @@ internal static class SystemPermissions
 
         return kind switch
         {
-            // macOS does not tell a refusal from a question never asked here; either way the answer is the list.
             PermissionKind.Accessibility => MacAccessibility.IsProcessTrusted()
                 ? PermissionState.Granted
                 : PermissionState.NotAsked,
@@ -42,8 +41,7 @@ internal static class SystemPermissions
         };
     }
 
-    // Never asked: macOS shows its own dialog. Asked before: that dialog does not come back, so System Settings
-    // opens at the list instead. The request can wait on the system, so it stays off the UI thread.
+    // once asked, macOS never shows its dialog again, so System Settings opens instead
     public static void Request(PermissionKind kind)
     {
         Task.Run(() =>
@@ -60,7 +58,7 @@ internal static class SystemPermissions
         switch (kind)
         {
             case PermissionKind.Accessibility:
-                // Asking first puts Lapsus into the list; a removed or re-signed app would otherwise be missing from it.
+                // asking first puts Lapsus into the list
                 MacAccessibility.PromptIfNeeded();
                 MacAccessibility.OpenSettings();
                 break;
@@ -78,8 +76,7 @@ internal static class SystemPermissions
         if (!OperatingSystem.IsMacOS())
             return;
 
-        // The event tap filters keys, which macOS allows under Accessibility alone; Input Monitoring is for
-        // taps that only listen, so Lapsus does not ask for it.
+        // a filtering tap needs only Accessibility; Input Monitoring is for listen-only taps
         MacAccessibility.PromptIfNeeded();
     }
 }

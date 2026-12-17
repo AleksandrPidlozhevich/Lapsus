@@ -17,7 +17,6 @@ internal sealed class WordScorer(SpellChecker? spell)
     // Keeps commonest pool hit below rarest own-language hit (0.95).
     private const double ScriptPoolSpan = 0.025;
 
-    // Clitic stem band: below a real hit, above naturalness; never settles line direction.
     private const double StemHitScore = 0.88;
 
     public const double StemHitFloor = StemHitScore;
@@ -58,8 +57,6 @@ internal sealed class WordScorer(SpellChecker? spell)
         return core.Length == 0 ? 0.0 : spell?.Frequency(core, script, languageCode) ?? 0.0;
     }
 
-    // On the frequency list or a known stem of one. A form only Hunspell affixes build does not count:
-    // the Georgian affixes accept transliterated English such as ტჰატ.
     public bool IsListedWord(string word, Script script)
     {
         var core = WordScanner.TrimToLetters(word, script);
@@ -97,7 +94,6 @@ internal sealed class WordScorer(SpellChecker? spell)
         return core.Length == 0 ? 0.0 : spell?.LogCount(core, script, languageCode) ?? 0.0;
     }
 
-    // typedInScript: the word stands in its own script as typed, not as another layout's reading of the keys.
     public (string Text, int Edits) SpellFix(
         string word, Script script, string? languageCode = null, bool typedInScript = false, KeyboardMap? map = null)
     {
@@ -109,30 +105,22 @@ internal sealed class WordScorer(SpellChecker? spell)
                    script == Script.Latin ? null : map)
                && distance > 0
                && corrected != word
-               // "ГЧ" (UX on the wrong keys) is no slip for the letter "ч": a fix keeps at least two letters.
                && corrected.Length >= 2
             ? (corrected, distance)
             : (word, 0);
     }
 
-    // Every spelling SpellFix would weigh rather than just its pick; none for a word the list or Hunspell
-    // accepts, as with SpellFix.
     public IReadOnlyList<(string Word, int Edits)> SpellSuggestions(string word, Script script, int max)
     {
         return CanSpellFixWord(word, script, null) ? spell!.Suggestions(word, script, max) : [];
     }
 
-    // Lexicon word is never spell-fixed into a commoner neighbour. The abjad length floor guards against
-    // layouts colliding on short strings; a word typed in its own script collides with nothing, and without
-    // this a correct four-letter form the list lacks is respelled (جسرا → سرا).
     private bool CanSpellFixWord(string word, Script script, string? languageCode, bool typedInScript = false)
     {
-        // A Korean slip is a wrong letter inside a syllable; distance counted in syllables cannot see it and
-        // only turns a word the list lacks into a neighbour it has (해대고 → 해주고).
+        // Distance in syllables can't see a wrong letter inside one; it only swaps unlisted words for listed ones.
         if (script == Script.Hangul)
             return false;
 
-        // A capital past the first letter makes an acronym or a name ("UX", "WiFi", "GitHub"), never a slip.
         return spell is not null && word.Length >= 2 && WordScanner.IsAllLetters(word, script) &&
                !word.Skip(1).Any(char.IsUpper) &&
                !HasInternalMark(word, script) && !spell.IsKnownWord(word, script, languageCode) &&
@@ -165,7 +153,6 @@ internal sealed class WordScorer(SpellChecker? spell)
             return OwnLanguageFloor + FrequencySpan * spell.Frequency(word, script);
         }
 
-        // Lexicon hit = rarest list word, own language only — never a weaker band.
         if (spell.IsLexiconWord(word, script, languageCode))
             return OwnLanguageFloor;
 
@@ -180,7 +167,6 @@ internal sealed class WordScorer(SpellChecker? spell)
         if (spell is null || !spell.HasNgrams(script))
             return 0.0;
 
-        // Drop internal marks for trigrams; the model never saw enough of them.
         var core = WithoutInternalMarks(WordScanner.TrimToLetters(word, script), script);
         return core.Length == 0 || !Orthography.IsPossibleWord(core, script)
             ? 0.0

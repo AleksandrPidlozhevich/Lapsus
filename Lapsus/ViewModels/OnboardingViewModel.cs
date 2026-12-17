@@ -13,8 +13,6 @@ public enum OnboardingStep
 {
     Welcome,
 
-    // macOS only, and only while its two permissions are still to be asked for: the explanation has to
-    // come before the system prompts (App Store guideline 2.5.14).
     Privacy,
 
     Dictionaries,
@@ -24,11 +22,8 @@ public enum OnboardingStep
     Options
 }
 
-// The introduction shown on a first launch, and again from Settings: what Lapsus does, the word lists it
-// needs, a field to try it in, and the switches that decide how much happens unasked.
 public sealed partial class OnboardingViewModel : ObservableObject
 {
-    // Keys that, typed on the English layout, spell a greeting on the other one.
     private static readonly Dictionary<string, string> Samples = new(StringComparer.OrdinalIgnoreCase)
     {
         ["uk"] = "dsnfyyz",
@@ -38,11 +33,9 @@ public sealed partial class OnboardingViewModel : ObservableObject
         ["ar"] = "lvpfh",
         ["ka"] = "gamarjoba",
         ["ko"] = "dkssud",
-        // ր sits on the 8 key of Windows Armenian Phonetic (բարև).
         ["hy"] = "ba8ev"
     };
 
-    // With Latin layouts only there is no other layout to cross into; a typo shows the same key at work.
     private const string TypoSample = "helo";
 
     private readonly Action _finish;
@@ -93,7 +86,6 @@ public sealed partial class OnboardingViewModel : ObservableObject
 
     [ObservableProperty] private int _index;
 
-    // Every label below depends on the step, so one change announces them all.
     partial void OnIndexChanged(int value)
     {
         OnPropertyChanged(string.Empty);
@@ -113,7 +105,6 @@ public sealed partial class OnboardingViewModel : ObservableObject
 
     public bool CanGoBack => Index > 0;
 
-    // Past the word-list step the main button downloads; skipping is the quieter way on.
     public bool CanSkip => IsDictionaries && Settings.Dictionaries.HasSuggestion;
 
     public string StepText => L.Format("Onb_Step", Index + 1, _steps.Count);
@@ -130,12 +121,10 @@ public sealed partial class OnboardingViewModel : ObservableObject
         if (CanSkip)
         {
             await Settings.Dictionaries.AddSuggestedCommand.ExecuteAsync(null);
-            // A failed download stays on this step; the status line under it says why.
             if (Settings.Dictionaries.HasSuggestion)
                 return;
         }
 
-        // Past the explanation macOS may ask for its permissions, and capture starts.
         if (IsPrivacy)
             Settings.CompleteOnboarding();
 

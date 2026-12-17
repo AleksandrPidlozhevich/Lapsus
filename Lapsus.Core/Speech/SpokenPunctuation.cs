@@ -2,8 +2,6 @@ using System.Text.RegularExpressions;
 
 namespace Lapsus.Core.Speech;
 
-// "Как дела вопросительный знак" → "Как дела?". Whisper writes the names of punctuation marks as words, and
-// often wraps them in punctuation of its own ("Привет. Запятая. Как дела"), which goes with the word.
 public static class SpokenPunctuation
 {
     private const string Marks = ",.;:!?…";
@@ -24,8 +22,7 @@ public static class SpokenPunctuation
                 var lead = m.Groups["lead"].Value;
                 var trail = m.Groups["trail"].Value;
                 var rest = text[(m.Index + m.Length)..];
-                // shortcut: a word said at a sentence's end without Whisper's punctuation before it ("как дела
-                // точка") stays a word; loosen once real recordings show how Whisper writes these.
+                // A mark word at sentence end without Whisper's punctuation before it stays a word.
                 var setApart = (m.Index == 0 || lead.IndexOfAny(Marks.ToCharArray()) >= 0)
                                && (trail.Length > 0 || rest.Trim().Length == 0);
                 if (!anywhere && !setApart)
@@ -43,7 +40,6 @@ public static class SpokenPunctuation
         return text;
     }
 
-    // The word after a mark takes the case the mark asks for; Whisper's own capital after its own period goes.
     private static string FitCase(string rest, string mark)
     {
         var at = 0;
@@ -76,7 +72,6 @@ public static class SpokenPunctuation
             list.Add((pattern, parts[2], parts[3] == "anywhere"));
         }
 
-        // Longer phrases first, so "знак питання" is not read as something shorter inside it.
         foreach (var list in commands.Values)
             list.Sort((a, b) => b.Item1.ToString().Length.CompareTo(a.Item1.ToString().Length));
         return commands;

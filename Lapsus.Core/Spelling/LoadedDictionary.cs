@@ -3,8 +3,6 @@ using SymSpellEngine = SymSpell;
 
 namespace Lapsus.Core.Spelling;
 
-// Built once per file by DictionaryFiles and shared between SpellCheckers. Index: the SymSpell index for typo
-// suggestions, built on first use (DictionaryFiles starts it in the background as soon as the list is read).
 internal readonly record struct LoadedDictionary(
     Dictionary<string, long> Counts, Lazy<SymSpellEngine> Index, double LogMaxCount, CharNgramModel? Ngrams,
     Script Script, bool CommaBelow)

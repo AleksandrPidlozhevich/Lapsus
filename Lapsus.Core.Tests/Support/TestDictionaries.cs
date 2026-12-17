@@ -6,9 +6,6 @@ using System.Text;
 
 namespace Lapsus.Core.Tests.Support;
 
-// The one place tests get dictionaries from: lists written for the test, or the generated lists in
-// Languages/Fixtures. Written files share one folder per test run, removed when the run ends; a folder a
-// crashed run left behind is removed by the next one. Never the app's own dictionary folder.
 internal sealed class TestDictionaries
 {
     private const string Prefix = "lapsus-tests-";
@@ -24,9 +21,7 @@ internal sealed class TestDictionaries
         return Path.Combine(FixtureDir, $"{code}.words.txt");
     }
 
-    // A frequency list: one "word count" per line, never to be changed by the test. The same lines get the same
-    // file, so SpellChecker's process-wide cache, which keeps every list it loaded until the file is gone, holds
-    // one entry per list instead of one per test (and checks every entry on each load).
+    // same lines, same file: SpellChecker caches every list process-wide until its file is gone
     public static string List(string tag, params IEnumerable<string> lines)
     {
         var content = string.Join("\n", lines) + "\n";
@@ -35,7 +30,7 @@ internal sealed class TestDictionaries
         if (File.Exists(path))
             return path;
 
-        // Written aside and moved in, so a test running alongside never reads half a list.
+        // written aside and moved in so a parallel test never reads half a list
         var partial = NewPath(tag, ".part");
         File.WriteAllText(partial, content, new UTF8Encoding(false));
         try
@@ -118,7 +113,7 @@ internal sealed class TestDictionaries
         return root;
     }
 
-    // "lapsus-tests-{pid}-…": the run that made it may still be going (another test project, a parallel run).
+    // the run in the folder name may still be going
     private static bool IsRunning(string folder)
     {
         var name = Path.GetFileName(folder)[Prefix.Length..];
@@ -145,7 +140,7 @@ internal sealed class TestDictionaries
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // Still open elsewhere, or another run's; the next run sweeps it.
+            // the next run sweeps it
         }
     }
 }

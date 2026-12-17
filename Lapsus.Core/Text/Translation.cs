@@ -60,7 +60,6 @@ public static class TranslationPrompt
         return prompt.Append("\n\n").Append(text.Trim()).ToString();
     }
 
-    // The model card's Chinese templates, for languages listed by Chinese name (TranslationLanguages.ChineseNameOf).
     private static string ChinesePrompt(
         string text, string language, TranslationStyle style, IReadOnlyList<(string From, string To)>? terms, bool markers)
     {
@@ -143,14 +142,12 @@ public static class TranslationPrompt
             if (char.IsWhiteSpace(text[i]))
                 return AfterWhitespace(text, i);
 
-        // Never between the halves of a surrogate pair.
         return char.IsHighSurrogate(text[maxLength - 1]) ? maxLength - 1 : maxLength;
     }
 
     private static bool EndsSentence(char ch) =>
         ch is '.' or '!' or '?' or '…' or '։' or '؟' or '۔' or '।' or '॥' or '።' or '။' || IsFullWidthStop(ch);
 
-    // CJK writing puts no space after a sentence.
     private static bool IsFullWidthStop(char ch) => ch is '。' or '！' or '？' or '．';
 
     private static int AfterWhitespace(string text, int at)
@@ -304,7 +301,6 @@ public static class TranslationFlow
         }
         return SingleLineIfSo(text, TranslationMask.Restore(output.ToString(), spans));
 
-        // A piece whose markers were lost or doubled is translated again unmasked.
         async Task<string> Once(string piece, string language)
         {
             var markers = TranslationMask.MarkersIn(piece);
@@ -319,7 +315,6 @@ public static class TranslationFlow
             TranslationPrompt.For(piece, language, options.Style, TranslationGlossary.In(piece, pairs), markers);
     }
 
-    // Drops line breaks a one-line source did not have: typed, they act as Enter.
     public static string SingleLineIfSo(string source, string translated) =>
         source.AsSpan().IndexOfAny('\r', '\n') >= 0 || translated.AsSpan().IndexOfAny('\r', '\n') < 0
             ? translated
@@ -327,8 +322,6 @@ public static class TranslationFlow
 
     public static bool? AlreadyIn(string text, string target, string? back, Func<string, string, double?>? knownShare)
     {
-        // Not a single letter of the target's script: whatever the text is, it is not the target. A syllable of Hangul
-        // or a Han character outweighs any letter count, so the mere presence of the script is what is asked.
         if (ScriptOf(target) is { } expected && !HasLettersOf(text, expected))
             return false;
         if (knownShare?.Invoke(text, target) is not { } inTarget)

@@ -9,8 +9,6 @@ using System.Linq;
 
 namespace Lapsus.ViewModels;
 
-// One row per macOS permission, all alike: what it is for, whether it is given, and one button that asks
-// (or, once macOS has asked, opens the list in System Settings).
 public sealed partial class PermissionItem : ObservableObject
 {
     private readonly string _key;
@@ -62,8 +60,7 @@ public sealed partial class PermissionItem : ObservableObject
 
 public sealed partial class PermissionsViewModel : ObservableObject
 {
-    // The answer comes from System Settings or a system dialog, neither of which tells Lapsus; it is read again
-    // this often while something is missing, so a row turns green while the user is still in the list.
+    // System Settings doesn't tell us when a permission changes, so poll while one is missing
     private static readonly TimeSpan Poll = TimeSpan.FromSeconds(1);
 
     private readonly Func<bool> _microphoneWanted;
@@ -93,7 +90,6 @@ public sealed partial class PermissionsViewModel : ObservableObject
 
     public bool CaptureGranted => Item(PermissionKind.Accessibility).IsGranted;
 
-    // Raised once the keyboard permission is in place after it was missing.
     public event Action? CaptureBecameGranted;
 
     public void Refresh()

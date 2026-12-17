@@ -27,7 +27,6 @@ public static class Scripts
         return IsAbjad(script) || IsPhonetic(script);
     }
 
-    // Scorer cannot tell these apart; a missing source dictionary rigs the comparison.
     public static bool IsBlindPair(Script from, Script to)
     {
         if (IsAbjad(from) || IsAbjad(to))
@@ -36,8 +35,6 @@ public static class Scripts
         return (from == Script.Latin && IsPhonetic(to)) || (to == Script.Latin && IsPhonetic(from));
     }
 
-    // Their QWERTY layouts follow Latin sounds: English keys spell plausible native words. Korean letter
-    // keys do the same by another road: any run of them gathers into syllables.
     private static bool IsPhonetic(Script script)
     {
         return script is Script.Georgian or Script.Armenian or Script.Hangul;

@@ -9,10 +9,8 @@ internal static class Alphabets
     private const char LatinAdditionalStart = '\u1E00';
     private const char LatinAdditionalEnd = '\u1EFF';
 
-    // Latin is not a-z; treating ş/ł/ö as non-letters trimmed them off the word.
     private static readonly HashSet<char> LatinVowels = BuildLatinVowels();
 
-    // ъ is a full vowel in Bulgarian; ѝ/ѐ are stressed и/е.
     private static readonly HashSet<char> CyrillicVowels = new("аеёиоуыэюяіїєўъѝѐ");
 
     private static readonly HashSet<char> GreekVowels = new("αεηιουωάέήίόύώϊϋΐΰ");
@@ -93,13 +91,11 @@ internal static class Alphabets
 
     private static readonly HashSet<char> ArmenianVowels = new("աեէըիոօ");
 
-    // Skips ՙ–՟ between the cases: a modifier letter and punctuation.
     internal static bool IsArmenianLetter(char ch)
     {
         return ch is >= 'Ա' and <= 'Ֆ' or >= 'ՠ' and <= 'ֈ';
     }
 
-    // Syllable blocks, and the letters a keyboard types before they gather into one.
     internal static bool IsHangulLetter(char ch)
     {
         return Hangul.IsSyllable(ch) || Hangul.IsJamo(ch);
@@ -113,7 +109,6 @@ internal static class Alphabets
                 or >= 'ְ' and <= 'ֽ'
                 or 'ֿ' or 'ׁ' or 'ׂ' or 'ׄ' or 'ׅ' or 'ׇ',
             Script.Arabic => ch is >= 'ً' and <= 'ٟ' or 'ٰ' or ArabicTatweel,
-            // Stress, exclamation and question marks sit over a vowel inside the word: ինչո՞ւ.
             Script.Armenian => ch is '՛' or '՜' or '՞',
             _ => false
         };
@@ -134,7 +129,7 @@ internal static class Alphabets
         return ch is '"' or '״' ? '"' : '\'';
     }
 
-    // Exhaustive: a new script must be added here; fallthrough used to misclassify as Cyrillic.
+    // Exhaustive: a new script must be added here.
     internal static bool IsLetterOf(Script script, char ch)
     {
         return script switch

@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 namespace Lapsus.Input;
 
 [SupportedOSPlatform("windows")]
-// Idle-drop is the backstop.
 internal static class WindowsSecureInput
 {
     private const int GwlStyle = -16;
@@ -28,7 +27,7 @@ internal static class WindowsSecureInput
         return (GetWindowLong(hwnd, GwlStyle) & EsPassword) != 0;
     }
 
-    // Off the calling thread: MSAA/COM calls into other processes can take hundreds of milliseconds.
+    // MSAA/COM calls into other processes can take hundreds of ms
     public static Task<bool> IsProtectedAccessibleObject(IntPtr hwnd, int idObject, int idChild)
     {
         if (WindowsUiAutomation.IsBrowserEngineWindow(hwnd))

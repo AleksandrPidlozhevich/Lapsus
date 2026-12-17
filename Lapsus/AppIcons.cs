@@ -86,8 +86,7 @@ internal static class AppIcons
         return png;
     }
 
-    // The ring around the dot is cut out of the glyph so the dot stays readable at 16 px, and in the
-    // macOS template icon, where only the alpha shows.
+    // ring cut out so the dot reads at 16 px and in the alpha-only macOS template icon
     private static void DrawBadge(SKCanvas canvas, int size)
     {
         canvas.ResetMatrix();

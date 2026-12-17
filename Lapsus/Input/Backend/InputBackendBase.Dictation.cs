@@ -24,7 +24,6 @@ internal abstract partial class InputBackendBase<TFocus>
 
     public bool DictationTranslates { get; private set; }
 
-    // Read on the key hook's thread: Esc cancels the dictation while this is true.
     public bool DictationActive { get; set; }
 
     public event Action? DictationHotkeyPressed;
@@ -35,7 +34,6 @@ internal abstract partial class InputBackendBase<TFocus>
 
     public event Action<string>? GlossaryTermSelected;
 
-    // Longer than this is a sentence, not a term.
     private const int MaxGlossaryTerm = 60;
 
     private void AddSelectionToGlossary(string selection)
@@ -76,12 +74,10 @@ internal abstract partial class InputBackendBase<TFocus>
 
     protected void RaiseDictationCancel() => DictationCancelPressed?.Invoke();
 
-    // UI thread. True when this completed the chord.
-    // Both detectors see every change, so `|`, not `||`.
+    // both detectors must see every change, so |
     protected bool NoteDictationModifiers(HotkeyModifiers held) =>
         _dictationChord.NoteModifiers(held) | _translateChord.NoteModifiers(held);
 
-    // UI thread.
     protected void NoteDictationOtherKey()
     {
         _dictationChord.NoteOtherKey();
@@ -89,21 +85,16 @@ internal abstract partial class InputBackendBase<TFocus>
     }
 
 
-    // No password check: dictation reads nothing from the field, only types into it, and the check fails
-    // closed while it runs (hundreds of ms in Chrome/Electron), which refused dictation in ordinary fields.
+    // no password check: it fails closed for hundreds of ms in Chrome/Electron and refused ordinary fields
     public string? DictationBlockedReason() => InputBlockedReason(passwords: false);
 
-    // The field with focus right now; a platform that can read it says so, the rest fall back to the line's owner.
     protected virtual TFocus CurrentFocus() => BufferOwner;
 
     public object CaptureDictationTarget() => CurrentFocus();
 
-    // A field nobody could read at the start (the Mac App Store sandbox has no Accessibility) cannot be
-    // checked later either; the text then goes wherever the caret is, as the typed keys would.
     public bool IsDictationTargetFocused(object target) =>
         target is TFocus focus && (focus.IsEmpty || IsStillFocused(focus));
 
-    // What was typed into this field before the caret, since the last click or caret move; "" when unknown.
     public string DictationTextBefore() => _buffer.Segment;
 
     public bool InsertDictatedText(string text)
@@ -115,16 +106,12 @@ internal abstract partial class InputBackendBase<TFocus>
         var spaced = DictationText.FitAfter(line, text);
         if (!TryInject(0, spaced))
             return false;
-        // Parts typed one after another are one dictation to learn from.
         var dictatedFrom = _dictated is { } earlier && earlier.Line == line ? earlier.From : line.Length;
 
-        // Parts typed one after another with nothing in between are taken back together.
         var undo = _dictationUndo is { } last && last.Generation == _bufferGeneration && !last.Removed
             ? last.Text + spaced
             : spaced;
 
-        // The dictated text joins the line, committed, so the next dictation knows what precedes the caret
-        // and the correction hotkey does not take it for something typed on the wrong layout.
         ResetTypingBuffer();
         foreach (var ch in line + spaced)
             _buffer.Append(ch);
@@ -134,12 +121,8 @@ internal abstract partial class InputBackendBase<TFocus>
         return true;
     }
 
-    // The line as the last dictation left it and where the dictated text starts in it, until the caret moves away: a
-    // word the user then backspaces over and retypes in Latin is a term to learn (GlossaryLearner).
     private (string Line, int From)? _dictated;
 
-    // At the end of each word typed after a dictation. The keys typed since are in the buffer, so its line is the
-    // field's as long as the caret stayed put.
     private void LearnFromCorrection()
     {
         if (_dictated is not { } dictated)
@@ -156,7 +139,6 @@ internal abstract partial class InputBackendBase<TFocus>
         if (learned.Count == 0)
             return;
 
-        // The corrected line is what later fixes are measured against.
         _dictated = (now, dictated.From);
         foreach (var (term, heard) in learned)
             Dispatcher.UIThread.Post(() =>
@@ -166,7 +148,6 @@ internal abstract partial class InputBackendBase<TFocus>
             });
     }
 
-    // The correction hotkey right after a dictation, before any key, takes it back; pressed again, retypes it.
     private (string Text, bool Removed, int Generation)? _dictationUndo;
 
     private bool UndoDictation()

@@ -5,25 +5,10 @@ using Lapsus.Core.Spelling;
 
 namespace Lapsus.Core.Speech;
 
-// Puts English terms back into Latin after Whisper wrote them the way they sound: «пулл реквест» → "pull
-// request", «гитхаб» → "GitHub", «ребейс» → "rebase". The prompt already gets most terms right; this is the
-// second pass, and it is deliberately timid, because turning a real word into English is worse than leaving a
-// term in Cyrillic:
-//  - a word the language's dictionary knows stays (компьютер, файл, мастер, релиз), unless the user put it in
-//    their glossary — or, for a built-in term, the word is rare (зум → Zoom);
-//  - an inflected form stays (задеплоил, ребейса, коммитов): the last sound must match the term's;
-//  - a match needs the same consonants in the same order and a close vowel spelling.
-// Candidates come from the user's glossary and the built-in list (Speech/Data/terms.txt). Not from the English
-// frequency list: on the user's own voice it turned тикет, мерч, стендинг into ticket, merch, standing and fixed
-// nothing the built-in list did not (22 phrases, 2026-11-08).
-// Without a dictionary for the language there is no telling a real word from a term.
-// A span of the text that may be Term, for the neural brain's model to judge.
 public readonly record struct TermGuess(int Start, int Length, string Term);
 
 public sealed partial class TermRestorer
 {
-    // A built-in term may replace a word the dictionary knows if the word is rarer than this
-    // (SpellChecker.Frequency, 0..1). зум ≈ 0.37, сервер ≈ 0.42, файл ≈ 0.5, мастер ≈ 0.55.
     public const double RareWordFrequency = 0.4;
 
     private const int MaxPhraseWords = 3;
@@ -63,8 +48,6 @@ public sealed partial class TermRestorer
         var words = Word().Matches(text).ToList();
         var replacements = new List<(int Start, int End, string Text)>();
 
-        // In a language written in Latin there is no script to tell a term by, and "slack" may be just a word:
-        // only the user's own glossary applies there.
         var glossaryOnly = DictationLanguagePicker.ScriptOf(language) == Script.Latin;
 
         for (var i = 0; i < words.Count;)
@@ -96,9 +79,6 @@ public sealed partial class TermRestorer
         return sb.Append(text, at, text.Length - at).ToString();
     }
 
-    // A loose match for a run of words no dictionary knows, too loose to take on its own: Parakeet writes «стегинг»,
-    // «Кубнетис», «Онэнкс рантайм», which the strict rules above never reach. DictationTermRanker has the neural
-    // brain's model decide each in context. Only where the language has a dictionary to tell unknown words by.
     public IReadOnlyList<TermGuess> Guesses(string text, string language)
     {
         if (string.IsNullOrWhiteSpace(text) || DictationLanguagePicker.ScriptOf(language) == Script.Latin)
@@ -135,7 +115,6 @@ public sealed partial class TermRestorer
         Scripts.Dominant(word) is { } script && script != Script.Latin && _spell.Has(script)
         && !Knows(word, script, language);
 
-    // The nearest term by sound: a few letters off as the key grows, the consonants nearly in order.
     private Entry? Loose(string heard)
     {
         Entry? best = null;
@@ -189,7 +168,6 @@ public sealed partial class TermRestorer
     {
         if (latin)
         {
-            // Latin already: only re-spell a garbled or mis-cased term ("Hatfix", "github"), never a real word.
             var asWritten = string.Join(' ', words.Skip(i).Take(n).Select(w => w.Value));
             return !string.Equals(asWritten, term.Text, StringComparison.Ordinal) &&
                    (string.Equals(asWritten, term.Text, StringComparison.OrdinalIgnoreCase)
@@ -234,8 +212,6 @@ public sealed partial class TermRestorer
         return true;
     }
 
-    // The closest entry with as many words as the window, each word sounding close to the term's word: «а
-    // фронтенд» must not become "frontend". Ties go to the glossary, then to the commoner word.
     private static Entry? Best(Dictionary<string, List<Entry>> index, string[] heard, bool glossaryOnly = false)
     {
         var whole = string.Concat(heard);
@@ -264,9 +240,6 @@ public sealed partial class TermRestorer
         return best;
     }
 
-    // How far a heard word is from a term's word, or null when they are not the same word: the consonants must
-    // agree in order, the last sound must agree (so «ребейса» is not "rebase"), and the vowels may differ only a
-    // little.
     private static int? Close(string term, string heard)
     {
         if (term.Length == 0 || heard.Length == 0 || term[^1] != heard[^1] ||
@@ -276,10 +249,8 @@ public sealed partial class TermRestorer
         var distance = Distance(term, heard);
         return distance <= Allowed(Math.Max(term.Length, heard.Length)) ? distance : null;
     }
-    // Exact for short keys, where one sound decides the word; one or two differences for longer ones.
     private static int Allowed(int keyLength) => keyLength <= 4 ? 0 : keyLength <= 7 ? 1 : 2;
 
-    // Brand and acronym spellings are kept as listed; a plain word follows the capital of the word it replaces.
     private static string Cased(string original, Entry entry)
     {
         var text = entry.Text;
@@ -291,8 +262,6 @@ public sealed partial class TermRestorer
     private void AddTerm(string canonical, IEnumerable<string> heard, Source source)
     {
         var weight = source == Source.Glossary ? 2.0 : 1.0;
-        // ".NET", "C#", "Node.js": the letters alone do not say the term (".NET" would read as «нет»), so such
-        // terms are found by their listed spoken forms only.
         if (canonical.All(c => char.IsLetter(c) || c is ' ' or '-'))
         {
             var parts = Word().Matches(canonical);
@@ -307,8 +276,6 @@ public sealed partial class TermRestorer
         }
     }
 
-    // Listed terms may be as short as a spelled-out acronym («си ай»); English list words need two consonants,
-    // or every short Russian word would find an English twin.
     private static void Add(Dictionary<string, List<Entry>> index, Entry entry, int minSkeleton)
     {
         if (entry.Key.Length < 2 || entry.Parts.Any(p => p.Length == 0))
@@ -348,7 +315,6 @@ public sealed partial class TermRestorer
         return prev[b.Length];
     }
 
-    // Letters, with marks and inner apostrophes; ".NET" and "C#" keep their symbols when they are the term.
     [GeneratedRegex(@"[\p{L}\p{M}](?:[\p{L}\p{M}\p{Nd}]|['’](?=\p{L}))*")]
     private static partial Regex Word();
 }

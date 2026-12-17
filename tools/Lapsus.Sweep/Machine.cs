@@ -34,7 +34,6 @@ internal sealed record TargetLanguage(
 
     public bool CanType(string word)
     {
-        // A Korean syllable is typed as its letters.
         foreach (var ch in Map.ComposesHangul ? Hangul.Decompose(word) : word)
             if (!Map.TryGetKey(ch, out _, out _) && !Map.TryDecompose(ch, out _, out _, out _))
                 return false;
@@ -76,7 +75,6 @@ internal sealed class Machine
 
     public TargetLanguage Target { get; }
 
-    // The dictionary brain with phrase context, as the app builds it and hands to the neural one as adviser.
     public LayoutCorrector Brain => _with;
 
     public LayoutSource TargetSource { get; }
@@ -104,7 +102,6 @@ internal sealed class Machine
         return _spell.IsKnownStem(word, Target.Script, Target.Code, out _);
     }
 
-    // A slip that spells a real word of the language (list or Hunspell) is no typo a spell-fix can see.
     public bool IsAnyWord(string word)
     {
         return _spell.IsKnownWord(word, Target.Script) || _spell.IsLexiconWord(word, Target.Script);

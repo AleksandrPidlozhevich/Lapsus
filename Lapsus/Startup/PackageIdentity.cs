@@ -3,7 +3,6 @@ using System.Runtime.InteropServices;
 
 namespace Lapsus.Startup;
 
-// MSIX/Store: Store updates it (no Velopack self-update); HKCU Run is swallowed by the package hive.
 internal static class PackageIdentity
 {
     private const int ErrorInsufficientBuffer = 122;

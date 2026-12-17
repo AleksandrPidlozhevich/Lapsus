@@ -176,7 +176,6 @@ public static partial class BundledKeyboardMaps
             ('t', 'თ'), ('s', 'შ'), ('r', 'ღ'), ('c', 'ჩ'), ('j', 'ჟ'), ('z', 'ძ'), ('w', 'ჭ'));
     }
 
-    // Windows Armenian Phonetic (kbdarmph.dll). Letters past the 26 sit on the digit row and on = [ \ ].
     private static char[] BuildArmenian()
     {
         var slots = RemapFromEn(new Dictionary<char, char>
@@ -195,8 +194,6 @@ public static partial class BundledKeyboardMaps
         return slots;
     }
 
-    // Two-set Korean (dubeolsik), the standard keyboard: consonants under the left hand, vowels under the
-    // right. Digits and punctuation are the US ones.
     private static char[] BuildKorean()
     {
         return RemapFromEn(new Dictionary<char, char>
@@ -208,7 +205,6 @@ public static partial class BundledKeyboardMaps
         });
     }
 
-    // Shift doubles five consonants and reaches two vowels; on every other letter key it changes nothing.
     private static char[] BuildKoreanShifted()
     {
         var shifted = KeyboardMap.ShiftedSymbolsOnly(BuildEn(), BuildEnShifted());

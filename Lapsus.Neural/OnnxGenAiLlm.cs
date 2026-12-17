@@ -125,7 +125,6 @@ public sealed class OnnxGenAiLlm : ILocalLlm
             .ConfigureAwait(false);
     }
 
-    // The first run pays for graph setup, whatever it reads: one short text is scored.
     public async Task<bool> WarmUpAsync(CancellationToken cancellationToken = default)
     {
         if (_disposed || !IsLoaded)

@@ -37,7 +37,6 @@ var indexSize = indexSizeIndex >= 0 && indexSizeIndex + 1 < args.Length && int.T
     ? size
     : SpellChecker.DefaultSuggestionIndexSize;
 
-// A model call costs hundreds of milliseconds, so it runs on far fewer lines, and the rules below are not run.
 var neuralIndex = Array.IndexOf(args, "--neural");
 string? modelDirectory = null;
 if (neuralIndex >= 0)
@@ -197,7 +196,6 @@ try
             RuleG.Typos(machine, foreign, lines);
         }
 
-        // Neural baselines are per model: one model's numbers say nothing about another's.
         var key = neural is { } measured ? $"neural-{measured.Name}-{target.Key}" : target.Key;
         var current = new Baseline(key, lines, scoring, foreign.Count, new Dictionary<string, Metric>(Report.Metrics));
 

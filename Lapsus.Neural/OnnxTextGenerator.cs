@@ -28,9 +28,6 @@ internal sealed class OnnxTextGenerator : IDisposable
         _tokenizer = tokenizer;
     }
 
-    // Each text is fed after the context as plain text, no chat template: small models read which of
-    // several spellings is natural far better than they follow a rewrite instruction. Tokens the texts
-    // share stay in the KV cache; only the rest is run per text.
     public double[] Score(string context, IReadOnlyList<string> texts, bool ends, CancellationToken cancellationToken)
     {
         var sequences = new int[texts.Count][];
@@ -93,7 +90,7 @@ internal sealed class OnnxTextGenerator : IDisposable
         return Prefill(sequence[..count], CancellationToken.None);
     }
 
-    // Rows of the last append: row r was fed sequence[from + r] and predicts sequence[from + r + 1].
+    // Row r was fed sequence[from + r] and predicts sequence[from + r + 1].
     private static double LogProbability(Generator generator, int[] sequence, int from, bool ends, int[] eos)
     {
         using var logits = generator.GetOutput("logits");
@@ -104,7 +101,6 @@ internal sealed class OnnxTextGenerator : IDisposable
             ? Array.ConvertAll(logits.GetData<Half>().ToArray(), h => (float)h)
             : logits.GetData<float>().ToArray();
 
-        // Rows cover only the tokens appended last; a cache hit may have skipped the head.
         var first = sequence.Length - rows;
         var total = 0.0;
         for (var r = 0; r < rows - 1; r++)
@@ -123,8 +119,6 @@ internal sealed class OnnxTextGenerator : IDisposable
         return total;
     }
 
-    // Over the whole vocabulary (~150k for Qwen) for every scored token, so vectorised: four times faster
-    // than Math.Exp a value at a time.
     private static double LogSoftmaxAt(ReadOnlySpan<float> row, int id)
     {
         var width = Vector<float>.Count;

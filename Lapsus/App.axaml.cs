@@ -121,7 +121,6 @@ public partial class App : Application
                 new LayoutCorrector(new SpellChecker(), exceptions: _exceptions), _excludedApps);
             _brain = new BrainBuilder(_backend, _dictionaryStore, _modelStore, _exceptions);
             _backend.Memory = new AutoFixRejections(settings, store, _exceptions);
-            // A crash loses at most these minutes of learned pairs.
             var savePairs = new DispatcherTimer { Interval = TimeSpan.FromMinutes(5) };
             savePairs.Tick += (_, _) => WordPairsFile.Save(_backend?.Pairs);
             savePairs.Start();
@@ -157,7 +156,7 @@ public partial class App : Application
             ActualThemeVariantChanged += (_, _) => ApplyThemedIcon();
             _singleInstance?.StartWatching(ShowWindow);
 
-            // Store build: Launch Services is the single-instance check, so a reopen is the only signal.
+            // Store build: Launch Services does single-instance, so a reopen is the only signal
             if (TryGetFeature(typeof(IActivatableLifetime)) is IActivatableLifetime activatable)
                 activatable.Activated += (_, e) =>
                 {
@@ -175,8 +174,6 @@ public partial class App : Application
                 installed.Count == 0 && !settings.NeuralCorrectionEnabled && !settings.PlainLayoutSwitch;
             _ = _brain.RebuildAsync();
 
-            // An install that already has settings was here before the introduction existed: it is not
-            // shown one unasked.
             if (firstRun || _settingsViewModel.OnboardingPending)
                 Dispatcher.UIThread.Post(ShowOnboarding, DispatcherPriority.Loaded);
             else if (nothingToCorrectWith || Environment.GetCommandLineArgs().Contains(SingleInstance.RestartArg))
@@ -189,8 +186,6 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    // A layout whose language has no word list is named once; after that the Library tab keeps offering it.
-    // Nothing is downloaded until the user clicks there.
     private void AnnounceMissingDictionaries(AppSettings settings, SettingsStore store)
     {
         if (_settingsViewModel is null || _trayIcon is null)
@@ -212,7 +207,6 @@ public partial class App : Application
     }
 
 #if !MAS
-    // The speech model loads on the first dictation (or, with "never unload", half a minute after start); the microphone opens only while recording.
     private void SetupDictation(AppSettings settings, SettingsStore store)
     {
         if (_backend is not IDictationHost host || _settingsViewModel is null || _dictionaryStore is null)
@@ -266,13 +260,13 @@ public partial class App : Application
         }
 
         _settingsViewModel.Voice = new VoiceViewModel(settings, store, speech, supported, Apply,
-            // Immediately would unload again on the next idle tick — warm-up would be wasted.
+            // not immediately: the next idle tick would unload it again
             modelReady: () =>
             {
                 if (settings.SpeechUnloadAfter != SpeechUnloadAfter.Immediately)
                     _dictationEngine?.Prepare();
             },
-            // Cancel touches the UI; the unload waits for a running recognition or load, so it goes off the UI thread.
+            // the unload waits for a running recognition or load, so keep it off the UI thread
             releaseModel: () =>
             {
                 _dictation?.Cancel();
@@ -308,7 +302,7 @@ public partial class App : Application
 #endif
 
 #if !MAS
-    // The backend gets the translator once a model is on disk. Not freed at exit: native threads may still be decoding.
+    // never freed at exit: native threads may still be decoding
     private void SetupTranslation(AppSettings settings, SettingsStore store)
     {
         if (_backend is null || _settingsViewModel is null)
@@ -317,7 +311,7 @@ public partial class App : Application
         TranslationViewModel? card = null;
         var host = _backend as IDictationHost;
 
-        // Called on the UI thread: it reads the keyboard layouts.
+        // UI thread only, it reads the keyboard layouts
         TranslationOptions OptionsFor(string? app)
         {
             var target = app is not null && settings.TranslationAppTargets.TryGetValue(app, out var own)
@@ -390,7 +384,6 @@ public partial class App : Application
         badge.Tick += (_, _) =>
         {
             badge.Stop();
-            // During a dictation the session owns the badge.
             if (_dictation is { Current: not DictationSession.State.Idle })
                 return;
             shown = true;
@@ -410,7 +403,6 @@ public partial class App : Application
     }
 #endif
 
-    // Wait until startup (dictionary load, hook install) has settled so the download does not compete with it and make the machine stutter.
     private async Task CheckForUpdateLaterAsync()
     {
         await Task.Delay(TimeSpan.FromMinutes(3)).ConfigureAwait(true);
@@ -491,7 +483,7 @@ public partial class App : Application
         {
             _dictation?.Dispose();
             _dictationIndicator?.Dispose();
-            // Like the LLM: native threads may still be decoding, so abandon rather than free.
+            // abandoned, not freed: native threads may still be decoding
             _dictationEngine?.AbandonForShutdown();
         }
         catch
@@ -509,7 +501,7 @@ public partial class App : Application
 
         try
         {
-            // Do not Dispose here: that waits/frees natives while ORT threads may still be inside.
+            // no Dispose: ORT threads may still be inside
             _brain?.AbandonForShutdown();
         }
         catch
@@ -517,7 +509,6 @@ public partial class App : Application
         }
     }
 
-    // Store builds never get here: their AppUpdater cannot check, so the event never fires.
     private void ShowUpdateAvailable()
     {
         if (!AppUpdater.CanSelfUpdate || _exiting || _updateItem is not null || _trayIcon?.Menu is not { } menu)
@@ -533,7 +524,7 @@ public partial class App : Application
         _trayIcon.ToolTipText = UpdateNotice.TooltipText(loc, version);
         ApplyThemedIcon();
 
-        // Claimed even when nothing pops up, so the same version is not announced on a later start.
+        // claimed even when nothing pops up, so a later start doesn't announce it again
         if (_updateNotice?.TryClaimAnnouncement(version) != true || version is null)
             return;
 
@@ -632,7 +623,6 @@ public partial class App : Application
             _onboardingWindow = null;
             settings.MarkIntroductionSeen();
 
-            // With no word list there is nothing to correct with yet; Settings is where one is added.
             if (!settings.OnboardingPending && !settings.Dictionaries.HasInstalled)
                 ShowWindow();
         };

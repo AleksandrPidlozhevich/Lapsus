@@ -13,7 +13,6 @@ public class MacTrailingSelectionTests
     [Fact]
     public void An_empty_selection_is_not_treated_as_covering_the_word()
     {
-        // Writing into a caret inserts, so the characters that should have been replaced stay.
         Assert.False(MacTrailingSelection.Confirmed(7, 3, 7, 3, 0));
         Assert.False(MacTrailingSelection.Confirmed(7, 0, 4, 3, 0));
     }

@@ -191,7 +191,7 @@ internal static class MacOSNativeMethods
 
     public const int EventSourceStateHidSystem = 1;
 
-    // CLOCK_UPTIME_RAW. Matches CGEvent timestamps (nanoseconds since boot, paused while asleep).
+    // CLOCK_UPTIME_RAW, matches CGEvent timestamps
     public const int ClockUptimeRaw = 8;
 
     public const long InjectedMarker = 0x4C50_5355;
@@ -219,7 +219,6 @@ internal static class MacOSNativeMethods
     [DllImport("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")]
     private static extern double CGEventSourceSecondsSinceLastEventType(int stateID, uint eventType);
 
-    // Combined session state, any input event type.
     public static uint MillisecondsSinceInput() =>
         (uint)Math.Min(CGEventSourceSecondsSinceLastEventType(0, uint.MaxValue) * 1000, uint.MaxValue);
 
@@ -242,8 +241,7 @@ internal static class MacOSNativeMethods
     private static extern void CGEventKeyboardSetUnicodeString(
         IntPtr @event, nint stringLength, in ushort unicodeString);
 
-    // ushort, not char: without CharSet.Unicode a by-ref char is marshaled as one ANSI byte in a temporary
-    // copy, so the event got a single mangled unit followed by stray memory ("хліб" came out as "Ñ").
+    // ushort, not char: without CharSet.Unicode a by-ref char marshals as one ANSI byte
     public static void CGEventKeyboardSetUnicodeString(IntPtr @event, int length, ReadOnlySpan<char> text) =>
         CGEventKeyboardSetUnicodeString(@event, length,
             in System.Runtime.InteropServices.MemoryMarshal.GetReference(
@@ -402,8 +400,6 @@ internal static class MacOSNativeMethods
     [return: MarshalAs(UnmanagedType.I1)]
     public static extern bool AXIsProcessTrustedWithOptions(IntPtr options);
 
-    // The permission to post keyboard events, on its own. A sandboxed app can hold it, though not
-    // Accessibility; System Settings lists both under Accessibility.
     [DllImport("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")]
     [return: MarshalAs(UnmanagedType.I1)]
     public static extern bool CGPreflightPostEventAccess();

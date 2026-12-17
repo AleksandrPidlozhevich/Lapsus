@@ -1,11 +1,7 @@
 namespace Lapsus.Core.Speech;
 
-// Fits Whisper's text to the line it lands in. Whisper writes every recording as a sentence of its own,
-// capital first, and does so even when told the sentence is under way (22 ru phrases after "Вчера я сказал
-// коллеге, что": three in four still began with a capital).
 public static class DictationText
 {
-    // before: the line up to the caret as far as it is known, "" when not; then nothing is changed.
     public static string FitAfter(string before, string text)
     {
         if (before.Length == 0 || text.Length == 0)
@@ -27,8 +23,7 @@ public static class DictationText
         return i < 0 || before[i] is '.' or '!' or '?' or '…' or ':';
     }
 
-    // shortcut: a name or term that starts the text ("Москве", "Figma") is lowercased too; telling them apart
-    // needs the dictionary's case, which the frequency lists do not keep.
+    // A name or term starting the text is lowercased too; the lists keep no case.
     internal static string Decapitalize(string text)
     {
         var end = 0;

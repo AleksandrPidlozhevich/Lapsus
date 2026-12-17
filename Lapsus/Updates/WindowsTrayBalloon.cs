@@ -6,8 +6,7 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Updates;
 
-// Same window handle and id as Avalonia's tray icon, NIM_MODIFY with only NIF_INFO.
-// If those internals move, TryShow returns false; AppUpdateNoticeTests guards them.
+// reuses Avalonia's tray window handle and id; AppUpdateNoticeTests guards those internals
 internal static class WindowsTrayBalloon
 {
     private const BindingFlags Any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
@@ -68,7 +67,6 @@ internal static class WindowsTrayBalloon
 
     private static Type? PlatformType(Assembly win32) => win32.GetType("Avalonia.Win32.Win32Platform");
 
-    // The members TryLocate reads, checked without creating a tray icon (tests, any OS).
     internal static bool AvaloniaInternalsPresent()
     {
         var impl = Type.GetType("Avalonia.Win32.TrayIconImpl, Avalonia.Win32");

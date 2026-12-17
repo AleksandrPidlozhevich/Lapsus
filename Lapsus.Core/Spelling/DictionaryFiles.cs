@@ -5,7 +5,6 @@ using SymSpellEngine = SymSpell;
 
 namespace Lapsus.Core.Spelling;
 
-// Reads frequency lists and Hunspell files, caching each process-wide until the file changes or is deleted.
 internal static class DictionaryFiles
 {
     static DictionaryFiles()
@@ -49,7 +48,7 @@ internal static class DictionaryFiles
                 if (LexiconCache.TryGetValue(wordFormsPath, out var cached) && cached.Stamp == stamp)
                     return cached.Words;
 
-            // Built outside the lock, so languages load side by side; two threads after one file both build it once.
+            // Built outside the lock so languages load side by side.
             var words = WordList.CreateFromFiles(wordFormsPath, affixPath);
             lock (CacheLock)
                 LexiconCache[wordFormsPath] = (stamp, words);
@@ -81,7 +80,6 @@ internal static class DictionaryFiles
                 }
             }
 
-            // Built outside the lock, as the lexicon is.
             if (!TryBuild(path, script, languageCode, suggestionIndexSize, out loaded))
                 return false;
 
@@ -126,7 +124,6 @@ internal static class DictionaryFiles
             if (key.Length == 0)
                 continue;
 
-            // Fold before judging.
             if (!LanguageAlphabets.IsWordOf(key, script, languageCode) || NeighbourWords.IsListed(languageCode, key))
                 continue;
 
@@ -142,8 +139,7 @@ internal static class DictionaryFiles
         }
 
         var max = counts.Values.Max();
-        // The index is 70% of a list's load (0.5–0.9 s for 30–50k words): the list is usable without it, and only a
-        // typo suggestion waits for it, so it is built after the load (SpellChecker starts it), not in it.
+        // Lazy: the index is most of the load time and only typo suggestions need it.
         var index = new Lazy<SymSpellEngine>(() =>
         {
             var engine = new SymSpellEngine(Math.Min(counts.Count, suggestionIndexSize), SpellChecker.MaxEditDistance, 5);

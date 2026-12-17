@@ -56,8 +56,8 @@ public sealed class CapsSlipTests
     }
 
     [Theory]
-    [InlineData("gHBDSN", "Привіт")] // Caps Lock and the wrong layout at once
-    [InlineData("GHbdsn", "Привіт")] // Shift held a letter too long, on the wrong layout
+    [InlineData("gHBDSN", "Привіт")]
+    [InlineData("GHbdsn", "Привіт")]
     public void A_slip_on_the_wrong_layout_is_put_right_together_with_the_layout(string typed, string expected)
     {
         Assert.Equal(expected, Latin(typed));

@@ -4,7 +4,6 @@ using System;
 
 namespace Lapsus.Input;
 
-// The hotkey bound to each selection action (0 = none).
 internal sealed class SelectionTriggers
 {
     private readonly int[] _triggers = new int[Enum.GetValues<SelectionAction>().Length];
@@ -35,7 +34,6 @@ internal sealed class SelectionTriggers
         return null;
     }
 
-    // A plain key fires only where the platform allows it (no shortcut modifier held); a combo needs its exact modifiers.
     public static bool Matches(int trigger, int key, HotkeyModifiers held, bool plainAllowed)
     {
         if (trigger == 0)

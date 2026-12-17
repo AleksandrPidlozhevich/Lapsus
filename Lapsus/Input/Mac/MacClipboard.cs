@@ -15,14 +15,12 @@ internal static class MacClipboard
     private const string ClipboardName = "com.apple.pasteboard.clipboard";
     private const string PlainTextFlavor = "public.utf8-plain-text";
 
-    // A 4K screenshot is ~33 MB; below that the Ctrl+C a selection action sends would destroy it unrestorably.
     private const int MaxSnapshotBytes = 64 * 1024 * 1024;
 
     private static IntPtr _pasteboard;
 
     internal sealed class Snapshot
     {
-        // Too large to hold, or the pasteboard could not be read: the clipboard cannot be put back.
         public static Snapshot Unreadable { get; } = new() { Complete = false };
 
         public bool Complete { get; private init; } = true;
@@ -42,7 +40,6 @@ internal static class MacClipboard
                (MacOSNativeMethods.PasteboardSynchronize(pasteboard) & MacOSNativeMethods.PasteboardModified) != 0;
     }
 
-    // Empty Items means the clipboard was empty; Unreadable means it must be left alone.
     public static Snapshot CaptureSnapshot()
     {
         if (!TryGetPasteboard(out var pasteboard))

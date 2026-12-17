@@ -13,12 +13,6 @@ using System.Threading.Tasks;
 
 namespace Lapsus.Speech;
 
-// The model loads when a recording starts (Prepare), not at app start — a second neural model sitting in memory all day is what dictation must not cost.
-// Unloads after the user's idle time (SpeechUnloadAfter). Only "never unload" loads it ahead of time (Preload).
-// The model follows the layout: a dictation runs on the chosen model if it hears the active layout's language, else
-// on a downloaded one that does (SpeechModelCatalog.ForLanguage). With 16 GB of memory two stay loaded, so
-// switching between a Georgian and a Russian layout does not reload each time; Whisper models share one recognizer,
-// so only one of those. Each unloads after its own idle time: one used in the morning does not sit there all day.
 internal sealed class DictationEngine : IDictationEngine, IDisposable
 {
     private static readonly TimeSpan IdleCheck = TimeSpan.FromSeconds(10);
@@ -32,7 +26,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     private readonly object _gate = new();
     private readonly Timer _idleTimer;
 
-    // Loaded or loading, least recently used first; _current is the last one a dictation asked for.
     private readonly List<Slot> _slots = [];
     private volatile Slot? _current;
     private int _busy;
@@ -62,7 +55,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     public bool IsLoaded => _settings().DictationServer.UseServer
                             || (_current is { } slot && (slot.Nemo?.IsLoaded ?? _recognizer.IsLoaded));
 
-    // Parakeet ~0.3 s a phrase on a CPU, Whisper ~0.4 s on a cheap GPU; Metal and CPU are too slow to stream.
     public bool CanStream => !_settings().DictationServer.UseServer
                              && _current is { } slot
                              && (slot.Nemo?.IsLoaded ?? (_recognizer.IsLoaded && _recognizer.FullWindowIsCheap));
@@ -75,11 +67,9 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         _ => _recognizer.DeviceLabel,
     };
 
-    // Raised on a worker thread once a load (and its warm-up) finishes.
     public event Action? Loaded;
 
-    // Nemo: the model's own NeMo recognizer; null for Whisper, which runs on the shared _recognizer.
-    // A class, not a record: slots are told apart by identity.
+    // a class, not a record: slots are compared by identity
     private sealed class Slot(SpeechModel model, bool preferGpu, NemoRecognizer? nemo)
     {
         public SpeechModel Model { get; } = model;
@@ -87,11 +77,10 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         public NemoRecognizer? Nemo { get; } = nemo;
         public Task Load { get; set; } = Task.CompletedTask;
 
-        // Ticks of the last dictation that used it, or of its load.
         public long LastUse = DateTime.UtcNow.Ticks;
     }
 
-    // A second model costs 0.7–1.1 GB; with less than 16 GB (15 as Windows reports it) one stays, the other reloads.
+    // 15, not 16: Windows reports a 16 GB machine as 15
     internal static int Capacity(long memoryBytes) => memoryBytes >= 15L << 30 ? 2 : 1;
 
     internal static bool IsIdle(long lastUseTicks, DateTime now, TimeSpan delay) =>
@@ -114,7 +103,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             : chosen;
     }
 
-    // The model's slot, loading it unless it is loaded or loading; null when it is not on disk.
     private Slot? Start(SpeechModel model)
     {
         if (!_store.IsInstalled(model))
@@ -136,9 +124,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             }
 
             var whisper = model.Engine == SpeechEngine.Whisper;
-            // busy is 1 for the session Hold's own Prepare (eviction is fine). Above that a Transcribe is in
-            // flight: language detection must not unload its recognizer. Whisper shares one native instance, so
-            // keep the slot already loaded rather than Load-replacing it under a running decode.
+            // _busy > 1 means a Transcribe is running; don't swap the shared Whisper instance under it
             var protectInFlight = Volatile.Read(ref _busy) > 1;
             if (protectInFlight && whisper
                 && _slots.LastOrDefault(s => s.Nemo is null && s.Load is { IsFaulted: false, IsCanceled: false })
@@ -151,7 +137,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             var evicted = new List<Slot>();
             if (!protectInFlight)
             {
-                // The same model on another device, the other Whisper, then the least recently used past MaxLoaded.
                 evicted = _slots.Where(s => s.Model.Id == model.Id || (whisper && s.Nemo is null)).ToList();
                 _slots.RemoveAll(evicted.Contains);
                 while (_slots.Count >= MaxLoaded)
@@ -170,14 +155,13 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 await Release(evicted).ConfigureAwait(false);
                 if (slot.Nemo is { } nemo)
                 {
-                    // CPU only, whatever DictationDevice says: on DirectML it was twice as slow.
+                    // always CPU, DirectML was twice as slow
                     nemo.Load(folder);
                     await nemo.WarmUpAsync().ConfigureAwait(false);
                 }
                 else
                 {
                     _recognizer.Load(path, vad, preferGpu);
-                    // On a GPU the first run compiles shaders (seconds, once per driver); do it now, not on the phrase.
                     await _recognizer.WarmUpAsync().ConfigureAwait(false);
                 }
                 Loaded?.Invoke();
@@ -187,9 +171,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         }
     }
 
-    // After their own loads settle, so an unload never races a load; a recognition in flight finishes first (the
-    // recognizers unload under their own lock). The shared Whisper recognizer is left to a newer Whisper slot, whose
-    // Load replaces the model, so a late release cannot unload what that slot just loaded.
+    // waits for each load to settle so an unload never races it
     private async Task Release(IEnumerable<Slot> slots)
     {
         foreach (var slot in slots)
@@ -197,7 +179,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             await slot.Load.ContinueWith(_ => { }, TaskScheduler.Default).ConfigureAwait(false);
             if (slot.Nemo is { } nemo)
             {
-                // Unload waits out a recognition in flight; the slot is gone, so the recognizer goes with it.
                 nemo.Unload();
                 nemo.Dispose();
             }
@@ -260,7 +241,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 var remote = Remote(settings)
                              ?? throw new InvalidOperationException(Localization.Localizer.Instance["Server_DictationNoServer"]);
                 var spoken = DictationLanguagePicker.Normalize(settings.DictationLanguage ?? request.Language);
-                // The glossary only: the text before the caret is what the user typed.
+                // glossary only, never what the user typed
                 var prompt = SpeechPromptBuilder.Build(spoken, glossary.Select(g => g.Split('|')[0]), null);
                 try
                 {
@@ -280,7 +261,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 slot = Start(model) ?? throw new InvalidOperationException("No speech model is installed.");
                 loading = !slot.Load.IsCompleted;
 
-                // Waiting for the model is the queue, not a failure: the recording was taken while it loaded.
                 await slot.Load.WaitAsync(cancellationToken).ConfigureAwait(false);
                 waited = clock.ElapsedMilliseconds;
 
@@ -309,9 +289,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 var restorer = Restorer(glossary);
                 text = await Task.Run(() => restorer.Restore(text, result.Language), cancellationToken)
                     .ConfigureAwait(false);
-                // With the neural brain loaded, the words no dictionary knows that sound near a term go to its model:
-                // on the 22 ru phrases Parakeet's terms went 12/25 → 16/25, at ~0.2 s a guess (Qwen3 0.6B, CPU).
-                // Not for live words: those run every 300 ms, and the part's own recognition comes through here.
                 if (!request.Live && _llm() is { } llm && restorer.Guesses(text, result.Language) is { Count: > 0 } guesses)
                     text = await new DictationTermRanker(llm).RankAsync(text, guesses, cancellationToken).ConfigureAwait(false);
             }
@@ -320,7 +297,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         }
         finally
         {
-            // Timings only, never the text.
+            // timings only, never the text
             var load = loading ? $"load {waited} ms (model was unloaded)" : $"model wait {waited} ms";
             if (!request.Live)
                 CaptureLog.Write($"dictation: {model?.Id ?? "server"}, {DeviceLabel}, audio {pcm.Length / 16000.0:0.0} s, speech " +
@@ -337,8 +314,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
 
     public void Unload()
     {
-        // Cancel has already been asked; wait out in-flight recognition so a shared Whisper/Nemo unload
-        // does not race a still-running part (same budget as WhisperRecognizer.Unload).
         var deadline = Environment.TickCount64 + 20_000;
         while (Volatile.Read(ref _busy) > 0 && Environment.TickCount64 < deadline)
             Thread.Sleep(20);
@@ -353,7 +328,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         Release(slots).GetAwaiter().GetResult();
     }
 
-    // Each model by its own last use; one still loading, or any while a dictation runs, stays.
     private void UnloadIfIdle()
     {
         if (_disposed || Volatile.Read(ref _busy) > 0 || _settings().SpeechUnloadAfter.Delay() is not { } delay)
@@ -375,7 +349,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         Release(idle).GetAwaiter().GetResult();
     }
 
-    // Built once per glossary and dictionary set; the English index inside takes a fifth of a second.
     private TermRestorer Restorer(string[] glossary)
     {
         var sources = _dictionaries();
@@ -397,7 +370,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         _disposed = true;
         _idleTimer.Dispose();
         _recognizer.AbandonForShutdown();
-        // Leave Nemo models where they are: disposing under a still-running decode is worse than leaking on exit.
+        // Nemo decodes may still be running; leaking on exit beats disposing under them
         lock (_gate)
         {
             _slots.Clear();

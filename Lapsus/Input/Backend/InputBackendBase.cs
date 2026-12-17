@@ -35,7 +35,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     private int _neuralRewriteInFlight;
 
-    // The request a model is working on; the next one, or a brain swap, cancels it so the model is free.
     private CancellationTokenSource? _modelRequest;
 
     private bool _selectionActionRunning;
@@ -48,15 +47,12 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     private int _committedLength;
 
-    // Words ended by a space whose auto-correction is queued on the UI thread, oldest first.
     private readonly List<PendingAutoFix> _pendingAutoFixes = [];
 
     protected TFocus BufferOwner;
 
     private Script? _lineDirection;
 
-    // Short words just before this one that auto mode passed over for want of a line direction; if this word
-    // settles one, they are read again with it. Cleared by anything else that happens on the line.
     private readonly List<string> _skippedRun = [];
 
     protected InputBackendBase(IPhraseCorrector corrector, AppExclusions? excludedApps = null)
@@ -103,7 +99,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     public void CancelHotkeyCapture() => _hotkeyRecorder.Cancel();
 
-    // The platform hook calls this for every key event while IsCapturingHotkey; true swallows the event.
     protected bool FeedHotkeyCapture(int key, bool isDown, HotkeyKeyKind kind, HotkeyModifiers held) =>
         _hotkeyRecorder.Feed(key, isDown, kind, held);
 
@@ -181,7 +176,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         return PlatformInputBlockedReason(passwords);
     }
 
-    // passwords: false skips the password-field check (dictation reads nothing from the field).
     protected abstract string? PlatformInputBlockedReason(bool passwords);
 
     protected abstract string? ForegroundProcessName();
@@ -197,7 +191,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         return InputBlockedReason();
     }
 
-    // A selection travels through the clipboard, which a platform may allow where typing is held back.
     protected virtual string? SelectionBlockedReason()
     {
         return InputBlockedReason();
@@ -213,7 +206,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected abstract bool IsStillFocused(TFocus ownerAtStart);
 
-    // Electron drops the focused element on its own, in the middle of a word.
     protected virtual bool RetainBufferOnUnreadableFocus => false;
 
     protected void RaiseDiagnostic(string message)
@@ -226,11 +218,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         Diagnostic?.Invoke(this, Localizer.Instance.Format(key, args));
     }
 
-    // defer is for a caller already on the UI thread inside an input callback: the correction must not run
-    // before it returns. The platform hooks post the note themselves and run the correction inline,
-    // still inside the epoch gate, so a stop cannot apply a stale double-tap afterwards.
-    // at is when the key really moved: a posted note can land late, and two taps a second apart
-    // that a busy UI thread delivers together must not read as a double tap.
+    // at is when the key really moved: a busy UI thread can deliver two taps a second apart together
     protected void NoteModifierKey(TapModifier modifier, bool isDown, bool defer = true, long? at = null)
     {
         if (_tapDetector.Note(modifier, isDown, at ?? Environment.TickCount64) is not { } tapped)
@@ -347,8 +335,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
             if (_neuralRewriteInFlight > 0)
                 return true;
 
-            // A failed read is not the user leaving the field. Electron drops the focused
-            // element while it rebuilds the accessibility tree between keystrokes.
+            // Electron drops the focused element while rebuilding its accessibility tree; not the user leaving
             if (RetainBufferOnUnreadableFocus && (_buffer.Length > 0 || _cycle is not null))
                 return false;
 
@@ -406,7 +393,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
     private bool _layoutChangedMidWord;
     private bool _atWordStart = true;
 
-    // Asked on Space only, and not at all while no app has been set to hotkey-only.
     private bool AutoFixOffHere()
     {
         var off = ExcludedApps.AutoFixOff;
@@ -416,11 +402,10 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
     protected void AppendCapturedChar(char ch)
     {
         CancelTranslation();
-        // A word ends here: a correction of the last dictation is now whole.
         if (char.IsControl(ch) || char.IsWhiteSpace(ch) || char.IsPunctuation(ch))
             LearnFromCorrection();
 
-        // Enter must ResetTypingBuffer (not buffer alone), or leftover _committedLength blinds the next line.
+        // Enter needs ResetTypingBuffer, not the buffer alone, or leftover _committedLength blinds the next line
         NoteKeyForOffer(ch);
         if (_recentFix is { } recent)
             recent.Tail += ch;
@@ -435,7 +420,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
         _lastAutoFix = null;
 
-        // Keystrokes typed after a queued word's space are its tail; its correction rewrites the word and the tail.
         foreach (var pending in _pendingAutoFixes)
             pending.Tail += ch;
 
@@ -524,7 +508,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         }
         catch (Exception ex)
         {
-            // Sync brains run in the hook callback; an exception escaping kills process keyboard input.
+            // sync brains run in the hook callback; an escaping exception kills keyboard input
             RaiseDiagnosticFormat("Diag_CorrectionFailed", ex.Message);
             return;
         }
@@ -555,7 +539,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         (PhraseCorrection Phrase, InstalledLayout? Source) result;
         try
         {
-            // Snapshot layouts before hopping off the UI thread; Layouts is UI-thread state.
             var layouts = ReadLayouts();
             result = await Task.Run(
                 () => (CorrectWith(segment, layouts.Active, layouts.All, hints), layouts.Active))
@@ -563,7 +546,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         }
         catch (OperationCanceledException)
         {
-            // A newer request replaced this one; it reports for both.
             return;
         }
         catch (Exception ex)
@@ -613,7 +595,6 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         RaiseFixed(phrase.TargetLayout, phrase.TargetLayoutId);
     }
 
-    // Hotkey with nothing to fix: step to the next installed layout (ru → uk → ru with two of them).
     private bool CycleSystemLayout()
     {
         if (!HotkeyCyclesLayout)
@@ -647,8 +628,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
     private bool ApplyHotkeyStep(
         string currentText, string rendered, KeyboardLayout? target, string? layoutId, KeyboardLayout? from)
     {
-        // Text first: a failed injection (e.g. a Mac app that refuses the synthetic keys) must not
-        // leave the system layout switched while the text stays wrong, as every other caller already does.
+        // text first: a failed injection must not leave the layout switched
         if (!string.Equals(currentText, rendered, StringComparison.Ordinal)
             && !ApplyRenderedText(currentText, rendered))
             return false;

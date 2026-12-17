@@ -29,7 +29,6 @@ internal static class RuleG
 
         tally.Report();
 
-        // The everyday sentences carry the inflected forms a frequency list is short of.
         var sentences = NeuralRun.Sentences(machine.Target.Code);
         if (sentences.Count == 0)
             return;

@@ -108,7 +108,7 @@ public sealed class PhraseContextTests
     [Fact]
     public void A_dropped_letter_is_restored_when_the_other_layout_reads_a_commoner_word()
     {
-        // "молоо" is молоко with к dropped; those keys alone are the common English word "vjkjj".
+        // the keys of "молоо" alone are the common English word "vjkjj"
         var result = Correct("привет мир молоо", active: RuSource);
 
         Assert.Equal("привет мир молоко", result.Corrected);
@@ -117,7 +117,6 @@ public sealed class PhraseContextTests
     [Fact]
     public void A_swapped_pair_is_restored_when_the_other_layout_reads_a_commoner_word()
     {
-        // "дуеж" is дуже with е/ж swapped; those keys alone are the common English word "let".
         var result = Correct("привет мир дуеж", active: RuSource);
 
         Assert.Equal("привет мир дуже", result.Corrected);

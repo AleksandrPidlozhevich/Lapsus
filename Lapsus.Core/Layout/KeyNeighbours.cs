@@ -1,10 +1,7 @@
 namespace Lapsus.Core.Layout;
 
-// Physical neighbours on a staggered ANSI board, read through any layout: a slip lands on a
-// neighbour far more often than anywhere else, whatever the key prints.
 public static class KeyNeighbours
 {
-    // Each row's stagger, in key widths.
     private static readonly (string Keys, double Offset)[] Rows =
     [
         ("qwertyuiop[]", 0.0),

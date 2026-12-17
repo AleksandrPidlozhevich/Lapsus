@@ -3,7 +3,6 @@ using System.IO;
 
 namespace Lapsus;
 
-// Never records typed text.
 internal static class CaptureLog
 {
     private const long MaxBytes = 512 * 1024;
@@ -30,7 +29,6 @@ internal static class CaptureLog
         }
         catch
         {
-            // Logging must never affect capture.
         }
     }
 }

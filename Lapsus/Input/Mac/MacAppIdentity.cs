@@ -2,8 +2,6 @@ using System;
 
 namespace Lapsus.Input;
 
-// Pids of one app are not one process. Cursor's renderer and Safari's web content are separate
-// processes from the window the user clicked.
 internal static class MacAppIdentity
 {
     public static string? BundleRoot(string? executablePath)

@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 
 namespace Lapsus.Speech;
 
-// Under %APPDATA%/Lapsus/speech, outside the install folder updates replace.
 public sealed class SpeechModelStore
 {
     private readonly HuggingFaceClient _client;
@@ -23,7 +22,6 @@ public sealed class SpeechModelStore
 
     public string Directory { get; }
 
-    // The model's folder: Parakeet reads its files from there, Whisper reads PathFor.
     public string FolderFor(SpeechModel model) => Path.Combine(Directory, model.Id);
 
     public string PathFor(SpeechModel model) => Path.Combine(FolderFor(model), model.Files[0].Path);
@@ -62,7 +60,7 @@ public sealed class SpeechModelStore
             System.IO.Directory.Delete(dir, true);
     }
 
-    // Whisper writes subtitle credits over silence without Silero cutting it away; Parakeet writes nothing.
+    // without Silero, Whisper writes subtitle credits over silence
     private static bool NeedsVad(SpeechModel model) => model.Engine == SpeechEngine.Whisper;
 
     private async Task DownloadFileAsync(SpeechFile file, string target, IProgress<double> progress, CancellationToken ct)
