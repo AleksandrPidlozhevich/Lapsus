@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Izbor: nič ni izbrano ali pa {0} ne odgovori na kopiranje.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} se izvaja kot skrbnik, zato Windows ne dovoli, da bi Lapsus v njem pritiskal tipke.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Dodano v slovar: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Besedilo licence</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Preizkusno obdobje Lapsus Plus. Preostalo dni: {0}</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: naročnina je aktivna</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: kupljeno za vedno</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Vse razen nevronskega popravljanja in funkcij, dodanih pozneje, je za vedno brezplačno. Lapsus Plus jih doda.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Podaljša se {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Letno, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} brezplačno, nato {1} na leto</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Brezplačno do {0}. Nato se začne letna naročnina, razen če jo prekličete v nastavitvah računa App Store vsaj 24 ur prej.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Za vedno, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Obnovi nakupe</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Upravljaj naročnino</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>Letna naročnina se samodejno podaljša, razen če jo prekličete v nastavitvah računa App Store vsaj 24 ur pred koncem obdobja. Plačilo se bremeni vašemu Apple Account.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Pogoji uporabe</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Pravilnik o zasebnosti</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>App Store trenutno ni dosegljiv. Poskusite pozneje.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>Nakup čaka na odobritev.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>Nakup ni uspel: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>Preizkusno obdobje Lapsus Plus se je končalo, zato je nevronsko popravljanje izklopljeno. Vse drugo deluje kot prej.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>Nevronsko popravljanje je del Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>O Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Dobrodošli v Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Nadaljuj</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Poskusi znova</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Nakupov ni bilo mogoče obnoviti: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Glasovno tipkanje</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Imena in izrazi, ki morajo biti zapisani pravilno, po eden v vrstici, tako kot naj bodo natipkani. Če izraz zveni nenavadno, za | dodajte, kako se izgovori. Narobe slišana beseda, ki jo takoj po nareku znova natipkate v latinici, se sem doda sama.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>Glasovno tipkanje je del paketa Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Lapsus ne sme uporabljati mikrofona. Dovolite to v Sistemskih nastavitvah → Zasebnost in varnost → Mikrofon.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — končano · Esc — prekliči</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Poslušam…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Kliknite v poljubno polje, pridržite {0} in govorite — spustite in besedilo se prikaže pri kazalki. Kratek pritisk {0} snema prostoročno do naslednjega pritiska. Esc prekliče.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>V nastavitvah je še več: tipke za izbrano besedilo (velike in male črke, prečrkovanje), narekovanje, lokalni model UI. Odpre jih ikona v opravilni vrstici.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>V nastavitvah je še več: tipke za izbrano besedilo (velike in male črke, prečrkovanje), izjeme za aplikacije in besede. Odpre jih ikona v opravilni vrstici.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Znova pokaži uvod</value>
   </data>

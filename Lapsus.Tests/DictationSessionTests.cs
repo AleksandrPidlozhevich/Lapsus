@@ -1092,6 +1092,23 @@ public class DictationInsertTests
     }
 
     [Fact]
+    public void A_second_dictated_part_waits_for_the_first_paste_to_finish()
+    {
+        var backend = Backend();
+        var first = new TaskCompletionSource<bool>();
+        backend.HeldReplaces.Enqueue(first);
+
+        Assert.True(backend.InsertDictatedText("Первая часть."));
+        Assert.True(backend.InsertDictatedText("Вторая часть."));
+        Assert.Equal(["Первая часть."], backend.ReplacesStarted);
+        Assert.Equal("Первая часть. Вторая часть.", backend.DictationTextBefore());
+
+        first.SetResult(true);
+
+        Assert.Equal(["Первая часть.", " Вторая часть."], backend.ReplacesStarted);
+    }
+
+    [Fact]
     public void The_correction_hotkey_takes_the_dictation_back_and_retypes_it()
     {
         var backend = Backend();

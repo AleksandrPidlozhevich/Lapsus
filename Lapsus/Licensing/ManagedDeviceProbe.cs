@@ -126,10 +126,6 @@ internal static class ManagedDeviceProbe
     [SupportedOSPlatform("macos")]
     private static DeviceOwnership DetectMacOs()
     {
-        // sandbox can't run profiles or dsconfigad; Unknown keeps the reminder quiet
-        if (MacSandbox.IsSandboxed)
-            return DeviceOwnership.Unknown;
-
         var enrollment = RunTool("/usr/bin/profiles", "status -type enrollment");
         if (enrollment is not null && enrollment.Contains(": Yes", StringComparison.OrdinalIgnoreCase))
             return DeviceOwnership.Managed;

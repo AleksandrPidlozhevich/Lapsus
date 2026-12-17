@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Επιλογή: δεν είναι επιλεγμένο τίποτα ή το {0} δεν απαντά σε αντιγραφή.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>Το {0} εκτελείται ως διαχειριστής, οπότε τα Windows δεν επιτρέπουν στο Lapsus να πατά πλήκτρα σε αυτό.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Προστέθηκε στο γλωσσάρι: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Κείμενο άδειας</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Δοκιμή του Lapsus Plus: απομένουν {0} ημέρες</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: η συνδρομή είναι ενεργή</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: αγορά για πάντα</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Όλα, εκτός από τη νευρωνική διόρθωση και τις λειτουργίες που θα προστεθούν αργότερα, είναι δωρεάν για πάντα. Το Lapsus Plus τις προσθέτει.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Ανανεώνεται στις {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Ετήσια, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} δωρεάν, μετά {1} τον χρόνο</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Δωρεάν έως {0}. Στη συνέχεια ξεκινά η ετήσια συνδρομή, εκτός αν την ακυρώσετε στις ρυθμίσεις του λογαριασμού σας στο App Store τουλάχιστον 24 ώρες νωρίτερα.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Για πάντα, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Επαναφορά αγορών</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Διαχείριση συνδρομής</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>Η ετήσια συνδρομή ανανεώνεται αυτόματα, εκτός αν την ακυρώσετε στις ρυθμίσεις του λογαριασμού σας στο App Store τουλάχιστον 24 ώρες πριν από τη λήξη της περιόδου. Η χρέωση γίνεται στον Apple Account σας.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Όροι χρήσης</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Πολιτική απορρήτου</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>Το App Store δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε αργότερα.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>Η αγορά περιμένει έγκριση.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>Η αγορά δεν ολοκληρώθηκε: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>Η δοκιμή του Lapsus Plus έληξε, οπότε η νευρωνική διόρθωση είναι απενεργοποιημένη. Όλα τα άλλα λειτουργούν κανονικά.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>Η νευρωνική διόρθωση είναι μέρος του Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>Σχετικά με το Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Καλώς ήρθατε στο Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Συνέχεια</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Δοκιμή ξανά</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Δεν ήταν δυνατή η επαναφορά των αγορών: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Φωνητική πληκτρολόγηση</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Ονόματα και όροι που πρέπει να γράφονται σωστά, ένας ανά γραμμή, όπως πρέπει να πληκτρολογηθούν. Αν ένας όρος ακούγεται ασυνήθιστα, προσθέστε μετά το | πώς προφέρεται. Μια λέξη που ακούστηκε λάθος και την ξαναγράφετε με λατινικά αμέσως μετά την υπαγόρευση προστίθεται εδώ μόνη της.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>Η φωνητική πληκτρολόγηση είναι μέρος του Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Το Lapsus δεν επιτρέπεται να χρησιμοποιεί το μικρόφωνο. Επιτρέψτε το στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Μικρόφωνο.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — τέλος · Esc — ακύρωση</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Ακούω…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Κάντε κλικ σε οποιοδήποτε πεδίο, κρατήστε πατημένο το {0} και μιλήστε — αφήστε το και το κείμενο εμφανίζεται στον κέρσορα. Ένα σύντομο πάτημα του {0} ηχογραφεί χωρίς χέρια μέχρι το επόμενο πάτημα. Το Esc ακυρώνει.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>Στις Ρυθμίσεις υπάρχουν περισσότερα: πλήκτρα για επιλεγμένο κείμενο (πεζά-κεφαλαία, μεταγραφή), υπαγόρευση, τοπικό μοντέλο ΤΝ. Τις ανοίγει το εικονίδιο στην περιοχή ειδοποιήσεων.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>Στις Ρυθμίσεις υπάρχουν περισσότερα: πλήκτρα για επιλεγμένο κείμενο (πεζά-κεφαλαία, μεταγραφή), εξαιρέσεις για εφαρμογές και λέξεις. Τις ανοίγει το εικονίδιο στην περιοχή ειδοποιήσεων.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Εμφάνιση της εισαγωγής ξανά</value>
   </data>

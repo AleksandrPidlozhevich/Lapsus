@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Výber: nič nie je vybrané, alebo {0} nereaguje na kopírovanie.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} beží ako správca, preto Windows nedovolí Lapsusu v ňom stláčať klávesy.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Pridané do glosára: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Text licencie</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Skúšobná doba Lapsus Plus. Zostáva dní: {0}</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: predplatné je aktívne</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: kúpené natrvalo</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Všetko okrem neurónovej opravy a funkcií pridaných neskôr je navždy zadarmo. Lapsus Plus ich pridáva.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Obnoví sa {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Ročne, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} zadarmo, potom {1} ročne</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Zadarmo do {0}. Potom sa začne ročné predplatné, ak ho nezrušíte v nastaveniach účtu App Store najneskôr 24 hodín vopred.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Natrvalo, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Obnoviť nákupy</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Spravovať predplatné</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>Ročné predplatné sa automaticky obnovuje, ak ho nezrušíte v nastaveniach účtu App Store najneskôr 24 hodín pred koncom obdobia. Platba sa strháva z vášho Apple Account.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Podmienky používania</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Zásady ochrany súkromia</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>App Store teraz nie je dostupný. Skúste to neskôr.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>Nákup čaká na schválenie.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>Nákup neprebehol: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>Skúšobná doba Lapsus Plus sa skončila, neurónová oprava je preto vypnutá. Všetko ostatné funguje ďalej.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>Neurónová oprava je súčasťou Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>O Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Vitajte v Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Pokračovať</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Skúsiť znova</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Nákupy sa nepodarilo obnoviť: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Hlasové písanie</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Mená a termíny, ktoré majú byť napísané správne, jeden na riadok, tak ako sa majú napísať. Ak termín znie nezvyčajne, za | doplňte, ako sa vyslovuje. Zle počuté slovo, ktoré hneď po diktovaní prepíšete latinkou, sa sem pridá samo.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>Hlasové písanie je súčasťou Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Lapsus nesmie používať mikrofón. Povoľte to v Systémových nastaveniach → Súkromie a bezpečnosť → Mikrofón.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — hotovo · Esc — zrušiť</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Počúvam…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Kliknite do ľubovoľného poľa, podržte {0} a hovorte — pustite a text sa zobrazí pri kurzore. Krátke stlačenie {0} nahráva bez držania až do ďalšieho stlačenia. Esc zruší.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>V nastaveniach je toho viac: klávesy pre vybraný text (veľkosť písmen, prepis), písanie hlasom, lokálny model AI. Otvára ich ikona v oblasti oznámení.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>V nastaveniach je toho viac: klávesy pre vybraný text (veľkosť písmen, prepis), výnimky pre aplikácie a slová. Otvára ich ikona v oblasti oznámení.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Znova zobraziť úvod</value>
   </data>

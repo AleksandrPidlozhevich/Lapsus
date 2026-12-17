@@ -4,9 +4,7 @@ using Avalonia.Media.Fonts;
 using Lapsus.Startup;
 using System;
 using System.Runtime.Versioning;
-#if !MAS
 using Velopack;
-#endif
 
 namespace Lapsus;
 
@@ -17,7 +15,6 @@ internal sealed class Program
     {
         CrashLog.Install();
 
-#if !MAS
         // before the mutex: Velopack re-invokes this exe with hook args
         var velopack = VelopackApp.Build();
 
@@ -25,7 +22,6 @@ internal sealed class Program
             ClearAutostartOnUninstall(velopack);
 
         velopack.Run();
-#endif
 
         using var instance = SingleInstance.TryAcquire(Array.IndexOf(args, SingleInstance.RestartArg) >= 0);
         if (instance is null)
@@ -52,11 +48,9 @@ internal sealed class Program
         }
     }
 
-#if !MAS
     [SupportedOSPlatform("windows")]
     private static void ClearAutostartOnUninstall(VelopackApp velopack)
         => velopack.OnBeforeUninstallFastCallback(_ => new WindowsStartupRegistration().SetEnabled(false));
-#endif
 
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()

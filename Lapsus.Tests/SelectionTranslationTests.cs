@@ -129,6 +129,52 @@ public class SelectionTranslationTests
     }
 
     [Fact]
+    public async Task The_translation_is_recognised_when_the_app_copies_it_back_with_other_line_breaks()
+    {
+        var (backend, translator) = Rig(_ => "Hello\nGood day");
+        backend.Selection = "Bonjour\nBonne journée";
+        await backend.RunSelectionAction(SelectionAction.Translate);
+
+        backend.Selection = "Hello\r\nGood day\r\n";
+        await backend.RunSelectionAction(SelectionAction.Translate);
+
+        Assert.Single(translator.Asked);
+        Assert.StartsWith("Bonjour\nBonne journée", backend.Pasted[1]);
+    }
+
+    [Fact]
+    public async Task Moving_to_another_window_while_it_translates_shows_it_instead_of_pasting_there()
+    {
+        var (backend, translator) = Rig();
+        translator.Holding = new TaskCompletionSource<string?>();
+        backend.Selection = "Bonjour";
+        TranslationShownEventArgs? shown = null;
+        backend.TranslationShown += (_, e) => shown = e;
+
+        var pending = backend.RunSelectionAction(SelectionAction.Translate);
+        backend.MoveFocus(new FakeFocus(2, 1));
+        translator.Holding.SetResult("Hello");
+        await pending;
+
+        Assert.Empty(backend.Pasted);
+        Assert.Equal("Hello", shown?.Translation);
+    }
+
+    [Fact]
+    public async Task A_paste_the_app_never_reads_falls_back_to_the_window()
+    {
+        var (backend, _) = Rig();
+        backend.Selection = "Bonjour";
+        backend.PasteIgnored = true;
+        TranslationShownEventArgs? shown = null;
+        backend.TranslationShown += (_, e) => shown = e;
+
+        await backend.RunSelectionAction(SelectionAction.Translate);
+
+        Assert.Equal(("Bonjour", "Hello"), (shown?.Source, shown?.Translation));
+    }
+
+    [Fact]
     public async Task Without_a_model_or_when_it_fails_nothing_is_changed_and_it_says_why()
     {
         var (backend, translator) = Rig();
@@ -175,5 +221,21 @@ public class SelectionTranslationTests
             return;
 
         Assert.Equal(expected, Lapsus.Input.WindowsClipboard.Decide(reader, ourselves, target).ToString());
+    }
+
+    [Theory]
+    [InlineData(1u, true)]
+    [InlineData(8u, true)]
+    [InlineData(13u, true)]
+    [InlineData(0xC100u, true)]
+    [InlineData(2u, false)]
+    [InlineData(14u, false)]
+    [InlineData(0x0300u, false)]
+    public void SnapshotSkipsHandleFormats(uint format, bool memory)
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        Assert.Equal(memory, Lapsus.Input.WindowsClipboard.IsMemoryFormat(format));
     }
 }

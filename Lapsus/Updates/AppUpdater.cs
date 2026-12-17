@@ -2,10 +2,8 @@ using Lapsus.Licensing;
 using Lapsus.Startup;
 using System;
 using System.Threading.Tasks;
-#if !MAS
 using Velopack;
 using Velopack.Sources;
-#endif
 
 namespace Lapsus.Updates;
 
@@ -19,34 +17,6 @@ public enum UpdateCheckResult
     NotSupported
 }
 
-#if MAS
-public sealed class AppUpdater
-{
-    public static bool CanSelfUpdate => false;
-
-    public event EventHandler? UpdateReadyToInstall
-    {
-        add { }
-        remove { }
-    }
-
-    public event Action<int?>? DownloadProgress
-    {
-        add { }
-        remove { }
-    }
-
-    public string? PendingVersion => null;
-
-    public Task CheckSilentlyAsync() => Task.CompletedTask;
-
-    public Task<UpdateCheckResult> CheckNowAsync() => Task.FromResult(UpdateCheckResult.NotSupported);
-
-    public void ApplyAndRestart()
-    {
-    }
-}
-#else
 public sealed class AppUpdater
 {
 
@@ -54,7 +24,7 @@ public sealed class AppUpdater
 
     private UpdateInfo? _pending;
 
-    public static bool CanSelfUpdate => !PackageIdentity.IsPackaged && !MacSandbox.IsSandboxed;
+    public static bool CanSelfUpdate => !PackageIdentity.IsPackaged;
 
     private static UpdateManager? TryCreate()
     {
@@ -126,4 +96,3 @@ public sealed class AppUpdater
             manager.ApplyUpdatesAndRestart(update.TargetFullRelease);
     }
 }
-#endif

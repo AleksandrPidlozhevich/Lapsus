@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Вылучэнне: нічога не вылучана, альбо {0} не адказвае на капіраванне.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} запушчаны ад імя адміністратара, таму Windows не дае Lapsus націскаць у ім клавішы.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Дададзена ў глосарый: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Тэкст ліцэнзіі</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Пробны перыяд Lapsus Plus. Засталося дзён: {0}</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: падпіска актыўная</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: набыта назаўсёды</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Усё, акрамя нейрасеткавага выпраўлення і функцый, якія з'явяцца пазней, бясплатна назаўсёды. Lapsus Plus дадае іх.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Падоўжыцца {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>На год, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} бясплатна, потым {1} у год</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Бясплатна да {0}. Потым пачнецца гадавая падпіска, калі не скасаваць яе ў наладах уліковага запісу App Store не пазней чым за 24 гадзіны.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Назаўсёды, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Аднавіць пакупкі</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Кіраваць падпіскай</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>Гадавая падпіска падаўжаецца аўтаматычна, калі не скасаваць яе ў наладах уліковага запісу App Store не пазней чым за 24 гадзіны да канца перыяду. Аплата спісваецца з вашага Apple Account.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Умовы выкарыстання</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Палітыка прыватнасці</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>App Store зараз недаступны. Паспрабуйце пазней.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>Пакупка чакае пацвярджэння.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>Пакупка не прайшла: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>Пробны перыяд Lapsus Plus скончыўся, нейрасеткавае выпраўленне выключана. Усё астатняе працуе як раней.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>Нейрасеткавае выпраўленне ўваходзіць у Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>Пра Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Вітаем у Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Працягнуць</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Паўтарыць</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Не ўдалося аднавіць пакупкі: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Галасавы ўвод</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Імёны і тэрміны, якія важна пісаць правільна, — па адным у радку, так, як іх трэба надрукаваць. Калі тэрмін гучыць незвычайна, пасля | дадайце, як ён вымаўляецца. Няправільна пачутае слова, якое вы адразу пасля дыктоўкі перадрукуеце лацінкай, дадаецца сюды само.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>Галасавы ўвод уваходзіць у Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Lapsus не дазволена карыстацца мікрафонам. Дазвольце ў «Сістэмныя налады» → «Прыватнасць і бяспека» → «Мікрафон».</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — гатова · Esc — адмена</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Слухаю…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Пстрыкніце ў любым полі, утрымлівайце {0} і гаварыце — адпусціце, і тэкст з’явіцца каля курсора. Кароткае націсканне {0} — запіс без рук да наступнага націскання. Esc — адмена.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>У наладах ёсць больш: клавішы для вылучанага тэксту (рэгістр, транслітарацыя), набор голасам, лакальная мадэль ШІ. Іх адкрывае значок у трэі.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>У наладах ёсць больш: клавішы для вылучанага тэксту (рэгістр, транслітарацыя), выключэнні для праграм і слоў. Іх адкрывае значок у трэі.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Паказаць уступ зноў</value>
   </data>

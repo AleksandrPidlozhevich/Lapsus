@@ -32,6 +32,20 @@ internal static class WindowsTextInjection
         return SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>()) == (uint)inputs.Length;
     }
 
+    // WinUI editors (new Notepad) drop keys from a burst; one key at a time they keep up
+    public static bool SendBackspacesPaced(int count, int pauseMs)
+    {
+        INPUT[] press = [KeyboardInput((ushort)VK_BACK, '\0', false), KeyboardInput((ushort)VK_BACK, '\0', true)];
+        for (var i = 0; i < count; i++)
+        {
+            if (SendInput(2, press, Marshal.SizeOf<INPUT>()) != 2)
+                return false;
+            System.Threading.Thread.Sleep(pauseMs);
+        }
+
+        return true;
+    }
+
     private static bool SendUnicodeAccepted(string text)
     {
         if (string.IsNullOrEmpty(text))
@@ -57,25 +71,35 @@ internal static class WindowsTextInjection
 
     public static bool SendCtrlChord(byte vk)
     {
-        INPUT[] inputs =
-        [
-            KeyboardInput(VK_SHIFT, '\0', true),
-            KeyboardInput(VK_MENU, '\0', true),
-            KeyboardInput(VK_LWIN, '\0', true),
-            KeyboardInput(VK_RWIN, '\0', true),
-            KeyboardInput(VK_CONTROL, '\0', false),
-            KeyboardInput(vk, '\0', false),
-            KeyboardInput(vk, '\0', true),
-            KeyboardInput(VK_CONTROL, '\0', true)
-        ];
+        // a stray Alt release opens WinUI access keys and eats the chord, so only held modifiers are released
+        var inputs = new System.Collections.Generic.List<INPUT>();
+        var masked = false;
+        foreach (var modifier in (byte[])[VK_SHIFT, VK_MENU, VK_LWIN, VK_RWIN])
+        {
+            if (GetAsyncKeyState(modifier) >= 0)
+                continue;
+            if (modifier != VK_SHIFT && !masked)
+            {
+                inputs.Add(KeyboardInput(UnassignedKey, '\0', false));
+                inputs.Add(KeyboardInput(UnassignedKey, '\0', true));
+                masked = true;
+            }
+            inputs.Add(KeyboardInput(modifier, '\0', true));
+        }
+        inputs.Add(KeyboardInput(VK_CONTROL, '\0', false));
+        inputs.Add(KeyboardInput(vk, '\0', false));
+        inputs.Add(KeyboardInput(vk, '\0', true));
+        inputs.Add(KeyboardInput(VK_CONTROL, '\0', true));
 
-        return SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>()) == (uint)inputs.Length;
+        return SendInput((uint)inputs.Count, [.. inputs], Marshal.SizeOf<INPUT>()) == (uint)inputs.Count;
     }
 
     // vkE8 is unassigned: pressed while Win is down it makes Win's release a chord, not a Start menu tap.
+    private const ushort UnassignedKey = 0xE8;
+
     public static void MaskStartMenu()
     {
-        INPUT[] inputs = [KeyboardInput(0xE8, '\0', false), KeyboardInput(0xE8, '\0', true)];
+        INPUT[] inputs = [KeyboardInput(UnassignedKey, '\0', false), KeyboardInput(UnassignedKey, '\0', true)];
         SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
     }
 

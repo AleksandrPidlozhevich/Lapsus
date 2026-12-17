@@ -164,19 +164,22 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected abstract bool TryInject(int backspaces, string text);
 
+    protected virtual Task<bool> ReplaceTypedAsync(int backspaces, string text) =>
+        Task.FromResult(TryInject(backspaces, text));
+
     protected abstract void ApplyLayoutSwitch(KeyboardLayout? target, string? layoutId);
 
     protected abstract string ForegroundAppName();
 
-    protected string? InputBlockedReason(bool passwords = true)
+    protected string? InputBlockedReason(bool passwords = true, bool ime = true)
     {
         if (IsExcludedApp(out var process))
             return Localizer.Instance.Format("Diag_AppExcluded", process);
 
-        return PlatformInputBlockedReason(passwords);
+        return PlatformInputBlockedReason(passwords, ime);
     }
 
-    protected abstract string? PlatformInputBlockedReason(bool passwords);
+    protected abstract string? PlatformInputBlockedReason(bool passwords, bool ime);
 
     protected abstract string? ForegroundProcessName();
 
@@ -191,16 +194,21 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         return InputBlockedReason();
     }
 
+    // an input method only matters while typing; selection actions copy and paste, so they work under it
     protected virtual string? SelectionBlockedReason()
     {
-        return InputBlockedReason();
+        return InputBlockedReason(ime: false);
     }
+
+    protected virtual Task SettleFocusChecksAsync() => Task.CompletedTask;
 
     protected abstract Task<string?> CopySelectionAsync();
 
     protected virtual Task<bool> SelectionIsReadOnlyAsync() => Task.FromResult(false);
 
     protected abstract Task<bool> PasteTextAsync(string text);
+
+    protected virtual Task<bool> PasteLandedAsync() => Task.FromResult(true);
 
     protected abstract Task RestoreClipboardAsync();
 
@@ -460,6 +468,9 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         if (UndoDictation())
             return;
 
+        if (QueueBehindHotkeyReplace())
+            return;
+
         // The hotkey right after an offered fix takes it, as Tab does; once the next word is under way it is that
         // word's hotkey, and the offer goes.
         if (_offer is { Tail.Length: 0 } offer)
@@ -493,7 +504,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         if (_cycle is not null && _cycle.MatchesCurrentText(segment))
         {
             var next = _cycle.MoveNext();
-            ApplyHotkeyStep(segment, next.Text, next.TargetLayout, next.TargetLayoutId, _cycle.OriginalLayout);
+            _ = ApplyHotkeyStepAsync(segment, next.Text, next.TargetLayout, next.TargetLayoutId, _cycle.OriginalLayout);
             return;
         }
 
@@ -523,8 +534,13 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         }
 
         _cycle = cycle;
-        var current = cycle.Current;
-        if (ApplyHotkeyStep(segment, current.Text, current.TargetLayout, current.TargetLayoutId, cycle.OriginalLayout))
+        _ = ApplyFirstStepAsync(segment, cycle.Current, cycle.OriginalLayout);
+    }
+
+    private async Task ApplyFirstStepAsync(string segment, LayoutCycleOption current, KeyboardLayout? from)
+    {
+        if (await ApplyHotkeyStepAsync(segment, current.Text, current.TargetLayout, current.TargetLayoutId, from)
+                .ConfigureAwait(true))
             RaiseFixed(current.TargetLayout, current.TargetLayoutId);
     }
 
@@ -585,7 +601,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         }
 
         _cycle = null;
-        if (!ApplyRenderedText(segment, phrase.Corrected))
+        if (!await ApplyRenderedTextAsync(segment, phrase.Corrected).ConfigureAwait(true))
             return;
 
         if (result.Source is { } source)
@@ -627,12 +643,12 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
             ApplyLayoutSwitch(target, layoutId);
     }
 
-    private bool ApplyHotkeyStep(
+    private async Task<bool> ApplyHotkeyStepAsync(
         string currentText, string rendered, KeyboardLayout? target, string? layoutId, KeyboardLayout? from)
     {
         // text first: a failed injection must not leave the layout switched
         if (!string.Equals(currentText, rendered, StringComparison.Ordinal)
-            && !ApplyRenderedText(currentText, rendered))
+            && !await ApplyRenderedTextAsync(currentText, rendered).ConfigureAwait(true))
             return false;
 
         SwitchLayoutOnHotkey(target, layoutId);
@@ -647,9 +663,25 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         Corrected?.Invoke(this, new CorrectionResult(original, corrected, 1.0, true, from, to ?? from));
     }
 
-    private bool ApplyRenderedText(string currentText, string rendered)
+    // a paste-based replace takes a moment; the next press waits for it so two pastes never overlap
+    private bool QueueBehindHotkeyReplace()
     {
-        if (!TryInject(currentText.Length, rendered))
+        if (_typedQueue.IsCompleted)
+            return false;
+
+        _ = RetryAfter(_typedQueue);
+        return true;
+
+        async Task RetryAfter(Task pending)
+        {
+            await pending.ConfigureAwait(true);
+            ApplyCorrection();
+        }
+    }
+
+    private async Task<bool> ApplyRenderedTextAsync(string currentText, string rendered)
+    {
+        if (!await QueueTypedReplace(currentText.Length, rendered).ConfigureAwait(true))
             return false;
 
         _bufferGeneration++;

@@ -22,6 +22,16 @@ internal abstract partial class InputBackendBase<TFocus>
         if (_selectionActionRunning)
             return;
 
+        _selectionActionRunning = true;
+        try
+        {
+            await SettleFocusChecksAsync().ConfigureAwait(true);
+        }
+        finally
+        {
+            _selectionActionRunning = false;
+        }
+
         if (SelectionBlockedReason() is { } blocked)
         {
             RaiseDiagnostic(blocked);
@@ -61,6 +71,7 @@ internal abstract partial class InputBackendBase<TFocus>
         _selectionActionRunning = true;
         try
         {
+            var owner = CurrentFocus();
             string? selection;
             try
             {
@@ -90,7 +101,7 @@ internal abstract partial class InputBackendBase<TFocus>
                 {
                     var show = action == SelectionAction.ShowTranslation
                                || await SelectionIsReadOnlyAsync().ConfigureAwait(true);
-                    await TranslateSelectionAsync(selection, show).ConfigureAwait(true);
+                    await TranslateSelectionAsync(selection, show, owner).ConfigureAwait(true);
                     return;
                 }
 
@@ -129,6 +140,12 @@ internal abstract partial class InputBackendBase<TFocus>
                     return;
                 }
 
+                if (!IsStillFocused(owner))
+                {
+                    RaiseDiagnosticFormat("Diag_FocusChanged", ForegroundAppName());
+                    return;
+                }
+
                 if (!await PasteTextAsync(result.Phrase.Corrected).ConfigureAwait(true))
                     return;
 
@@ -162,11 +179,11 @@ internal abstract partial class InputBackendBase<TFocus>
 
     private (string Source, string Result, TFocus Field)? _lastTranslation;
 
-    private async Task TranslateSelectionAsync(string selection, bool show)
+    private async Task TranslateSelectionAsync(string selection, bool show, TFocus owner)
     {
         if (!show && _lastTranslation is { } last
             && EqualityComparer<TFocus>.Default.Equals(last.Field, CurrentFocus())
-            && string.Equals(selection.Trim(), last.Result.Trim(), StringComparison.Ordinal))
+            && string.Equals(AsCopied(selection), AsCopied(last.Result), StringComparison.Ordinal))
         {
             var original = TranslationPrompt.KeepEdges(selection, last.Source);
             if (await PasteTextAsync(original).ConfigureAwait(true))
@@ -182,7 +199,7 @@ internal abstract partial class InputBackendBase<TFocus>
 
         if (show)
         {
-            TranslationShown?.Invoke(this, new TranslationShownEventArgs(selection, translated));
+            Show();
             return;
         }
 
@@ -192,12 +209,31 @@ internal abstract partial class InputBackendBase<TFocus>
             return;
         }
 
+        // the user moved to another window while the model ran: pasting there would write into the wrong text
+        if (!IsStillFocused(owner))
+        {
+            Show();
+            return;
+        }
+
         if (!await PasteTextAsync(translated).ConfigureAwait(true))
             return;
 
+        // read-only text the focus probe missed: the app never reads the paste
+        if (!await PasteLandedAsync().ConfigureAwait(true))
+        {
+            Show();
+            return;
+        }
+
         _lastTranslation = (selection, translated, CurrentFocus());
         RaiseCorrected(Shorten(selection), Shorten(translated), null, null);
+
+        void Show() => TranslationShown?.Invoke(this, new TranslationShownEventArgs(selection, translated));
     }
+
+    // Word copies paragraphs back as \r\n (and Notepad as \n) whatever line breaks the paste had
+    private static string AsCopied(string text) => text.ReplaceLineEndings("\n").Trim();
 
     private string? TypedLine()
     {
@@ -210,7 +246,7 @@ internal abstract partial class InputBackendBase<TFocus>
     {
         if (_lastTranslation is { } last && line.EndsWith(last.Result, StringComparison.Ordinal))
         {
-            if (!TryInject(last.Result.Length, last.Source))
+            if (!await QueueTypedReplace(last.Result.Length, last.Source).ConfigureAwait(true))
                 return;
             _lastTranslation = null;
             ReplaceLine(line[..^last.Result.Length] + last.Source);
@@ -219,14 +255,14 @@ internal abstract partial class InputBackendBase<TFocus>
         }
 
         // typing cancels the request, so a result means the line is unchanged
-        if (await RunTranslationAsync(line) is not { } translated)
+        if (await RunTranslationAsync(line, typingCancels: true) is not { } translated)
             return;
         if (string.Equals(translated, line, StringComparison.Ordinal))
         {
             RaiseDiagnosticFormat("Diag_NoChange", Shorten(line));
             return;
         }
-        if (!TryInject(line.Length, translated))
+        if (!await QueueTypedReplace(line.Length, translated).ConfigureAwait(true))
             return;
         _lastTranslation = (line, translated, CurrentFocus());
         ReplaceLine(translated);
@@ -245,10 +281,13 @@ internal abstract partial class InputBackendBase<TFocus>
 
     private void CancelTranslation() => _translationRequest?.Cancel();
 
-    private async Task<string?> RunTranslationAsync(string text)
+    // a selection doesn't live in the typing buffer, so buffer resets (focus blips, our own badge) must not cancel it
+    private async Task<string?> RunTranslationAsync(string text, bool typingCancels = false)
     {
         var generation = _asyncCorrectionGeneration;
-        using var request = _translationRequest = new CancellationTokenSource();
+        using var request = new CancellationTokenSource();
+        if (typingCancels)
+            _translationRequest = request;
         string? translated;
         try
         {

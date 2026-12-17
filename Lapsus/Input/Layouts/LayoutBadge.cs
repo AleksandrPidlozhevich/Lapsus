@@ -112,7 +112,7 @@ public sealed class LayoutBadge : IDisposable
     }
 
     public static bool IsSupported =>
-        OperatingSystem.IsWindows() || (OperatingSystem.IsMacOS() && !MacSandbox.IsSandboxed);
+        OperatingSystem.IsWindows() || OperatingSystem.IsMacOS();
 
     public bool Enabled
     {

@@ -3,9 +3,7 @@
 **Private people use Lapsus for free. Companies pay, per seat.**
 
 The line is *who* uses it, not what they use it for and not which features they touch. Nothing is
-locked, crippled or time-limited for anybody. (The one exception is the Mac App Store edition, where
-neural correction is paid for — see the end of this page. The version from this website has every
-feature, free.)
+locked, crippled or time-limited for anybody.
 
 The operative text is [LICENSE](LICENSE) — Business Source License 1.1, whose Additional Use Grant
 says all of this in legal words. This page is the plain-language version; where the two differ,
@@ -88,23 +86,3 @@ dictionaries and bug fixes. If your company uses Lapsus, buy the seats.
 | **Business** | Per seat, yearly. Signed installers, MSI for Intune / Group Policy, priority support, and a written licence for your legal department. |
 
 See [getlapsus.com/pricing](https://getlapsus.com/en/pricing/) for current prices and where to buy.
-
-## The Mac App Store edition
-
-Lapsus is also in the Mac App Store. That copy runs in Apple's App Sandbox, so it cannot read what
-is inside other apps at all, and the App Store installs and updates it.
-
-It is free to download, and everything in it stays free, except **neural correction and features
-added after it**. Those are **Lapsus Plus**: a yearly subscription or a one-time lifetime purchase,
-both through Apple. The yearly subscription starts with a free trial, counted by the App Store;
-cancel it in your App Store account before the trial ends and nothing is charged.
-When the trial or a subscription ends, Lapsus keeps working; only those features switch off, and
-nothing you set up is lost.
-
-Lapsus Plus is bought, refunded and cancelled through your Apple Account. It works in the App Store
-edition on every Mac signed in to that account, and nowhere else: it is not a licence key, and keys
-from this website are not entered there.
-
-The two editions run side by side and do not stand in for each other. Lapsus Plus pays for features
-in the App Store edition; it is not a company licence. A company whose people use Lapsus — from this
-website or from the App Store — buys seats as described above.

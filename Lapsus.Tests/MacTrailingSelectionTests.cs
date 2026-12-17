@@ -4,6 +4,19 @@ namespace Lapsus.Tests;
 
 public class MacTrailingSelectionTests
 {
+    [Theory]
+    [InlineData("AXWebArea", null, true)]      // a page in Safari or Chrome
+    [InlineData("AXStaticText", null, true)]
+    [InlineData("AXTextArea", false, true)]    // a read-only text view
+    [InlineData("AXTextArea", true, false)]
+    [InlineData("AXTextField", null, false)]   // unknown: try the paste
+    [InlineData("AXGroup", false, false)]
+    [InlineData(null, null, false)]
+    public void Only_text_that_surely_cannot_change_counts_as_read_only(string? role, bool? settable, bool readOnly)
+    {
+        Assert.Equal(readOnly, MacReadOnlyFocus.Decide(role, settable));
+    }
+
     [Fact]
     public void A_range_that_covers_the_trailing_run_is_safe_to_overwrite()
     {

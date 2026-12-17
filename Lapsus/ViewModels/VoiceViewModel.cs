@@ -57,7 +57,6 @@ public partial class VoiceViewModel : ViewModelBase
     private readonly Action<bool> _applyEnabled;
     private readonly Action _modelReady;
     private readonly Func<Task> _releaseModel;
-    private readonly Func<bool> _locked;
     private readonly Func<string> _deviceLabel;
     private readonly Func<IReadOnlyList<string>> _layouts;
     private readonly Func<IReadOnlyList<string>, SpeechModel>? _recommend;
@@ -67,7 +66,7 @@ public partial class VoiceViewModel : ViewModelBase
 
     public VoiceViewModel(
         AppSettings settings, SettingsStore store, SpeechModelStore speech, bool supported,
-        Action<bool> applyEnabled, Action modelReady, Func<Task> releaseModel, Func<bool>? locked = null,
+        Action<bool> applyEnabled, Action modelReady, Func<Task> releaseModel,
         Func<string>? deviceLabel = null, Func<IReadOnlyList<string>>? layouts = null,
         Func<IReadOnlyList<string>, SpeechModel>? recommend = null)
     {
@@ -77,7 +76,6 @@ public partial class VoiceViewModel : ViewModelBase
             settings.SpeechModelId = recommend(_layouts()).Id;
 
         _deviceLabel = deviceLabel ?? (() => "");
-        _locked = locked ?? (() => false);
         _settings = settings;
         _store = store;
         _speech = speech;
@@ -85,19 +83,14 @@ public partial class VoiceViewModel : ViewModelBase
         _modelReady = modelReady;
         _releaseModel = releaseModel;
         IsSupported = supported;
-#if MAS
-        Server = new ServerConnectionViewModel(settings.DictationServer, () => store.Save(settings),
-            "server-key-dictation", "/audio/transcriptions");
-#else
         Server = new ServerConnectionViewModel(settings.DictationServer, () => store.Save(settings),
             "server-key-dictation", Lapsus.Speech.RemoteSpeechRecognizer.Path, server => Lapsus.Speech.RemoteSpeechRecognizer.ProbeAsync(server));
-#endif
 
         _saveGlossary = new DispatcherTimer { Interval = GlossarySaveDelay };
         _saveGlossary.Tick += (_, _) => SaveGlossary();
 
         _building = true;
-        _enabled = supported && settings.DictationEnabled && !_locked();
+        _enabled = supported && settings.DictationEnabled;
         _keepEnglishTermsLatin = settings.KeepEnglishTermsLatin;
         _spokenPunctuation = settings.DictationSpokenPunctuation;
         _removeFillers = settings.DictationRemoveFillers;
@@ -118,8 +111,6 @@ public partial class VoiceViewModel : ViewModelBase
     public bool IsSupported { get; }
 
     public ServerConnectionViewModel Server { get; }
-
-    public bool Locked => _locked();
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowDownload), nameof(ShowUsage))]
@@ -398,7 +389,6 @@ public partial class VoiceViewModel : ViewModelBase
 
     public void RefreshLabels()
     {
-        OnPropertyChanged(nameof(Locked));
         OnPropertyChanged(nameof(ModelInstalled));
         OnPropertyChanged(nameof(ShowDownload));
         OnPropertyChanged(nameof(ShowRemove));

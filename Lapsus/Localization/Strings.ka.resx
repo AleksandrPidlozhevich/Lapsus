@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>მონიშვნა: არაფერია მონიშნული, ან {0} არ პასუხობს კოპირებას.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} ადმინისტრატორის სახელით მუშაობს, ამიტომ Windows არ აძლევს Lapsus-ს მასში კლავიშების დაჭერის საშუალებას.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>დაემატა ლექსიკონში: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>ლიცენზიის ტექსტი</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Lapsus Plus-ის საცდელი პერიოდი: დარჩა {0} დღე</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: გამოწერა აქტიურია</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: შეძენილია სამუდამოდ</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>ყველაფერი, გარდა ნეირონული გასწორებისა და მოგვიანებით დამატებული ფუნქციებისა, სამუდამოდ უფასოა. Lapsus Plus მათ ამატებს.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>განახლდება {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>წლიური, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} უფასოდ, შემდეგ {1} წელიწადში</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>უფასოდ {0}-მდე. შემდეგ დაიწყება წლიური გამოწერა, თუ მას არ გააუქმებთ App Store-ის ანგარიშის პარამეტრებში არანაკლებ 24 საათით ადრე.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>სამუდამოდ, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>შესყიდვების აღდგენა</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>გამოწერის მართვა</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>წლიური გამოწერა ავტომატურად განახლდება, თუ მას არ გააუქმებთ App Store-ის ანგარიშის პარამეტრებში პერიოდის დასრულებამდე არანაკლებ 24 საათით ადრე. გადახდა ჩამოიჭრება თქვენი Apple Account-იდან.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>გამოყენების პირობები</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>კონფიდენციალურობის პოლიტიკა</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>App Store ახლა მიუწვდომელია. სცადეთ მოგვიანებით.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>შესყიდვა დადასტურებას ელოდება.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>შესყიდვა ვერ შესრულდა: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>Lapsus Plus-ის საცდელი პერიოდი დასრულდა, ამიტომ ნეირონული გასწორება გამორთულია. დანარჩენი ყველაფერი ისევ მუშაობს.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>ნეირონული გასწორება Lapsus Plus-ის ნაწილია.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>Lapsus Plus-ის შესახებ</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>კეთილი იყოს თქვენი მობრძანება Lapsus-ში</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>გაგრძელება</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>ხელახლა ცდა</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>შესყიდვების აღდგენა ვერ მოხერხდა: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>ხმოვანი შეყვანა</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>სახელები და ტერმინები, რომლებიც სწორად უნდა დაიწეროს, თითო ხაზზე, ისე, როგორც უნდა აიკრიფოს. თუ ტერმინი უჩვეულოდ ჟღერს, | ნიშნის შემდეგ დაამატეთ, როგორ ჟღერს. არასწორად გაგონილი სიტყვა, რომელსაც კარნახის შემდეგ მაშინვე ლათინურად გადაბეჭდავთ, აქ თავისით დაემატება.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>ხმოვანი შეყვანა Lapsus Plus-ის ნაწილია.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Lapsus-ს მიკროფონის გამოყენება არ აქვს ნებადართული. დართეთ ნება აქ: სისტემის პარამეტრები → კონფიდენციალურობა და უსაფრთხოება → მიკროფონი.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — მზადაა · Esc — გაუქმება</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>გისმენთ…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>დააწკაპუნეთ ნებისმიერ ველში, დააჭირეთ და გეჭიროთ {0} და ილაპარაკეთ — გაუშვით და ტექსტი კურსორთან გამოჩნდება. {0}-ის მოკლე დაჭერა ხელების გარეშე იწერს შემდეგ დაჭერამდე. Esc აუქმებს.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>პარამეტრებში მეტია: ღილაკები მონიშნული ტექსტისთვის (რეგისტრი, ტრანსლიტერაცია), ხმით აკრეფა, ლოკალური AI მოდელი. მათ სისტემური პანელის ხატულა ხსნის.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>პარამეტრებში მეტია: ღილაკები მონიშნული ტექსტისთვის (რეგისტრი, ტრანსლიტერაცია), გამონაკლისები პროგრამებისა და სიტყვებისთვის. მათ სისტემური პანელის ხატულა ხსნის.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>შესავლის ხელახლა ჩვენება</value>
   </data>

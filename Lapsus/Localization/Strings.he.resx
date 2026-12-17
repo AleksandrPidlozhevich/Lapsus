@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>בחירה: לא נבחר כלום, או ש‑{0} לא מגיב להעתקה.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>‏{0} פועל כמנהל מערכת, ולכן Windows לא מאפשר ל‑Lapsus ללחוץ בו על מקשים.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>נוסף למילון: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>נוסח הרישיון</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>תקופת הניסיון של Lapsus Plus: נותרו {0} ימים</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: המינוי פעיל</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: נרכש לתמיד</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>הכול, מלבד התיקון הנוירוני ותכונות שיתווספו בהמשך, חינמי לתמיד. Lapsus Plus מוסיף אותם.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>יחודש ב־{0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>שנתי, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} בחינם, ולאחר מכן {1} לשנה</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>בחינם עד {0}. לאחר מכן המינוי השנתי מתחיל, אלא אם תבטלו אותו בהגדרות חשבון ה־App Store לפחות 24 שעות לפני כן.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>לתמיד, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>שחזור רכישות</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>ניהול המינוי</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>המינוי השנתי מתחדש אוטומטית, אלא אם תבטלו אותו בהגדרות חשבון ה־App Store לפחות 24 שעות לפני סוף התקופה. התשלום מחויב מה־Apple Account שלכם.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>תנאי שימוש</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>מדיניות פרטיות</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>ה־App Store אינו זמין כרגע. נסו שוב מאוחר יותר.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>הרכישה ממתינה לאישור.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>הרכישה לא הושלמה: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>תקופת הניסיון של Lapsus Plus הסתיימה, ולכן התיקון הנוירוני כבוי. כל השאר ממשיך לעבוד.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>התיקון הנוירוני הוא חלק מ־Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>אודות Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>ברוכים הבאים ל־Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>המשך</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>נסו שוב</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>לא ניתן היה לשחזר את הרכישות: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>הקלדה קולית</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>שמות ומונחים שצריך לכתוב נכון, אחד בכל שורה, כפי שצריך להקליד אותם. אם מונח נשמע חריג, הוסיפו אחרי | איך הוא נשמע. מילה שנשמעה לא נכון ושתקלידו מחדש באותיות לטיניות מיד אחרי ההכתבה תתווסף לכאן מעצמה.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>הקלדה קולית היא חלק מ-Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>ל-Lapsus אין הרשאה להשתמש במיקרופון. אפשרו זאת בהגדרות המערכת ← פרטיות ואבטחה ← מיקרופון.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — סיום · Esc — ביטול</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>מאזין…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>לחצו בשדה כלשהו, החזיקו את {0} ודברו — שחררו והטקסט יופיע במקום הסמן. לחיצה קצרה על {0} מקליטה בלי ידיים עד הלחיצה הבאה. Esc מבטל.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>בהגדרות יש עוד: מקשים לטקסט מסומן (אותיות גדולות וקטנות, תעתיק), הקלדה בקול, מודל בינה מלאכותית מקומי. הסמל שבמגש המערכת פותח אותן.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>בהגדרות יש עוד: מקשים לטקסט מסומן (אותיות גדולות וקטנות, תעתיק), חריגים לאפליקציות ולמילים. הסמל שבמגש המערכת פותח אותן.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>הצגת ההקדמה שוב</value>
   </data>

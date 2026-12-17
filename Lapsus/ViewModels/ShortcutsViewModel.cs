@@ -18,20 +18,18 @@ public sealed partial class ShortcutsViewModel : ObservableObject
     private readonly AppSettings _settings;
     private readonly bool _supported;
     private readonly HotkeyCapture _capture;
-    private readonly Func<bool> _paidFeatures;
     private readonly Action _dictationKeyChanged;
     private readonly Action _changed;
 
     public ShortcutsViewModel(
         IInputBackend backend, SettingsStore store, AppSettings settings, bool supported, HotkeyCapture capture,
-        Func<bool> paidFeatures, Action dictationKeyChanged, Action changed)
+        Action dictationKeyChanged, Action changed)
     {
         _backend = backend;
         _store = store;
         _settings = settings;
         _supported = supported;
         _capture = capture;
-        _paidFeatures = paidFeatures;
         _dictationKeyChanged = dictationKeyChanged;
         _changed = changed;
 
@@ -127,13 +125,6 @@ public sealed partial class ShortcutsViewModel : ObservableObject
 
         foreach (var (action, label, hint) in SelectionActionRows)
         {
-            if (action == SelectionAction.AddToGlossary && !AppEdition.HasPaidModules)
-                continue;
-#if MAS
-            if (action is SelectionAction.Translate or SelectionAction.ShowTranslation)
-                continue;
-#endif
-
             var saved = SavedSelectionHotkey(action);
             var option = options.FirstOrDefault(o => o.VirtualKey == saved);
             if (option is null && (HotkeyCombo.IsCombo(saved) || HotkeyNames.IsNamedKey(saved)))
@@ -213,7 +204,7 @@ public sealed partial class ShortcutsViewModel : ObservableObject
     }
 
     public bool DictationSupported =>
-        AppEdition.HasPaidModules && _supported && (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS())
+        _supported && (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS())
         && _backend is IDictationHost;
 
     public SelectionHotkeyViewModel? DictationHotkeyRow { get; }
@@ -277,7 +268,7 @@ public sealed partial class ShortcutsViewModel : ObservableObject
     {
         if (_backend is not IDictationHost host)
             return;
-        var on = DictationSupported && _settings.DictationEnabled && _paidFeatures();
+        var on = DictationSupported && _settings.DictationEnabled;
         host.DictationHotkey = on ? _settings.DictationHotkey : 0;
         host.DictationTranslateHotkey = on && DictationTranslateHotkeyRow is not null ? _settings.DictationTranslateHotkey : 0;
     }

@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Selection: nothing selected, or {0} does not answer a copy.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} runs as administrator, so Windows does not let Lapsus press keys in it.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Added to the glossary: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="Lic_Activating" xml:space="preserve">
     <value>Activating…</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Lapsus Plus trial: {0} days left</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: subscription active</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: yours for good</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Everything except neural correction and features added later is free for good. Lapsus Plus adds them.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Renews on {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Yearly, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} free, then {1} a year</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Free until {0}. Then the yearly subscription starts, unless you cancel it in your App Store account settings at least 24 hours before.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Lifetime, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Restore purchases</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Manage subscription</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>The yearly subscription renews automatically unless you cancel it in your App Store account settings at least 24 hours before the period ends. Payment is charged to your Apple Account.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Terms of use</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Privacy policy</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>The App Store is not reachable right now. Try again later.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>The purchase is waiting for approval.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>The purchase did not go through: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>The Lapsus Plus trial has ended, so neural correction is off. Everything else keeps working.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>Neural correction is part of Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>About Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Welcome to Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Continue</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Try again</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Purchases could not be restored: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Voice typing</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Names and code terms to spell your way. Add how the model hears them if it keeps getting them wrong. A misheard word you retype in Latin right after dictating is added here by itself.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>Voice typing is part of Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Microphone access is turned off. Switch Lapsus on in System Settings → Privacy &amp; Security → Microphone.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — done · Esc — cancel</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Listening…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Click into any text field, hold {0} and speak, then let go: the text appears at the cursor. A short press of {0} records hands-free until you press it again. Esc cancels.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>There is more in Settings: keys for a selection (case, transliteration), typing by voice, a local AI model. The tray icon opens it.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>There is more in Settings: keys for a selection (case, transliteration), exceptions for apps and words. The tray icon opens it.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Show the introduction again</value>
   </data>

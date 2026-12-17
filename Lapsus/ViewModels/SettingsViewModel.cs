@@ -48,7 +48,7 @@ public partial class SettingsViewModel : ViewModelBase
         IInputBackend backend, SettingsStore store, AppSettings settings, bool supported,
         DictionaryStore dictionaryStore, ModelStore modelStore, Func<Task> rebuildBrain,
         WordExceptions exceptions, AppExclusions excludedApps, LayoutBadge layoutBadge,
-        AppUpdater updater, LicenseViewModel license, StoreViewModel storeAccess)
+        AppUpdater updater, LicenseViewModel license)
     {
         _backend = backend;
         _layoutBadge = layoutBadge;
@@ -70,10 +70,8 @@ public partial class SettingsViewModel : ViewModelBase
             StatusText = message;
             RefreshPermissionState();
         });
-        // Store is set later in this constructor
         Shortcuts = new ShortcutsViewModel(
-            backend, store, settings, supported, capture, () => Store is not { PaidFeatures: false },
-            () => Voice?.RefreshLabels(), UpdateStatus);
+            backend, store, settings, supported, capture, () => Voice?.RefreshLabels(), UpdateStatus);
         Updates = new UpdatesViewModel(updater, message => StatusText = message);
         Appearance = new AppearanceViewModel(store, settings);
 
@@ -85,12 +83,7 @@ public partial class SettingsViewModel : ViewModelBase
         _switchSystemLayout = settings.SwitchSystemLayout;
         _hotkeyCyclesLayout = settings.HotkeyCyclesLayout;
         _runAtStartup = settings.RunAtStartup;
-        _neuralCorrectionEnabled = settings.NeuralCorrectionEnabled && storeAccess.PaidFeatures && AppEdition.HasPaidModules;
-        if (_neuralCorrectionEnabled != settings.NeuralCorrectionEnabled)
-        {
-            settings.NeuralCorrectionEnabled = false;
-            store.Save(settings);
-        }
+        _neuralCorrectionEnabled = settings.NeuralCorrectionEnabled;
 
         _plainLayoutSwitch = settings.PlainLayoutSwitch;
 
@@ -155,8 +148,6 @@ public partial class SettingsViewModel : ViewModelBase
         };
 
         License = license;
-        Store = storeAccess;
-        Store.AccessChanged += (_, _) => OnStoreAccessChanged();
 
         BuildPreferences(settings.PreferredLayout);
 
@@ -236,9 +227,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     private void EnableNeuralForInstalledModel()
     {
-        if (NeuralLocked)
-            return;
-
         _skipBrainRebuild = true;
         try
         {
@@ -251,29 +239,6 @@ public partial class SettingsViewModel : ViewModelBase
     }
 
     [ObservableProperty] private bool _neuralCorrectionEnabled;
-
-    public StoreViewModel Store { get; }
-
-    public bool NeuralLocked => !Store.PaidFeatures;
-
-    public bool HasPaidModules => AppEdition.HasPaidModules;
-
-    public bool ShowLicenseTab => !AppEdition.IsAppStore;
-    public bool ShowSkipPasswordsHint => !MacSandbox.IsSandboxed;
-
-    private void OnStoreAccessChanged()
-    {
-        OnPropertyChanged(nameof(NeuralLocked));
-        if (NeuralLocked && Voice is { Enabled: true } voice)
-            voice.Enabled = false;
-        Voice?.RefreshLabels();
-        ApplyDictationHotkey();
-        if (!NeuralLocked || !NeuralCorrectionEnabled)
-            return;
-
-        NeuralCorrectionEnabled = false;
-        StatusText = L["Store_TrialEnded"];
-    }
 
     [ObservableProperty] private bool _plainLayoutSwitch;
 
@@ -709,7 +674,7 @@ public partial class SettingsViewModel : ViewModelBase
         {
             _startup.SetEnabled(RunAtStartup);
 
-            if ((PackageIdentity.IsPackaged || MacSandbox.IsSandboxed)
+            if (PackageIdentity.IsPackaged
                 && _startup.IsEnabled is var actual && actual != RunAtStartup)
                 Dispatcher.UIThread.Post(() => RunAtStartup = actual);
         }

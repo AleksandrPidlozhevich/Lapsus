@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Selezione: nulla di selezionato, oppure {0} non risponde alla copia.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} è in esecuzione come amministratore, quindi Windows non permette a Lapsus di premere tasti al suo interno.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Aggiunto al glossario: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Testo della licenza</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Prova di Lapsus Plus: mancano {0} giorni</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: abbonamento attivo</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: acquistato per sempre</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Tutto, tranne la correzione neurale e le funzioni aggiunte in seguito, è gratuito per sempre. Lapsus Plus le aggiunge.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Si rinnova il {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Annuale, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} gratis, poi {1} all'anno</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Gratis fino al {0}. Poi inizia l'abbonamento annuale, a meno che tu non lo annulli nelle impostazioni del tuo account App Store almeno 24 ore prima.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Per sempre, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Ripristina acquisti</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Gestisci abbonamento</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>L'abbonamento annuale si rinnova automaticamente, a meno che tu non lo annulli nelle impostazioni del tuo account App Store almeno 24 ore prima della fine del periodo. Il pagamento viene addebitato sul tuo Apple Account.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Condizioni d'uso</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Informativa sulla privacy</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>L'App Store non è raggiungibile in questo momento. Riprova più tardi.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>L'acquisto è in attesa di approvazione.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>L'acquisto non è andato a buon fine: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>La prova di Lapsus Plus è terminata, quindi la correzione neurale è disattivata. Tutto il resto continua a funzionare.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>La correzione neurale fa parte di Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>Informazioni su Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Benvenuto in Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Continua</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Riprova</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Impossibile ripristinare gli acquisti: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Dettatura vocale</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Nomi e termini da scrivere correttamente, uno per riga, così come vanno digitati. Se un termine suona insolito, aggiungi dopo | come si pronuncia. Una parola sentita male che riscrivete in caratteri latini subito dopo la dettatura viene aggiunta qui da sola.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>La dettatura vocale fa parte di Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Lapsus non ha il permesso di usare il microfono. Consentilo in Impostazioni di Sistema → Privacy e sicurezza → Microfono.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — fatto · Esc — annulla</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>In ascolto…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Fai clic in un campo qualsiasi, tieni premuto {0} e parla: al rilascio il testo compare al cursore. Una pressione breve di {0} registra a mani libere fino alla pressione successiva. Esc annulla.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>Nelle Impostazioni c’è altro: tasti per una selezione (maiuscole, traslitterazione), dettatura vocale, un modello di IA locale. Le apre l’icona nell’area di notifica.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>Nelle Impostazioni c’è altro: tasti per una selezione (maiuscole, traslitterazione), eccezioni per app e parole. Le apre l’icona nell’area di notifica.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Mostra di nuovo l’introduzione</value>
   </data>

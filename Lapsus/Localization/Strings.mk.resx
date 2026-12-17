@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Избор: ништо не е избрано или {0} не одговара на копирање.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} работи како администратор, па Windows не дозволува Lapsus да притиска копчиња во него.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Додадено во речникот: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Текст на лиценцата</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Пробен период на Lapsus Plus. Преостанати денови: {0}</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: претплатата е активна</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: купено засекогаш</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Сè освен невронската поправка и функциите додадени подоцна е бесплатно засекогаш. Lapsus Plus ги додава.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Се обновува на {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Годишно, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} бесплатно, потоа {1} годишно</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Бесплатно до {0}. Потоа започнува годишната претплата, освен ако не ја откажете во поставките на сметката на App Store најмалку 24 часа претходно.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Засекогаш, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Врати ги купувањата</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Управувај со претплатата</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>Годишната претплата се обновува автоматски, освен ако не ја откажете во поставките на сметката на App Store најмалку 24 часа пред крајот на периодот. Плаќањето се наплаќа од вашата Apple Account.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Услови за користење</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Политика за приватност</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>App Store моментално не е достапен. Обидете се подоцна.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>Купувањето чека одобрување.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>Купувањето не успеа: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>Пробниот период на Lapsus Plus заврши, па невронската поправка е исклучена. Сè друго работи како порано.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>Невронската поправка е дел од Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>За Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Добредојдовте во Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Продолжи</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Обиди се повторно</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Купувањата не можеа да се вратат: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Гласовно внесување</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Имиња и термини што треба да се пишуваат точно — по еден во ред, како што треба да се напишат. Ако терминот звучи необично, по | додадете како се изговара. Погрешно слушнат збор што веднаш по диктирањето го претипкате на латиница се додава тука сам.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>Гласовното внесување е дел од Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>На Lapsus не му е дозволено да го користи микрофонот. Дозволете во „Системски поставки“ → „Приватност и безбедност“ → „Микрофон“.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — готово · Esc — откажи</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Слушам…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Кликнете во кое било поле, држете {0} и зборувајте — пуштете и текстот ќе се појави кај курсорот. Кратко притискање на {0} снима без раце до следното притискање. Esc — откажи.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>Во поставките има повеќе: копчиња за избран текст (големи и мали букви, транслитерација), пишување со глас, локален модел со ВИ. Ги отвора иконата во системската лента.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>Во поставките има повеќе: копчиња за избран текст (големи и мали букви, транслитерација), исклучоци за програми и зборови. Ги отвора иконата во системската лента.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Покажи го воведот повторно</value>
   </data>

@@ -54,11 +54,7 @@ public sealed partial class ModelsViewModel : ObservableObject
 
         Found.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasFound));
         Server = new ServerConnectionViewModel(settings.NeuralServer, () => store.Save(settings), "server-key-neural",
-#if MAS
-            "/completions", probe: null, sourceChanged: () =>
-#else
             RemoteLlm.Path, server => RemoteLlm.ProbeAsync(server), sourceChanged: () =>
-#endif
             {
                 if (_neuralEnabled() && !Busy)
                     _ = _rebuildBrain();
@@ -69,15 +65,9 @@ public sealed partial class ModelsViewModel : ObservableObject
 
     private static Localizer L => Localizer.Instance;
 
-#if MAS
-    private static RuntimeCapabilities Capabilities => RuntimeCapabilities.CpuOnly;
-
-    private static string ProviderLabel(string? provider) => provider ?? string.Empty;
-#else
     private static RuntimeCapabilities Capabilities => ComputeDeviceProbe.Capabilities();
 
     private static string ProviderLabel(string? provider) => ComputeDeviceProbe.Label(provider);
-#endif
 
     public ObservableCollection<ModelDescriptor> Installed { get; } = [];
 
@@ -235,11 +225,9 @@ public sealed partial class ModelsViewModel : ObservableObject
         }
     }
 
-    public bool HubSearchOffered => !MacSandbox.IsSandboxed;
-
     private bool CanSearch()
     {
-        return HubSearchOffered && !Busy && !string.IsNullOrWhiteSpace(SearchQuery);
+        return !Busy && !string.IsNullOrWhiteSpace(SearchQuery);
     }
 
     private static bool LooksLikeReference(string query)

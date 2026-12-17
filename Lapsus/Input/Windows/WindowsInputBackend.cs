@@ -280,10 +280,45 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         if (WindowsTextInjection.ReplaceTrailing(backspaces, text))
             return true;
 
-        RaiseDiagnosticFormat("Diag_SendFailed",
-            0, backspaces * 2, 0, text.Length * 2,
-            Marshal.GetLastWin32Error(), WindowsFocusProbe.ForegroundWindowName());
+        ReportSendFailed(backspaces, text);
         return false;
+    }
+
+    private void ReportSendFailed(int backspaces, string text) =>
+        RaiseDiagnosticFormat("Diag_SendFailed", 0, backspaces * 2, 0, text.Length * 2,
+            Marshal.GetLastWin32Error(), WindowsFocusProbe.ForegroundWindowName());
+
+    private const int PacedBackspaceMs = 5;
+
+    // WinUI editors (new Notepad) garble typed bursts; one paste goes in whole
+    protected override async Task<bool> ReplaceTypedAsync(int backspaces, string text)
+    {
+        // consoles keep up with typed bursts, and Ctrl+V there may be a command (vim's block select)
+        if (InTerminal())
+            return TryInject(backspaces, text);
+
+        var saved = text.Length == 0 ? null : await Task.Run(WindowsClipboard.CaptureSnapshot).ConfigureAwait(true);
+        if (saved is { Complete: false })
+            return TryInject(backspaces, text);
+
+        if (!await Task.Run(() => WindowsTextInjection.SendBackspacesPaced(backspaces, PacedBackspaceMs))
+                .ConfigureAwait(true))
+        {
+            ReportSendFailed(backspaces, text);
+            return false;
+        }
+
+        if (text.Length == 0)
+            return true;
+
+        _savedClipboard = saved;
+        _clipboardDirty = false;
+        _pasteRead = null;
+        // the line is already gone: if the paste can't start, type the text rather than lose it
+        var pasted = await PasteTextAsync(text).ConfigureAwait(true)
+                     || WindowsTextInjection.ReplaceTrailing(0, text);
+        await RestoreClipboardAsync().ConfigureAwait(true);
+        return pasted;
     }
 
     // browsers drop characters when hundreds of keys arrive at once; one paste is one edit
@@ -315,11 +350,13 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
     // restore only after the target read the text, or the old contents could land in the field
     private static async Task RestoreAfterReadAsync(WindowsClipboard.Snapshot? saved, Task<WindowsClipboard.PasteOutcome> read)
     {
-        if (await Task.WhenAny(read, Task.Delay(PasteReadTimeoutMs)).ConfigureAwait(true) != read
-            || read.Result != WindowsClipboard.PasteOutcome.Read)
+        var answered = await Task.WhenAny(read, Task.Delay(PasteReadTimeoutMs)).ConfigureAwait(true) == read;
+        if (answered && read.Result != WindowsClipboard.PasteOutcome.Read)
             return;
 
-        await Task.Delay(AfterReadMs).ConfigureAwait(true);
+        // unread: the paste went nowhere, so give the user's clipboard back instead of leaving our text in it
+        if (answered)
+            await Task.Delay(AfterReadMs).ConfigureAwait(true);
         if (WindowsClipboard.Promise.IsOwner)
             await Task.Run(() => WindowsClipboard.RestoreSnapshot(saved)).ConfigureAwait(true);
     }
@@ -346,28 +383,25 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return _focus.ForegroundProcessName();
     }
 
-    protected override string? PlatformInputBlockedReason(bool passwords)
+    protected override string? PlatformInputBlockedReason(bool passwords, bool ime)
     {
+        if (WindowsFocusProbe.ForegroundOutranksUs())
+            return Localizer.Instance.Format("Diag_ElevatedApp", ForegroundProcessName() ?? "?");
 
         if (passwords && _focus.IsPassword(_focus.Read().Focus))
             return Localizer.Instance["Diag_SecureField"];
 
-        if (InstalledLayouts.IsImeLanguage(ForegroundKeyboardLayout()))
+        if (ime && InstalledLayouts.IsImeLanguage(ForegroundKeyboardLayout()))
             return Localizer.Instance["Diag_ImeActive"];
 
         return null;
     }
 
-    protected override string? SelectionBlockedReason()
-    {
-        if (!InstalledLayouts.IsKoreanLanguage(ForegroundKeyboardLayout()))
-            return base.SelectionBlockedReason();
+    private const int PasswordCheckWaitMs = 1000;
 
-        if (IsExcludedApp(out var process))
-            return Localizer.Instance.Format("Diag_AppExcluded", process);
-
-        return _focus.IsPassword(_focus.Read().Focus) ? Localizer.Instance["Diag_SecureField"] : null;
-    }
+    // right after a window switch the password check is still running and would read as a password field
+    protected override Task SettleFocusChecksAsync() =>
+        Task.WhenAny(_focus.PasswordChecksDone(_focus.Read().Focus), Task.Delay(PasswordCheckWaitMs));
 
     protected override string? TypingBlockedReason()
     {
@@ -384,8 +418,15 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     private Task<WindowsClipboard.PasteOutcome>? _pasteRead;
 
+    // Ctrl+C with nothing selected stops the running program there, and Ctrl+V types into the prompt
+    private static bool InTerminal() => WindowsFocusProbe.ForegroundWindowName()
+        is "CASCADIA_HOSTING_WINDOW_CLASS" or "ConsoleWindowClass" or "mintty" or "VirtualConsoleClass";
+
     protected override async Task<bool> SelectionIsReadOnlyAsync()
     {
+        if (InTerminal())
+            return true;
+
         try
         {
             // a page in a browser or a PDF: pasting there does nothing, so the translation goes to the popup
@@ -405,7 +446,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         _pasteRead = null;
 
         var before = WindowsClipboard.SequenceNumber();
-        if (!WindowsTextInjection.SendCtrlChord(VK_C))
+        if (!WindowsTextInjection.SendCtrlChord(InTerminal() ? (byte)VK_INSERT : VK_C))
             return null;
 
         for (var waited = 0; waited < CopyTimeoutMs; waited += CopyPollMs)
@@ -431,22 +472,49 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         return null;
     }
 
-    protected override Task<bool> PasteTextAsync(string text)
+    protected override async Task<bool> PasteTextAsync(string text)
     {
         if (WindowsClipboard.Promise.Offer(text, ForegroundProcessId()) is not { } read)
         {
             RaiseDiagnosticFormat("Diag_ClipboardFailed", Marshal.GetLastWin32Error().ToString());
-            return Task.FromResult(false);
+            return false;
         }
 
         _clipboardDirty = true;
         _pasteRead = read;
+        await ClipboardWatchersDoneAsync().ConfigureAwait(true);
         if (WindowsTextInjection.SendCtrlChord(VK_V))
-            return Task.FromResult(true);
+            return true;
 
         _pasteRead = null;
         RaiseDiagnosticFormat("Diag_ClipboardFailed", Marshal.GetLastWin32Error().ToString());
-        return Task.FromResult(false);
+        return false;
+    }
+
+    private const int WatchersQuietMs = 80;
+    private const int WatchersMaxMs = 500;
+
+    // clipboard watchers (Enpass, Qt apps) hold the clipboard open while they read a change; a Ctrl+V then pastes nothing
+    private static async Task ClipboardWatchersDoneAsync()
+    {
+        var start = Environment.TickCount64;
+        while (Environment.TickCount64 - start < WatchersMaxMs)
+        {
+            await Task.Delay(20).ConfigureAwait(true);
+            var last = Math.Max(start, WindowsClipboard.Promise.LastRequestAt);
+            if (Environment.TickCount64 - last >= WatchersQuietMs)
+                return;
+        }
+    }
+
+    private const int PasteLandTimeoutMs = 1500;
+
+    protected override async Task<bool> PasteLandedAsync()
+    {
+        if (_pasteRead is not { } read)
+            return true;
+        return await Task.WhenAny(read, Task.Delay(PasteLandTimeoutMs)).ConfigureAwait(true) == read
+               && read.Result == WindowsClipboard.PasteOutcome.Read;
     }
 
     protected override async Task RestoreClipboardAsync()

@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Markering: inget är markerat, eller så svarar {0} inte på en kopiering.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} körs som administratör, så Windows låter inte Lapsus trycka på tangenter i det.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Tillagt i ordlistan: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Licenstext</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Provperiod för Lapsus Plus: {0} dagar kvar</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: prenumeration aktiv</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: köpt för alltid</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Allt utom neural rättning och funktioner som tillkommer senare är gratis för alltid. Lapsus Plus lägger till dem.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Förnyas den {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Årsvis, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} gratis, sedan {1} per år</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Gratis till och med {0}. Därefter startar årsprenumerationen om du inte säger upp den i inställningarna för ditt App Store-konto senast 24 timmar innan.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>För alltid, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Återställ köp</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Hantera prenumeration</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>Årsprenumerationen förnyas automatiskt om du inte säger upp den i inställningarna för ditt App Store-konto senast 24 timmar innan perioden tar slut. Betalningen dras från ditt Apple Account.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Användarvillkor</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Integritetspolicy</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>App Store går inte att nå just nu. Försök igen senare.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>Köpet väntar på godkännande.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>Köpet gick inte igenom: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>Provperioden för Lapsus Plus är slut, så neural rättning är avstängd. Allt annat fungerar som förut.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>Neural rättning ingår i Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>Om Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Välkommen till Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Fortsätt</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Försök igen</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Köpen kunde inte återställas: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Röstinmatning</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Namn och termer som ska bli rätt, en per rad, stavade som de ska skrivas. Om en term låter ovanlig, lägg till efter | hur den låter. Ett felhört ord som du skriver om med latinska bokstäver direkt efter dikteringen läggs till här av sig självt.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>Röstinmatning ingår i Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Lapsus får inte använda mikrofonen. Tillåt det under Systeminställningar → Integritet och säkerhet → Mikrofon.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — klart · Esc — avbryt</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Lyssnar…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Klicka i valfritt fält, håll ned {0} och tala — släpp så visas texten vid markören. Ett kort tryck på {0} spelar in handsfree tills du trycker igen. Esc avbryter.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>Det finns mer i Inställningar: tangenter för markerad text (versaler och gemener, translitterering), diktering, en lokal AI-modell. Ikonen i meddelandefältet öppnar dem.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>Det finns mer i Inställningar: tangenter för markerad text (versaler och gemener, translitterering), undantag för appar och ord. Ikonen i meddelandefältet öppnar dem.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Visa introduktionen igen</value>
   </data>

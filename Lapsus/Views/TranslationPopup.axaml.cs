@@ -57,7 +57,11 @@ public partial class TranslationPopup : Window
         if (PointerAnchor.Read() is { } at)
         {
             popup.Position = new PixelPoint(at.Left + 12, at.Bottom + 8);
-            popup.Opened += (_, _) =>
+            // on Opened SizeToContent has not shrunk the window yet, so place it again once it has its real size
+            popup.Opened += (_, _) => Place();
+            popup.SizeChanged += (_, _) => Place();
+
+            void Place()
             {
                 var screen = popup.Screens.ScreenFromPoint(new PixelPoint(at.Left, at.Top)) ?? popup.Screens.Primary;
                 var area = screen?.WorkingArea ?? new PixelRect(0, 0, 1920, 1080);
@@ -65,7 +69,7 @@ public partial class TranslationPopup : Window
                 var x = Math.Clamp(at.Left + 12, area.X, Math.Max(area.X, area.Right - size.Width));
                 var y = at.Bottom + 8 + size.Height > area.Bottom ? at.Top - 8 - size.Height : at.Bottom + 8;
                 popup.Position = new PixelPoint(x, Math.Max(area.Y, y));
-            };
+            }
         }
         popup.Show();
         popup.Activate();
