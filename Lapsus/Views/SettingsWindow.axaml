@@ -14,7 +14,7 @@
         Title="{Binding L[Window_Title]}"
         FlowDirection="{Binding FlowDirection}"
         Width="780"
-        Height="530"
+        Height="600"
         CanResize="True"
         ShowInTaskbar="True"
         WindowStartupLocation="CenterScreen">
@@ -105,7 +105,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource LapsusBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="14" />
+            <Setter Property="Padding" Value="16" />
             <!-- Tight blur: the page's scroll viewer clips anything wider at the card's left edge. -->
             <Setter Property="BoxShadow" Value="0 1 2 0 #26000000, 0 5 12 -5 #40000000" />
         </Style>
@@ -265,17 +265,19 @@
                 <ControlTemplate>
                     <DockPanel LastChildFill="True">
                         <Border DockPanel.Dock="Left" Width="176" Margin="0,12,16,12"
-                                VerticalAlignment="Top"
                                 Background="{DynamicResource LapsusCardBrush}"
                                 BorderBrush="{DynamicResource LapsusBorderBrush}"
                                 BorderThickness="1" CornerRadius="8" Padding="4"
                                 BoxShadow="0 1 2 0 #26000000, 0 5 12 -5 #40000000"
                                 ClipToBounds="True">
                             <!-- Fits the default window; the clip keeps a screen-capped, scaled-up window from spilling onto the status bar. -->
-                            <StackPanel>
-                                <TextBox Name="PART_Search" Classes="search" Margin="0,0,0,4"
+                            <!-- Full height: the version/update footer sits at the bottom, matching the page card. -->
+                            <DockPanel>
+                                <TextBox Name="PART_Search" DockPanel.Dock="Top" Classes="search" Margin="0,0,0,4"
                                          PlaceholderText="{Binding L[Model_SearchLabel]}"
                                          AutomationProperties.Name="{Binding L[Model_SearchLabel]}" />
+                                <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
+                                <ContentPresenter DockPanel.Dock="Bottom" Content="{TemplateBinding Tag}" />
                                 <Panel>
                                     <!-- One highlight that glides to the clicked item (moved from code-behind). -->
                                     <Border Name="PART_Indicator" VerticalAlignment="Top" IsHitTestVisible="False"
@@ -291,9 +293,7 @@
                                     <ItemsPresenter Name="PART_ItemsPresenter"
                                                     ItemsPanel="{TemplateBinding ItemsPanel}" />
                                 </Panel>
-                                <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
-                                <ContentPresenter Content="{TemplateBinding Tag}" />
-                            </StackPanel>
+                            </DockPanel>
                         </Border>
                         <ContentPresenter Name="PART_SelectedContentHost"
                                           Content="{TemplateBinding SelectedContent}"
@@ -306,7 +306,7 @@
         <Style Selector="TabControl.settings > TabItem">
             <Setter Property="FontSize" Value="13" />
             <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Padding" Value="10,8" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <!-- Never painted: Fluent's own hover/selected fills would fight the sliding indicator. -->
@@ -574,7 +574,7 @@
     <LayoutTransformControl x:Name="Root">
     <DockPanel LastChildFill="True">
 
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="20,14,20,12">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="20,14,20,0">
             <Viewbox Grid.Column="0" Stretch="Uniform" MaxHeight="52"
                      HorizontalAlignment="Left" VerticalAlignment="Center">
                 <Svg x:Name="AppLogo" Width="320" Height="124" Path="/Assets/theme-dark.svg" />
@@ -669,7 +669,8 @@
             </TabControl.Tag>
             <TabControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <StackPanel Spacing="2" />
+                    <!-- Rows share the sidebar height, so the list reaches the footer. -->
+                    <UniformGrid Columns="1" />
                 </ItemsPanelTemplate>
             </TabControl.ItemsPanel>
 
@@ -711,7 +712,7 @@
                         </Border>
 
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Section_Correction]}" />
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
                                     <TextBlock Grid.Column="0" Text="{Binding CaptureLabel}"
@@ -724,7 +725,7 @@
                                     <TextBlock Classes="hint" Text="{Binding AutoModeBlockedHint}" />
                                 </Border>
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding AutoModeSwitchEnabled}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[AutoCorrect]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[AutoCorrect_Hint]}" />
@@ -732,7 +733,7 @@
                                     <ToggleSwitch AutomationProperties.Name="{Binding L[AutoCorrect]}" Grid.Column="1" Classes="bare" IsChecked="{Binding AutoMode}" />
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding AutoFixTyposSwitchEnabled}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[AutoFixTypos]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[AutoFixTypos_Hint]}" />
@@ -740,7 +741,7 @@
                                     <ToggleSwitch AutomationProperties.Name="{Binding L[AutoFixTypos]}" Grid.Column="1" Classes="bare" IsChecked="{Binding AutoFixTypos}" />
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[LearnWordPairs]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[LearnWordPairs_Hint]}" />
@@ -752,7 +753,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}"
                                       IsVisible="{Binding IsLayoutBadgeSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[WordHints]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[WordHints_Hint]}" />
@@ -761,7 +762,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding AutoModeSwitchEnabled}"
                                       IsVisible="{Binding IsLayoutBadgeSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[AutoFixSignal]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[AutoFixSignal_Hint]}" />
@@ -769,7 +770,7 @@
                                     <ToggleSwitch AutomationProperties.Name="{Binding L[AutoFixSignal]}" Grid.Column="1" Classes="bare" IsChecked="{Binding AutoFixSignal}" />
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[PlainSwitch]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[PlainSwitch_Hint]}" />
@@ -781,10 +782,10 @@
                         </Border>
 
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Section_Layout]}" />
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[SwitchLayout]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[SwitchLayout_Hint]}" />
@@ -793,7 +794,7 @@
                                                   IsChecked="{Binding SwitchSystemLayout}" />
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[HotkeyCyclesLayout]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[HotkeyCyclesLayout_Hint]}" />
@@ -803,7 +804,7 @@
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto"
                                       IsVisible="{Binding IsLayoutBadgeSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[Badge_Label]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[Badge_Hint]}" />
@@ -815,7 +816,7 @@
                         </Border>
 
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Section_System]}" />
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsStartupSupported}">
                                     <TextBlock Grid.Column="0" Text="{Binding L[StartAtLogin]}"
@@ -856,7 +857,7 @@
                     <StackPanel x:Name="HotkeysList" Spacing="12">
 
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Hotkey_Label]}" />
 
                                 <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="6">
@@ -880,7 +881,7 @@
 
                         <!-- The same field as the introduction's last step: the hotkey works here too. -->
                         <Border Classes="card" IsVisible="{Binding IsSupported}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Onb_Try_Title]}" />
                                 <TextBlock Classes="hint" Text="{Binding TryText}" />
                                 <TextBox PlaceholderText="{Binding TrySample}" />
@@ -922,10 +923,10 @@
                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel x:Name="AppsList" Spacing="12">
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Apps_GeneralTitle]}" />
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[SkipPasswords]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[SkipPasswords_Hint]}"
@@ -935,7 +936,7 @@
                                                   IsChecked="{Binding SkipPasswordFields}" />
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Pausing.IsGameSupported}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[PauseInGames]}"
                                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[PauseInGames_Hint]}" />
@@ -945,7 +946,7 @@
                             </StackPanel>
                         </Border>
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[ExcludedApps_Label]}" />
                                 <TextBlock Classes="hint" TextWrapping="Wrap"
                                            Text="{Binding L[ExcludedApps_Hint]}" />
@@ -1056,7 +1057,7 @@
                         </Border>
 
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Dict_Label]}" />
                                 <TextBlock Classes="hint" Text="{Binding L[Dict_Hint]}" />
 
@@ -1143,7 +1144,7 @@
                         </Border>
 
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Excluded_Label]}" />
                                 <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding L[Excluded_Hint]}" />
 
@@ -1208,7 +1209,7 @@
                     <StackPanel x:Name="AiList" Spacing="12">
 
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSupported}">
                                     <TextBlock Grid.Column="0" Classes="sectionTitle" Text="{Binding L[Neural_Toggle]}"
                                                VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
@@ -1362,7 +1363,7 @@
 
 
                         <Border Classes="card" IsVisible="{Binding Translation, Converter={x:Static ObjectConverters.IsNotNull}}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Translation_Label]}" />
                                 <TextBlock Classes="hint" Text="{Binding L[Translation_Hint]}" />
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
@@ -1532,7 +1533,7 @@
                     <StackPanel x:Name="VoiceList" Spacing="12">
 
                         <Border Classes="card">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <Grid ColumnDefinitions="*,Auto">
                                     <TextBlock Grid.Column="0" Classes="sectionTitle" Text="{Binding L[Voice_Toggle]}"
                                                VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
@@ -1683,7 +1684,7 @@
                                         </Grid>
                                         <StackPanel Spacing="8">
                                             <Grid ColumnDefinitions="*,Auto">
-                                                <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                                     <TextBlock Text="{Binding L[Voice_KeepLatin]}" TextWrapping="Wrap" />
                                                     <TextBlock Classes="hint" Text="{Binding L[Voice_KeepLatinHint]}" />
                                                 </StackPanel>
@@ -1691,7 +1692,7 @@
                                                               IsChecked="{Binding Voice.KeepEnglishTermsLatin, FallbackValue=True}" />
                                             </Grid>
                                             <Grid ColumnDefinitions="*,Auto">
-                                                <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                                     <TextBlock Text="{Binding L[Voice_SpokenPunctuation]}" TextWrapping="Wrap" />
                                                     <TextBlock Classes="hint" Text="{Binding L[Voice_SpokenPunctuationHint]}" />
                                                 </StackPanel>
@@ -1699,7 +1700,7 @@
                                                               IsChecked="{Binding Voice.SpokenPunctuation, FallbackValue=True}" />
                                             </Grid>
                                             <Grid ColumnDefinitions="*,Auto">
-                                                <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                                <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                                     <TextBlock Text="{Binding L[Voice_RemoveFillers]}" TextWrapping="Wrap" />
                                                     <TextBlock Classes="hint" Text="{Binding L[Voice_RemoveFillersHint]}" />
                                                 </StackPanel>
@@ -1787,13 +1788,13 @@
                         </Border>
 
                         <Border Classes="card" IsVisible="{Binding Voice.ShowUsage, FallbackValue=False}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Voice_UsageTitle]}" />
                                 <TextBlock Classes="hint" Text="{Binding Voice.TryIt}" />
 
                                 <Grid ColumnDefinitions="*,Auto"
                                       IsVisible="{Binding Voice.ButtonSupported, FallbackValue=False}">
-                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
                                         <TextBlock Text="{Binding L[Voice_ShowButton]}" TextWrapping="Wrap" />
                                         <TextBlock Classes="hint" Text="{Binding L[Voice_ShowButtonHint]}" />
                                     </StackPanel>
@@ -2039,7 +2040,7 @@
                         </Border>
 
                         <Border Classes="card" IsVisible="{Binding Store.IsStoreBuild}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
                                     <Button Classes="notice" Content="{Binding Store.YearlyLabel}"
                                             Command="{Binding Store.SubscribeCommand}"
@@ -2079,7 +2080,7 @@
                         </Border>
 
                         <Border Classes="card" IsVisible="{Binding !Store.IsStoreBuild}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Lic_Key_Label]}" />
                                 <TextBox Text="{Binding License.KeyInput, Mode=TwoWay}"
                                          PlaceholderText="{Binding L[Lic_Key_Watermark]}"
@@ -2105,7 +2106,7 @@
                         </Border>
 
                         <Border Classes="card" IsVisible="{Binding !Store.IsStoreBuild}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="14">
                                 <TextBlock Classes="hint" Text="{Binding L[Lic_Buy_Hint]}" />
                                 <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
                                     <Button Content="{Binding L[Lic_BuyPro]}"
