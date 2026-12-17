@@ -30,10 +30,6 @@ internal sealed class SingleInstance : IDisposable
 
     public static SingleInstance? TryAcquire(bool waitForPrevious = false)
     {
-        // sandbox denies named mutexes in /tmp/.dotnet/shm; Launch Services blocks a second copy instead
-        if (MacSandbox.IsSandboxed)
-            return new SingleInstance(new Mutex(true), null);
-
         var mutex = new Mutex(true, MutexName, out var createdNew);
 
         if (!createdNew && waitForPrevious)
@@ -73,9 +69,6 @@ internal sealed class SingleInstance : IDisposable
 
     public void StartWatching(Action onShowRequested)
     {
-        if (MacSandbox.IsSandboxed)
-            return;
-
         var thread = new Thread(() =>
         {
             try

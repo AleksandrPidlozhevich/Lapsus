@@ -12,7 +12,6 @@ using Lapsus.Audio;
 using Lapsus.Input;
 using Lapsus.Input.Dictation;
 using Lapsus.Licensing;
-using Lapsus.Licensing.AppStore;
 using Lapsus.Localization;
 using Lapsus.Neural;
 using Lapsus.Settings;
@@ -42,14 +41,11 @@ public partial class App : Application
     private WordExceptions? _exceptions;
     private AppExclusions? _excludedApps;
     private LayoutBadge? _layoutBadge;
-#if !MAS
     private DictationEngine? _dictationEngine;
     private DictationSession? _dictation;
     private DictationIndicator? _dictationIndicator;
     private readonly DictationHistory _translations = new(() => DateTime.UtcNow);
-#endif
 
-    private StoreViewModel? _storeViewModel;
     private LicenseReminder? _licenseReminder;
 
     private Window? _onboardingWindow;
@@ -79,7 +75,7 @@ public partial class App : Application
             return;
         }
 
-        if (OperatingSystem.IsMacOS() && !MacSandbox.IsSandboxed)
+        if (OperatingSystem.IsMacOS())
             _ = Task.Run(MacOsStartupRegistration.RefreshIfEnabled);
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
@@ -138,19 +134,13 @@ public partial class App : Application
                 licenses, licenseStatus, ShowLicensePage, () => _licenseReminder?.Close());
             _licenseReminder = new LicenseReminder(licenseStatus, licenseViewModel);
 
-            _storeViewModel = new StoreViewModel(StorePurchasesFactory.CreateForCurrentBuild());
-            _ = _storeViewModel.RefreshAsync();
-
             _settingsViewModel = new SettingsViewModel(
                 _backend, store, settings, supported, _dictionaryStore, _modelStore,
-                _brain.RebuildAsync, _exceptions, _excludedApps, _layoutBadge, _updater, licenseViewModel,
-                _storeViewModel);
+                _brain.RebuildAsync, _exceptions, _excludedApps, _layoutBadge, _updater, licenseViewModel);
             _brain.Settings = _settingsViewModel;
 
-#if !MAS
             SetupDictation(settings, store);
             SetupTranslation(settings, store);
-#endif
 
             SetupTrayIcon(desktop);
             ActualThemeVariantChanged += (_, _) => ApplyThemedIcon();
@@ -206,7 +196,6 @@ public partial class App : Application
                 loc.Format("Notify_DictMissingBody", string.Join(", ", fresh.Select(d => d.DisplayName))));
     }
 
-#if !MAS
     private void SetupDictation(AppSettings settings, SettingsStore store)
     {
         if (_backend is not IDictationHost host || _settingsViewModel is null || _dictionaryStore is null)
@@ -226,6 +215,7 @@ public partial class App : Application
             () => _settingsViewModel.SettingsSnapshot().DictationEnabled && _settingsViewModel.Voice?.Removing != true,
             translator: () => _backend?.Translator);
         _dictationIndicator.ButtonClicked = _dictation.Toggle;
+        _dictationIndicator.ButtonCancelled = _dictation.Cancel;
         if (settings is { DictationButtonX: { } x, DictationButtonY: { } y })
             _dictationIndicator.ButtonSpot = new PixelPoint(x, y);
         _dictationIndicator.ButtonMoved = spot =>
@@ -239,8 +229,7 @@ public partial class App : Application
         history.Changed += () => stats.NoteDictation(history.Recent()[0]);
 
         void UpdateButton() => _dictationIndicator?.SetButton(
-            supported && OperatingSystem.IsWindows() && settings.DictationEnabled && settings.DictationShowButton
-            && !_settingsViewModel.NeuralLocked,
+            supported && OperatingSystem.IsWindows() && settings.DictationEnabled && settings.DictationShowButton,
             settings.DictationHotkey == 0 ? "" : HotkeyName(),
             Localizer.Instance.Format("Voice_ButtonTip", settings.DictationHotkey == 0 ? "—" : HotkeyName()));
 
@@ -272,7 +261,6 @@ public partial class App : Application
                 _dictation?.Cancel();
                 return _dictationEngine is { } engine ? Task.Run(engine.Unload) : Task.CompletedTask;
             },
-            locked: () => _settingsViewModel.NeuralLocked,
             deviceLabel: () => _dictationEngine?.DeviceLabel ?? "",
             layouts: host.InstalledLanguages,
             recommend: languages => SpeechModelCatalog.Recommended(
@@ -299,9 +287,7 @@ public partial class App : Application
         };
         timer.Start();
     }
-#endif
 
-#if !MAS
     // never freed at exit: native threads may still be decoding
     private void SetupTranslation(AppSettings settings, SettingsStore store)
     {
@@ -317,8 +303,8 @@ public partial class App : Application
             var target = app is not null && settings.TranslationAppTargets.TryGetValue(app, out var own)
                 ? own
                 : settings.TranslationTarget;
-            var back = settings.TranslationBack
-                       ?? host?.InstalledLanguages().FirstOrDefault(l => !string.Equals(l, target, StringComparison.OrdinalIgnoreCase));
+            var back = TranslationLanguages.BackFor(target, settings.TranslationBack, settings.TranslationTarget,
+                host?.InstalledLanguages() ?? []);
             var sources = new Lazy<IReadOnlyList<DictionarySource>>(() => _dictionaryStore?.Installed() ?? []);
             return new TranslationOptions(target, back, settings.TranslationStyle, settings.TranslationGlossary,
                 back is null ? null : (text, language) => KnownShare(sources.Value, text, language));
@@ -401,7 +387,6 @@ public partial class App : Application
             }
         });
     }
-#endif
 
     private async Task CheckForUpdateLaterAsync()
     {
@@ -423,13 +408,8 @@ public partial class App : Application
                 desktop.Shutdown();
             },
             _settingsViewModel?.Pausing,
-#if MAS
-            null,
-            null,
-#else
             _dictation?.History,
             _translations,
-#endif
             text => _ = (_backend as IDictationHost)?.CopyDictatedTextAsync(text));
 
         _trayIcon = new TrayIcon
@@ -478,7 +458,6 @@ public partial class App : Application
         {
         }
 
-#if !MAS
         try
         {
             _dictation?.Dispose();
@@ -489,7 +468,6 @@ public partial class App : Application
         catch
         {
         }
-#endif
 
         try
         {

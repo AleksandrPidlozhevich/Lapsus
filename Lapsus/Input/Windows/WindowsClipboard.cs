@@ -18,6 +18,13 @@ internal static class WindowsClipboard
 
     private const int MaxSnapshotBytes = 64 * 1024 * 1024;
 
+    private const uint CfBitmap = 2;
+    private const uint CfMetafilePict = 3;
+    private const uint CfPalette = 9;
+    private const uint CfEnhMetafile = 14;
+    private const uint CfPrivateFirst = 0x0200;
+    private const uint CfGdiObjLast = 0x03FF;
+
     private const uint CfOwnerDisplay = 0x0080;
 
     private const uint CfDspText = 0x0081;
@@ -51,7 +58,7 @@ internal static class WindowsClipboard
             var total = 0;
             for (var format = EnumClipboardFormats(0); format != 0; format = EnumClipboardFormats(format))
             {
-                if (IsSyntheticFormat(format))
+                if (IsSyntheticFormat(format) || !IsMemoryFormat(format))
                     continue;
 
                 var handle = GetClipboardData(format);
@@ -254,6 +261,11 @@ internal static class WindowsClipboard
         return format is CfOwnerDisplay or CfDspText or CfDspBitmap or CfDspMetafilePict or CfDspEnhMetafile;
     }
 
+    // GDI handles and private formats aren't HGLOBALs: GlobalSize on them kills the process with heap corruption
+    internal static bool IsMemoryFormat(uint format) =>
+        format is not (CfBitmap or CfMetafilePict or CfPalette or CfEnhMetafile)
+            and not (>= CfPrivateFirst and <= CfGdiObjLast);
+
     private static bool TryOpen(IntPtr owner = default)
     {
         for (var attempt = 0; attempt < OpenAttempts; attempt++)
@@ -298,6 +310,8 @@ internal static class WindowsClipboard
         private static TaskCompletionSource<PasteOutcome>? _outcome;
 
         public static bool IsOwner => _window != IntPtr.Zero && GetClipboardOwner() == _window;
+
+        public static long LastRequestAt { get; private set; }
 
         public static Task<PasteOutcome>? Offer(string text, uint targetPid)
         {
@@ -352,6 +366,7 @@ internal static class WindowsClipboard
                 switch (msg)
                 {
                     case WmRenderFormat when (uint)wParam == CF_UNICODETEXT && _text is { } text:
+                        LastRequestAt = Environment.TickCount64;
                         var decision = Decide(ReaderProcess(), (uint)Environment.ProcessId, _target);
                         if (decision != RenderFor.Nobody && Place(text) && decision == RenderFor.Target)
                             _outcome?.TrySetResult(PasteOutcome.Read);

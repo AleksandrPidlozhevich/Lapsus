@@ -6,6 +6,17 @@ namespace Lapsus.Core.Tests;
 public class TranslationPromptTests
 {
     [Theory]
+    [InlineData("uk", "en", "uk", "en")]   // ordinary: own choice
+    [InlineData("en", "en", "uk", "uk")]   // app rule picked the back language: back goes to the main target
+    [InlineData("uk", "uk", "uk", "de")]   // back equal to the main target: first other installed language
+    [InlineData("ja", null, "uk", "uk")]   // no choice: first installed language that is not the target
+    [InlineData("uk", null, "uk", "de")]
+    public void Text_already_in_the_target_has_somewhere_else_to_go(string target, string? chosen, string main, string expected)
+    {
+        Assert.Equal(expected, TranslationLanguages.BackFor(target, chosen, main, ["uk", "de"]));
+    }
+
+    [Theory]
     [InlineData("  Привіт  ", "uk", "Ukrainian", "Привіт")]
     [InlineData("  Bonjour  ", "ja", "Japanese", "Bonjour")]
     [InlineData(" 안녕하세요 ", "es", "Spanish", "안녕하세요")]

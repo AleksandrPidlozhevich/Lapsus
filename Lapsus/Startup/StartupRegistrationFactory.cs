@@ -11,9 +11,7 @@ internal static class StartupRegistrationFactory
                 ? new WindowsStoreStartupRegistration()
                 : new WindowsStartupRegistration();
         if (OperatingSystem.IsMacOS())
-            return MacSandbox.IsSandboxed && OperatingSystem.IsMacOSVersionAtLeast(13)
-                ? new MacOsSandboxStartupRegistration()
-                : new MacOsStartupRegistration();
+            return new MacOsStartupRegistration();
         if (OperatingSystem.IsLinux())
             return new LinuxStartupRegistration();
 

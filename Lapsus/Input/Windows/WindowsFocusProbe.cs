@@ -129,6 +129,15 @@ internal sealed class WindowsFocusProbe
         return _focusCheck is { IsCompleted: true, Result: true };
     }
 
+    public Task PasswordChecksDone(IntPtr focus)
+    {
+        if (!SkipPasswordFields)
+            return Task.CompletedTask;
+
+        EnsureFocusCheckStarted(focus);
+        return Task.WhenAll(_eventCheck ?? Task.CompletedTask, _focusCheck!);
+    }
+
     private void EnsureFocusCheckStarted(IntPtr focus)
     {
         if (_focusCheck is not null && focus == _passwordCheckedFocus)
@@ -187,6 +196,71 @@ internal sealed class WindowsFocusProbe
             CloseHandle(process);
         }
     }
+
+    private static readonly bool SelfElevated = IsElevated(GetCurrentProcess());
+
+    private static (IntPtr Window, bool Outranks) _elevationChecked;
+
+    // Windows drops keys a normal process sends to an elevated window, and says nothing about it
+    public static bool ForegroundOutranksUs()
+    {
+        if (SelfElevated)
+            return false;
+
+        var window = GetForegroundWindow();
+        if (_elevationChecked is var (checkedWindow, outranks) && checkedWindow == window && window != IntPtr.Zero)
+            return outranks;
+
+        outranks = WindowIsElevated(window);
+        _elevationChecked = (window, outranks);
+        return outranks;
+    }
+
+    private static bool WindowIsElevated(IntPtr window)
+    {
+        GetWindowThreadProcessId(window, out var pid);
+        if (pid == 0)
+            return false;
+
+        var process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid);
+        if (process == IntPtr.Zero)
+            return false;
+
+        try
+        {
+            return IsElevated(process);
+        }
+        finally
+        {
+            CloseHandle(process);
+        }
+    }
+
+    private static bool IsElevated(IntPtr process)
+    {
+        const uint tokenQuery = 0x0008;
+        const int tokenElevation = 20;
+        if (!OpenProcessToken(process, tokenQuery, out var token))
+            return false;
+
+        try
+        {
+            return GetTokenInformation(token, tokenElevation, out var elevated, sizeof(int), out _) && elevated != 0;
+        }
+        finally
+        {
+            CloseHandle(token);
+        }
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr GetCurrentProcess();
+
+    [DllImport("advapi32.dll", SetLastError = true)]
+    private static extern bool OpenProcessToken(IntPtr process, uint access, out IntPtr token);
+
+    [DllImport("advapi32.dll", SetLastError = true)]
+    private static extern bool GetTokenInformation(IntPtr token, int infoClass, out int info, int length, out int returned);
 
     public static string ForegroundWindowName()
     {

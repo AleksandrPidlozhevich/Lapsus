@@ -77,12 +77,12 @@ internal sealed partial class MacOSInputBackend
         return name == "?" ? null : name;
     }
 
-    protected override string? PlatformInputBlockedReason(bool passwords)
+    protected override string? PlatformInputBlockedReason(bool passwords, bool ime)
     {
         if (passwords && SkipPasswordFields && IsSecureInputEnabled())
             return Localizer.Instance["Diag_SecureField"];
 
-        if (MacInstalledLayouts.CurrentSourceIsInputMethod())
+        if (ime && MacInstalledLayouts.CurrentSourceIsInputMethod())
             return Localizer.Instance["Diag_ImeActive"];
 
         return null;

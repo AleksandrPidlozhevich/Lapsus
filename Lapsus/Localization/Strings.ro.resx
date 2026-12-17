@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Selecție: nu este nimic selectat sau {0} nu răspunde la copiere.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>{0} rulează ca administrator, așa că Windows nu îi permite lui Lapsus să apese taste în el.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Adăugat în glosar: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Textul licenței</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Perioada de probă Lapsus Plus. Zile rămase: {0}</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: abonament activ</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: cumpărat pe viață</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>Totul, în afară de corectarea neuronală și funcțiile adăugate mai târziu, este gratuit pentru totdeauna. Lapsus Plus le adaugă.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Se reînnoiește pe {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Anual, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} gratuit, apoi {1} pe an</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Gratuit până la {0}. Apoi începe abonamentul anual, cu excepția cazului în care îl anulați în setările contului App Store cu cel puțin 24 de ore înainte.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Pe viață, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Restaurează achizițiile</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Gestionează abonamentul</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>Abonamentul anual se reînnoiește automat, cu excepția cazului în care îl anulați în setările contului App Store cu cel puțin 24 de ore înainte de sfârșitul perioadei. Plata se încasează din Apple Account.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Condiții de utilizare</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Politica de confidențialitate</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>App Store nu este accesibil acum. Încercați mai târziu.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>Achiziția așteaptă aprobarea.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>Achiziția nu a reușit: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>Perioada de probă Lapsus Plus s-a încheiat, așa că corectarea neuronală este dezactivată. Restul funcționează ca înainte.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>Corectarea neuronală face parte din Lapsus Plus.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>Despre Lapsus Plus</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Bun venit în Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Continuă</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Încearcă din nou</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>Achizițiile nu au putut fi restaurate: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Dictare vocală</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Nume și termeni care trebuie scriși corect, câte unul pe rând, așa cum trebuie tastați. Dacă un termen sună neobișnuit, adaugă după | cum se pronunță. Un cuvânt auzit greșit pe care îl retastați cu litere latine imediat după dictare se adaugă aici singur.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>Dictarea vocală face parte din Lapsus Plus.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>Lapsus nu are voie să folosească microfonul. Permite-i din Configurări sistem → Confidențialitate și securitate → Microfon.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — gata · Esc — anulare</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Ascult…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Faceți clic în orice câmp, țineți apăsat {0} și vorbiți — eliberați, iar textul apare la cursor. O apăsare scurtă pe {0} înregistrează fără mâini până la următoarea apăsare. Esc anulează.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>În Setări găsiți mai mult: taste pentru o selecție (majuscule, transliterare), dictare vocală, un model AI local. Pictograma din zona de notificare le deschide.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>În Setări găsiți mai mult: taste pentru o selecție (majuscule, transliterare), excepții pentru aplicații și cuvinte. Pictograma din zona de notificare le deschide.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>Arată din nou introducerea</value>
   </data>

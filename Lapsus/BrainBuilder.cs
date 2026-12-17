@@ -13,33 +13,24 @@ using System.Threading.Tasks;
 
 namespace Lapsus;
 
-#if MAS
-#pragma warning disable CS9113 // modelStore serves only the neural path, which this edition leaves out.
-#endif
 internal sealed class BrainBuilder(
     IInputBackend backend, DictionaryStore dictionaryStore, ModelStore modelStore, WordExceptions exceptions)
 {
 
     private readonly SemaphoreSlim _gate = new(1, 1);
 
-#if !MAS
     private OnnxGenAiLlm? _llm = new();
 
     private (string Path, ComputeDevicePreference Device)? _loadedModel;
 
     private RemoteLlm? _remote;
-#endif
 
     private bool _shutDown;
 
     public SettingsViewModel? Settings { get; set; }
 
-#if MAS
-    public ILocalLlm? LoadedModel => null;
-#else
     public ILocalLlm? LoadedModel => _remote is { IsLoaded: true } remote ? remote
         : _llm is { IsLoaded: true } llm ? llm : null;
-#endif
 
     public async Task RebuildAsync()
     {
@@ -60,9 +51,6 @@ internal sealed class BrainBuilder(
             var installed = dictionaryStore.Installed();
             var plain = settings.PlainLayoutSwitch || installed.Count == 0;
 
-#if MAS
-            if (plain)
-#else
             if (!settings.NeuralCorrectionEnabled)
                 UnloadNeural();
 
@@ -71,7 +59,6 @@ internal sealed class BrainBuilder(
                 corrector = await BuildNeuralAsync(settings, Settings.Models);
             }
             else if (plain)
-#endif
             {
                 corrector = new PlainLayoutSwitcher(exceptions);
             }
@@ -100,14 +87,11 @@ internal sealed class BrainBuilder(
     public void AbandonForShutdown()
     {
         _shutDown = true;
-#if !MAS
         var llm = _llm;
         _llm = null;
         llm?.AbandonForShutdown();
-#endif
     }
 
-#if !MAS
     private void UnloadNeural()
     {
         _remote = null;
@@ -205,5 +189,4 @@ internal sealed class BrainBuilder(
                 : null)
             .ConfigureAwait(true);
     }
-#endif
 }

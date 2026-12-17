@@ -400,14 +400,6 @@ internal static class MacOSNativeMethods
     [return: MarshalAs(UnmanagedType.I1)]
     public static extern bool AXIsProcessTrustedWithOptions(IntPtr options);
 
-    [DllImport("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")]
-    [return: MarshalAs(UnmanagedType.I1)]
-    public static extern bool CGPreflightPostEventAccess();
-
-    [DllImport("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")]
-    [return: MarshalAs(UnmanagedType.I1)]
-    public static extern bool CGRequestPostEventAccess();
-
     public delegate void AXObserverCallback(
         IntPtr observer, IntPtr element, IntPtr notification, IntPtr refcon);
 

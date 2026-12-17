@@ -23,11 +23,6 @@ internal static class MacTextInjection
 
     private static AccessibilityReplacement TryReplaceViaAccessibility(int count, string text)
     {
-        // sandbox denies AX calls into other apps; the key window's app picks typing or pasting
-        if (MacSandbox.IsSandboxed)
-            return new AccessibilityReplacement(
-                AxReplace.Miss, MacCaretProbe.PrepareWebEngine(MacFrontmost.ProcessId()));
-
         if (!MacAccessibility.IsProcessTrusted())
             return new AccessibilityReplacement(AxReplace.Miss, MacCaretProbe.WebEngineKind.None);
 

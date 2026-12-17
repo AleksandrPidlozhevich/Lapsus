@@ -1,9 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Markup.Xaml;
-using Avalonia.Media;
+using Lapsus.Localization;
 using System;
 using static Lapsus.Input.NativeMethods;
 
@@ -11,15 +10,14 @@ namespace Lapsus.Views;
 
 public partial class DictationButtonWindow : Window
 {
-    private static readonly IBrush Idle = new SolidColorBrush(Color.Parse("#8B8D98"));
-    private static readonly IBrush Listening = new SolidColorBrush(Color.Parse("#E5484D"));
-
     private const int BottomGap = 10;
 
     private readonly Border _pill;
-    private readonly Canvas _mic;
-    private readonly Path _micHead;
-    private readonly Path _micStand;
+    private readonly Border _micDisc;
+    private readonly Border _cancel;
+    private readonly Border _done;
+    private readonly VoiceWave _wave;
+    private readonly TextBlock _elapsed;
     private readonly TextBlock _label;
     private string _idleText = "";
 
@@ -27,10 +25,13 @@ public partial class DictationButtonWindow : Window
     {
         AvaloniaXamlLoader.Load(this);
         _pill = this.FindControl<Border>("Pill")!;
-        _mic = this.FindControl<Canvas>("Mic")!;
-        _micHead = this.FindControl<Path>("MicHead")!;
-        _micStand = this.FindControl<Path>("MicStand")!;
+        _micDisc = this.FindControl<Border>("MicDisc")!;
+        _cancel = this.FindControl<Border>("CancelButton")!;
+        _done = this.FindControl<Border>("DoneButton")!;
+        _wave = this.FindControl<VoiceWave>("Wave")!;
+        _elapsed = this.FindControl<TextBlock>("Elapsed")!;
         _label = this.FindControl<TextBlock>("Label")!;
+        _wave.Clock = _elapsed;
         if (OperatingSystem.IsWindows())
         {
             Win32Properties.AddWndProcHookCallback(this, WndProc);
@@ -40,7 +41,7 @@ public partial class DictationButtonWindow : Window
             _pill.PointerReleased += (_, e) =>
             {
                 if (e.InitialPressMouseButton == MouseButton.Left)
-                    Clicked?.Invoke();
+                    Click(e.GetPosition(this));
             };
         }
 
@@ -93,7 +94,8 @@ public partial class DictationButtonWindow : Window
                 ReleaseCapture();
                 if (!dragged)
                 {
-                    Clicked?.Invoke();
+                    if (GetCursorPos(out var at))
+                        Click(this.PointToClient(new PixelPoint(at.x, at.y)));
                 }
                 else if (Bounds.Width > 0)
                 {
@@ -113,6 +115,18 @@ public partial class DictationButtonWindow : Window
 
     public event Action? Clicked;
 
+    public event Action? CancelClicked;
+
+    // the cross cancels; anywhere else, the tick included, does what the hotkey does
+    private void Click(Point at)
+    {
+        if (_cancel.IsVisible && _cancel.TranslatePoint(default, this) is { } origin
+                              && new Rect(origin, _cancel.Bounds.Size).Contains(at))
+            CancelClicked?.Invoke();
+        else
+            Clicked?.Invoke();
+    }
+
     public event Action<PixelPoint>? Moved;
 
     public PixelPoint? Spot { get; set; }
@@ -131,25 +145,24 @@ public partial class DictationButtonWindow : Window
     {
         _state = listening;
         _text = text;
-        var brush = listening == true ? Listening : Idle;
-        _micHead.Fill = brush;
-        _micStand.Stroke = brush;
-        _mic.Opacity = 1;
-        _label.Text = text is { Length: > 0 }
-            ? text
-            : listening switch
-            {
-                null => _idleText,
-                true => "",
-                false => "…"
-            };
+        var dictating = listening is not null;
+        _pill.Classes.Set("active", dictating);
+        _micDisc.IsVisible = !dictating;
+        _cancel.IsVisible = _wave.IsVisible = dictating;
+        _done.IsVisible = _elapsed.IsVisible = listening == true;
+        _wave.Mode = listening switch
+        {
+            true => VoiceWaveMode.Listening,
+            false => VoiceWaveMode.Working,
+            null => VoiceWaveMode.Off,
+        };
+        _label.Text = text is { Length: > 0 } ? text
+            : listening == true ? Localizer.Instance["Voice_Listening"]
+            : dictating ? "" : _idleText;
         _label.IsVisible = _label.Text.Length > 0;
     }
 
-    public void ShowLevel(float level)
-    {
-        _mic.Opacity = 0.45 + 0.55 * Math.Clamp(level * 12, 0, 1);
-    }
+    public void ShowLevel(float level) => _wave.Push(level);
 
     protected override void OnOpened(EventArgs e)
     {

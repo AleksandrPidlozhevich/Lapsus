@@ -14,3 +14,14 @@ internal static class MacTrailingSelection
         return selectedTextLength is null || selectedTextLength.Value == expectedLength;
     }
 }
+
+internal static class MacReadOnlyFocus
+{
+    // unknown answers count as editable, so the paste is still tried
+    public static bool Decide(string? role, bool? valueSettable) => role switch
+    {
+        "AXWebArea" or "AXStaticText" or "AXHeading" or "AXLink" => true,
+        "AXTextArea" or "AXTextField" => valueSettable == false,
+        _ => false,
+    };
+}

@@ -33,7 +33,7 @@
     -->
     <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'osx-arm64'">
         <PublishReadyToRun>true</PublishReadyToRun>
-        <!-- The single-file store build would default to one composite image of the whole runtime: +80 MB. -->
+        <!-- A single-file build would default to one composite image of the whole runtime: +80 MB. -->
         <PublishReadyToRunComposite>false</PublishReadyToRunComposite>
     </PropertyGroup>
     <!-- Only our own assemblies: precompiling Avalonia, Skia and the rest too added 33 MB. -->
@@ -43,16 +43,6 @@
                                       Condition="'%(Extension)' == '.dll' and !$([System.String]::Copy('%(Filename)').StartsWith('Lapsus'))" />
         </ItemGroup>
     </Target>
-
-    <!--
-      Mac App Store build (scripts/package-mas.sh passes -p:MacAppStore=true). The store updates the
-      app itself (guideline 2.4.5(vii)), so the self-updater is not shipped. It is the free edition:
-      neural correction and voice typing are not compiled in (see AppEdition). Everything else that
-      differs is decided at run time by MacSandbox.IsSandboxed.
-    -->
-    <PropertyGroup Condition="'$(MacAppStore)' == 'true'">
-        <DefineConstants>$(DefineConstants);MAS</DefineConstants>
-    </PropertyGroup>
 
     <ItemGroup>
         <AvaloniaResource Include="Assets\**" />
@@ -69,19 +59,14 @@
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
         <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.0.0.17" />
         <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />
-        <PackageReference Include="Velopack" Version="1.2.161" Condition="'$(MacAppStore)' != 'true'" />
+        <PackageReference Include="Velopack" Version="1.2.161" />
     </ItemGroup>
 
     <!-- The ONNX Runtime GenAI package, and which one each OS takes, lives in Lapsus.Neural; Whisper's in Lapsus.Speech. -->
     <ItemGroup>
         <ProjectReference Include="..\Lapsus.Core\Lapsus.Core.csproj" />
-    </ItemGroup>
-    <ItemGroup Condition="'$(MacAppStore)' != 'true'">
         <ProjectReference Include="..\Lapsus.Neural\Lapsus.Neural.csproj" />
         <ProjectReference Include="..\Lapsus.Speech\Lapsus.Speech.csproj" />
-    </ItemGroup>
-    <ItemGroup Condition="'$(MacAppStore)' == 'true'">
-        <Compile Remove="Speech\DictationEngine.cs" />
     </ItemGroup>
 
     <!--
@@ -100,10 +85,10 @@
 
     <!--
       LLamaSharp and Whisper.net copy natives for every platform into a publish. A publish for one RID keeps only its
-      own runtimes folder (Whisper's macOS one is macos-arm64) and its own vulkan/ build. Not for the App Store build.
+      own runtimes folder (Whisper's macOS one is macos-arm64) and its own vulkan/ build.
     -->
     <Target Name="DropForeignNatives" AfterTargets="Publish"
-            Condition="'$(RuntimeIdentifier)' != '' and '$(MacAppStore)' != 'true' and Exists('$(PublishDir)runtimes')">
+            Condition="'$(RuntimeIdentifier)' != '' and Exists('$(PublishDir)runtimes')">
         <PropertyGroup>
             <_WhisperRid>$(RuntimeIdentifier.Replace('osx-', 'macos-'))</_WhisperRid>
         </PropertyGroup>

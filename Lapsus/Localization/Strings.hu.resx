@@ -280,6 +280,9 @@
   <data name="Diag_NoSelection" xml:space="preserve">
     <value>Kijelölés: nincs semmi kijelölve, vagy a(z) {0} nem válaszol a másolásra.</value>
   </data>
+  <data name="Diag_ElevatedApp" xml:space="preserve">
+    <value>A(z) {0} rendszergazdaként fut, ezért a Windows nem engedi, hogy a Lapsus billentyűket nyomjon benne.</value>
+  </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
     <value>Hozzáadva a szójegyzékhez: {0}</value>
   </data>
@@ -646,69 +649,6 @@
   <data name="About_LicenseText" xml:space="preserve">
     <value>Licencszöveg</value>
   </data>
-  <data name="Store_Title_Trial" xml:space="preserve">
-    <value>Lapsus Plus próbaidőszak: még {0} nap</value>
-  </data>
-  <data name="Store_Title_Subscription" xml:space="preserve">
-    <value>Lapsus Plus: az előfizetés aktív</value>
-  </data>
-  <data name="Store_Title_Lifetime" xml:space="preserve">
-    <value>Lapsus Plus: végleg megvásárolva</value>
-  </data>
-  <data name="Store_Title_Free" xml:space="preserve">
-    <value>Lapsus Free</value>
-  </data>
-  <data name="Store_Detail" xml:space="preserve">
-    <value>A neurális javítás és a később érkező funkciók kivételével minden örökre ingyenes. A Lapsus Plus ezeket adja hozzá.</value>
-  </data>
-  <data name="Store_Renews" xml:space="preserve">
-    <value>Megújul: {0}.</value>
-  </data>
-  <data name="Store_Yearly" xml:space="preserve">
-    <value>Éves, {0}</value>
-  </data>
-  <data name="Store_YearlyTrial" xml:space="preserve">
-    <value>{0} ingyen, utána évi {1}</value>
-  </data>
-  <data name="Store_TrialDetail" xml:space="preserve">
-    <value>Ingyenes eddig: {0}. Utána elindul az éves előfizetés, hacsak nem mondod le az App Store-fiókod beállításaiban legalább 24 órával előtte.</value>
-  </data>
-  <data name="Store_Lifetime" xml:space="preserve">
-    <value>Végleges, {0}</value>
-  </data>
-  <data name="Store_Restore" xml:space="preserve">
-    <value>Vásárlások visszaállítása</value>
-  </data>
-  <data name="Store_Manage" xml:space="preserve">
-    <value>Előfizetés kezelése</value>
-  </data>
-  <data name="Store_Disclosure" xml:space="preserve">
-    <value>Az éves előfizetés automatikusan megújul, hacsak nem mondod le az App Store-fiókod beállításaiban legalább 24 órával az időszak vége előtt. A díjat az Apple Account terheli.</value>
-  </data>
-  <data name="Store_Terms" xml:space="preserve">
-    <value>Felhasználási feltételek</value>
-  </data>
-  <data name="Store_Privacy" xml:space="preserve">
-    <value>Adatvédelmi irányelvek</value>
-  </data>
-  <data name="Store_Unavailable" xml:space="preserve">
-    <value>Az App Store most nem érhető el. Próbáld újra később.</value>
-  </data>
-  <data name="Store_Pending" xml:space="preserve">
-    <value>A vásárlás jóváhagyásra vár.</value>
-  </data>
-  <data name="Store_Failed" xml:space="preserve">
-    <value>A vásárlás nem sikerült: {0}</value>
-  </data>
-  <data name="Store_TrialEnded" xml:space="preserve">
-    <value>A Lapsus Plus próbaidőszaka véget ért, ezért a neurális javítás ki van kapcsolva. Minden más ugyanúgy működik.</value>
-  </data>
-  <data name="Neural_Locked" xml:space="preserve">
-    <value>A neurális javítás a Lapsus Plus része.</value>
-  </data>
-  <data name="Neural_Locked_Button" xml:space="preserve">
-    <value>A Lapsus Plus-ról</value>
-  </data>
   <data name="Onb_Title" xml:space="preserve">
     <value>Üdvözöl a Lapsus</value>
   </data>
@@ -726,15 +666,6 @@
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Tovább</value>
-  </data>
-  <data name="Tab_Plus" xml:space="preserve">
-    <value>Plus</value>
-  </data>
-  <data name="Store_Retry" xml:space="preserve">
-    <value>Újra</value>
-  </data>
-  <data name="Store_RestoreFailed" xml:space="preserve">
-    <value>A vásárlások visszaállítása nem sikerült: {0}</value>
   </data>
   <data name="Voice_Toggle" xml:space="preserve">
     <value>Hangalapú bevitel</value>
@@ -844,9 +775,6 @@
   <data name="Voice_GlossaryHint" xml:space="preserve">
     <value>Helyesen írandó nevek és kifejezések, soronként egy, úgy, ahogy be kell gépelni őket. Ha egy kifejezés szokatlanul hangzik, a | után írja le, hogyan hangzik. A félrehallott szó, amelyet diktálás után rögtön latin betűkkel újragépel, magától ide kerül.</value>
   </data>
-  <data name="Voice_Locked" xml:space="preserve">
-    <value>A hangalapú bevitel a Lapsus Plus része.</value>
-  </data>
   <data name="Diag_MicDenied" xml:space="preserve">
     <value>A Lapsus nem használhatja a mikrofont. Engedélyezze itt: Rendszerbeállítások → Adatvédelem és biztonság → Mikrofon.</value>
   </data>
@@ -858,6 +786,9 @@
   </data>
   <data name="Voice_ListeningHint" xml:space="preserve">
     <value>{0} — kész · Esc — mégse</value>
+  </data>
+  <data name="Voice_Listening" xml:space="preserve">
+    <value>Figyelek…</value>
   </data>
   <data name="Voice_TryIt" xml:space="preserve">
     <value>Kattintson bármelyik mezőbe, tartsa lenyomva ezt: {0}, és beszéljen — engedje fel, és a szöveg megjelenik a kurzornál. Egy rövid {0} kéz nélkül rögzít a következő megnyomásig. Az Esc megszakítja.</value>
@@ -1006,9 +937,6 @@
   <data name="Onb_More" xml:space="preserve">
     <value>A Beállításokban több is van: billentyűk a kijelölt szöveghez (kis- és nagybetű, átírás), diktálás, helyi MI-modell. A tálcaikon nyitja meg őket.</value>
   </data>
-  <data name="Onb_More_Store" xml:space="preserve">
-      <value>A Beállításokban több is van: billentyűk a kijelölt szöveghez (kis- és nagybetű, átírás), kivételek alkalmazásokhoz és szavakhoz. A tálcaikon nyitja meg őket.</value>
-    </data>
   <data name="Onb_Again" xml:space="preserve">
     <value>A bevezető újbóli megjelenítése</value>
   </data>

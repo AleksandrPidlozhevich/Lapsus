@@ -205,6 +205,9 @@ internal static class NativeMethods
     internal static extern short GetKeyState(int nVirtKey);
 
     [DllImport("user32.dll")]
+    internal static extern short GetAsyncKeyState(int vKey);
+
+    [DllImport("user32.dll")]
     internal static extern IntPtr GetForegroundWindow();
 
     [StructLayout(LayoutKind.Sequential)]

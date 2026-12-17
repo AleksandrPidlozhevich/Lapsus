@@ -402,4 +402,16 @@ public static class TranslationLanguages
     public static string? EnglishNameOf(string code) =>
         ByCode.TryGetValue(code, out var name) ? name
         : code switch { "no" => "Norwegian", "tl" => "Filipino", _ => null };
+
+    // a back equal to the target (an app rule) would skip the direction check and rewrite the text in its own language
+    public static string? BackFor(string target, string? chosenBack, string mainTarget, IEnumerable<string> installed)
+    {
+        static bool Same(string? a, string? b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+        if (chosenBack is not null && !Same(chosenBack, target))
+            return chosenBack;
+        if (chosenBack is not null && !Same(mainTarget, target))
+            return mainTarget;
+        return installed.FirstOrDefault(l => !Same(l, target));
+    }
 }

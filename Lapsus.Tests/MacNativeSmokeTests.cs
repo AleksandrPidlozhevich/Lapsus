@@ -148,28 +148,6 @@ public class MacNativeSmokeTests
     }
 
     [Fact]
-    public void Post_event_access_can_be_checked_without_prompting()
-    {
-        if (!OperatingSystem.IsMacOS())
-            return;
-
-        _ = MacOSNativeMethods.CGPreflightPostEventAccess();
-    }
-
-    // read only: registering would add a real login item
-    [Fact]
-    public void The_sandboxed_login_item_state_can_be_read()
-    {
-        if (!OperatingSystem.IsMacOSVersionAtLeast(13))
-            return;
-
-        var registration = new Lapsus.Startup.MacOsSandboxStartupRegistration();
-
-        Assert.True(registration.IsSupported);
-        _ = registration.IsEnabled;
-    }
-
-    [Fact]
     public void Key_translation_through_the_current_layout_reports_a_sane_length()
     {
         if (!OperatingSystem.IsMacOS())

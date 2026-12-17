@@ -140,18 +140,6 @@ public sealed class VoiceSettingsTests : IDisposable
     }
 
     [Fact]
-    public void Locked_behind_Plus_it_shows_off_even_if_it_was_on()
-    {
-        _settings.DictationEnabled = true;
-
-        var voice = new VoiceViewModel(_settings, _store, new SpeechModelStore(directory: Path.Combine(_dir, "speech")),
-            true, enabled => _applied.Add(enabled), () => { }, () => { _released++; return Task.CompletedTask; }, locked: () => true);
-
-        Assert.True(voice.Locked);
-        Assert.False(voice.Enabled);
-    }
-
-    [Fact]
     public void A_term_added_from_a_selection_is_saved_once()
     {
         var voice = Voice();

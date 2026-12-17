@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 
 namespace Lapsus.Input;
@@ -48,6 +49,20 @@ internal sealed partial class MacOSInputBackend
         }
 
         return null;
+    }
+
+    protected override async Task<bool> SelectionIsReadOnlyAsync()
+    {
+        try
+        {
+            // Cmd+V into a Safari page or a Preview PDF does nothing
+            return await Task.Run(MacAccessibility.FocusedIsReadOnly).WaitAsync(TimeSpan.FromMilliseconds(500))
+                .ConfigureAwait(true);
+        }
+        catch (TimeoutException)
+        {
+            return false;
+        }
     }
 
     protected override Task<bool> PasteTextAsync(string text)

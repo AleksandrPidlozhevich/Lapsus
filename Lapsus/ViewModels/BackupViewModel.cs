@@ -10,8 +10,6 @@ public sealed partial class BackupViewModel(SettingsStore store, AppSettings set
 {
     private static Localizer L => Localizer.Instance;
 
-    public bool IsSupported => !OperatingSystem.IsMacOS() || !MacSandbox.IsSandboxed;
-
     [ObservableProperty] private string _status = "";
 
     public void Export(string path)

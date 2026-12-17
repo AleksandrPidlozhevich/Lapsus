@@ -104,7 +104,7 @@ internal abstract partial class InputBackendBase<TFocus>
 
         var line = _buffer.Segment;
         var spaced = DictationText.FitAfter(line, text);
-        if (!TryInject(0, spaced))
+        if (QueueTypedReplace(0, spaced) is { IsCompleted: true, Result: false })
             return false;
         var dictatedFrom = _dictated is { } earlier && earlier.Line == line ? earlier.From : line.Length;
 
@@ -119,6 +119,21 @@ internal abstract partial class InputBackendBase<TFocus>
         _dictationUndo = (undo, false, _bufferGeneration);
         _dictated = (line + spaced, dictatedFrom);
         return true;
+    }
+
+    private Task<bool> _typedQueue = Task.FromResult(true);
+
+    // pastes finish later and must not overlap; the buffer is updated now, a late failure only reports itself
+    private Task<bool> QueueTypedReplace(int backspaces, string text)
+    {
+        var previous = _typedQueue;
+        return _typedQueue = previous.IsCompleted ? ReplaceTypedAsync(backspaces, text) : After(previous);
+
+        async Task<bool> After(Task pending)
+        {
+            await pending.ConfigureAwait(true);
+            return await ReplaceTypedAsync(backspaces, text).ConfigureAwait(true);
+        }
     }
 
     private (string Line, int From)? _dictated;
@@ -161,7 +176,8 @@ internal abstract partial class InputBackendBase<TFocus>
         if (!last.Removed)
         {
             var line = _buffer.Segment;
-            if (!line.EndsWith(last.Text, StringComparison.Ordinal) || !TryInject(last.Text.Length, ""))
+            if (!line.EndsWith(last.Text, StringComparison.Ordinal)
+                || QueueTypedReplace(last.Text.Length, "") is { IsCompleted: true, Result: false })
                 return false;
             ResetTypingBuffer();
             foreach (var ch in line[..^last.Text.Length])
@@ -169,7 +185,7 @@ internal abstract partial class InputBackendBase<TFocus>
         }
         else
         {
-            if (!TryInject(0, last.Text))
+            if (QueueTypedReplace(0, last.Text) is { IsCompleted: true, Result: false })
                 return false;
             foreach (var ch in last.Text)
                 _buffer.Append(ch);

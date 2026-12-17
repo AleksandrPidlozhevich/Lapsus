@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using System;
@@ -10,23 +9,22 @@ namespace Lapsus.Views;
 
 public partial class CaretBadgeWindow : Window
 {
-    private static readonly IBrush Listening = new SolidColorBrush(Color.Parse("#E5484D"));
-    private static readonly IBrush Working = new SolidColorBrush(Color.Parse("#8B8D98"));
-
     private readonly TextBlock _label;
-    private readonly Canvas _mic;
-    private readonly Path _micHead;
-    private readonly Path _micStand;
+    private readonly Border _card;
+    private readonly StackPanel _voice;
+    private readonly VoiceWave _wave;
+    private readonly TextBlock _elapsed;
 
     public CaretBadgeWindow()
     {
         AvaloniaXamlLoader.Load(this);
         _label = this.FindControl<TextBlock>("Label")
                  ?? throw new InvalidOperationException("CaretBadgeWindow.axaml has no Label.");
-        _mic = this.FindControl<Canvas>("Mic")
-               ?? throw new InvalidOperationException("CaretBadgeWindow.axaml has no Mic.");
-        _micHead = this.FindControl<Path>("MicHead")!;
-        _micStand = this.FindControl<Path>("MicStand")!;
+        _card = this.FindControl<Border>("Card")!;
+        _voice = this.FindControl<StackPanel>("Voice")!;
+        _wave = this.FindControl<VoiceWave>("Wave")!;
+        _elapsed = this.FindControl<TextBlock>("Elapsed")!;
+        _wave.Clock = _elapsed;
     }
 
     public string Text
@@ -52,22 +50,24 @@ public partial class CaretBadgeWindow : Window
         }
     }
 
+    // true: recording; false: working the words out; null: not dictating
     public bool? Microphone
     {
         set
         {
-            _mic.IsVisible = value is not null;
-            var brush = value == true ? Listening : Working;
-            _micHead.Fill = brush;
-            _micStand.Stroke = brush;
-            _mic.Opacity = 1;
+            _card.Classes.Set("voice", value is not null);
+            _voice.IsVisible = value is not null;
+            _elapsed.IsVisible = value == true;
+            _wave.Mode = value switch
+            {
+                true => VoiceWaveMode.Listening,
+                false => VoiceWaveMode.Working,
+                null => VoiceWaveMode.Off,
+            };
         }
     }
 
-    public void ShowLevel(float level)
-    {
-        _mic.Opacity = 0.45 + 0.55 * Math.Clamp(level * 12, 0, 1);
-    }
+    public void ShowLevel(float level) => _wave.Push(level);
 
     public PixelPoint NativePosition
     {

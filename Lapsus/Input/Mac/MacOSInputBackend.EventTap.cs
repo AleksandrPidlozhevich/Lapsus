@@ -50,7 +50,7 @@ internal sealed partial class MacOSInputBackend
         MacOSNativeMethods.CGEventTapEnable(tap, true);
 
         var watcher = new MacTypingFocusWatcher(OnAccessibilityFocusChanged);
-        if (!watcher.TryStart(runLoop) && !MacSandbox.IsSandboxed)
+        if (!watcher.TryStart(runLoop))
             CaptureLog.Write("Focus observer did not start; focus changes are detected late.");
 
         _tapReady.Set();

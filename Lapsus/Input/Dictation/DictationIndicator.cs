@@ -55,6 +55,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
     }
 
     public Action? ButtonClicked { get; set; }
+    public Action? ButtonCancelled { get; set; }
     public PixelPoint? ButtonSpot { get; set; }
     public Action<PixelPoint>? ButtonMoved { get; set; }
 
@@ -70,6 +71,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         {
             _button = new DictationButtonWindow { Spot = ButtonSpot };
             _button.Clicked += () => ButtonClicked?.Invoke();
+            _button.CancelClicked += () => ButtonCancelled?.Invoke();
             _button.Moved += spot => ButtonMoved?.Invoke(spot);
         }
 
@@ -81,6 +83,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
     public void ShowListening()
     {
         _listening = true;
+        _translating = false;
         if (_sounds())
             DictationSounds.Play(start: true);
         Show(microphone: true, _listeningHint());
@@ -118,21 +121,27 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
     {
         _listening = false;
         _hideHint.Stop();
+        _translating = false;
         if (_sounds())
             DictationSounds.Play(start: false);
-        Show(microphone: false, "…");
+        Show(microphone: false, "");
     }
+
+    // a translation: the same working dots at the caret, but nothing on the button to cancel
+    private bool _translating;
 
     public void ShowBusy()
     {
         _listening = false;
+        _translating = true;
         _hideHint.Stop();
-        Show(microphone: false, "…");
+        Show(microphone: false, "");
     }
 
     public void ShowMessage(string message)
     {
         _listening = false;
+        _translating = false;
         _hideHint.Stop();
         if (_button is { IsVisible: true })
         {
@@ -149,6 +158,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
     public void Hide()
     {
         _listening = false;
+        _translating = false;
         _onButton = false;
         _hideHint.Stop();
         _hideMessage.Stop();
@@ -157,8 +167,12 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         _overFullScreen = false;
         _placement++;
         _button?.ShowState(null, null);
-        if (_window is { IsVisible: true })
-            _window.Hide();
+        if (_window is { } window)
+        {
+            window.Microphone = null;
+            if (window.IsVisible)
+                window.Hide();
+        }
         if (_layoutBadge is not null)
             _layoutBadge.Suspended = false;
     }
@@ -193,7 +207,10 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         _state = (microphone, text);
         if (_onButton)
         {
-            _button?.ShowState(microphone, text);
+            if (_translating)
+                _button?.ShowState(null, "…");
+            else
+                _button?.ShowState(microphone, text);
             return;
         }
 
@@ -213,7 +230,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         window.Microphone = microphone;
         window.Text = text;
         window.Opacity = microphone == true && text.Length == 0 ? QuietOpacity : 1;
-        _button?.ShowState(microphone, null);
+        _button?.ShowState(_translating ? null : microphone, null);
     }
 
     private CaretBounds _anchor;

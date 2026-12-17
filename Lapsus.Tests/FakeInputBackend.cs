@@ -173,7 +173,7 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
         return "TestApp";
     }
 
-    protected override string? PlatformInputBlockedReason(bool passwords)
+    protected override string? PlatformInputBlockedReason(bool passwords, bool ime)
     {
         return passwords ? BlockedReason : null;
     }
@@ -205,6 +205,24 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
         return Task.FromResult(true);
     }
 
+    public Queue<TaskCompletionSource<bool>> HeldReplaces { get; } = [];
+
+    public List<string> ReplacesStarted { get; } = [];
+
+    protected override Task<bool> ReplaceTypedAsync(int backspaces, string text)
+    {
+        ReplacesStarted.Add(text);
+        if (HeldReplaces.Count == 0)
+            return base.ReplaceTypedAsync(backspaces, text);
+        var held = HeldReplaces.Dequeue();
+        Injected.Add((backspaces, text));
+        return held.Task;
+    }
+
+    public bool PasteIgnored { get; set; }
+
+    protected override Task<bool> PasteLandedAsync() => Task.FromResult(!PasteIgnored);
+
     protected override Task RestoreClipboardAsync()
     {
         return Task.CompletedTask;
@@ -217,7 +235,7 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
 
     protected override bool IsStillFocused(FakeFocus ownerAtStart)
     {
-        return !ownerAtStart.IsEmpty;
+        return !ownerAtStart.IsEmpty && (BufferOwner.IsEmpty || BufferOwner.Container == ownerAtStart.Container);
     }
 }
 
