@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>Автоматска поправка по празно место</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>Не е тоа што сакавте? Backspace или Ctrl+Z (⌘Z) веднаш потоа го враќа вашиот збор. Потоа Lapsus само ја предлага таа поправка (Tab ја прифаќа), а по три одбивања престанува.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Поправај печатни грешки по празно место</value>
   </data>
@@ -41,7 +44,7 @@
     <value>Запомни кои зборови ги пишувам заедно</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Запомнува на овој компјутер кој збор го пишувате по кој, па грешка по празно место станува зборот што обично го мислите. Никогаш не се испраќа; лозинки и апликации „само кратенка“ не се запомнуваат.</value>
+    <value>Ги запомнува на овој компјутер зборовите што ги пишувате и кој збор го пишувате по кој, па грешка по празно место станува зборот што обично го мислите, а вашите сопствени зборови не се префрлаат на друг распоред. Никогаш не се испраќа; лозинки и апликации „само кратенка“ не се запомнуваат.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>Заборави го наученото</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Автокорекцијата не е достапна во режимот „само промена на распоредот“: без речници нема со што да се проверат зборовите.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>За автокорекција потребен е речник за вашиот јазик или вчитан невронски модел: без нив нема со што да се проверат зборовите. Копчето и понатаму ги менува знаците по копчиња.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>Само промена на распоредот, без речници</value>
@@ -899,7 +905,7 @@
     <value>Поставките се извезени.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>Поставките се увезени. Затворете го Lapsus и стартувајте го повторно за да важат.</value>
+    <value>Поставките се увезени. Lapsus се рестартира за да важат.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>Датотеката не можеше да се запише.</value>
@@ -995,7 +1001,7 @@
     <value>Што да се случува само</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Копчето работи секогаш. Овие прекинувачи го поправаат зборот штом притиснете празно место; Backspace веднаш потоа го враќа напишаното.</value>
+    <value>Копчето работи секогаш. Овие прекинувачи го поправаат зборот штом притиснете празно место; Backspace веднаш потоа го враќа напишаното. Lapsus го памети тоа: следниот пат само ја предлага поправката (Tab ја прифаќа), а по три одбивања повеќе не го допира зборот.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Во поставките има повеќе: копчиња за избран текст (големи и мали букви, транслитерација), пишување со глас, локален модел со ВИ. Ги отвора иконата во системската лента.</value>
@@ -1136,7 +1142,7 @@
     <value>Превод</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>Преведува офлајн, на овој компјутер, со Tencent Hy-MT3 (Apache-2.0). Доделете копче за „Преведи“ погоре.</value>
+    <value>Преведува офлајн, на овој компјутер, со Tencent Hy-MT3 (Apache-2.0). Доделете копче за „Преведи“ на страницата „Копчиња“.</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>Преведувај на</value>
@@ -1296,5 +1302,26 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>Додека не преземете речник, кратенката само ги заменува знаците по копчиња, без да поправа грешки, а по празно место ништо не се поправа. Сите јазици се на страницата „Библиотека“.</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>Невронскиот модел веќе ги поправа зборовите напишани со погрешен распоред — со копчето и по празно место. За поправка на грешки е потребен речник на јазикот: сите јазици се на страницата „Библиотека“.</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Зачувано</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>Спореди модели</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>Кликнете повторно за потврда</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>Приватност и игри</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>Врати ја оваа страница на стандардно</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>Заборави го наученото ({0})</value>
   </data>
 </root>

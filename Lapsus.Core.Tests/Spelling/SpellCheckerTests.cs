@@ -211,4 +211,41 @@ public class SpellCheckerTests
 
         Assert.Equal(0.0, spell.Frequency("qqqq", Script.Latin));
     }
+
+    [Fact]
+    public void A_lookup_only_list_knows_its_words_but_respells_nothing()
+    {
+        var path = TestDictionaries.List("en-core", "the 900", "test 500", "code 400");
+        var spell = new SpellChecker([new DictionarySource("en", path, Script.Latin, LookupOnly: true)]);
+
+        Assert.True(spell.IsKnownWord("test", Script.Latin));
+        Assert.False(spell.TryCorrect("tset", Script.Latin, out _, out _));
+        Assert.Empty(spell.Suggestions("tset", Script.Latin, 5));
+        Assert.False(spell.HasFullList(Script.Latin));
+    }
+
+    [Fact]
+    public void A_lookup_only_list_judges_unknown_words_by_the_built_in_model_of_its_language()
+    {
+        var path = TestDictionaries.List("en-core", "the 900", "test 500", "code 400");
+        var spell = new SpellChecker([new DictionarySource("en", path, Script.Latin, LookupOnly: true)]);
+
+        Assert.True(spell.HasNgrams(Script.Latin));
+        Assert.True(spell.Naturalness("weather", Script.Latin) > spell.Naturalness("rtgjkzx", Script.Latin));
+    }
+
+    [Fact]
+    public void A_model_written_and_read_back_scores_as_before()
+    {
+        var spell = new SpellChecker([new DictionarySource("en", TestDictionaries.Fixture("en"), Script.Latin)]);
+        var model = spell.NgramsOf("en")!;
+        var text = new StringWriter();
+        model.Write(text);
+
+        var read = CharNgramModel.Read(new StringReader(text.ToString()))!;
+
+        Assert.Equal(model.TrainedWords, read.TrainedWords);
+        foreach (var word in new[] { "weather", "ghbdtn", "the", "qzx", "computer" })
+            Assert.Equal(model.Score(word), read.Score(word), 2);
+    }
 }

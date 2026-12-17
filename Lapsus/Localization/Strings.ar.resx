@@ -31,6 +31,9 @@
   <data name="AutoCorrect" xml:space="preserve">
     <value>تصحيح تلقائي بعد المسافة</value>
   </data>
+  <data name="AutoCorrect_Hint" xml:space="preserve">
+    <value>ليس ما قصدته؟ يعيد Backspace أو Ctrl+Z ‏(⌘Z) بعدها مباشرة كلمتك. بعد ذلك يكتفي Lapsus باقتراح هذا التصحيح (يقبله Tab)، وبعد ثلاث مرات رفض يتوقف.</value>
+  </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>تصحيح الأخطاء المطبعية بعد المسافة</value>
   </data>
@@ -41,7 +44,7 @@
     <value>تعلّم الكلمات التي أكتبها معًا</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>يتذكّر على هذا الحاسوب أي كلمة تكتبها بعد أي كلمة، فيصبح الخطأ المطبعي بعد المسافة الكلمةَ التي تقصدها عادةً. لا يُرسل إلى أي مكان؛ ولا يتعلّم كلمات المرور ولا التطبيقات المضبوطة على «الاختصار فقط».</value>
+    <value>يتذكّر على هذا الحاسوب الكلمات التي تكتبها وأي كلمة تكتبها بعد أي كلمة، فيصبح الخطأ المطبعي بعد المسافة الكلمةَ التي تقصدها عادةً، ولا تُحوَّل كلماتك أنت إلى تخطيط آخر. لا يُرسل إلى أي مكان؛ ولا يتعلّم كلمات المرور ولا التطبيقات المضبوطة على «الاختصار فقط».</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
     <value>انسَ ما تم تعلّمه</value>
@@ -54,6 +57,9 @@
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>التصحيح التلقائي غير متاح في وضع «تبديل التخطيط فقط»: بلا قواميس لا يوجد ما تُقارَن به الكلمات.</value>
+  </data>
+  <data name="AutoCorrect_Blocked_NoBrain" xml:space="preserve">
+    <value>يحتاج التصحيح التلقائي إلى قاموس للغتك أو نموذج عصبي محمّل: بدونهما لا يوجد ما تُقارَن به الكلمات. يواصل مفتاح الاختصار تبديل الأحرف حسب المفاتيح.</value>
   </data>
   <data name="PlainSwitch" xml:space="preserve">
     <value>تبديل التخطيط فقط، بدون قواميس</value>
@@ -899,7 +905,7 @@
     <value>تم تصدير الإعدادات.</value>
   </data>
   <data name="Backup_Imported" xml:space="preserve">
-    <value>تم استيراد الإعدادات. أغلق Lapsus وشغّله من جديد لتطبيقها.</value>
+    <value>تم استيراد الإعدادات. يُعاد تشغيل Lapsus لتطبيقها.</value>
   </data>
   <data name="Backup_ExportFailed" xml:space="preserve">
     <value>تعذّرت كتابة الملف.</value>
@@ -995,7 +1001,7 @@
     <value>ما الذي يحدث تلقائيًا</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>مفتاح الاختصار يعمل دائمًا. هذه المفاتيح تصحّح الكلمة فور ضغط المسافة؛ والضغط على Backspace بعدها مباشرة يعيد ما كتبته.</value>
+    <value>مفتاح الاختصار يعمل دائمًا. هذه المفاتيح تصحّح الكلمة فور ضغط المسافة؛ والضغط على Backspace بعدها مباشرة يعيد ما كتبته. يتذكّر Lapsus ذلك: في المرة التالية يكتفي باقتراح التصحيح (يقبله Tab)، وبعد ثلاث مرات رفض يترك الكلمة كما هي.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>في الإعدادات المزيد: مفاتيح للنص المحدد (حالة الأحرف، النقل الحرفي)، الكتابة بالصوت، نموذج ذكاء اصطناعي محلي. تفتحها الأيقونة في علبة النظام.</value>
@@ -1136,7 +1142,7 @@
     <value>الترجمة</value>
   </data>
   <data name="Translation_Hint" xml:space="preserve">
-    <value>يترجم دون اتصال، على هذا الحاسوب، باستخدام Tencent Hy-MT3 (Apache-2.0). عيّن مفتاحًا لأمر ترجمة أعلاه.</value>
+    <value>يترجم دون اتصال، على هذا الحاسوب، باستخدام Tencent Hy-MT3 (Apache-2.0). عيّن مفتاحًا لأمر ترجمة في صفحة «المفاتيح».</value>
   </data>
   <data name="Translation_TargetLabel" xml:space="preserve">
     <value>الترجمة إلى</value>
@@ -1296,5 +1302,26 @@
   </data>
   <data name="NoDict_Body" xml:space="preserve">
     <value>إلى أن يُنزَّل قاموس، يكتفي الاختصار بتبديل الأحرف حسب المفاتيح دون تصحيح الأخطاء الإملائية، ولا يُصحَّح شيء بعد المسافة. كل اللغات موجودة في صفحة «المكتبة».</value>
+  </data>
+  <data name="NoDict_Body_Neural" xml:space="preserve">
+    <value>يصحّح النموذج العصبي بالفعل الكلمات المكتوبة بالتخطيط الخطأ، بمفتاح الاختصار وبعد المسافة. أما الأخطاء المطبعية فتحتاج إلى قاموس للغة: كل اللغات موجودة في صفحة «المكتبة».</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>تم الحفظ</value>
+  </data>
+  <data name="Voice_CompareModels" xml:space="preserve">
+    <value>قارن النماذج</value>
+  </data>
+  <data name="Confirm_ClickAgain" xml:space="preserve">
+    <value>انقر مرة أخرى للتأكيد</value>
+  </data>
+  <data name="Apps_GeneralTitle" xml:space="preserve">
+    <value>الخصوصية والألعاب</value>
+  </data>
+  <data name="Reset_Page" xml:space="preserve">
+    <value>إعادة هذه الصفحة إلى الإعدادات الافتراضية</value>
+  </data>
+  <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
+    <value>انسَ ما تم تعلّمه ({0})</value>
   </data>
 </root>

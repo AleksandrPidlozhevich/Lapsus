@@ -45,7 +45,8 @@ for the same reason — they build the tests, not the app.
 
 ## Not bundled, and why that matters
 
-Dictionaries and neural models are **not** part of any Lapsus distribution. Nothing is included until
+Dictionaries and neural models are **not** part of any Lapsus distribution (save the small word lists named
+below). Nothing is included until
 the person using the app asks for a specific download, and each pack keeps the licence of whoever
 published it — listed per entry in `DictionaryCatalog`, `ModelCatalog` and `SpeechModelCatalog`, and shown in the Settings
 window before a download starts. A language's dictionary is built on the device from up to three sources,
@@ -151,12 +152,22 @@ FrequencyWords with the Ukrainian word counts of [OPUS](https://opus.nlpl.eu) Op
 <http://www.opensubtitles.org/> — P. Lison and J. Tiedemann, 2016, *OpenSubtitles2016: Extracting Large Parallel
 Corpora from Movie and TV Subtitles*, LREC 2016; no text of either corpus is in it.
 
+Short excerpts ship too: `Lapsus.Core/Spelling/Data/<code>.core.txt`, the 1,500 commonest words of each catalog
+language's frequency list (cleaned as on the device), used only to recognise a word of a keyboard layout's language
+typed on another layout while that language's list is not installed. Each is an excerpt of its upstream and keeps its
+licence, named in the file's header: FrequencyWords excerpts ship under CC BY-SA 4.0 (© 2016 Hermit Dave, built from
+OPUS OpenSubtitles 2018); the Belarusian, Georgian and Armenian ones come from Unilex, © Unicode, Inc., under the
+Unicode Data Files licence. Beside each ships `<code>.ngrams.gz`, the letter-trigram counts Lapsus learns from that
+language's full list (as it does on the device from an installed one), made by `tools/Lapsus.Lexicons --ngrams`; being
+built from the list, each is offered under the same licence as its list.
+
 Every frequency list is © its upstream: FrequencyWords © 2016 Hermit Dave (lists CC BY-SA 4.0, built from the
 [OPUS OpenSubtitles 2018](https://opus.nlpl.eu/OpenSubtitles2018.php) corpus), Unilex © Unicode, Inc. Hebrew's
 AGPL hspell is not used at all.
 
-What the licences ask, given that Lapsus distributes none of these files and only fetches them at the user's
-request (the filtered Ukrainian list is made on the device and never leaves it):
+What the licences ask, given that Lapsus distributes none of these files but the excerpts above and
+otherwise only fetches them at the user's request (the filtered Ukrainian list is made on the device and never leaves
+it):
 
 - **Attribution** (CC BY, CC BY-SA, BSD, MIT, SCOWL, EKI) — this table, and each language's licence in the
   Settings tooltip. The index Lapsus builds on the device is never sent anywhere; if a build ever bundles a list,

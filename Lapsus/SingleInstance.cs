@@ -26,13 +26,27 @@ internal sealed class SingleInstance : IDisposable
         _showEvent = showEvent;
     }
 
-    public static SingleInstance? TryAcquire()
+    public const string RestartArg = "--restart";
+
+    public static SingleInstance? TryAcquire(bool waitForPrevious = false)
     {
         // sandbox denies named mutexes in /tmp/.dotnet/shm; Launch Services blocks a second copy instead
         if (MacSandbox.IsSandboxed)
             return new SingleInstance(new Mutex(true), null);
 
         var mutex = new Mutex(true, MutexName, out var createdNew);
+
+        if (!createdNew && waitForPrevious)
+        {
+            try
+            {
+                createdNew = mutex.WaitOne(TimeSpan.FromSeconds(6));
+            }
+            catch (AbandonedMutexException)
+            {
+                createdNew = true;
+            }
+        }
 
         if (!createdNew)
         {

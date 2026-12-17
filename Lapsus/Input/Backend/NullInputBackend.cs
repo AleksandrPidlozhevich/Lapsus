@@ -31,6 +31,7 @@ public sealed class NullInputBackend : IInputBackend
     public bool AutoFixTypos { get; set; }
 
     public WordPairs? Pairs { get; set; }
+    public ICorrectionMemory? Memory { get; set; }
     public bool WordHints { get; set; }
     public bool SwitchSystemLayout { get; set; }
     public bool HotkeyCyclesLayout { get; set; }

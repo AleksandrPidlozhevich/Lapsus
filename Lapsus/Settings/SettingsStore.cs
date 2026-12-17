@@ -149,6 +149,8 @@ public sealed class SettingsStore
         }
     }
 
+    public event Action? Saved;
+
     public void Save(AppSettings settings)
     {
         if (_imported)
@@ -159,6 +161,7 @@ public sealed class SettingsStore
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
             var json = JsonSerializer.Serialize(settings, SettingsJsonContext.Default.AppSettings);
             File.WriteAllText(_path, json);
+            Saved?.Invoke();
         }
         catch
         {

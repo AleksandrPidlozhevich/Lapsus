@@ -107,6 +107,7 @@ internal static class NativeMethods
     internal const uint VK_DOWN = 0x28;
     internal const uint VK_INSERT = 0x2D;
     internal const uint VK_DELETE = 0x2E;
+    internal const uint VK_Z = 0x5A;
     internal const byte VK_SHIFT = 0x10;
     internal const byte VK_CONTROL = 0x11;
     internal const byte VK_MENU = 0x12;
@@ -266,6 +267,33 @@ internal static class NativeMethods
 
     [DllImport("shell32.dll")]
     internal static extern int SHQueryUserNotificationState(out int state);
+
+    internal static bool CoversItsMonitor(IntPtr hwnd)
+    {
+        if (hwnd == IntPtr.Zero || !GetWindowRect(hwnd, out var window))
+            return false;
+
+        var info = new MONITORINFO { cbSize = Marshal.SizeOf<MONITORINFO>() };
+        if (!GetMonitorInfo(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), ref info))
+            return false;
+
+        var screen = info.rcMonitor;
+        return window.left <= screen.left && window.top <= screen.top
+               && window.right >= screen.right && window.bottom >= screen.bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct MONITORINFO
+    {
+        public int cbSize;
+        public RECT rcMonitor;
+        public RECT rcWork;
+        public uint dwFlags;
+    }
+
+    [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFO lpmi);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

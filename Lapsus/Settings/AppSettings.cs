@@ -147,7 +147,19 @@ public sealed class AppSettings
 
     public Dictionary<string, int> RejectedAutoFixes { get; set; } = [];
 
+    // The reading the user picked in the hotkey's circle instead of the first one offered, per word.
+    public Dictionary<string, ChosenReadingSetting> ChosenReadings { get; set; } = [];
+
     public string[] SuggestedDictionaries { get; set; } = [];
+}
+
+public sealed class ChosenReadingSetting
+{
+    public string Text { get; set; } = string.Empty;
+
+    public string? LayoutId { get; set; }
+
+    public int Count { get; set; }
 }
 
 public sealed class ServerConnection

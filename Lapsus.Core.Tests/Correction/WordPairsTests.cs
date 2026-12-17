@@ -68,4 +68,28 @@ public class WordPairsTests
 
         return s;
     }
+
+    [Fact]
+    public void A_word_kept_three_times_is_known_and_survives_a_save_beside_the_pairs()
+    {
+        var path = TestDictionaries.NewFile("pairs", ".tsv");
+        var pairs = new WordPairs();
+        pairs.Note("good", "goat");
+        pairs.NoteKept("Goat");
+        pairs.NoteKept("goat");
+        Assert.Empty(pairs.KeptWords());
+
+        pairs.NoteKept("goat");
+        pairs.NoteKept("kid");
+        Assert.Equal(["goat"], pairs.KeptWords());
+
+        pairs.SaveIfChanged(path);
+        var loaded = WordPairs.Load(path);
+        Assert.Equal(["goat"], loaded.KeptWords());
+        Assert.Equal(1, loaded.KeptCount("kid"));
+        Assert.Equal(1, loaded.CountOf("good", "goat"));
+
+        loaded.Clear();
+        Assert.Empty(loaded.KeptWords());
+    }
 }

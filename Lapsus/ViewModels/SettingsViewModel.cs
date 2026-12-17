@@ -103,6 +103,7 @@ public partial class SettingsViewModel : ViewModelBase
         Pausing = new PauseViewModel(settings, store, () =>
         {
             OnPropertyChanged(nameof(CaptureLabel));
+            ApplyLayoutBadge();
             if (Enabled)
                 ApplyEnabled();
         });
@@ -135,7 +136,11 @@ public partial class SettingsViewModel : ViewModelBase
         Exclusions = new ExclusionsViewModel(exceptions, excludedApps);
 
         Dictionaries = new DictionariesViewModel(dictionaryStore, _rebuildBrain, LayoutLanguages);
-        Dictionaries.Installed.CollectionChanged += (_, _) => BuildPreferences(_settings.PreferredLayout);
+        Dictionaries.Installed.CollectionChanged += (_, _) =>
+        {
+            BuildPreferences(_settings.PreferredLayout);
+            RefreshAutoModeSwitch();
+        };
 
         Models = new ModelsViewModel(
             modelStore, settings, store, _rebuildBrain,
@@ -143,7 +148,10 @@ public partial class SettingsViewModel : ViewModelBase
         Models.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(ModelsViewModel.IsModelLoaded))
+            {
                 UpdateStatus();
+                RefreshAutoModeSwitch();
+            }
         };
 
         License = license;
@@ -326,12 +334,28 @@ public partial class SettingsViewModel : ViewModelBase
 
     public bool AutoFixTyposSwitchEnabled => AutoModeSwitchEnabled;
 
-    private bool AutoModeAllowed => !PlainLayoutSwitch;
+    private bool AutoModeAllowed => !PlainLayoutSwitch && CanJudgeWords;
+
+    // Without a dictionary or a loaded model the brain only swaps keys, and a fix after Space would do nothing.
+    private bool CanJudgeWords => Dictionaries.HasInstalled || (NeuralCorrectionEnabled && Models.IsModelLoaded);
 
     public string? AutoModeBlockedHint =>
         !IsSupported ? null
         : PlainLayoutSwitch ? L["AutoCorrect_Blocked_Plain"]
+        : !CanJudgeWords ? L["AutoCorrect_Blocked_NoBrain"]
         : null;
+
+    // With a model loaded the hotkey and the fix after Space already read the layout; only typos wait for a list.
+    public string NoDictionaryBody =>
+        L[NeuralCorrectionEnabled && Models.IsModelLoaded ? "NoDict_Body_Neural" : "NoDict_Body"];
+
+    private void RefreshAutoModeSwitch()
+    {
+        OnPropertyChanged(nameof(NoDictionaryBody));
+        OnPropertyChanged(nameof(AutoModeSwitchEnabled));
+        OnPropertyChanged(nameof(AutoFixTyposSwitchEnabled));
+        OnPropertyChanged(nameof(AutoModeBlockedHint));
+    }
 
     public string CaptureLabel => L[!Enabled ? "Capture_Off" : Pausing.IsPaused ? "Capture_Paused" : "Capture_On"];
 
@@ -369,6 +393,7 @@ public partial class SettingsViewModel : ViewModelBase
         _store.Save(_settings);
         WordPairsFile.Save(_backend.Pairs);
         _backend.Pairs = value ? WordPairsFile.Load() : null;
+        OnPropertyChanged(nameof(ForgetWordPairsLabel));
     }
 
     partial void OnWordHintsChanged(bool value)
@@ -378,10 +403,104 @@ public partial class SettingsViewModel : ViewModelBase
         _store.Save(_settings);
     }
 
+    public string ForgetWordPairsLabel => _confirming == nameof(ForgetWordPairs)
+        ? L["Confirm_ClickAgain"]
+        : L.Format("LearnWordPairs_ForgetCount", _backend.Pairs?.Count ?? 0);
+
     [RelayCommand]
     private void ForgetWordPairs()
     {
+        if (!Confirmed(nameof(ForgetWordPairs)))
+            return;
         WordPairsFile.Forget(_backend.Pairs);
+        OnPropertyChanged(nameof(ForgetWordPairsLabel));
+    }
+
+    // Wiping data or several settings takes a second click within a few seconds; the button says so meanwhile.
+    private string? _confirming;
+
+    private bool Confirmed(string action)
+    {
+        if (_confirming == action)
+        {
+            SetConfirming(null);
+            return true;
+        }
+        SetConfirming(action);
+        DispatcherTimer.RunOnce(() => { if (_confirming == action) SetConfirming(null); }, TimeSpan.FromSeconds(4));
+        return false;
+    }
+
+    private void SetConfirming(string? action)
+    {
+        _confirming = action;
+        OnPropertyChanged(nameof(ForgetWordPairsLabel));
+        OnPropertyChanged(nameof(ResetGeneralLabel));
+        OnPropertyChanged(nameof(ResetAppsLabel));
+        OnPropertyChanged(nameof(ResetAppearanceLabel));
+    }
+
+    private string ResetLabel(string action) => L[_confirming == action ? "Confirm_ClickAgain" : "Reset_Page"];
+    public string ResetGeneralLabel => ResetLabel(nameof(ResetGeneral));
+    public string ResetAppsLabel => ResetLabel(nameof(ResetApps));
+    public string ResetAppearanceLabel => ResetLabel(nameof(ResetAppearance));
+
+    // Only switches go back; start at login, word lists and downloads stay as the user left them.
+    [RelayCommand]
+    private void ResetGeneral()
+    {
+        if (!Confirmed(nameof(ResetGeneral)))
+            return;
+        var defaults = new AppSettings();
+        PlainLayoutSwitch = defaults.PlainLayoutSwitch;
+        AutoMode = defaults.AutoMode;
+        AutoFixTypos = defaults.AutoFixTypos;
+        LearnWordPairs = defaults.LearnWordPairs;
+        WordHints = defaults.WordHints;
+        AutoFixSignal = defaults.AutoFixSignal;
+        SwitchSystemLayout = defaults.SwitchSystemLayout;
+        HotkeyCyclesLayout = defaults.HotkeyCyclesLayout;
+        ShowLayoutBadge = defaults.ShowLayoutBadge;
+    }
+
+    [RelayCommand]
+    private void ResetApps()
+    {
+        if (!Confirmed(nameof(ResetApps)))
+            return;
+        var defaults = new AppSettings();
+        SkipPasswordFields = defaults.SkipPasswordFields;
+        Pausing.InGames = defaults.PauseInGames;
+    }
+
+    // The interface language stays: resetting it would leave the user unable to read the page.
+    [RelayCommand]
+    private void ResetAppearance()
+    {
+        if (!Confirmed(nameof(ResetAppearance)))
+            return;
+        var defaults = new AppSettings();
+        Appearance.ThemePreference = defaults.ThemePreference;
+        Appearance.SelectedScale = Appearance.ScaleOptions.FirstOrDefault(o => o.Value == defaults.UiScale)
+                                   ?? Appearance.SelectedScale;
+    }
+
+    public string TryText => L.Format("Onb_Try_Body", TrySample, Shortcuts.SelectedHotkey.Name);
+
+    public string TrySample => OnboardingViewModel.SampleFor(LayoutLanguages());
+
+    // Brief "Saved" in the status bar after the user changes something; the usual status comes back after.
+    public void FlashSaved()
+    {
+        var saved = L["Status_Saved"] + " ✓";
+        StatusText = saved;
+        DispatcherTimer.RunOnce(() => { if (StatusText == saved) UpdateStatus(); }, TimeSpan.FromSeconds(2));
+    }
+
+    public event Action? SettingsSaved
+    {
+        add => _store.Saved += value;
+        remove => _store.Saved -= value;
     }
 
     partial void OnNeuralCorrectionEnabledChanged(bool value)
@@ -426,9 +545,7 @@ public partial class SettingsViewModel : ViewModelBase
         _store.Save(_settings);
         _backend.AutoMode = AutoMode;
         _backend.SkipPasswordFields = _settings.SkipsPasswordFields();
-        OnPropertyChanged(nameof(AutoModeSwitchEnabled));
-        OnPropertyChanged(nameof(AutoFixTyposSwitchEnabled));
-        OnPropertyChanged(nameof(AutoModeBlockedHint));
+        RefreshAutoModeSwitch();
         UpdateStatus();
         if (!_skipBrainRebuild)
             _ = _rebuildBrain();
@@ -467,9 +584,12 @@ public partial class SettingsViewModel : ViewModelBase
     partial void OnShowLayoutBadgeChanged(bool value)
     {
         _settings.ShowLayoutBadge = value;
-        _layoutBadge.Enabled = value;
+        ApplyLayoutBadge();
         _store.Save(_settings);
     }
+
+    // A pause (by hand or for a game) takes the badge off the screen too.
+    private void ApplyLayoutBadge() => _layoutBadge.Enabled = ShowLayoutBadge && !Pausing.IsPaused;
 
     partial void OnRunAtStartupChanged(bool value)
     {
@@ -501,6 +621,7 @@ public partial class SettingsViewModel : ViewModelBase
         Models.RefreshLabels();
         Updates.RefreshLabels();
         OnPropertyChanged(nameof(AutoModeBlockedHint));
+        OnPropertyChanged(nameof(NoDictionaryBody));
 
         UpdateStatus();
         Stats.Refresh();
@@ -574,6 +695,7 @@ public partial class SettingsViewModel : ViewModelBase
         RefreshRunningApps();
         Stats.Refresh();
         Dictionaries.RefreshSuggestion();
+        OnPropertyChanged(nameof(ForgetWordPairsLabel));
 
         RefreshPermissionState();
     }
@@ -597,8 +719,12 @@ public partial class SettingsViewModel : ViewModelBase
         }
     }
 
+    public bool NeedsNeuralModel => _supported && Enabled && NeuralCorrectionEnabled && !Models.IsModelLoaded;
+
     private void UpdateStatus()
     {
+        OnPropertyChanged(nameof(NeedsNeuralModel));
+        OnPropertyChanged(nameof(TryText));
         if (!_supported)
         {
             StatusText = L["Status_UnsupportedPlatform"];

@@ -26,8 +26,12 @@ public interface IInputBackend : IDisposable
 
     WordPairs? Pairs { get; set; }
 
+    // Rejections and choices the user made before; null learns nothing.
+    ICorrectionMemory? Memory { get; set; }
+
     bool WordHints { get; set; }
 
+    // The badge's text: a word hint, or "→ fix" for a fix offered instead of made; Tab takes either.
     event EventHandler<string?>? WordHintChanged;
 
     bool SwitchSystemLayout { get; set; }

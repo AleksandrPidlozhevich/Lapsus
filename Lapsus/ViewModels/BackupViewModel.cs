@@ -19,8 +19,10 @@ public sealed partial class BackupViewModel(SettingsStore store, AppSettings set
         Status = L[store.Export(settings, path) ? "Backup_Exported" : "Backup_ExportFailed"];
     }
 
-    public void Import(string path)
+    public bool Import(string path)
     {
-        Status = L[store.Import(path, settings) ? "Backup_Imported" : "Backup_ImportFailed"];
+        var imported = store.Import(path, settings);
+        Status = L[imported ? "Backup_Imported" : "Backup_ImportFailed"];
+        return imported;
     }
 }

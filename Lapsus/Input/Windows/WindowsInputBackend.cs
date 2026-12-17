@@ -708,6 +708,8 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
         if (key.Shortcut)
         {
+            if (key.Vk == VK_Z && !key.Shift)
+                NoteUndoShortcut();
             ResetTypingBuffer();
             return;
         }

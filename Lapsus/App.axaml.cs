@@ -120,8 +120,7 @@ public partial class App : Application
             _backend = InputBackendFactory.CreateForCurrentPlatform(
                 new LayoutCorrector(new SpellChecker(), exceptions: _exceptions), _excludedApps);
             _brain = new BrainBuilder(_backend, _dictionaryStore, _modelStore, _exceptions);
-            var rejections = new AutoFixRejections(settings, store, _exceptions);
-            _backend.AutoFixRejected += (_, word) => rejections.Note(word);
+            _backend.Memory = new AutoFixRejections(settings, store, _exceptions);
             var savePairs = new DispatcherTimer { Interval = TimeSpan.FromMinutes(5) };
             savePairs.Tick += (_, _) => WordPairsFile.Save(_backend?.Pairs);
             savePairs.Start();
@@ -177,7 +176,7 @@ public partial class App : Application
 
             if (firstRun || _settingsViewModel.OnboardingPending)
                 Dispatcher.UIThread.Post(ShowOnboarding, DispatcherPriority.Loaded);
-            else if (nothingToCorrectWith)
+            else if (nothingToCorrectWith || Environment.GetCommandLineArgs().Contains(SingleInstance.RestartArg))
                 Dispatcher.UIThread.Post(ShowWindow, DispatcherPriority.Loaded);
             else
                 Dispatcher.UIThread.Post(
@@ -593,6 +592,17 @@ public partial class App : Application
 
         _window.Show();
         _window.Activate();
+    }
+
+    internal void Restart()
+    {
+        if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop ||
+            Environment.ProcessPath is not { } exe)
+            return;
+
+        PerformExitCleanup();
+        System.Diagnostics.Process.Start(exe, SingleInstance.RestartArg);
+        desktop.Shutdown();
     }
 
     internal void ShowOnboarding()

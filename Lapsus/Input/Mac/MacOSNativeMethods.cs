@@ -91,6 +91,8 @@ internal static class MacOSNativeMethods
 
     public static IntPtr CgWindowLayer => CgWindowKeys.Layer;
 
+    public static IntPtr CgWindowBounds => CgWindowKeys.Bounds;
+
     private static IntPtr DictionaryKeyCallBacks { get; }
 
     private static IntPtr DictionaryValueCallBacks { get; }
@@ -100,6 +102,7 @@ internal static class MacOSNativeMethods
         internal static readonly IntPtr OwnerName;
         internal static readonly IntPtr OwnerPid;
         internal static readonly IntPtr Layer;
+        internal static readonly IntPtr Bounds;
 
         static CgWindowKeys()
         {
@@ -110,11 +113,12 @@ internal static class MacOSNativeMethods
                 OwnerName = ReadGlobalConstant(coreGraphics, "kCGWindowOwnerName");
                 OwnerPid = ReadGlobalConstant(coreGraphics, "kCGWindowOwnerPID");
                 Layer = ReadGlobalConstant(coreGraphics, "kCGWindowLayer");
+                Bounds = ReadGlobalConstant(coreGraphics, "kCGWindowBounds");
             }
             catch (Exception)
             {
 
-                OwnerName = OwnerPid = Layer = IntPtr.Zero;
+                OwnerName = OwnerPid = Layer = Bounds = IntPtr.Zero;
             }
         }
     }
@@ -131,6 +135,7 @@ internal static class MacOSNativeMethods
 
     public const int SpaceKeyCode = 0x31;
     public const int DeleteKeyCode = 0x33;
+    public const int ZKeyCode = 0x06;
     public const int ForwardDeleteKeyCode = 0x75;
 
     public const int TabKeyCode = 0x30;

@@ -236,8 +236,8 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
 
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     private static bool FullScreenOwnsDisplay() =>
-        NativeMethods.SHQueryUserNotificationState(out var state) == 0
-        && state is NativeMethods.QUNS_RUNNING_D3D_FULL_SCREEN or NativeMethods.QUNS_PRESENTATION_MODE;
+        GameDetector.GameInFront()
+        || (NativeMethods.SHQueryUserNotificationState(out var state) == 0 && state == NativeMethods.QUNS_PRESENTATION_MODE);
     private bool _sampling;
 
     private void Place(CaretBadgeWindow window, bool resized = false)

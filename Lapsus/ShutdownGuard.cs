@@ -7,9 +7,9 @@ namespace Lapsus;
 internal static class ShutdownGuard
 {
 
-    private static readonly TimeSpan Grace = TimeSpan.FromSeconds(4);
+    private static readonly TimeSpan Grace = TimeSpan.FromSeconds(3);
 
-    private static readonly TimeSpan ExitGrace = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan ExitGrace = TimeSpan.FromSeconds(1);
 
     private static int _armed;
 

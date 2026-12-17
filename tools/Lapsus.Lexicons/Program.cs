@@ -17,6 +17,15 @@ if (Option("--fixtures") is { } fixtureDir)
     return await Lapsus.Lexicons.TestFixtures.BuildAsync(fixtureDir, cache, only);
 }
 
+// The built-in character models: each catalog language's full list, as the app would install it, taught to the
+// same CharNgramModel an installed list teaches, gzipped into Lapsus.Core/Spelling/Data.
+if (Option("--ngrams") is { } ngramDir)
+{
+    var cache = Option("--cache") ?? Path.Combine(Path.GetTempPath(), "lapsus-fixture-downloads");
+    var only = (Option("--only") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+    return await Lapsus.Lexicons.TestFixtures.BuildNgramsAsync(ngramDir, cache, only);
+}
+
 if (Option("--clean") is { } listToClean)
 {
     if (Option("--script") is not { } scriptName || !Enum.TryParse<Script>(scriptName, ignoreCase: true, out var cleanScript))
