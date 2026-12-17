@@ -7,8 +7,6 @@ public sealed class WordExceptions
     private readonly Lock _gate = new();
     private readonly HashSet<string> _words = new(StringComparer.Ordinal);
 
-    // The words of the dictation glossary's terms: names and jargon the user has already taught Lapsus, so a
-    // typed "Kubernetes" is as safe as a word on the list. Not part of Snapshot, which is the user's own list.
     private HashSet<string> _glossary = new(StringComparer.Ordinal);
 
     public event EventHandler? Changed;
@@ -35,7 +33,6 @@ public sealed class WordExceptions
         }
     }
 
-    // Lines as the glossary is written: "Term" or "Term|how it sounds|…". Only the term is kept, a word at a time.
     public void SetGlossary(IEnumerable<string> lines)
     {
         var words = new HashSet<string>(StringComparer.Ordinal);

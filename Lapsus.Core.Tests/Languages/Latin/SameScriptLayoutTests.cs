@@ -16,7 +16,7 @@ public sealed class SameScriptLayoutTests
     public SameScriptLayoutTests()
     {
         _enPath = TestDictionaries.List("en", "hello 900", "don't 800", "cat 700");
-        // "kazak" is US "kayak" on QWERTZ — in the dict so punctuation, not a miss, blocks the switch.
+        // "kazak" is "kayak" on QWERTZ and is listed, so only the punctuation blocks the switch
         _dePath = TestDictionaries.List("de", "schön 900", "über 800", "größe 700", "fünf 650", "kazak 600", "şey 500");
         _corrector = new LayoutCorrector(new SpellChecker(
         [

@@ -2,10 +2,6 @@ using Lapsus.Core.Layout;
 
 namespace Lapsus.Core.Correction;
 
-// How likely a slip of the fingers turns the meant word into the typed one, as an edit distance whose
-// steps are priced by the keyboard: hitting the key next door, swapping two letters or dropping one is
-// cheap; a letter from across the board is not. SymSpell calls "мауть" one edit from both "мабуть" and
-// "мають", but only the first is a dropped key — у and ю are a row and eight keys apart.
 public static class TypoCost
 {
     internal const double NeighbourSubstitution = 0.6;
@@ -14,10 +10,8 @@ public static class TypoCost
 
     internal const double Transposition = 0.7;
 
-    // The meant word has a letter the typed one lacks.
     internal const double Dropped = 0.8;
 
-    // The typed word has a letter too many: a neighbour caught with the right key, or one key held too long.
     internal const double ExtraNeighbour = 0.6;
 
     internal const double Extra = 1.2;
@@ -52,7 +46,6 @@ public static class TypoCost
         return d[a.Length, b.Length];
     }
 
-    // A letter typed but not meant costs little beside a key it neighbours or repeats.
     private static double ExtraCost(string typed, int at, KeyboardMap map)
     {
         var ch = typed[at];

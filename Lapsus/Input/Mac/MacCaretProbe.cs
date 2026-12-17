@@ -37,9 +37,7 @@ internal static class MacCaretProbe
 
         try
         {
-            // The badge has to show from the first keystroke, so a sample switches the browser's accessibility
-            // tree on (once per process). It costs the browser CPU, which is why only a shown badge or a
-            // correction asks. Electron fills its document tree in only after that, so the element is read again.
+            // switching the browser's tree on costs it CPU; Electron fills its tree only after, so read again
             var chromium = PrepareWebEngine(focused, out var switchedOn) == WebEngineKind.Chromium;
             if (switchedOn && chromium && TryCopyFocused(out var refreshed))
             {
@@ -83,9 +81,7 @@ internal static class MacCaretProbe
         return true;
     }
 
-    // Electron reports no focused element at all until its accessibility tree is on, so the request cannot
-    // wait for an element to read the pid from. The tree is built after the flag is set: the first read here
-    // usually still fails and the next sample succeeds.
+    // Electron reports no focused element until its tree is on; the first read here usually still fails
     private static bool TryCopyFrontmostFocused(out IntPtr focused)
     {
         focused = IntPtr.Zero;
@@ -134,7 +130,6 @@ internal static class MacCaretProbe
         return PrepareWebEngine(pid, out switchedOn);
     }
 
-    // switchedOn: this call is the one that turned the engine's accessibility tree on.
     private static WebEngineKind PrepareWebEngine(int pid, out bool switchedOn)
     {
         switchedOn = false;
@@ -143,7 +138,6 @@ internal static class MacCaretProbe
 
         var path = MacProcessNames.ExecutablePath(pid);
         var kind = WebEngineKindOf(path);
-        // Switching on the engine's accessibility tree only helps the paths the sandbox denies.
         if (kind == WebEngineKind.None || MacSandbox.IsSandboxed)
             return kind;
 
@@ -273,7 +267,7 @@ internal static class MacCaretProbe
         if (TryBoundsForRange(focused, next, out var after))
             return Sliver(after, atRight: false);
 
-        // An empty field has no character on either side; AppKit answers the empty range with the caret itself.
+        // AppKit answers an empty range with the caret itself
         if (TryBoundsForRange(focused, range, out var caret))
             return Sliver(caret, atRight: false);
 
@@ -332,8 +326,7 @@ internal static class MacCaretProbe
         return CaretScreenMapping.IsPlausibleSliver(caret) ? caret : default;
     }
 
-    // Monaco keeps the editable text below the focused group. A native field already answered above.
-    // Depth-first into the document, not across the first children: those are the sidebar.
+    // Monaco keeps the text below the focused group; depth-first, the first children are the sidebar
     private static CaretBounds CaretInTextDescendants(IntPtr root)
     {
         var seen = 0;

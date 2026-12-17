@@ -6,9 +6,6 @@ using System.Text;
 
 namespace Lapsus.Tests;
 
-// Each line of Fixtures/cycle.cases.tsv is typed into the backend, keystroke by keystroke on the layout it was
-// typed on, and the hotkey is pressed ten times, the system layout following every switch as the OS does. Every
-// screen is checked: the first press, the words typed right, and the circle the presses walk.
 public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
     : IClassFixture<HotkeyCircleBenchTests.Lists>
 {
@@ -88,7 +85,6 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
         Expect("circle", status, problem is null, problem ?? string.Empty, walk, note);
     }
 
-    // Guards the bench itself: a word typed right that no list knows would test the unknown-word path by accident.
     [Theory]
     [MemberData(nameof(Cases))]
     public void Every_word_typed_right_is_listed(string layouts, string line, string status, string note)
@@ -182,8 +178,6 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
         }
     }
 
-    // A line with its markup resolved: what the screen shows, what the writer meant, the keystrokes that typed it
-    // and which characters were typed right.
     private sealed class TypedLine
     {
         private bool[] _right = [];
@@ -235,14 +229,12 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
                     continue;
                 }
 
-                // Text typed right: each word on its own layout, spaces and marks on whatever is on.
                 var end = line.IndexOf('{', i);
                 if (end < 0)
                     end = line.Length;
 
                 foreach (var piece in Pieces(line[i..end]))
                 {
-                    // The word without the marks glued to its ends; a hyphen inside stays ("что-то").
                     var word = piece.Trim().TrimStart(NotLetters(piece)).TrimEnd(NotLetters(piece));
                     var on = word.Length > 0 ? OwnLayout(word, installed) : current;
                     if (word.Length > 0)
@@ -261,7 +253,6 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
             return parsed;
         }
 
-        // Null when every word typed right is still on the screen, word for word.
         public string? ChangedRightWords(string screen)
         {
             var before = Tokens(Typed);
@@ -302,7 +293,6 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
             return tokens;
         }
 
-        // Words with the marks glued to them, and the spaces between, in order.
         private static IEnumerable<string> Pieces(string text)
         {
             for (var i = 0; i < text.Length;)
@@ -329,7 +319,6 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
         }
     }
 
-    // The fixture word lists, each with the bench's extra words added at their real counts.
     public sealed class Lists : IDisposable
     {
         private readonly Dictionary<string, (HashSet<string> Words, DictionarySource Source)> _byCode = [];

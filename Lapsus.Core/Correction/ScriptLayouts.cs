@@ -7,7 +7,6 @@ internal static class ScriptLayouts
     private static readonly LayoutCandidate[] ToEn =
         [new(Script.Latin, KeyboardLayout.En, BundledKeyboardMaps.En, "en")];
 
-    // List every layout of a language: same keys read differently (Apple Ukrainian, Bg BDS).
     private static readonly LayoutCandidate[] ToCyrillic =
     [
         new(Script.Cyrillic, KeyboardLayout.Uk, BundledKeyboardMaps.Uk, "uk"),

@@ -4,7 +4,6 @@ using Lapsus.Core.Spelling;
 
 namespace Lapsus.Core.Tests.Languages;
 
-// A pending fixture row must still fail; closing the gap flips the row.
 public sealed class TypingFixtureTests
 {
     private static readonly LayoutCandidate English =

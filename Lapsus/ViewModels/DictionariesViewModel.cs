@@ -57,7 +57,6 @@ public sealed partial class DictionariesViewModel : ObservableObject
 
     public IReadOnlyList<DictionaryDescriptor> Suggested => _suggested;
 
-    // "Deutsch (German), Polski (Polish)": layouts on this keyboard with no word list. Empty when none.
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSuggestion))]
     [NotifyCanExecuteChangedFor(nameof(AddSuggestedCommand))]
@@ -65,7 +64,6 @@ public sealed partial class DictionariesViewModel : ObservableObject
 
     public bool HasSuggestion => Suggestion.Length > 0;
 
-    // Layouts come and go while the app runs; asked again each time the window opens.
     public void RefreshSuggestion()
     {
         _suggested = DictionaryCatalog.MissingFor(_layoutLanguages(), _store.IsInstalled);

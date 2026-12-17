@@ -4,8 +4,6 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Input;
 
-// objc_msgSend has no signature of its own: each overload states the C types of one call shape.
-// Resolve classes and selectors once into static fields; both are process-lifetime constants.
 [SupportedOSPlatform("macos")]
 internal static class ObjC
 {
@@ -39,7 +37,7 @@ internal static class ObjC
     public static extern IntPtr Send(
         IntPtr receiver, IntPtr selector, [MarshalAs(UnmanagedType.LPUTF8Str)] string utf8);
 
-    // BOOL is one byte on arm64 and x86_64 alike.
+    // BOOL is one byte on arm64 and x86_64
     [DllImport(Lib, EntryPoint = "objc_msgSend")]
     public static extern void SendBool(
         IntPtr receiver, IntPtr selector, [MarshalAs(UnmanagedType.U1)] bool arg);

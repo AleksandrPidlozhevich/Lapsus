@@ -163,13 +163,10 @@ internal sealed class MacTypingFocusWatcher : IDisposable
         }
     }
 
-    // Lock-free: safe to call from the caret sampler without delaying the event tap.
     internal static MacTypingFocus ReadFocusUncached(out bool isTransient)
     {
         isTransient = false;
 
-        // No focused element in the sandbox: the key window's app stands in, as it does when a
-        // focused element cannot be read.
         if (MacSandbox.IsSandboxed)
             return FrontmostApp();
 
@@ -198,8 +195,6 @@ internal sealed class MacTypingFocusWatcher : IDisposable
         }
     }
 
-    // Electron answers no focused element until its accessibility tree is switched on, and a busy
-    // app times out. The typing still goes to the app that owns the key window.
     private static MacTypingFocus FrontmostApp()
     {
         var (pid, hash) = MacFocusFallback.Resolve(0, 0, MacFrontmost.ProcessId());

@@ -3,8 +3,6 @@ using Lapsus.Core.Text;
 using Lapsus.Neural;
 using Whisper.net;
 
-// translate <model.gguf> [--whisper model.bin] [--long] [--cpu]: the app's LlamaTranslator on Hy-MT3, optionally with Whisper loaded in
-// the same process first, to check the two ggml builds coexist.
 static class TranslateProbe
 {
     private static readonly (string Text, string Target)[] Phrases =
@@ -42,7 +40,6 @@ static class TranslateProbe
         using var translator = new LlamaTranslator(
             () => modelPath, _ => new TranslationOptions(target, "uk", style, glossary), () => gpu);
 
-        // One phrase into several targets.
         if (args.Contains("--targets"))
         {
             foreach (var code in args.Contains("--names") ? new[] { "kk-Arab", "mn-Mong", "bo", "ug", "yue" } : new[] { "ja", "zh", "zh-Hant", "kk", "kk-Arab", "sw", "hi", "vi", "ta" })
@@ -53,7 +50,6 @@ static class TranslateProbe
             return 0;
         }
 
-        // Masking, direction, style and glossary.
         if (args.Contains("--extras"))
         {
             async Task Show(string label, string text)
@@ -78,7 +74,6 @@ static class TranslateProbe
             return 0;
         }
 
-        // Long text, translated piece by piece.
         if (args.Contains("--long"))
         {
             const string paragraph = "Сьогодні вранці ми обговорили план релізу. Сервер знову впав, тому треба перевірити логи Redis " +

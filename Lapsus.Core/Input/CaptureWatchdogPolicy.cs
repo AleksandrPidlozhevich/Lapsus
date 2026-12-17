@@ -12,10 +12,8 @@ public static class CaptureWatchdogPolicy
 {
     public const int PeriodMs = 2000;
 
-    // While capture is up and permissions hold, the timer can sleep longer. Recovery stays on PeriodMs.
     public const int HealthyPeriodMs = 10_000;
 
-    // A tick arriving more than this many armed periods late means the machine slept or the session was locked.
     public const int SleepGapFactor = 3;
 
     public const int HookMissedInputGraceMs = 2000;

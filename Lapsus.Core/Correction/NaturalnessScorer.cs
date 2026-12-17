@@ -69,14 +69,12 @@ public static class NaturalnessScorer
         var score = 1.0;
         var vowelRatio = (double)vowels / letters;
 
-        // Three letters and no vowel: wrong-layout signature.
         if (letters >= 3 && vowels == 0)
         {
             score *= ImpossibleScore;
         }
         else
         {
-            // Real words sit at roughly [0.2, 0.6] vowels.
             var drift = vowelRatio < 0.2 ? 0.2 - vowelRatio
                 : vowelRatio > 0.6 ? vowelRatio - 0.6
                 : 0.0;

@@ -25,7 +25,6 @@ public sealed class DictionaryStore
 
     public string Directory { get; }
 
-    // Dictionaries under %APPDATA%/Lapsus — not next to the exe (Velopack wipes the install folder).
     public DictionaryStore()
         : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Lapsus", "dictionaries"))
     {
@@ -77,7 +76,6 @@ public sealed class DictionaryStore
         }
     }
 
-    // Lists installed before cleaning existed are cleaned in place.
     public void CleanOutdatedLists()
     {
         foreach (var descriptor in DictionaryCatalog.Available)

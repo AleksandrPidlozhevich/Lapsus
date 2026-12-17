@@ -2,15 +2,10 @@ using Lapsus.Core.Layout;
 
 namespace Lapsus.Core.Speech;
 
-// Which languages a dictation may be in. Whisper's own detection looks at all 99 of its languages and, on a
-// sentence full of English terms, readily decides it is English. So detection only ever chooses among the
-// languages the user writes in (their installed layouts), and it has to be sure before it leaves the main one.
 public static class DictationLanguagePicker
 {
-    // Below this, a detected language that is not the main one loses to the main one.
     public const float SwitchConfidence = 0.7f;
 
-    // Every catalog language is one of Whisper's.
     private static readonly HashSet<string> Whisper = new(StringComparer.OrdinalIgnoreCase)
     {
         "af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bo", "br", "bs", "ca", "cs", "cy", "da", "de",
@@ -25,7 +20,6 @@ public static class DictationLanguagePicker
 
     private static readonly Dictionary<string, Script> NonLatin = new(StringComparer.OrdinalIgnoreCase)
     {
-        // Whisper writes Serbian in Cyrillic.
         ["ru"] = Script.Cyrillic, ["uk"] = Script.Cyrillic, ["be"] = Script.Cyrillic, ["bg"] = Script.Cyrillic,
         ["mk"] = Script.Cyrillic, ["sr"] = Script.Cyrillic, ["kk"] = Script.Cyrillic, ["tg"] = Script.Cyrillic,
         ["tt"] = Script.Cyrillic, ["ba"] = Script.Cyrillic, ["mn"] = Script.Cyrillic,
@@ -48,7 +42,6 @@ public static class DictationLanguagePicker
         return Unsupported.Contains(code) ? null : Script.Latin;
     }
 
-    // A fixed language means no detection at all.
     public static IReadOnlyList<string> Candidates(
         string mainLanguage, IEnumerable<string> userLanguages, string? fixedLanguage = null)
     {
@@ -73,7 +66,6 @@ public static class DictationLanguagePicker
         return found == main || probability >= SwitchConfidence ? found : main;
     }
 
-    // "uk-UA" → "uk", "pt_BR" → "pt".
     public static string Normalize(string language)
     {
         var code = language.Trim().ToLowerInvariant();

@@ -7,13 +7,6 @@ using System.Text.Json;
 using Lapsus.Core.Speech;
 using Lapsus.Speech;
 
-// Speech accuracy against fixed FLEURS phrases (google/fleurs, CC BY 4.0), like the sweep is for the correction brain:
-//   bench pin <lang>...                  choose the phrases and write bench/<lang>.tsv (checked in; the audio is not)
-//   bench fetch [<lang>...] [--dir D]    get them from the archive at the pinned commit, every file checked by SHA-256
-//   bench run <model> [<lang>...] [--device gpu|cpu] [--threads N] [--name id] [--dir D] [--compare | --write-baseline]
-// <model> is a model as the app installs it: a Parakeet/FastConformer folder or a Whisper .bin. --compare exits 2 when
-// WER or CER moved more than 0.5 pp the wrong way against bench/baseline/<model>-<device>-<lang>.json; a missing phrase
-// set or baseline exits 1, so nothing passes by having nothing to measure.
 internal static class Bench
 {
     private const string Repo = "google/fleurs";
@@ -21,7 +14,6 @@ internal static class Bench
     private const int Phrases = 25;
     private const double Tolerance = 0.5;
 
-    // Lapsus language → FLEURS config.
     private static readonly Dictionary<string, string> Configs = new()
     {
         ["ru"] = "ru_ru", ["uk"] = "uk_ua", ["en"] = "en_us", ["he"] = "he_il", ["ka"] = "ka_ge", ["hy"] = "hy_am",
@@ -63,7 +55,6 @@ internal static class Bench
         }
     }
 
-    // The first Phrases recordings in the archive, one per sentence, so 25 phrases are 25 different texts.
     private static async Task PinAsync(string lang)
     {
         var texts = await TranscriptsAsync(lang);
@@ -105,7 +96,6 @@ internal static class Bench
         bool writeBaseline)
     {
         var nemo = Directory.Exists(modelPath);
-        // The catalog id: the app keeps each model in a folder named after it.
         var model = name ?? (nemo ? Path.GetFileName(Path.TrimEndingDirectorySeparator(modelPath))
             : Path.GetFileName(Path.GetDirectoryName(Path.GetFullPath(modelPath)))!);
         if (nemo)
@@ -181,7 +171,6 @@ internal static class Bench
         return failed ? 2 : 0;
     }
 
-    // test.tsv: id, file, raw transcription, …
     private static async Task<Dictionary<string, (string Id, string Text)>> TranscriptsAsync(string lang)
     {
         using var http = new HttpClient();
@@ -193,7 +182,6 @@ internal static class Bench
             .ToDictionary(g => g.Key, g => (g.First()[0], g.First()[2]));
     }
 
-    // The archive is read as a stream and dropped as soon as more() says enough: 25 phrases cost a few MB of its 500.
     private static async IAsyncEnumerable<(string Name, byte[] Wav)> WavsAsync(string lang, Func<int, bool> more)
     {
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
@@ -212,7 +200,6 @@ internal static class Bench
         }
     }
 
-    // FLEURS stores 32-bit float; Whisper.net and the rest of the probe read 16-bit PCM.
     internal static byte[] ToPcm16(byte[] wav)
     {
         var (format, data) = Chunks(wav);

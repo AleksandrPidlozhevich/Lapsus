@@ -18,7 +18,7 @@ public enum DeviceOwnership
     Managed
 }
 
-// Reminder signal only, never a gate; result never leaves the device.
+// reminder signal only; the result never leaves the device
 internal static class ManagedDeviceProbe
 {
     private static readonly TimeSpan ToolTimeout = TimeSpan.FromSeconds(3);
@@ -126,7 +126,7 @@ internal static class ManagedDeviceProbe
     [SupportedOSPlatform("macos")]
     private static DeviceOwnership DetectMacOs()
     {
-        // The sandbox cannot start profiles or dsconfigad. Unknown keeps the reminder quiet.
+        // sandbox can't run profiles or dsconfigad; Unknown keeps the reminder quiet
         if (MacSandbox.IsSandboxed)
             return DeviceOwnership.Unknown;
 

@@ -96,7 +96,6 @@ internal static class WordScanner
         return false;
     }
 
-    // Ignorable marks stay inside the word too: Armenian ինչո՞ւ.
     private static bool IsInWordMark(Script script, char ch)
     {
         return Alphabets.IsWordInternalMark(script, ch) || Alphabets.IsIgnorableMark(script, ch);

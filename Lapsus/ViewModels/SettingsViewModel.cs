@@ -59,7 +59,6 @@ public partial class SettingsViewModel : ViewModelBase
         _rebuildBrain = rebuildBrain;
         _startup = StartupRegistrationFactory.CreateForCurrentPlatform();
         Permissions = new PermissionsViewModel(() => Voice is { Enabled: true });
-        // Capture that could not start for want of a permission starts as soon as it is given.
         Permissions.CaptureBecameGranted += () =>
         {
             if (!OnboardingPending && Enabled && !_backend.IsRunning)
@@ -71,7 +70,7 @@ public partial class SettingsViewModel : ViewModelBase
             StatusText = message;
             RefreshPermissionState();
         });
-        // Store is set later in this constructor; until then nothing is locked.
+        // Store is set later in this constructor
         Shortcuts = new ShortcutsViewModel(
             backend, store, settings, supported, capture, () => Store is not { PaidFeatures: false },
             () => Voice?.RefreshLabels(), UpdateStatus);
@@ -86,7 +85,6 @@ public partial class SettingsViewModel : ViewModelBase
         _switchSystemLayout = settings.SwitchSystemLayout;
         _hotkeyCyclesLayout = settings.HotkeyCyclesLayout;
         _runAtStartup = settings.RunAtStartup;
-        // A trial may have ended while the app was closed; the App Store edition has no neural module at all.
         _neuralCorrectionEnabled = settings.NeuralCorrectionEnabled && storeAccess.PaidFeatures && AppEdition.HasPaidModules;
         if (_neuralCorrectionEnabled != settings.NeuralCorrectionEnabled)
         {
@@ -121,7 +119,7 @@ public partial class SettingsViewModel : ViewModelBase
         _backend.SwitchSystemLayout = _switchSystemLayout;
         _backend.HotkeyCyclesLayout = _hotkeyCyclesLayout;
         _backend.Corrected += OnCorrected;
-        // Posted: the hotkey's fix is reported from the keyboard hook, which must not wait on a file.
+        // posted: the keyboard hook must not wait on a file
         _backend.Fixed += (_, switchedLayout) => Dispatcher.UIThread.Post(() =>
         {
             Stats.Note(switchedLayout);
@@ -154,8 +152,6 @@ public partial class SettingsViewModel : ViewModelBase
 
         BuildPreferences(settings.PreferredLayout);
 
-        // macOS asks for Accessibility the moment capture starts. A first launch
-        // explains why before that (App Store guideline 2.5.14), and capture waits for the answer.
         if (OperatingSystem.IsMacOS() && !settings.OnboardingDone)
         {
             OnboardingPending = !SystemPermissions.AccessibilityGranted;
@@ -173,7 +169,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     public bool OnboardingPending { get; private set; }
 
-    // The user read the explanation and chose to go on: now macOS may ask.
     public void CompleteOnboarding()
     {
         if (!OnboardingPending)
@@ -185,8 +180,6 @@ public partial class SettingsViewModel : ViewModelBase
         ApplyEnabled();
     }
 
-    // The introduction was shown; it does not come back on its own. While macOS permissions are still to
-    // be asked for it does, since capture has not started.
     public void MarkIntroductionSeen()
     {
         if (OnboardingPending || _settings.OnboardingDone)
@@ -213,7 +206,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty] private VoiceViewModel? _voice;
 
-    // The microphone joins the permissions once voice typing is switched on.
     partial void OnVoiceChanged(VoiceViewModel? value)
     {
         if (value is not null)
@@ -258,15 +250,12 @@ public partial class SettingsViewModel : ViewModelBase
 
     public bool HasPaidModules => AppEdition.HasPaidModules;
 
-    // Keys are neither sold nor accepted in the App Store edition, and it has nothing else to buy.
     public bool ShowLicenseTab => !AppEdition.IsAppStore;
-    // The hint promises browser accessibility, which the sandbox denies.
     public bool ShowSkipPasswordsHint => !MacSandbox.IsSandboxed;
 
     private void OnStoreAccessChanged()
     {
         OnPropertyChanged(nameof(NeuralLocked));
-        // Voice typing is a paid feature in the App Store edition too.
         if (NeuralLocked && Voice is { Enabled: true } voice)
             voice.Enabled = false;
         Voice?.RefreshLabels();
@@ -288,7 +277,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     public void ApplyDictationHotkey() => Shortcuts.ApplyDictationHotkey();
 
-    // The settings window losing focus must not leave the keyboard hook swallowing keys.
     public void CancelHotkeyRecording() => Shortcuts.CancelHotkeyRecording();
 
     public ExclusionsViewModel Exclusions { get; }
@@ -347,7 +335,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     public string CaptureLabel => L[!Enabled ? "Capture_Off" : Pausing.IsPaused ? "Capture_Paused" : "Capture_On"];
 
-    // On in Settings and not paused: the hooks are in.
     private bool Capturing => Enabled && !Pausing.IsPaused;
 
     partial void OnEnabledChanged(bool value)
@@ -549,15 +536,10 @@ public partial class SettingsViewModel : ViewModelBase
     {
         try
         {
-            // macOS: Start can take seconds while the OS creates the event tap, so it runs on a worker.
-            // Windows: the WH_KEYBOARD_LL hook must be installed on a thread that pumps messages (the UI
-            // thread). On a pool thread Windows times out every key event and silently drops the hook.
-            // Stop touches UI-owned typing state and stays on this thread.
+            // macOS Start can take seconds; WH_KEYBOARD_LL needs a message-pumping thread or Windows drops it
             if (Capturing && OperatingSystem.IsMacOS())
                 await Task.Run(() =>
                 {
-                    // Surfaces macOS's own permission dialogs on first use instead of only pointing at
-                    // System Settings; a no-op once the user has already granted or denied them.
                     SystemPermissions.PromptForPermissionsIfNeeded();
                     _backend.Start();
                 }).ConfigureAwait(true);
@@ -580,7 +562,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     private void RefreshPermissionState() => Permissions.Refresh();
 
-    // macOS knows a layout's language only where correction needs it, so a German layout is not named there.
     internal IEnumerable<string?> LayoutLanguages()
     {
         return OperatingSystem.IsWindows()
@@ -606,8 +587,6 @@ public partial class SettingsViewModel : ViewModelBase
         {
             _startup.SetEnabled(RunAtStartup);
 
-            // Store builds: the user can switch the item off in the system's own settings, and
-            // enabling it may still be waiting for their approval there.
             if ((PackageIdentity.IsPackaged || MacSandbox.IsSandboxed)
                 && _startup.IsEnabled is var actual && actual != RunAtStartup)
                 Dispatcher.UIThread.Post(() => RunAtStartup = actual);

@@ -6,12 +6,10 @@ using System;
 
 namespace Lapsus.ViewModels;
 
-// The Backup tab: settings out to a file and back from one. An import takes effect at the next start.
 public sealed partial class BackupViewModel(SettingsStore store, AppSettings settings) : ObservableObject
 {
     private static Localizer L => Localizer.Instance;
 
-    // The App Store sandbox has no entitlement for files the user picks.
     public bool IsSupported => !OperatingSystem.IsMacOS() || !MacSandbox.IsSandboxed;
 
     [ObservableProperty] private string _status = "";

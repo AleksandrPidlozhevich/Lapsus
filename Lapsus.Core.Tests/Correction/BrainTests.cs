@@ -52,9 +52,7 @@ public sealed class BrainTests
         Assert.False(_corrector.CorrectPhrase("mlik", en, [en], ToRussian, null, keysOnly).Changed);
     }
 
-    // "rfrwert" keys to "какцуке"; "как" alone is a dictionary word but "цуке" is not, and only
-    // "как-цуке" (one hyphen insertion away) is listed. Keys-only must not let that unreachable edit
-    // veto the whole word down to a split that keeps "цуке" as the untransliterated Latin "wert".
+    // only "как-цуке" is listed; keys-only must not split off "цуке" as the Latin "wert"
     [Fact]
     public void Keys_only_does_not_strand_half_a_word_untransliterated()
     {

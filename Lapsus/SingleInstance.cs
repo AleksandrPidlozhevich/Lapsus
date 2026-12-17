@@ -28,8 +28,7 @@ internal sealed class SingleInstance : IDisposable
 
     public static SingleInstance? TryAcquire()
     {
-        // .NET keeps named mutexes under /tmp/.dotnet/shm, which the sandbox denies. Launch Services
-        // refuses a second copy instead (LSMultipleInstancesProhibited in the bundle's Info.plist).
+        // sandbox denies named mutexes in /tmp/.dotnet/shm; Launch Services blocks a second copy instead
         if (MacSandbox.IsSandboxed)
             return new SingleInstance(new Mutex(true), null);
 
@@ -60,7 +59,6 @@ internal sealed class SingleInstance : IDisposable
 
     public void StartWatching(Action onShowRequested)
     {
-        // Nothing can signal: a second copy never starts in the sandbox (see TryAcquire).
         if (MacSandbox.IsSandboxed)
             return;
 

@@ -46,7 +46,6 @@ public class WordPairsLearningTests
         Assert.Equal((4, "ten "), Assert.Single(backend.Injected));
     }
 
-    // "teh" → "ten" by frequency; "the" is as close.
     private sealed class TypoCorrector : IPhraseCorrector
     {
         public bool IsReady => true;

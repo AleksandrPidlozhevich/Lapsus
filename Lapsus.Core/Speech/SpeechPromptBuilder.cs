@@ -2,19 +2,13 @@ using System.Text;
 
 namespace Lapsus.Core.Speech;
 
-// The text Whisper reads as "what came before" the audio. It decides spelling more than anything else: shown
-// a sentence that keeps English terms in Latin, the decoder keeps them too (stage 1: terms written as-is went
-// from 2–5 of 25 to 13–16 of 25). Three parts, nearest to the audio last because that is what weighs most:
-// a sample sentence in the language, the user's glossary, and the tail of what this session already dictated.
 public static class SpeechPromptBuilder
 {
-    // Whisper takes at most 224 prompt tokens; non-Latin scripts cost about a token per one or two characters.
+    // Whisper takes at most 224 prompt tokens; non-Latin scripts cost about a token per one or two chars.
     public const int MaxChars = 360;
 
     private const int MaxPreviousChars = 120;
 
-    // Sentences that mix the language with English terms the way people speak. Written by Claude, not checked
-    // by native speakers yet (except ru).
     private static readonly Dictionary<string, string> Samples = new(StringComparer.OrdinalIgnoreCase)
     {
         ["ru"] = "Закинул pull request в GitHub, после code review задеплою на staging и обновлю README.",

@@ -282,7 +282,7 @@ internal static class MacInstalledLayouts
         if (layoutData == IntPtr.Zero)
             return null;
 
-        // The bytes belong to the input source, which the caller's source list keeps alive.
+        // the bytes belong to the input source, which the caller's source list keeps alive
         var layoutPtr = MacOSNativeMethods.CFDataGetBytePtr(layoutData);
         if (layoutPtr == IntPtr.Zero || MacOSNativeMethods.CFDataGetLength(layoutData) <= 0)
             return null;
@@ -310,7 +310,6 @@ internal static class MacInstalledLayouts
             if (status != 0 || charCount == 0)
                 continue;
 
-            // With NoDeadKeys a dead key displays its accent; it owns no character, as on Windows.
             if (IsDeadKey(layoutPtr, keyboardType, KeyCodes[i], shifted))
             {
                 deadKeys.Add(new DeadKey(i, shifted, buffer[0]));

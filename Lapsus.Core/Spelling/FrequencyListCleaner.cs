@@ -2,15 +2,9 @@ using Lapsus.Core.Layout;
 
 namespace Lapsus.Core.Spelling;
 
-// A frequency list is scraped text, and it carries entries no language writes: "нeт" (a Latin "e" among
-// Cyrillic), "eсли", "пo". The spell checker counts them as known words, so the fix that should land on them
-// never runs. A Hunspell lexicon is not complete enough to be the authority (it lacks many real words), and
-// cleaning by it removed real words and cost typo accuracy in every language.
 public static class FrequencyListCleaner
 {
-    // Abjads: their clitic-prefixed words must stay with the spell checker.
-    // Latin: the English list's Greek look-alike entries ("yοu", "tο") are high-frequency; removing them moved the
-    // English trigram model and cost about a point of English OOV recovery across every target (sweep, Rule A).
+    // Abjad clitic forms must stay; cleaning Latin shifts the English trigram model.
     public static int CleanFile(string listPath, Script script)
     {
         if (Scripts.IsAbjad(script) || script == Script.Latin)

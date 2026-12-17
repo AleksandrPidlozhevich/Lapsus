@@ -17,9 +17,6 @@ public static class LayoutTranscoder
         return from.Count == 1 ? TranscodeKeys(text, from[0], null, to) : TranscodeKeys(text, null, from, to);
     }
 
-    // Like Transcode, but each ligature of the source layout is read as the one key that types it: Arabic
-    // "لا" is the b key as often as it is g then h, so "لاعل" can be "bug". Transcode keeps the two-key
-    // reading; this gives the other.
     public static string TranscodeLigaturesAsKeys(string text, KeyboardMap from, KeyboardMap to)
     {
         if (string.IsNullOrEmpty(text) || !from.HasLigatures)
@@ -47,7 +44,6 @@ public static class LayoutTranscoder
 
     private static string TranscodeKeys(string text, KeyboardMap? single, IReadOnlyList<KeyboardMap>? many, KeyboardMap to)
     {
-        // Korean syllables are not keys: the letters in them are.
         if (single?.ComposesHangul ?? many!.Any(map => map.ComposesHangul))
             text = Hangul.Decompose(text);
 

@@ -57,7 +57,7 @@ internal sealed class WindowsModifierKeys
         if (Shift)
             held |= HotkeyModifiers.Shift;
 
-        // AltGr arrives as Ctrl with RightAlt; that Ctrl was not pressed by the user.
+        // AltGr arrives as Ctrl with RightAlt; that Ctrl was not pressed
         if (_ctrl && !RightAlt)
             held |= HotkeyModifiers.Control;
         if (_alt)

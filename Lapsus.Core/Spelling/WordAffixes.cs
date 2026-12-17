@@ -10,21 +10,16 @@ public static class WordAffixes
         "ו", "ה", "ב", "ל", "כ", "מ", "ש"
     ];
 
-    // One-letter endings omitted on purpose: too many English collisions.
     private static readonly string[] HebrewSuffixes = ["נו", "כם", "הם", "יו", "יה", "ים", "ות", "תי", "נה"];
 
     private static readonly string[] ArabicPrefixes = ["وال", "بال", "فال", "كال", "لل", "ال", "و", "ف", "ب", "ل", "ك"];
 
     private static readonly string[] ArabicSuffixes = ["تها", "ها", "هم", "نا", "ات", "ون", "ين", "كم", "هن", "ه", "ك", "ي"];
 
-    // Shorter than 3 Hebrew / 4 Arabic leaves almost nothing of the stem.
     private const int HebrewMinStem = 3;
 
     private const int ArabicMinStem = 4;
 
-    // Korean hangs its grammar on the end of the word: 재주 "talent" is also 재주는, 재주가, 재주를, and no
-    // frequency list holds every noun with every particle. These are the particles, and the endings of the
-    // verb 하다 that turns a noun into a verb (공부 → 공부해요).
     private static readonly string[] KoreanSuffixes =
     [
         "에서는", "으로는", "이에요", "입니다", "이라고", "합니다", "했어요", "하지만",
@@ -34,7 +29,6 @@ public static class WordAffixes
         "은", "는", "이", "가", "을", "를", "에", "의", "도", "로", "와", "과", "만", "들", "랑", "야", "요", "해", "할", "한"
     ];
 
-    // A one-syllable stem plus a particle is any two syllables at all.
     private const int KoreanMinStem = 2;
 
     public static IEnumerable<string> Stems(string word, Script script)

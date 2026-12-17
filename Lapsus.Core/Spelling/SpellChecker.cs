@@ -11,7 +11,6 @@ public sealed partial class SpellChecker
     // Don't cut to 1 for short words: false crossings come from keys, not two-edit fixes.
     public const int MaxEditDistance = 2;
 
-    // Index only the commonest words; every list word is still known for lookup.
     public const int DefaultSuggestionIndexSize = 100_000;
 
     private readonly Dictionary<string, WordList> _lexiconByLanguage = new(StringComparer.OrdinalIgnoreCase);
@@ -34,8 +33,6 @@ public sealed partial class SpellChecker
         _ngrams = ngrams;
         _clitics = clitics;
         _minLexiconLetters = minLexiconLetters;
-        // Each language on its own thread: a list, its n-grams and its Hunspell forms take 0.2–1 s apiece, and one
-        // after another three languages kept the brain off for 3.5 s after start (en, ru, uk; 0.9 s side by side).
         var read = sources.ToArray().AsParallel().AsOrdered().Select(source =>
         (
             Source: source,
@@ -44,8 +41,7 @@ public sealed partial class SpellChecker
             Words: lexicon && source.WordFormsPath is { } wordForms ? DictionaryFiles.TryLoadLexicon(wordForms) : null
         )).ToList();
 
-        // The typo indexes once the lists are in: built during the load they fought it for the CPU and the GC (1.2 s
-        // became 2.6 s); after it, side by side, all three are ready ~1 s later.
+        // Typo indexes after the lists: built during the load they fight it for CPU and GC.
         var indexes = read.Where(r => r.Ok && !r.Loaded.Index.IsValueCreated).Select(r => r.Loaded.Index).ToArray();
         if (indexes.Length > 0)
             ThreadPool.QueueUserWorkItem(_ => Parallel.ForEach(indexes, index => _ = index.Value));
@@ -164,7 +160,6 @@ public sealed partial class SpellChecker
         return false;
     }
 
-    // Short strings are where layouts collide; abjad floor is 5 (clitics inflate hits).
     public const int DefaultMinLexiconLetters = 4;
 
     public const int DefaultMinAbjadLexiconLetters = 5;
@@ -176,7 +171,6 @@ public sealed partial class SpellChecker
         return Scripts.IsAbjad(script) ? DefaultMinAbjadLexiconLetters : DefaultMinLexiconLetters;
     }
 
-    // typedInScript: no layout crossing is being judged, so the abjad floor (collisions on short strings) is not needed.
     public bool IsLexiconWord(string word, Script script, string? languageCode = null, bool typedInScript = false)
     {
         var floor = _minLexiconLetters ?? (typedInScript ? DefaultMinLexiconLetters : MinLexiconLetters(script));
@@ -242,8 +236,6 @@ public sealed partial class SpellChecker
         return loaded.CountOf(word) is { } count ? loaded.Normalise(count) : 0.0;
     }
 
-    // With a keyboard, spellings at the closest distance are ranked by frequency less the price of the slip
-    // that would have typed them, not by frequency alone (a dropped key beats a far one).
     public const double SlipWeight = 0.35;
 
     public bool TryCorrect(string word, Script script, out string suggestion, out int distance,
@@ -293,7 +285,6 @@ public sealed partial class SpellChecker
             }
         }
 
-        // Lists lack most inflections: one edit from a Hunspell form beats two from a listed word.
         if (bestDistance > 1 && LexiconFix(word, script, languageCode, map) is { } form)
         {
             bestTerm = form;
@@ -308,8 +299,6 @@ public sealed partial class SpellChecker
         return true;
     }
 
-    // Every list word at the closest edit distance, commonest first — for a judge that reads context,
-    // where TryCorrect has to commit to one.
     public IReadOnlyList<(string Word, int Distance)> Suggestions(
         string word, Script script, int max, string? languageCode = null)
     {
@@ -324,16 +313,12 @@ public sealed partial class SpellChecker
                 if (hit.distance > 0 && !found.Exists(f => f.Term == hit.term))
                     found.Add((hit.term, hit.distance, loaded.Normalise(hit.count)));
 
-        // Only the nearest spellings, as Closest gave for a word the list does not hold.
         if (found.Count > 0)
         {
             var nearest = found.Min(f => f.Distance);
             found.RemoveAll(f => f.Distance > nearest);
         }
 
-        // A frequency list of a few tens of thousands words misses most inflected forms ("вихідними",
-        // "налаштування"); the Hunspell affixes build them. Asked only when the list has nothing one edit
-        // away, since a Ukrainian lookup costs up to a fifth of a second.
         if (!found.Exists(f => f.Distance == 1) && _lexiconsByScript.TryGetValue(script, out var lexicons))
         {
             var lower = word.ToLowerInvariant();
@@ -358,7 +343,6 @@ public sealed partial class SpellChecker
             .ToList();
     }
 
-    // Edits with adjacent swaps, as SymSpell counts them.
     private static int Distance(string a, string b)
     {
         var d = new int[a.Length + 1, b.Length + 1];

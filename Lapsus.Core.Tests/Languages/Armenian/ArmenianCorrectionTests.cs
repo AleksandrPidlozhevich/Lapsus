@@ -4,13 +4,13 @@ using Lapsus.Core.Spelling;
 
 namespace Lapsus.Core.Tests.Languages.Armenian;
 
-// Keys are the Windows Armenian Phonetic layout: the digit row carries letters (8 = ր, 7 = և, 2 = թ).
+// Windows Armenian Phonetic: the digit row carries letters
 public sealed class ArmenianCorrectionTests
 {
     private static readonly string[] ArmenianWords =
     [
         "հայերեն 900",
-        "բարեւ 800", // Unilex spells the ligature out; the keyboard types և
+        "բարեւ 800", // Unilex spells և out
         "դաս 700",
         "տուն 600",
         "ինչու 500",
@@ -133,7 +133,7 @@ public sealed class ArmenianCorrectionTests
     [Theory]
     [InlineData("հայերեն")]
     [InlineData("բարև")]
-    [InlineData("ինչո՞ւ")] // the question mark sits over the stressed vowel
+    [InlineData("ինչո՞ւ")]
     public void Real_armenian_is_left_alone(string word)
     {
         var result = _corrector.CorrectPhrase(word, Script.Armenian, BundledKeyboardMaps.Hy, ToLatin);
@@ -185,8 +185,6 @@ public sealed class ArmenianCorrectionTests
         new(Script.Armenian, KeyboardLayout.Hy, BundledKeyboardMaps.Hy, "hy", "hy-id")
     ];
 
-    // As the backend runs a word after Space, with typo fixing on; the fixture lists carry the noise (ղ) and
-    // the neighbours (հետ, կես) that tech tokens used to be dragged into.
     private static string AutoFix(string word)
     {
         var corrector = new LayoutCorrector(new SpellChecker(

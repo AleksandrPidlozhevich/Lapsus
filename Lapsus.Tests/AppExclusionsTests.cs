@@ -4,8 +4,7 @@ namespace Lapsus.Tests;
 
 public sealed class AppExclusionsTests
 {
-    // The macOS hotkey gate (MacOSInputBackend.ShouldSwallowHotkey) skips pid classification
-    // entirely when this is true, so it must reflect "nothing configured" exactly.
+    // the macOS hotkey gate skips pid classification when this is true
     [Fact]
     public void A_fresh_list_is_empty()
     {

@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 
 namespace Lapsus.Licensing.AppStore;
 
-// FreeTrial: the length of the free trial, e.g. "2 months", when this user can still start it.
 public sealed record StoreProduct(string Id, string DisplayPrice, string? FreeTrial = null);
 
 public enum StorePurchaseStatus
@@ -23,7 +22,6 @@ public interface IStorePurchases
 {
     bool IsAvailable { get; }
 
-    // Renewals, refunds and purchases made elsewhere while the app runs. Raised on any thread.
     event EventHandler? OwnedChanged;
 
     Task<StoreEntitlement> OwnedAsync();

@@ -8,7 +8,6 @@ public sealed class SpeechTermRestorerTests : IDisposable
 {
     private readonly List<string> _files = [];
 
-    // Counts shaped like the real lists: a common word near the top, зум far down (rarer than RareWordFrequency).
     private static readonly string[] Russian =
     [
         "и 1000000", "в 900000", "на 800000", "а 700000", "нет 600000", "я 500000", "это 400000", "после 90000",
@@ -67,7 +66,6 @@ public sealed class SpeechTermRestorerTests : IDisposable
         var restorer = new TermRestorer(Spell());
 
         Assert.Equal("Сделай merge, это staging", restorer.Restore("Сделай мердж, это стейджинг", "ru"));
-        // Heard on the user's own voice: the English list made these ticket, merch, standing.
         Assert.Equal("Создай тикет, делай мерч на стендинг", restorer.Restore("Создай тикет, делай мерч на стендинг", "ru"));
     }
 
@@ -102,7 +100,6 @@ public sealed class SpeechTermRestorerTests : IDisposable
     {
         var restorer = new TermRestorer(Spell());
 
-        // Short and Latin-heavy, yet Russian: the language decides, not the letter count.
         Assert.Equal("Напиши в Slack, что Hotfix в GitHub",
             restorer.Restore("Напиши в slack, что Hatfix в github", "ru"));
         Assert.Equal("Cut me some slack", restorer.Restore("Cut me some slack", "en"));
@@ -160,7 +157,6 @@ public sealed class SpeechTermRestorerTests : IDisposable
     [Fact]
     public void The_model_takes_a_term_only_when_it_reads_clearly_likelier()
     {
-        // "staging" reads far likelier, "Slack" only a little: one goes in, the other stays as heard.
         var llm = new ScoringLlm(text => text.Contains("staging") ? 10 : text.Contains("Slack") ? 1 : 0);
         var text = "Слэк и стегинг";
         var guesses = new TermRestorer(Spell()).Guesses(text, "ru");
@@ -200,10 +196,10 @@ public sealed class SpeechTermRestorerTests : IDisposable
     }
 
     [Theory]
-    [InlineData("Я поправил конфиг для Кубнетис.", "Я поправил конфиг для Docker")]  // another word: an edit
-    [InlineData("Я поправил конфиг для Кубнетис.", "Я поправил конфиг для Кубернетис")]  // still Cyrillic
-    [InlineData("Я поправил конфиг.", "Я поправил конфиг. И ещё")]  // only typed on
-    [InlineData("Я поправил конфиг.", "Я поправил")]  // only deleted
+    [InlineData("Я поправил конфиг для Кубнетис.", "Я поправил конфиг для Docker")]
+    [InlineData("Я поправил конфиг для Кубнетис.", "Я поправил конфиг для Кубернетис")]
+    [InlineData("Я поправил конфиг.", "Я поправил конфиг. И ещё")]
+    [InlineData("Я поправил конфиг.", "Я поправил")]
     public void Edits_that_are_not_a_term_teach_nothing(string dictated, string corrected)
     {
         Assert.Empty(GlossaryLearner.Learn(dictated, corrected));

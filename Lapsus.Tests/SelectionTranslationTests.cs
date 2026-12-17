@@ -5,7 +5,6 @@ namespace Lapsus.Tests;
 
 public class SelectionTranslationTests
 {
-    // Answers at once unless a test holds it; remembers what it was asked and for which app.
     private sealed class Translator(Func<string, string> translate) : ITextTranslator
     {
         public readonly List<(string Text, string? App)> Asked = [];
@@ -21,7 +20,6 @@ public class SelectionTranslationTests
         }
     }
 
-    // One greeting in several scripts and its translation.
     private static readonly Dictionary<string, string> Greetings = new()
     {
         ["Привіт"] = "Hello", ["Bonjour"] = "Hello", ["こんにちは"] = "Hello", ["שלום"] = "Hello", ["Γεια σου"] = "Hello",
@@ -151,8 +149,6 @@ public class SelectionTranslationTests
         Assert.Equal([true, false], presses);
     }
 
-    // The pasted text is handed over only to the app it was pasted into (or a reader that cannot be told apart);
-    // a clipboard manager reading first must not count as the paste, or the old contents would go back too early.
     [Theory]
     [InlineData(200u, 100u, 200u, "Target")]
     [InlineData(0u, 100u, 200u, "Target")]

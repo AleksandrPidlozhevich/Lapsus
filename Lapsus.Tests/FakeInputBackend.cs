@@ -34,8 +34,6 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
 
     public List<(int Backspaces, string Text)> Injected { get; } = [];
 
-    // Simulates a Mac app that refuses the synthetic keys (e.g. Accessibility/Input Monitoring not
-    // currently granted), so TryInject fails without touching the typing buffer.
     public bool InjectionFails { get; set; }
 
     public List<string> Diagnostics { get; } = [];
@@ -69,7 +67,6 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
 
     public void OtherKey() => NoteDictationOtherKey();
 
-    // What the hook does with Tab while a word hint shows.
     public void Tab() => AcceptWordHint();
 
     public bool TabTaken => WordHintShowing;
@@ -96,7 +93,6 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
 
     public void TypeOn(long layoutToken, string text)
     {
-        // As CaptureKey on both platforms: a keystroke ends the hotkey circle before it is buffered.
         foreach (var ch in text)
         {
             EndCorrectionCycle();
@@ -133,10 +129,8 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
         return InstalledLayouts;
     }
 
-    // The layout the system has on; the first installed unless a test sets it or follows the switches.
     public InstalledLayout? Active { get; set; }
 
-    // As the OS does: the layout a hotkey switched to is the one active at the next press.
     public bool FollowLayoutSwitches { get; set; }
 
     protected override InstalledLayout? FindActiveLayout(IReadOnlyList<InstalledLayout> layouts)
@@ -330,7 +324,6 @@ internal sealed class ScriptedCorrector(string from, string to) : IPhraseCorrect
 
     public int Calls { get; private set; }
 
-    // As the neural brain: asked off the UI thread.
     public bool Async { get; init; }
 
     public bool IsReady => true;

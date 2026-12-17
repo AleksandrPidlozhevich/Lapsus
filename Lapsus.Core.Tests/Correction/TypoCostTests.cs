@@ -17,7 +17,6 @@ public class TypoCostTests
     [Fact]
     public void The_key_next_door_is_the_cheapest_slip()
     {
-        // g sits beside f; p is across the board.
         Assert.True(TypoCost.Between("gine", "fine", BundledKeyboardMaps.En) <
                     TypoCost.Between("pine", "fine", BundledKeyboardMaps.En));
     }

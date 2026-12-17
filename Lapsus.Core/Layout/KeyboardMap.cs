@@ -111,7 +111,6 @@ public sealed class KeyboardMap
         return keys.Count == 0 ? (null, null, null) : (compose, decompose, keys);
     }
 
-    // A Korean layout: what its keys type gathers into syllables (Hangul.Compose).
     public bool ComposesHangul { get; }
 
     public bool HasDeadKeys => _deadKeys is not null;
@@ -125,7 +124,6 @@ public sealed class KeyboardMap
             : null;
     }
 
-    // The longest ligature that starts at text[at] wins.
     public bool TryMatchLigature(string text, int at, out int slot, out KeyShift shift, out int length)
     {
         slot = 0;

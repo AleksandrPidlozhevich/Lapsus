@@ -44,7 +44,6 @@ public sealed class NemoDecodingTests
     [Fact]
     public void CtcKeepsATokenWhereItChangesAndIsNotBlank()
     {
-        // A repeat is one token unless a blank splits it.
         int[] best = [1, 1, Blank, 1, 2, Blank, 2, 2];
         var accepted = new List<int>();
         Assert.Equal([1, 1, 2, 2], NemoModel.DecodeCtc(best.Length, Blank, t => best[t], accepted.Add));

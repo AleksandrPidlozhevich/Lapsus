@@ -20,7 +20,6 @@ public static class InstalledLayouts
         0x56
     ];
 
-    // The language of every installed layout, without building its key map.
     public static IReadOnlyList<string?> Languages()
     {
         var count = (int)NativeMethods.GetKeyboardLayoutList(0, null);
@@ -50,8 +49,7 @@ public static class InstalledLayouts
             if (!seen.Add(layoutId))
                 continue;
 
-            // The Korean keyboard's own table is QWERTY, since its letters come from the IME: the arrangement
-            // is the bundled two-set one.
+            // the Korean keyboard's own table is QWERTY, its letters come from the IME
             if (IsKoreanLanguage(hkl))
             {
                 result.Add(new InstalledLayout(

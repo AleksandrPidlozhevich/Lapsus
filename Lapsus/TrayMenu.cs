@@ -7,8 +7,6 @@ using System;
 
 namespace Lapsus;
 
-// The tray icon's menu: Settings, a break, the recent dictations, Exit. The update entry is not here: it is
-// added to the front when an update is ready, by whoever owns the icon.
 internal sealed class TrayMenu
 {
     private readonly Localizer _loc = Localizer.Instance;
@@ -30,7 +28,6 @@ internal sealed class TrayMenu
         Action showSettings, Action exit, PauseViewModel? pausing,
         DictationHistory? history, DictationHistory? translations, Action<string> copyDictation)
     {
-        // Apple requires "Quit <App>" on macOS; Windows keeps "Exit".
         _exitKey = OperatingSystem.IsMacOS() ? "Tray_Quit" : "Tray_Exit";
 
         _settings = new NativeMenuItem(_loc["Tray_Settings"]);
@@ -39,7 +36,6 @@ internal sealed class TrayMenu
         _exit = new NativeMenuItem(_loc[_exitKey]);
         _exit.Click += (_, _) => exit();
 
-        // A break: for a while, or until asked back.
         _pause15 = new NativeMenuItem(_loc["Tray_Pause15"]);
         _pause15.Click += (_, _) => pausing?.For(TimeSpan.FromMinutes(15));
         _pause60 = new NativeMenuItem(_loc["Tray_Pause60"]);
@@ -59,7 +55,6 @@ internal sealed class TrayMenu
                 _pause.IsVisible = !pausing.IsPaused;
             };
 
-        // Shown only while there is something to copy; entries leave the menu as the history forgets them.
         _history = HistoryItem("Tray_DictationHistory", history, copyDictation);
         _translationHistory = HistoryItem("Tray_TranslationHistory", translations, copyDictation);
 
@@ -91,7 +86,6 @@ internal sealed class TrayMenu
         return item;
     }
 
-    // The menu texts in the language now chosen.
     public void Relabel()
     {
         _settings.Header = _loc["Tray_Settings"];

@@ -34,11 +34,9 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
     private readonly ManualResetEventSlim _tapReady = new(false);
     private int _lastForegroundPid = -1;
 
-    // Bumped on every capture stop so a key posted by the tap cannot land in a later session.
     private int _tapEpoch;
 
-    // UI thread publishes which pid it has classified; the tap only reads this and fails open.
-    // Packed so the pid and the excluded flag are published together: high 32 bits are the pid.
+    // pid and excluded flag packed so they publish together; high 32 bits are the pid
     private long _excludedSnapshot;
 
     private ushort? _swallowedKeyDown;
@@ -47,10 +45,9 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
 
     private bool _capturing;
 
-    // Set by the user's intent (Start/Stop), read by the watchdog from its own thread.
     private volatile bool _wantCapture;
 
-    // Serializes start attempts; never held by Stop, so disabling capture never waits on a start.
+    // never held by Stop, so disabling capture never waits on a start
     private readonly SemaphoreSlim _startGate = new(1, 1);
 
     private readonly object _lifecycle = new();
@@ -76,8 +73,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
 
     public override bool SkipPasswordFields { get; set; } = true;
 
-    // Called by the UI on a worker thread (see SettingsViewModel.ApplyEnabled): creating the tap
-    // can take seconds when the OS is slow to answer, and must not freeze the settings window.
+    // creating the tap can take seconds, so callers run this off the UI thread
     public override void Start()
     {
         StartCapture(userInitiated: true);
@@ -136,7 +132,6 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
                 if (Volatile.Read(ref _eventTap) == IntPtr.Zero)
                     throw new InvalidOperationException(Localizer.Instance["Status_AccessibilityRequired"]);
 
-                // A stop may have arrived while the tap was being created.
                 if (!_wantCapture)
                 {
                     StopCapture();
@@ -191,7 +186,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
         Stop();
         _watchdog.Dispose();
 
-        // The native callback may still run while its thread lives; only release the handle after that.
+        // the native callback may still run while its thread lives
         if (_callbackHandle.IsAllocated && CurrentTapThread() is not { IsAlive: true })
             _callbackHandle.Free();
     }
@@ -204,7 +199,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
 
     private void StopCapture()
     {
-        // Before capturing goes false, so a callback that already passed IsRunning still posts the old epoch.
+        // before capturing goes false so an in-flight callback still posts the old epoch
         Interlocked.Increment(ref _tapEpoch);
 
         var tap = Volatile.Read(ref _eventTap);
@@ -263,8 +258,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
         if (replacement.Result == MacTextInjection.AxReplace.Replaced)
             return true;
 
-        // Already highlighted: backspacing would delete that whole run on the first key, while a
-        // paste or a Unicode event replaces the highlight.
+        // backspacing an existing highlight would delete the whole run on the first key
         var count = replacement.Result == MacTextInjection.AxReplace.Selected ? 0 : backspaces;
         return replacement.Engine != MacCaretProbe.WebEngineKind.None
             ? TryPasteOverTrailing(count, text)
@@ -285,15 +279,12 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
         if (!_clipboardDirty)
         {
             var snapshot = MacClipboard.CaptureSnapshot();
-            // A paste would cost the user a clipboard that cannot be put back (a large screenshot).
             if (!snapshot.Complete)
                 return TypeOver(count, text);
 
             _savedClipboard = snapshot;
         }
 
-        // Deletes and Cmd+V are one HID sequence. A Delete posted to the pid is dropped, and the
-        // paste still inserts, which leaves the old word in front of the correction.
         if (count > 0 && !MacTextInjection.SendBackspaces(count))
         {
             RaiseDiagnosticFormat("Diag_InjectFailed", ForegroundAppName());
@@ -333,7 +324,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
         if (front <= 0)
             return false;
 
-        // Safari's page lives in a WebContent process whose path is not inside Safari.app.
+        // Safari's WebContent process path is outside Safari.app
         return (MacAppIdentity.IsWebContent(ownerPath) && focus.Pid == front)
                || (MacAppIdentity.IsWebContent(focusPath) && owner.Pid == front);
     }
@@ -357,7 +348,6 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
     protected override MacTypingFocus CurrentFocus()
     {
         var focus = MacTypingFocusWatcher.ReadFocus(out var isTransient);
-        // A focus read mid-change (Electron rebuilding its tree) says nothing; the line's owner is the better guess.
         return isTransient || focus.IsEmpty ? BufferOwner : focus;
     }
 

@@ -70,7 +70,6 @@ if (Option("--russian-in") is { } oldList)
     var found = new SortedSet<string>(StringComparer.Ordinal);
     foreach (var (word, count) in before)
     {
-        // Unseen in the reference counts as once; skip apostrophe-word halves.
         if (count < 20 || !word.All(char.IsLetter) || !neighbourWords.Check(word))
             continue;
 
@@ -94,7 +93,7 @@ if (Option("--neighbour") is { } neighbourDic)
         return 1;
     }
 
-    // Older dictionaries name a code page (el_GR is ISO 8859-7); SpellChecker registers the same provider.
+    // Older dictionaries name a code page; SpellChecker registers the same provider.
     System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
     var own = WeCantSpell.Hunspell.WordList.CreateFromFiles(ownDic, Path.ChangeExtension(ownDic, ".aff"));
     var theirs = WeCantSpell.Hunspell.WordList.CreateFromFiles(neighbourDic, Path.ChangeExtension(neighbourDic, ".aff"));

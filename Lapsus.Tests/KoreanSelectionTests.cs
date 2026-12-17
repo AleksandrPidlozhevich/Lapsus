@@ -6,7 +6,6 @@ using Lapsus.Input;
 
 namespace Lapsus.Tests;
 
-// A selection is read from the clipboard, so it is fixed the same way whichever keyboard is on.
 public sealed class KoreanSelectionTests : IDisposable
 {
     private readonly string _enPath = WriteTemp("en", "hello 900", "windows 800", "world 700");

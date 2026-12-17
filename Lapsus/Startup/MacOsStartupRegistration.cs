@@ -35,8 +35,7 @@ internal sealed class MacOsStartupRegistration : IStartupRegistration
         TryBootstrapBestEffort(path);
     }
 
-    // The plist stores the executable path, which changes after an update or a move.
-    // launchctl is not called here: a login item that is running would be stopped by its own bootout.
+    // no launchctl: bootout would stop the running login item
     public static void RefreshIfEnabled()
     {
         if (StartupRegistrationFiles.RefreshMacOsPlist(PlistFilePath(), Environment.ProcessPath ?? string.Empty))

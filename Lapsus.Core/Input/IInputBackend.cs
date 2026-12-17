@@ -12,7 +12,6 @@ public interface IInputBackend : IDisposable
 
     void SetSelectionHotkey(SelectionAction action, int trigger);
 
-    // Hands the next shortcut the user presses to sink instead of the app, until it is captured or cancelled.
     void BeginHotkeyCapture(Action<HotkeyCaptureEvent> sink);
 
     void CancelHotkeyCapture();
@@ -33,7 +32,6 @@ public interface IInputBackend : IDisposable
 
     bool SwitchSystemLayout { get; set; }
 
-    /// <summary>With nothing to correct, the hotkey still moves to the next installed layout.</summary>
     bool HotkeyCyclesLayout { get; set; }
 
     KeyboardLayout? PreferredLayout { get; set; }
@@ -52,12 +50,9 @@ public interface IInputBackend : IDisposable
 
     event EventHandler<string>? Diagnostic;
 
-    /// <summary>A correction landed, by hotkey, after Space or on a selection; true when it changed the layout.</summary>
     event EventHandler<bool>? Fixed;
 
-    /// <summary>A word was fixed after Space, unasked.</summary>
     event EventHandler? AutoFixApplied;
 
-    /// <summary>The user took an auto fix back with Backspace; the argument is the word as typed.</summary>
     event EventHandler<string>? AutoFixRejected;
 }

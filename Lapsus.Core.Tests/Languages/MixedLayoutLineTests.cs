@@ -5,9 +5,6 @@ using System.Text;
 
 namespace Lapsus.Core.Tests.Languages;
 
-// A writer who switches layouts word by word ("ну да, это был deploy на prod"), forgets the switch now and
-// then, and presses the hotkey over the whole line. Rows live in Fixtures/mixed.cases.tsv; a pending row
-// must still fail, as in TypingFixtureTests.
 public sealed class MixedLayoutLineTests
 {
     public static TheoryData<string, string, string, string> Cases()
@@ -87,9 +84,7 @@ internal sealed record MixedLayout(string Code, Script Script, KeyboardLayout Ta
     public LayoutCandidate Candidate => new(Script, Target, Map, Code, LayoutId);
 }
 
-// "{en:ну ладно}" is "ну ладно" typed while the English layout was active: the screen shows "ye kflyj" and the
-// line should read "ну ладно". Text outside braces was typed on its own layout. Cyrillic picks its layout by
-// the letters only one of them has (ы/і), else stays on the line's last Cyrillic layout, else the first listed.
+// "{en:...}" was typed on the English layout; Cyrillic picks its layout by ы/і, else the line's last Cyrillic one, else the first
 internal sealed class MixedLine
 {
     private static readonly MixedLayout[] Known =
@@ -117,7 +112,6 @@ internal sealed class MixedLine
 
     public string Expected { get; }
 
-    // The layout of the last word typed: what is active when the hotkey goes down.
     public MixedLayout Active { get; }
 
     public static MixedLayout Find(string code)
@@ -184,7 +178,6 @@ internal sealed class MixedLine
 
     public string Correct(IPhraseCorrector corrector)
     {
-        // As the hotkey: the whole line, every installed layout a candidate, no preferred layout.
         return corrector.CorrectPhrase(
             Typed, Active.Source, Layouts.Select(l => l.Source).ToList(), Layouts.Select(l => l.Candidate).ToList())
             .Corrected;
@@ -210,7 +203,6 @@ internal sealed class MixedLine
         return true;
     }
 
-    // Greek accented letters come from a dead key plus the bare letter.
     private static char Decomposed(char ch)
     {
         var form = ch.ToString().Normalize(NormalizationForm.FormD);

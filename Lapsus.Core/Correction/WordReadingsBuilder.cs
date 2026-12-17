@@ -4,8 +4,6 @@ namespace Lapsus.Core.Correction;
 
 internal readonly record struct Reading(string Text, double Prior);
 
-// Every reading of one word, which of them each candidate layout gives, and whether they are only
-// spellings of a slip (then the whole rest of the line is context worth reading).
 internal sealed record WordReadings(
     List<Reading> All, string?[] ByLayout, bool Spellings = false, string?[]? ByLigature = null)
 {
@@ -16,40 +14,29 @@ internal sealed record WordReadings(
     }
 }
 
-// Builds the readings ReadingRanker offers the model for one word: as typed, the dictionary's pick, each
-// layout's remap and keyboard-priced spellings, each with a prior in nats.
 internal sealed class WordReadingsBuilder(IPhraseCorrector? adviser, IReadOnlySet<string>? spellingLanguages)
 {
-    // Priors in nats of model log-probability, added to what the model says.
+    // Priors in nats, added to the model's log-probability.
     internal const double KeepBias = 1.0;
 
-    // On top of KeepBias for a word the dictionary knows as typed: a small model reads Ukrainian or
-    // Hebrew less fluently than English, and must not trade "тій" for "ns". Two letters are known in
-    // every list ("ps", "yt"), so they earn little.
     internal const double KnownBias = 3.0;
 
     internal const double ShortKnownBias = 0.5;
 
-    // For a form only Hunspell builds: a short frequency list lacks most inflections, and "вихідними"
-    // must not become the listed "вигідними".
     internal const double LexiconBias = 2.0;
 
-    // For a word no list knows that the dictionary still left alone: most are real words a short list
-    // lacks ("ტორტი", "напішы"), and the model would trade them for a commoner neighbour ("პორტი").
     internal const double KeptUnknownBias = 3.0;
 
     private const int MinLettersForKnownBias = 3;
 
     internal const double AdviserBias = 2.0;
 
-    // Per unit of TypoCost: a neighbouring key is 0.6 of one, a key across the board 1.4.
     internal const double EditPenalty = 2.0;
 
     internal const double SpellingAdviserBias = 2.5;
 
     private const int MaxReadingsPerWord = 10;
 
-    // Of the dictionary's spellings for a slip, the ones a finger most likely produced it from.
     private const int MaxSpellingsPerWord = 5;
 
     private static readonly char[] GluedPunctuation = ['.', ',', '!', '?', ';', ':'];
@@ -92,17 +79,12 @@ internal sealed class WordReadingsBuilder(IPhraseCorrector? adviser, IReadOnlySe
                 Add(lead + fix + trail, -EditPenalty * cost);
         }
 
-        // An unknown word the dictionary spell-fixed in its own script is a slip, not a layout: the model
-        // picks among spellings, and may neither keep the non-word nor carry it off to another script — it
-        // reads Greek and Ukrainian less well than English, and would take "πρόεδε" or "днллю" → "look.".
-        // Only a plain word: "config.json" is no slip, whatever the dictionary makes of "json".
         var fixedInPlace = !lineSwitched && advised is not null && advised != typed && !Knows(typed) &&
                            Scripts.Dominant(advised) == Scripts.Dominant(typed) &&
                            Split(typed).Core.All(char.IsLetter);
         var source = MapFor(typed, active, installed, candidates);
         var language = LanguageOf(typed, active, installed);
 
-        // Where the model reads too poorly to choose a spelling, the dictionary's stands without asking.
         if (fixedInPlace && !ModelSpellsIn(language))
             return new WordReadings([new Reading(advised!, AdviserBias)], byLayout);
         if (!fixedInPlace)
@@ -111,8 +93,6 @@ internal sealed class WordReadingsBuilder(IPhraseCorrector? adviser, IReadOnlySe
                 : advised is null || advised == typed ? KeptUnknownBias
                 : 0.0));
 
-        // The dictionary picks among spellings by frequency alone; priced like the rest by the slip it
-        // assumes, its pick keeps only a small head start.
         if (advised is not null)
             Add(advised, fixedInPlace && source is not null
                 ? SpellingAdviserBias - EditPenalty * TypoCost.Between(Split(typed).Core, Split(advised).Core, source)
@@ -129,7 +109,6 @@ internal sealed class WordReadingsBuilder(IPhraseCorrector? adviser, IReadOnlySe
                     continue;
 
                 var remap = LayoutTranscoder.Transcode(typed, source, candidate.Map);
-                // A letter typed is not a comma meant; only a comma key may turn out to be a letter.
                 if (remap == typed || (HasLetter(typed) && !HasLetter(remap)))
                     continue;
 
@@ -138,7 +117,6 @@ internal sealed class WordReadingsBuilder(IPhraseCorrector? adviser, IReadOnlySe
                 remapMaps.Add((candidate.Map, candidate.LanguageCode));
                 Add(remap, 0.0);
 
-                // The Arabic b key types "لا", which reads back as g then h; "لاعل" is "bug" too.
                 if (source.HasLigatures &&
                     LayoutTranscoder.TranscodeLigaturesAsKeys(typed, source, candidate.Map) is var keyed &&
                     keyed != remap && HasLetter(keyed))
@@ -150,18 +128,13 @@ internal sealed class WordReadingsBuilder(IPhraseCorrector? adviser, IReadOnlySe
                     Add(keyed, 0.0);
                 }
 
-                // "nfr," is "так," as often as it is "такб".
                 if (typed.Length > 1 && Array.IndexOf(GluedPunctuation, typed[^1]) >= 0)
                     Add(LayoutTranscoder.Transcode(typed[..^1], source, candidate.Map) + typed[^1], 0.0);
             }
 
-        // A spelling the dictionary accepts is not respelled: in Georgian or Belarusian the model reads a
-        // commoner neighbour as far likelier ("ტორტი" → "პორტი", "напішы" → "напіша"), and the dictionary
-        // brain never respells one either.
         if (source is not null && !Accepts(typed))
             AddSpellFixes(typed, source, language);
 
-        // A remap of keys that are not all letters would spell-fix a comma away.
         if (typed.All(char.IsLetter))
             for (var r = 0; r < remaps.Count; r++)
                 AddSpellFixes(remaps[r], remapMaps[r].Map, remapMaps[r].Language);
@@ -175,7 +148,6 @@ internal sealed class WordReadingsBuilder(IPhraseCorrector? adviser, IReadOnlySe
                (language is not null && spellingLanguages.Contains(language.Split('-')[0]));
     }
 
-    // The language of the layout the word was typed on: the active one, or an installed one of its script.
     private static string? LanguageOf(string word, LayoutSource active, IReadOnlyList<LayoutSource> installed)
     {
         var script = Scripts.Dominant(word);
@@ -213,7 +185,6 @@ internal sealed class WordReadingsBuilder(IPhraseCorrector? adviser, IReadOnlySe
         return text.Any(char.IsLetter);
     }
 
-    // The keyboard the word was typed on: the active one, or an installed one of the word's own script.
     private static KeyboardMap? MapFor(
         string word, LayoutSource active, IReadOnlyList<LayoutSource> installed, IReadOnlyList<LayoutCandidate> candidates)
     {

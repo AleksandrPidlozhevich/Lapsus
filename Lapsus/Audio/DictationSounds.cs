@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 
 namespace Lapsus.Audio;
 
-// UI thread only.
+// UI thread only
 internal static class DictationSounds
 {
     private const int Rate = 22050;
@@ -24,7 +24,7 @@ internal static class DictationSounds
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
         {
-            // No sound is no loss.
+            // no sound is no loss
         }
     }
 
@@ -67,7 +67,7 @@ internal static class DictationSounds
         private const uint SndNoDefault = 0x2;
         private const uint SndMemory = 0x4;
 
-        // PlaySound reads the buffer while it plays, so each tone lives in unmanaged memory for good.
+        // PlaySound reads the buffer while playing, so tones live in unmanaged memory for good
         private static IntPtr _start;
         private static IntPtr _stop;
 

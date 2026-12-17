@@ -19,13 +19,11 @@ public sealed class SettingsStore
         _path = Path.Combine(dir, "settings.json");
     }
 
-    // Tests: a file of their own instead of the user's real settings.
     internal SettingsStore(string path)
     {
         _path = path;
     }
 
-    // False on the very first launch: nothing has been saved yet.
     public bool Exists => File.Exists(_path);
 
     public AppSettings Load()
@@ -47,8 +45,7 @@ public sealed class SettingsStore
         return new AppSettings();
     }
 
-    // After an import this copy still holds the old settings in memory; one toggle would write them back
-    // over the imported file, so nothing more is saved until the app is started again.
+    // after an import this copy is stale; saving it would overwrite the imported file
     private bool _imported;
 
     public bool Export(AppSettings settings, string path)
@@ -69,14 +66,13 @@ public sealed class SettingsStore
         }
     }
 
-    // False when the file is not an exported settings file; nothing is changed then.
     public bool Import(string path, AppSettings current)
     {
         AppSettings? incoming;
         try
         {
             var json = File.ReadAllText(path);
-            // Any JSON object deserializes into defaults; a file of ours always names the main hotkey.
+            // any JSON object deserializes into defaults; ours always has the main hotkey
             using var document = JsonDocument.Parse(json);
             if (document.RootElement.ValueKind != JsonValueKind.Object ||
                 !document.RootElement.TryGetProperty(nameof(AppSettings.HotkeyVirtualKey), out _))
@@ -92,7 +88,6 @@ public sealed class SettingsStore
         if (incoming is null)
             return false;
 
-        // These describe this computer, not the user's choices: the evaluation clock above all.
         incoming.OrganizationDetectedOn = current.OrganizationDetectedOn;
         incoming.OnboardingDone = current.OnboardingDone;
         incoming.UiScale = current.UiScale;

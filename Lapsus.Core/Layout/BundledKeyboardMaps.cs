@@ -2,8 +2,7 @@ namespace Lapsus.Core.Layout;
 
 public static partial class BundledKeyboardMaps
 {
-    // Every static field with an initializer stays in this file: across partial files their order is undefined,
-    // and the maps below are built from the tables above.
+    // Initialized statics stay in this file: their order across partial files is undefined.
     private static readonly Dictionary<char, char> JcukenLetters = new()
     {
         ['a'] = 'ф',
@@ -248,7 +247,6 @@ public static partial class BundledKeyboardMaps
         return shifted;
     }
 
-    // One-pass US-key remap so letter/punctuation swaps cannot collide.
     private static char[] RemapFromEn(Dictionary<char, char> mapping)
     {
         var slots = BuildEn();

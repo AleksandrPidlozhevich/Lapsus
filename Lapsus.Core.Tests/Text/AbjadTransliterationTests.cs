@@ -8,7 +8,7 @@ public sealed class AbjadTransliterationTests
     [Theory]
     [InlineData("shalom", "שלום")]
     [InlineData("ani", "אני")]
-    [InlineData("toda", "טודה")] // t is ט, not ת — Latin cannot choose.
+    [InlineData("toda", "טודה")]
     [InlineData("kfar", "כפר")]
     public void Latin_becomes_hebrew(string typed, string expected)
     {
@@ -26,7 +26,7 @@ public sealed class AbjadTransliterationTests
 
     [Theory]
     [InlineData("mar7aba", "مرحبا")]
-    [InlineData("shukran", "شوكرن")] // Vowels Latin cannot place are dropped or written as و.
+    [InlineData("shukran", "شوكرن")]
     [InlineData("kitab", "كيتب")]
     public void Latin_becomes_arabic(string typed, string expected)
     {
@@ -39,7 +39,6 @@ public sealed class AbjadTransliterationTests
         Assert.Equal("رح", Transliterator.Convert("r7", Script.Arabic));
         Assert.Equal("رع", Transliterator.Convert("r3", Script.Arabic));
 
-        // A digit is part of the word, so the a after it is not a word-opening alef.
         Assert.Equal("مرحبا", Transliterator.Convert("mar7aba", Script.Arabic));
     }
 

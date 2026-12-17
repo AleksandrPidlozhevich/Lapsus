@@ -53,7 +53,6 @@ public sealed class VoiceSettingsTests : IDisposable
         Assert.Equal(expected, model.Id);
     }
 
-    // installed: the downloaded models besides the chosen one.
     [Theory]
     [InlineData(SpeechModelCatalog.GeorgianId, "ru", "", SpeechModelCatalog.GeorgianId)]
     [InlineData(SpeechModelCatalog.GeorgianId, "ru", "whisper-large-v3-turbo-q8", "whisper-large-v3-turbo-q8")]
@@ -80,7 +79,6 @@ public sealed class VoiceSettingsTests : IDisposable
         var voice = new VoiceViewModel(_settings, _store, new SpeechModelStore(directory: Path.Combine(_dir, "speech")),
             true, _ => { }, () => { }, () => Task.CompletedTask, layouts: () => ["ru", "uk", "ka"], recommend: _ => parakeet);
 
-        // Parakeet hears ru and uk; ka gets NVIDIA's Georgian model, written without capitals.
         var row = Assert.Single(voice.LayoutModels);
         Assert.StartsWith("ქართული", row.Text);
         Assert.Contains(SpeechModelCatalog.Find(SpeechModelCatalog.GeorgianId)!.DisplayName, row.Text);

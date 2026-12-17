@@ -3,8 +3,7 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Input;
 
-// Spawning /usr/bin/open (what Process.Start with UseShellExecute does on macOS) is a child
-// process, which the App Sandbox does not reliably allow.
+// spawning /usr/bin/open is a child process, which the App Sandbox doesn't reliably allow
 [SupportedOSPlatform("macos")]
 internal static class MacWorkspace
 {

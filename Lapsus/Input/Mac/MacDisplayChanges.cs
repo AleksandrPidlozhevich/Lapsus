@@ -33,7 +33,7 @@ internal static class MacDisplayChanges
         if (_callback is not null)
             return;
 
-        // The delegate is kept in a field so the native side never calls a collected function.
+        // kept in a field so the native side never calls a collected delegate
         _callback = OnReconfigured;
         CGDisplayRegisterReconfigurationCallback(_callback, IntPtr.Zero);
     }
@@ -50,7 +50,7 @@ internal static class MacDisplayChanges
 
     private static void OnReconfigured(uint display, uint flags, IntPtr userInfo)
     {
-        // Each change is reported twice: when it begins and when it has settled. Act on the second.
+        // each change is reported twice, when it begins and when it settled
         if ((flags & BeginConfigurationFlag) != 0)
             return;
 

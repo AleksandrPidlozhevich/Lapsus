@@ -40,7 +40,7 @@ public class DictionarySuggestionTests
     [Fact]
     public void Every_language_a_layout_can_name_this_way_is_spelled_as_the_catalog_spells_it()
     {
-        // Hebrew and Indonesian have old two-letter codes (iw, in) some systems still report.
+        // old codes iw and in that some systems still report
         Assert.Equal("he", LayoutLanguageResolver.IsoLanguageOf(new IntPtr(0x040D)));
         Assert.Equal("id", LayoutLanguageResolver.IsoLanguageOf(new IntPtr(0x0421)));
     }

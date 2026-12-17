@@ -23,8 +23,7 @@ internal static class MacTextInjection
 
     private static AccessibilityReplacement TryReplaceViaAccessibility(int count, string text)
     {
-        // The sandbox denies every call into another app's accessibility tree. The engine still
-        // decides between typing and pasting, and the key window's app answers that.
+        // sandbox denies AX calls into other apps; the key window's app picks typing or pasting
         if (MacSandbox.IsSandboxed)
             return new AccessibilityReplacement(
                 AxReplace.Miss, MacCaretProbe.PrepareWebEngine(MacFrontmost.ProcessId()));
@@ -46,8 +45,7 @@ internal static class MacTextInjection
                 if (focused != IntPtr.Zero)
                     MacOSNativeMethods.CFRelease(focused);
 
-                // Electron hides the focused element until its accessibility tree is on. The engine
-                // still decides between typing and pasting, so it comes from the key window's app.
+                // Electron hides the focused element until its accessibility tree is on
                 return new AccessibilityReplacement(
                     AxReplace.Miss, MacCaretProbe.PrepareWebEngine(MacFrontmost.ProcessId()));
             }
@@ -55,8 +53,7 @@ internal static class MacTextInjection
             try
             {
                 var engine = MacCaretProbe.PrepareWebEngine(focused);
-                // Chromium reports a successful selected-text write when the document did not
-                // change. The caller replaces the word with a HID backspace and a paste.
+                // Chromium reports success for a selected-text write that changed nothing
                 if (engine == MacCaretProbe.WebEngineKind.Chromium)
                     return new AccessibilityReplacement(AxReplace.Miss, engine);
 
@@ -116,7 +113,6 @@ internal static class MacTextInjection
         if (!TryReadRange(focused, out var range))
             return AxReplace.Miss;
 
-        // A selection the user made is not the trailing run we were asked to replace.
         if (range.Length != 0 || count < 0)
             return AxReplace.Miss;
 
@@ -134,8 +130,7 @@ internal static class MacTextInjection
         if (!TrySetRange(focused, select) || !TryReadRange(focused, out var actual))
             return AxReplace.Miss;
 
-        // Success from the range write is not enough: an empty selection makes the text
-        // write insert, and the characters we meant to replace stay in front.
+        // with an empty selection the text write inserts instead of replacing
         if (!MacTrailingSelection.Confirmed(
                 actual.Location, actual.Length, select.Location, select.Length, ReadSelectedTextLength(focused)))
             return AxReplace.Miss;
@@ -214,9 +209,7 @@ internal static class MacTextInjection
         }
     }
 
-    // Delete posted to a pid without an HID source is a private key. Electron drops it and still
-    // honors Cmd+V, so the word that should have been removed stays in front of the correction.
-    // Backspaces and the paste chord are ordinary HID keys, and the tap lets them through unmarked.
+    // Electron drops a Delete posted to a pid without HID source but still honors Cmd+V
     public static bool SendBackspaces(int count)
     {
         for (var i = 0; i < count; i++)
@@ -229,8 +222,7 @@ internal static class MacTextInjection
         return true;
     }
 
-    // One keyboard event carries at most 20 UTF-16 units (CGEventKeyboardSetUnicodeString); apps drop the
-    // rest. A word fits; a dictated sentence goes out as several events, never splitting a surrogate pair.
+    // one keyboard event carries at most 20 UTF-16 units, apps drop the rest
     private const int MaxUnitsPerEvent = 20;
 
     public static bool SendUnicode(string text)
@@ -263,10 +255,7 @@ internal static class MacTextInjection
         return true;
     }
 
-    // Electron records modifiers from flagsChanged, and only on the modifier key itself.
-    // A letter event that merely carries the Command flag is dropped. The HID source keeps the
-    // chord from looking like a private-source key, which Electron drops. With a pid the chord goes
-    // to that process only; without one it goes through the HID tap to the key window.
+    // Electron reads modifiers only from flagsChanged on the modifier key itself
     public static bool SendCommandChord(ushort keyCode, int pid = 0)
     {
         const ushort command = MacOSNativeMethods.CommandKeyCode;
@@ -333,11 +322,7 @@ internal static class MacTextInjection
 
     private static ulong _lastStamp;
 
-    // Releases the event. A fresh event is timestamped 0, which Chromium treats as older than the
-    // last real key. Without a pid it is posted at the HID tap so the window server routes it into
-    // the key window (WebKit and Chromium ignore keys that only reach the session tap); our own tap
-    // sees the marker, keeps the key out of the typing buffer and strips it before the app does.
-    // A key posted to a pid bypasses our tap, so it carries no marker.
+    // WebKit and Chromium ignore keys that only reach the session tap; a key posted to a pid bypasses our tap and its marker
     private static void Deliver(IntPtr ev, int pid)
     {
         MacOSNativeMethods.CGEventSetTimestamp(ev, NextStamp());

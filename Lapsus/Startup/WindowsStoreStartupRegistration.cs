@@ -7,7 +7,7 @@ using System.Threading;
 namespace Lapsus.Startup;
 
 [SupportedOSPlatform("windows")]
-// Store/MSIX autostart via startup task; HKCU Run writes land in the package private hive.
+// HKCU Run writes land in the package's private hive, so use a startup task
 internal sealed class WindowsStoreStartupRegistration : IStartupRegistration
 {
     private const string TaskId = "LapsusStartup";

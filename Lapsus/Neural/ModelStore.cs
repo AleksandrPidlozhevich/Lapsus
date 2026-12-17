@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 
 namespace Lapsus.Neural;
 
-// Models under %APPDATA%/Lapsus — not next to the exe (Velopack wipes the install folder).
 public sealed class ModelStore
 {
     private const string ManifestFile = "lapsus_model.json";

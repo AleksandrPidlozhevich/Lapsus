@@ -5,7 +5,6 @@ namespace Lapsus.Core.Correction;
 
 internal static class PhraseEmitter
 {
-    // Short words must not settle a line: "d"/"vs" are also how "в"/"мы" get typed.
     private const int MinWordToSettle = 3;
 
     private static IReadOnlyList<TokenReading> RetypeGluedPunctuation(
@@ -112,7 +111,6 @@ internal static class PhraseEmitter
             else if (listedAsTyped &&
                      WordScanner.TrimToLetters(token.Typed, token.Source.Script).Length >= MinWordToSettle)
             {
-                // Advisory only while part of the line still needs work; drop once every letter is settled.
                 (settled ??= []).Add(new TextSpan(start, token.Typed.Length));
                 (settledScripts ??= []).Add(token.Source.Script);
             }
@@ -121,7 +119,6 @@ internal static class PhraseEmitter
                 if (!token.Chosen.Changed && ReadsBestAsTyped(scorer, token))
                     (kept ??= []).Add(new TextSpan(start, token.Typed.Length));
 
-                // Kept or not, a short listed word still settles beside a settled word of its script ("по").
                 if (listedAsTyped)
                     (shortListed ??= []).Add((new TextSpan(start, token.Typed.Length), token.Source.Script));
             }
@@ -142,7 +139,6 @@ internal static class PhraseEmitter
                 votes.Add(own, ownId, counter: true);
         }
 
-        // "и", "в" alone could be keys meant for "b", "d"; beside a settled word of their script they are not.
         if (shortListed is not null && settledScripts is not null)
             foreach (var (span, script) in shortListed)
                 if (settledScripts.Contains(script))
@@ -165,7 +161,6 @@ internal static class PhraseEmitter
 
     private static bool ReadsBestAsTyped(WordScorer scorer, in TokenReading token)
     {
-        // Keys that read as nothing at all ("ГЧ" for UX) are not a word to keep, whatever else they read as.
         if (token.Baseline <= 0)
             return false;
 

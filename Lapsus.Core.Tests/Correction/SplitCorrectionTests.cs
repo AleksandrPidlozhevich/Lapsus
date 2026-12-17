@@ -42,9 +42,7 @@ public sealed class SplitCorrectionTests
     }
 
     [Theory]
-    // Halves that are only typo fixes ("so" + "thing").
     [InlineData("something")]
-    // One half switches layout ("rfdf" is "кава"), the other is still a typo fix ("ething").
     [InlineData("rfdfething")]
     public void A_word_off_the_list_is_not_split_into_typo_fixes(string typed)
     {

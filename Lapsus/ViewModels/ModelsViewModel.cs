@@ -235,8 +235,6 @@ public sealed partial class ModelsViewModel : ObservableObject
         }
     }
 
-    // The Mac App Store edition offers the built-in list only: App Review looks at what the app can
-    // download, and a free search could fetch anything (guideline 2.4.5(iv)).
     public bool HubSearchOffered => !MacSandbox.IsSandboxed;
 
     private bool CanSearch()

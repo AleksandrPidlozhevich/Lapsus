@@ -4,12 +4,10 @@ using System;
 
 namespace Lapsus.Input;
 
-// Fed from the key hook's thread.
 internal sealed class HotkeyRecorder
 {
     private Action<HotkeyCaptureEvent>? _sink;
 
-    // Read on the key hook's thread.
     public bool IsActive => _sink is not null;
 
     public void Begin(Action<HotkeyCaptureEvent> sink)
@@ -22,7 +20,6 @@ internal sealed class HotkeyRecorder
         _sink = null;
     }
 
-    // True means the event belongs to the capture and must not reach the app.
     public bool Feed(int key, bool isDown, HotkeyKeyKind kind, HotkeyModifiers held)
     {
         var sink = _sink;
@@ -45,7 +42,6 @@ internal sealed class HotkeyRecorder
             return true;
         }
 
-        // Shift alone only types a capital letter, so a typing key needs a modifier other than Shift.
         var needsShortcut = kind == HotkeyKeyKind.Typing && (held & ~HotkeyModifiers.Shift) == 0;
         if (needsShortcut)
         {

@@ -19,8 +19,7 @@ internal sealed class WindowsFocusProbe
 {
     private readonly StringBuilder _classNameBuffer = new(256);
 
-    // Secure-field checks run on worker threads. Until one finishes, the field counts as protected:
-    // the hook must never wait on another process, and an unknown field must not get typed text captured.
+    // until a worker check finishes the field counts as protected; the hook never waits on another process
     private IntPtr _passwordCheckedFocus = IntPtr.Zero;
     private Task<bool>? _focusCheck;
     private Task<bool>? _eventCheck;
@@ -82,8 +81,7 @@ internal sealed class WindowsFocusProbe
     {
         if (eventType == EVENT_OBJECT_FOCUS)
         {
-            // Focus events repeat for the element already being typed in. Re-checking it would make the
-            // field pending mid-word, and a pending field clears the typing buffer, so keep the verdict.
+            // focus events repeat for the same element; rechecking would make it pending and clear the buffer mid-word
             var key = (hwnd, idObject, idChild);
             if (key == _eventKey && _eventCheck is not null)
                 return;
@@ -104,7 +102,6 @@ internal sealed class WindowsFocusProbe
         _focusCheck = null;
     }
 
-    // Called from the keyboard hook and the WinEvent handler, so it never blocks: an unfinished check reads as protected.
     public bool IsPassword(IntPtr focus)
     {
         if (!SkipPasswordFields)
@@ -118,8 +115,7 @@ internal sealed class WindowsFocusProbe
         return !_focusCheck!.IsCompleted || _focusCheck.Result;
     }
 
-    // A still-pending result is not confirmed: failing closed would drop letters before a slow MSAA check resolves.
-    // IsPassword stays fail-closed; a pending read there only delays the correction.
+    // pending is not confirmed: failing closed would drop letters before a slow MSAA check resolves
     public bool IsConfirmedPassword(IntPtr focus)
     {
         if (!SkipPasswordFields)

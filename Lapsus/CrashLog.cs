@@ -34,7 +34,6 @@ internal static class CrashLog
         }
         catch
         {
-            // A crash handler must never itself throw.
         }
     }
 }

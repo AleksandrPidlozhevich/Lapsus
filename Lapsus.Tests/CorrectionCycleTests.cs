@@ -29,9 +29,6 @@ public sealed class CorrectionCycleTests : IDisposable
         Assert.Equal("ghbdtn", backend.Injected[^1].Text);
     }
 
-    // A failed text injection (e.g. a Mac app that refuses the synthetic keys) must not leave the
-    // system layout switched while the text stays wrong — that is the "hotkey only switches the
-    // keyboard layout" bug.
     [Fact]
     public void A_failed_injection_does_not_switch_the_system_layout()
     {
@@ -190,7 +187,6 @@ public sealed class CorrectionCycleTests : IDisposable
     [Fact]
     public void Typo_fix_still_lands_when_another_layout_also_reads_the_word_as_a_word()
     {
-        // "wnt" read through the Ukrainian layout is "це", a word; the typo fix "want" must still win in typo-only mode.
         var enPath = WriteTemp("en-want", "want 900");
         var ukPath = WriteTemp("uk-te", "це 900");
         try
@@ -220,7 +216,6 @@ public sealed class CorrectionCycleTests : IDisposable
     [Fact]
     public void Typo_only_never_turns_a_layout_word_into_latin_noise()
     {
-        // "ghbdsn" is "привіт" typed on the English layout: typo-only must leave it alone, not respell it in Latin.
         var enPath = WriteTemp("en-hello", "hello 900", "help 800");
         var ukPath = WriteTemp("uk-hi", "привіт 900");
         try
@@ -520,7 +515,6 @@ public sealed class CorrectionCycleTests : IDisposable
         {
             var backend = AutoCorrectingEnRu(EnRuBrain(enPath, ruPath));
 
-            // Each Space applies its verdict before the next key, as on the real dispatcher.
             backend.Type("ghbdtn ");
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
             backend.Type("d ");
@@ -711,7 +705,6 @@ public sealed class CorrectionCycleTests : IDisposable
     private static List<string> WalkCircle(
         IPhraseCorrector brain, string typed, List<Lapsus.Input.InstalledLayout>? layouts = null)
     {
-        // The first layout is the active one.
         var backend = new FakeInputBackend(brain)
         {
             InstalledLayouts = layouts ?? [FakeInputBackend.En, FakeInputBackend.Ru]
@@ -858,12 +851,10 @@ public sealed class CorrectionCycleTests : IDisposable
         backend.Backspace();
         Avalonia.Threading.Dispatcher.UIThread.RunJobs();
 
-        // The field has lost the space to the Backspace itself: six letters go, the typed word and its space come back.
         Assert.Equal((6, "ghbdtn "), backend.Injected[^1]);
         Assert.Equal("en-US", backend.LayoutSwitches[^1].Id);
         Assert.Equal(["ghbdtn"], rejected);
 
-        // The word is back as typed and stays: the next word is the only one read.
         backend.Type("text ");
         Avalonia.Threading.Dispatcher.UIThread.RunJobs();
         Assert.Equal((6, "ghbdtn "), backend.Injected[^1]);

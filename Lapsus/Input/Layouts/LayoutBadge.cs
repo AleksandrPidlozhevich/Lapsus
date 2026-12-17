@@ -61,8 +61,6 @@ public sealed class LayoutBadge : IDisposable
 
     private bool _flashing;
 
-    // The badge at the caret for a moment, its text in the accent colour: a word was just fixed unasked.
-    // Shows whether or not the badge itself is switched on.
     public void Flash()
     {
         if (!IsSupported || _suspended)
@@ -71,10 +69,8 @@ public sealed class LayoutBadge : IDisposable
         _flashing = true;
         _flashEnd.Stop();
         _flashEnd.Start();
-        // Without a caret the same mark shows by the mouse pointer.
         _pointerBadge.ShowFor((int)FlashTime.TotalMilliseconds, Environment.TickCount64);
 
-        // The caret has not moved to the end of the fixed word yet; the retry places the badge there.
         Tick();
         _refreshRetry.Stop();
         _refreshRetry.Start();
@@ -82,7 +78,6 @@ public sealed class LayoutBadge : IDisposable
 
     private string? _hint;
 
-    // Shows even while the badge itself is switched off.
     public void ShowHint(string? hint)
     {
         if (!IsSupported || hint == _hint)
@@ -116,7 +111,6 @@ public sealed class LayoutBadge : IDisposable
             Hide();
     }
 
-    // The sandbox has no Accessibility, and without it there is no caret to place the badge at.
     public static bool IsSupported =>
         OperatingSystem.IsWindows() || (OperatingSystem.IsMacOS() && !MacSandbox.IsSandboxed);
 
@@ -153,7 +147,6 @@ public sealed class LayoutBadge : IDisposable
 
     private bool _suspended;
 
-    // While dictation's microphone badge shows in the same place, this one keeps out of its way.
     public bool Suspended
     {
         get => _suspended;
@@ -250,7 +243,6 @@ public sealed class LayoutBadge : IDisposable
         ownerChanged || hostMoving || msSinceInput < ActiveAfterInput.TotalMilliseconds
         || msSinceSample >= IdleResample.TotalMilliseconds;
 
-    // Every sample is a cross-process query into the focused app; while the user is idle a slow resample is enough.
     private void TimerTick()
     {
         if (!ShouldSample(MsSinceInput(), SampleOwner() != _sampledOwner, _hostIsMoving,
@@ -301,8 +293,7 @@ public sealed class LayoutBadge : IDisposable
 
     private WindowsUiAutomation.Sampler? _uia;
 
-    // Accessibility calls can block for up to their timeout when the target app is busy, so on macOS
-    // they run on a worker and the UI thread only applies the result. One sample is in flight at a time.
+    // AX calls can block until timeout on a busy app, so on macOS they run on a worker
     [System.Runtime.Versioning.SupportedOSPlatform("macos")]
     private void SampleMacOffThread()
     {
@@ -373,7 +364,6 @@ public sealed class LayoutBadge : IDisposable
 
     private PointerBadgeClock _pointerBadge;
 
-    // Empty carets are the common case (no focused field). After a few of them, poll slower until one appears.
     private void NoteMacCaret(bool found)
     {
         if (found)

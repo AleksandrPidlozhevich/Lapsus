@@ -10,8 +10,6 @@ using System.Threading.Tasks;
 
 namespace Lapsus.Licensing.AppStore;
 
-// libLapsusStoreKit.dylib (native/LapsusStoreKit/StoreBridge.swift), which package-mas.sh puts next to the executable.
-// Each call hands the bridge a token; the bridge answers on a StoreKit thread with that token and a JSON object.
 [SupportedOSPlatform("macos")]
 internal sealed class MacStoreKitPurchases : IStorePurchases
 {
@@ -23,7 +21,7 @@ internal sealed class MacStoreKitPurchases : IStorePurchases
 
     private static long _nextToken;
 
-    // Kept in a static field: the bridge holds the pointer for the life of the process.
+    // static: the bridge keeps the pointer for the life of the process
     private static readonly ReplyCallback Reply = OnReply;
 
     private static MacStoreKitPurchases? _watcher;
@@ -36,8 +34,6 @@ internal sealed class MacStoreKitPurchases : IStorePurchases
 
     public event EventHandler? OwnedChanged;
 
-    // Null when the bridge is missing, which only a broken package does; the app then runs as if
-    // nothing were owned rather than failing to start.
     public static MacStoreKitPurchases? TryCreate()
     {
         try
@@ -135,8 +131,6 @@ internal sealed class MacStoreKitPurchases : IStorePurchases
         try
         {
             start(token);
-            // A purchase waits on the user, so the timeout is generous; it only stops a call the
-            // bridge never answers from hanging forever.
             return await completion.Task.WaitAsync(CallTimeout).ConfigureAwait(false);
         }
         finally
@@ -145,7 +139,7 @@ internal sealed class MacStoreKitPurchases : IStorePurchases
         }
     }
 
-    // Runs on a StoreKit thread. An exception must not cross back into Swift.
+    // StoreKit thread; an exception must not cross back into Swift
     private static void OnReply(long token, IntPtr json)
     {
         try

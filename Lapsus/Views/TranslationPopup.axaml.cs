@@ -36,7 +36,6 @@ public partial class TranslationPopup : Window
                 Close();
         };
         Deactivated += (_, _) => Close();
-        // Auto-close, paused under the pointer, for when the window gets no focus.
         _autoClose.Tick += (_, _) => Close();
         PointerEntered += (_, _) => _autoClose.Stop();
         PointerExited += (_, _) => _autoClose.Start();

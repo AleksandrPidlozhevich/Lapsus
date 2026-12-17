@@ -191,7 +191,6 @@ public class TranslationPromptTests
         Assert.Equal(3, prompts.Count);
     }
 
-    // A fake model answering through `answer`; records its prompts.
     private static (Func<string, CancellationToken, Task<string>> Run, List<string> Prompts) Model(
         Func<string, string, string> answer)
     {
@@ -233,7 +232,6 @@ public class TranslationPromptTests
         Assert.Equal(2, prompts.Count);
     }
 
-    // Small word lists for the tests.
     private static readonly Dictionary<string, HashSet<string>> Lists = new()
     {
         ["en"] = ["please", "send", "me", "the", "report", "before", "friday", "hello", "there"],
@@ -245,18 +243,18 @@ public class TranslationPromptTests
         Lists.TryGetValue(language, out var list) ? TranslationFlow.KnownShare(text, list.Contains) : null;
 
     [Theory]
-    [InlineData("Привіт, надішли мені звіт", "en", "uk", false)] // another script
-    [InlineData("Please send me the report", "en", "uk", true)]  // on the target list
+    [InlineData("Привіт, надішли мені звіт", "en", "uk", false)]
+    [InlineData("Please send me the report", "en", "uk", true)]
     [InlineData("Guten Morgen zusammen", "de", "en", true)]
-    [InlineData("Guten Morgen zusammen", "el", "de", false)]     // another script
-    [InlineData("Redis Jira", "en", "uk", false)]                // on no list
+    [InlineData("Guten Morgen zusammen", "el", "de", false)]
+    [InlineData("Redis Jira", "en", "uk", false)]
     [InlineData("Kubernetes Grafana", "de", "en", false)]
     [InlineData("Привіт, надішли мені звіт", "uk", "en", true)]
-    [InlineData("Bonjour tout le monde", "fr", "uk", null)]       // no target list
+    [InlineData("Bonjour tout le monde", "fr", "uk", null)]
     [InlineData("Καλημέρα σε όλους", "el", "de", null)]
-    [InlineData("おはようございます", "ja", "en", null)]           // no script check, no list
-    [InlineData("안녕하세요 GitHub", "ko", "en", null)]             // Korean with a brand name: not ruled out
-    [InlineData("Привіт, Redis", "en", "uk", false)]             // a Latin name, but no English words
+    [InlineData("おはようございます", "ja", "en", null)]
+    [InlineData("안녕하세요 GitHub", "ko", "en", null)]
+    [InlineData("Привіт, Redis", "en", "uk", false)]
     public void Script_and_word_lists_tell_whether_the_text_is_already_in_the_target(
         string text, string target, string back, bool? already)
     {

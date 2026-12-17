@@ -43,10 +43,8 @@ public sealed record UnloadOption(string Name, SpeechUnloadAfter Value);
 
 public sealed record VoiceDeviceOption(string Name, ComputeDevicePreference Value);
 
-// One glossary line as shown in settings: Term, and the optional "how it sounds" forms after |.
 public sealed record GlossaryEntry(string Term, string Heard, string Line);
 
-// A layout the chosen model does not hear, and the model its dictations run on. Download: null once it is on disk.
 public sealed record LayoutModelOption(string Text, string DownloadLabel, IRelayCommand? Download);
 
 public partial class VoiceViewModel : ViewModelBase
@@ -75,8 +73,6 @@ public partial class VoiceViewModel : ViewModelBase
     {
         _layouts = layouts ?? (() => []);
         _recommend = recommend;
-        // Until a model is on disk the pick follows the machine (Parakeet without a graphics card); once one is,
-        // the user's own choice stands. Read once at start, so a choice made before downloading is not undone.
         if (recommend is not null && !SpeechModelCatalog.Available.Any(speech.IsInstalled))
             settings.SpeechModelId = recommend(_layouts()).Id;
 
@@ -172,7 +168,6 @@ public partial class VoiceViewModel : ViewModelBase
 
     [ObservableProperty] private bool _showButton;
 
-    // Needs a window that takes clicks without taking focus.
     public bool ButtonSupported => OperatingSystem.IsWindows();
 
     [ObservableProperty] private string _glossaryText;
@@ -219,7 +214,6 @@ public partial class VoiceViewModel : ViewModelBase
 
     [ObservableProperty] private VoiceDeviceOption? _selectedDevice;
 
-    // Where the loaded model actually runs (a GPU that failed falls back to the CPU); empty while not loaded.
     public string DeviceNow => _deviceLabel() is { Length: > 0 } label
         ? Localizer.Instance.Format("Voice_DeviceNow", label)
         : "";
@@ -238,7 +232,6 @@ public partial class VoiceViewModel : ViewModelBase
 
     public string Hint => Localizer.Instance["Voice_Hint"];
 
-    // A double tap cannot be held, so it gets the press-speak-press version.
     public string TryIt => Localizer.Instance.Format(
         HotkeyTriggers.IsDoubleTap(_settings.DictationHotkey) ? "Voice_TryItTap" : "Voice_TryIt", HotkeyName);
 
@@ -335,7 +328,6 @@ public partial class VoiceViewModel : ViewModelBase
             return;
         _settings.DictationDevice = value.Value;
         _store.Save(_settings);
-        // A loaded model moves now, so the next dictation does not pay for the reload.
         if (_deviceLabel().Length > 0)
             _modelReady();
     }
@@ -356,7 +348,7 @@ public partial class VoiceViewModel : ViewModelBase
         {
             var progress = new Progress<double>(p => Dispatcher.UIThread.Post(() => Progress = p));
             await _speech.DownloadAsync(model, progress, _download.Token).ConfigureAwait(true);
-            // Load it once now: on a GPU the first run compiles shaders, which should not land on a dictation.
+            // warm up now: on a GPU the first run compiles shaders
             if (Enabled)
                 _modelReady();
         }
@@ -418,8 +410,6 @@ public partial class VoiceViewModel : ViewModelBase
         BuildLayoutModels();
     }
 
-    // Each layout language whose dictations run on another model than the chosen one (DictationEngine picks the same
-    // way), or should: one made for it (he, ka, hy), or one that hears it at all. Grouped by that model.
     private void BuildLayoutModels()
     {
         if (_recommend is null)
@@ -451,7 +441,6 @@ public partial class VoiceViewModel : ViewModelBase
         }
     }
 
-    // entry: a term, or "term|heard" as learned from a correction; a heard form joins the term's line if it is listed.
     public void AddGlossaryTerm(string entry)
     {
         var parts = entry.Split('|', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
@@ -522,7 +511,6 @@ public partial class VoiceViewModel : ViewModelBase
         }
     }
 
-    // The terms as saved: Lapsus.Core's word list leaves them alone too.
     public event Action<string[]>? GlossaryChanged;
 
     private void BuildOptions()
@@ -552,7 +540,6 @@ public partial class VoiceViewModel : ViewModelBase
                 UnloadOptions.Add(new UnloadOption(UnloadName(value), value));
             SelectedUnload = UnloadOptions.First(o => o.Value == _settings.SpeechUnloadAfter);
 
-            // Whisper only knows "GPU if it can" or "CPU", so Auto is the GPU choice.
             DeviceOptions.Clear();
             DeviceOptions.Add(new VoiceDeviceOption(Localizer.Instance["Voice_DeviceAuto"], ComputeDevicePreference.Auto));
             DeviceOptions.Add(new VoiceDeviceOption(Localizer.Instance["Model_DeviceCpu"], ComputeDevicePreference.Cpu));
@@ -568,7 +555,6 @@ public partial class VoiceViewModel : ViewModelBase
         }
     }
 
-    // Devices come and go (a headset plugged in), so the list is read again when the card is turned on.
     private void RefreshMicrophones()
     {
         _microphonesRead = true;
@@ -580,7 +566,6 @@ public partial class VoiceViewModel : ViewModelBase
             _microphones.Add(new MicrophoneOption(Localizer.Instance["Voice_MicDefault"], null));
             foreach (var name in AudioCaptureFactory.Microphones())
                 _microphones.Add(new MicrophoneOption(name, name));
-            // A chosen device that is unplugged stays listed, so the choice is not lost while it is away.
             if (_settings.MicrophoneName is { } saved && _microphones.All(o => o.Device != saved))
                 _microphones.Add(new MicrophoneOption(saved, saved));
             SelectedMicrophone = _microphones.FirstOrDefault(o => o.Device == _settings.MicrophoneName)
@@ -597,7 +582,7 @@ public partial class VoiceViewModel : ViewModelBase
         try
         {
             var name = CultureInfo.GetCultureInfo(code).NativeName;
-            // Georgian has no capitals: ToUpper turns "ქართული" into Mtavruli, the all-caps display script.
+            // Georgian has no capitals, ToUpper would give Mtavruli
             return name.Length > 0 && code != "ka"
                 ? char.ToUpper(name[0], CultureInfo.GetCultureInfo(code)) + name[1..]
                 : name.Length > 0 ? name : code;

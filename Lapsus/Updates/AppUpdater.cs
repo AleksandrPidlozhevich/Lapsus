@@ -20,7 +20,6 @@ public enum UpdateCheckResult
 }
 
 #if MAS
-// Mac App Store build: the store updates the app (guideline 2.4.5(vii)) and Velopack is not shipped.
 public sealed class AppUpdater
 {
     public static bool CanSelfUpdate => false;
@@ -55,7 +54,6 @@ public sealed class AppUpdater
 
     private UpdateInfo? _pending;
 
-    // Store/MSIX and a sandboxed Mac build: no self-update (the store updates it; policy forbids otherwise).
     public static bool CanSelfUpdate => !PackageIdentity.IsPackaged && !MacSandbox.IsSandboxed;
 
     private static UpdateManager? TryCreate()

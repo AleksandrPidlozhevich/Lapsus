@@ -1,12 +1,8 @@
 namespace Lapsus.Core.Correction;
 
-// Two slips of the Shift and Caps Lock keys, neither a matter of layout or spelling:
-// "пРИВІТ" — Caps Lock was on, so Shift made the first letter small and the rest came out capital;
-// "ПРивіт" — Shift was held a letter too long.
 internal static class CapsSlip
 {
-    // shortcut: shorter Caps Lock words are left alone, because iOS, mRNA and eSIM have the same shape;
-    // check them against the word list if "tHIS" turns out to matter.
+    // Shorter Caps Lock words have the shape of iOS or eSIM.
     private const int MinCapsLockLetters = 5;
 
     public static bool LooksLikeOne(ReadOnlySpan<char> word)
@@ -14,7 +10,6 @@ internal static class CapsSlip
         return IsCapsLockWord(word, MinCapsLockLetters) || IsDoubleCapital(word);
     }
 
-    // A small letter, then capitals only.
     private static bool IsCapsLockWord(ReadOnlySpan<char> word, int minLetters)
     {
         if (word.Length < minLetters || !char.IsLower(word[0]))
@@ -27,7 +22,6 @@ internal static class CapsSlip
         return true;
     }
 
-    // Two capitals, then small letters only — but not a plural acronym: IDs, PCs.
     private static bool IsDoubleCapital(ReadOnlySpan<char> word)
     {
         if (word.Length < 3 || !char.IsUpper(word[0]) || !char.IsUpper(word[1]) || word[2..] is "s")
@@ -40,8 +34,6 @@ internal static class CapsSlip
         return true;
     }
 
-    // The first Caps Lock word shows the key was on; from there to the end of the text every word is turned
-    // back, the ones typed without Shift ("ЯК СПРАВИ") included. A word skip answers true for stays.
     public static string UndoCapsLock(string text, Func<string, bool> skip)
     {
         char[]? fixedText = null;
@@ -65,7 +57,6 @@ internal static class CapsSlip
         return fixedText is null ? text : new string(fixedText);
     }
 
-    // Only a word known answers true for in small letters: "ПРивіт" is a slip, "MYvar" is somebody's name.
     public static string UndoDoubleCapitals(string text, Func<string, bool> known)
     {
         char[]? fixedText = null;
@@ -91,7 +82,6 @@ internal static class CapsSlip
         return true;
     }
 
-    // Runs of letters; anything else ends a word.
     private static IEnumerable<(int Start, int Length)> Words(string text)
     {
         var start = -1;

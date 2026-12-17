@@ -14,10 +14,8 @@ internal sealed class PhraseContext(
 
     internal delegate ScoredWord? FixInOwnScript(in TokenReading token);
 
-    // Short chunks follow only when own-script anchors no longer hold the line.
     private const int MinPulledLettersBesideAnchors = 3;
 
-    // An own-script typo fix must start from something that looks like the language: not σονγ → σον.
     private const double MinNaturalnessOfATypo = 0.5;
 
     private readonly LineEvidence _line = new(scorer, readInScript, hint);
@@ -91,10 +89,6 @@ internal sealed class PhraseContext(
         return Tokens;
     }
 
-    // A short word both languages know goes the way of the words typed next to it on the same keys: in
-    // "ye b ult pull request" ult crossed to где, so b is и and ye is ну. One crossing settles no line, but it
-    // does settle the word typed right beside it. A word typed right in the other script ("ну vs code") marks
-    // a switch the writer made, not one forgotten, so it pulls nothing.
     private void FollowRuns()
     {
         bool moved;
@@ -117,7 +111,6 @@ internal sealed class PhraseContext(
         if (!_line.IsShortAndUnmoved(index))
             return null;
 
-        // Keys with no letter of their own ("'[", "'") are no word where typed, so nothing holds them there.
         var token = Tokens[index];
         var letterless = WordScanner.TrimToLetters(token.Typed, token.Source.Script).Length == 0;
         if (!letterless && (token.BaselineFrequency <= 0 || !_line.StandsAlone(index)))
@@ -137,19 +130,14 @@ internal sealed class PhraseContext(
         if (_line.IsBlindTo(token, into) || reading is not { } pulled || !WordScorer.IsDictionaryHit(pulled.Score))
             return null;
 
-        // The commoner word must not give way: "in" next to a crossing is still "in", never шт.
         var lead = scorer.FrequencyOf(pulled.Text, into) - token.BaselineFrequency;
         if (lead < 0)
             return null;
 
-        // At a seam between a real word of its own and the crossing, only a far commoner reading moves:
-        // "oh, ye 'nj fix" is "oh, ну это fix", ye being a rare word and ну a common one.
         var seam = _line.IsOwnWordBeside(left, token, into) || _line.IsOwnWordBeside(right, token, into);
         return seam && lead < MinFrequencyLeadWithoutANeighbour ? null : (pulled, into);
     }
 
-    // "'[, ладно": letterless keys beside a word typed right in another script are a word of that script when
-    // they spell one there (эх).
     private (ScoredWord Pulled, Script Into)? LetterlessBesideItsLanguage(int index, int? left, int? right)
     {
         var token = Tokens[index];
@@ -160,8 +148,6 @@ internal sealed class PhraseContext(
         return (pulled, into);
     }
 
-    // "'[," is эх and a comma: the chunk runs to the space, so a sentence mark typed after it is read off first
-    // and kept as typed when the keys alone spell no word.
     private ScoredWord? ReadLetterless(in TokenReading token, Script into)
     {
         if (readInScript(token.Typed, token.Source, into) is { } whole && WordScorer.IsDictionaryHit(whole.Score))
@@ -175,9 +161,6 @@ internal sealed class PhraseContext(
         return pulled with { Text = pulled.Text + token.Typed[core.Length..] };
     }
 
-    // "ye jr, давай": a run of short words, every one of them both languages' and next to a word typed right in
-    // the other script, in a line with no real word of their own. They go to that script when far commoner
-    // there. A single short word stays as typed: "Спартак vs ЦСКА".
     private (ScoredWord Pulled, Script Into)? OnlyShortWordsBeside(int index)
     {
         var token = Tokens[index];
@@ -238,8 +221,6 @@ internal sealed class PhraseContext(
             if (LineEvidence.Crossed(other) && other.ChosenScript == into)
                 return null;
 
-            // A word typed right in that language says the writer is writing it: "ну да, это был deploy yf
-            // prod" is на, not "of".
             if (LineEvidence.IsNativeWord(other, into))
                 return null;
 
@@ -255,10 +236,6 @@ internal sealed class PhraseContext(
         if (fixInOwnScript(token) is not { } fix)
             return null;
 
-        // A keys-alone crossing whose own-script fix only gets there by deleting a letter is a word of the
-        // other language: σονγ is "song", not σον. A same-length fix is a slip (дуеж → дуже). Restoring a
-        // dropped letter lengthens the word (хеб → хлеб); that is the typo, and the other language must
-        // not keep it.
         var typedLetters = WordScanner.TrimToLetters(token.Typed, token.Source.Script).Length;
         var fixedLetters = WordScanner.TrimToLetters(fix.Text, token.Source.Script).Length;
         if (token.Edits == 0 &&
@@ -270,8 +247,6 @@ internal sealed class PhraseContext(
         return fix;
     }
 
-    // A lone word of its script, respelled as a typo, among words typed right in another: a term the writer
-    // switched layouts for ("через api", "просто hotfix"), not a slip. Respelling it (ali, hottie) breaks it.
     private bool IsTermAmongAnotherLanguage(int index)
     {
         var token = Tokens[index];
@@ -285,7 +260,6 @@ internal sealed class PhraseContext(
             if (i == index || !other.IsWord)
                 continue;
 
-            // Anything else left in this script makes it a line of this language, where a typo is a typo.
             if (other.Source.Script == token.Source.Script && other.ChosenScript == token.Source.Script)
                 return false;
 
@@ -296,12 +270,8 @@ internal sealed class PhraseContext(
         return others >= Quorum;
     }
 
-    // "ой, це ынше": a Ukrainian word typed on the Russian layout reads as English "shit" too, and the word
-    // alone takes the commoner. Nothing in the line backs English while its own words are Cyrillic, so the
-    // other Cyrillic layout's reading, інше, is the one meant.
     private ScoredWord? SameScriptLayoutInstead(int index)
     {
-        // Keys alone or with a spell-fix on top ("ынше" is "syit", one slip from shit): either way a crossing.
         var token = Tokens[index];
         if (!token.IsWord || !token.Chosen.Changed || token.ChosenScript is not { } into || into == token.Source.Script ||
             !WordScorer.IsDictionaryHit(scorer.Score(token.Chosen.Text, into)))
@@ -348,15 +318,11 @@ internal sealed class PhraseContext(
             token.ChosenScript is not { } into || into == token.Source.Script)
             return false;
 
-        // A lone word keeps its guess; one beside words that stayed in their own script gives it up.
         var left = _line.SideOf(index, -1);
         var right = _line.SideOf(index, 1);
         return left != into && right != into && (left is not null || right is not null);
     }
 
-    // A mixed line switches language mid-way, so a word both languages know goes with its neighbours:
-    // "αύριο to πρωί" is Greek, "let me know πότε" keeps its English. A pulled word joins the evidence,
-    // and two words in that language settle the line for the short words.
     private void FollowNeighbours(Script into, bool settled, bool listedOnly = false)
     {
         bool moved;
@@ -377,8 +343,6 @@ internal sealed class PhraseContext(
         } while (moved);
     }
 
-    // A word only Hunspell knows has no frequency to weigh against the other reading's, so any listed
-    // reading would look commoner. Where nothing in the line crossed, that is not enough to move it.
     private static bool IsKnownWithoutACount(in TokenReading token)
     {
         return WordScorer.IsDictionaryHit(token.Baseline) && token.BaselineFrequency <= 0;
@@ -400,21 +364,14 @@ internal sealed class PhraseContext(
         var right = _line.SideOf(index, 1);
         var isShort = WordScanner.TrimToLetters(token.Typed, token.Source.Script).Length < MinAnchorLetters;
 
-        // Words typed right in that language settle the line too, but only for a plain word both lists know
-        // ("lf" is да). One its own list lacks, or an abbreviation ("m.o.", "t0"), was typed so on purpose.
         settled = settled || (token.BaselineFrequency > 0 && _line.StandsAlone(index) && _line.IsWrittenIn(into));
 
-        // Among short words only ("ой, nf ye"), a line already written in that language takes them along.
         if (isShort && settled && left is null && right is null)
             return lead >= 0 ? pulled : null;
 
-        // With no neighbour in that language only a long word moves, on frequency alone: για over "gia". A short
-        // one typed right stays: "ну vs code" keeps its "vs" though мы is far commoner.
         if (left != into && right != into)
             return !isShort && lead >= MinFrequencyLeadWithoutANeighbour ? pulled : null;
 
-        // Beside one crossing a short word is no line at all ("ghbdtn d"). At the seam it goes with the
-        // language the line is written in: "στείλε μου to link" is Greek, "strength to αλήθεια" English.
         if (isShort && (!settled || (left != right && !_line.HoldsTheLine(into, token.Source.Script))))
             return null;
 
@@ -456,7 +413,7 @@ internal sealed class PhraseContext(
                 anchored = true;
         }
 
-        // "<=" so an even split reverts too; a wholly wrong-layout line has theirs == 0.
+        // "<=" so an even split reverts too.
         return anchored && mine <= theirs;
     }
 
@@ -478,7 +435,6 @@ internal sealed class PhraseContext(
         if (PullsInAnywhere(token, direction, sandwiched) is not { } pulled)
             return null;
 
-        // Between two real words of its own script the line's direction is not enough: "let me know πότε".
         var own = token.Source.Script;
         return _line.SideOf(index, -1) == own && _line.SideOf(index, 1) == own &&
                scorer.FrequencyOf(pulled.Text, direction) - token.BaselineFrequency < MinFrequencyLeadWithoutANeighbour
@@ -505,16 +461,11 @@ internal sealed class PhraseContext(
         if (scorer.FrequencyOf(pulled.Text, direction) >= token.BaselineFrequency)
             return pulled;
 
-        // Between two crossings a word about as common there goes with them whatever stands elsewhere in the
-        // line: "καλά, λετ με ψηεψκ" is "let me check" though καλά keeps its Greek. A scrap does not: "ρεωιες
-        // στο ψοδε" keeps στο, which reads as the rare "sto".
         if (sandwiched && WordScorer.IsDictionaryHit(pulled.Score) &&
             scorer.FrequencyOf(pulled.Text, direction) - token.BaselineFrequency > -MinFrequencyLeadWithoutANeighbour)
             return pulled;
 
-        // The commoner reading keeps a word only while its script still holds part of the line: with every
-        // other word crossed, "με" in "can you send με the report" is "me". The crossings must be this
-        // line's own; a direction handed in with a single word (auto mode) says nothing about its neighbours.
+        // Crossings must be this line's own; a direction handed in with one word says nothing about neighbours.
         return _line.Anchors(token.Source.Script) == 0 && _line.CrossingsInto(direction) >= Quorum ? pulled : null;
     }
 }

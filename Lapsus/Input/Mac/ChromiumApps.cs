@@ -5,7 +5,6 @@ using System.Linq;
 
 namespace Lapsus.Input;
 
-// Only these need the AXManualAccessibility request, so native apps are never touched.
 internal static class ChromiumApps
 {
     private static readonly string[] FrameworkMarkers =
@@ -22,8 +21,7 @@ internal static class ChromiumApps
             frameworkDirectoryName.Contains(marker, StringComparison.Ordinal));
     }
 
-    // The executable of an app bundle lives at <App>.app/Contents/MacOS/<name>. Path.Combine on
-    // Windows uses '\', so a bundle laid out in a test must be recognized with either separator.
+    // Path.Combine uses '\' on Windows, so a bundle laid out in a test must match either separator
     public static string? AppBundleFrameworks(string executablePath) =>
         MacAppIdentity.BundleRoot(executablePath) is { } appRoot
             ? Path.Combine(appRoot, "Contents", "Frameworks")
@@ -31,7 +29,6 @@ internal static class ChromiumApps
 
     private static readonly ConcurrentDictionary<string, bool> ByFrameworksDirectory = new(StringComparer.Ordinal);
 
-    // Asked on the hotkey path and by the caret sampler; the disk is read once per bundle.
     public static bool IsChromiumExecutable(string? executablePath)
     {
         if (string.IsNullOrEmpty(executablePath))
@@ -47,7 +44,6 @@ internal static class ChromiumApps
         return ByFrameworksDirectory.GetOrAdd(frameworks, HasChromiumFramework);
     }
 
-    // A bundle in a privacy-protected folder (Downloads, Desktop) cannot be listed without consent.
     private static bool HasChromiumFramework(string frameworks)
     {
         try

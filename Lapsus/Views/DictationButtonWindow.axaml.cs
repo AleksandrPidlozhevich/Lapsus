@@ -60,8 +60,7 @@ public partial class DictationButtonWindow : Window
     private POINT _pressCursor;
     private PixelPoint _pressPosition;
 
-    // WS_EX_NOACTIVATE alone is not enough: Avalonia focuses its window on a button press, which took focus away
-    // from the field being dictated into (the desktop ended up active). The clicks are handled here instead.
+    // WS_EX_NOACTIVATE isn't enough: Avalonia focuses its window on a button press, so clicks are handled here
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     private IntPtr WndProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
@@ -128,7 +127,6 @@ public partial class DictationButtonWindow : Window
     private bool? _state;
     private string? _text;
 
-    // Where there is no caret, this button stands in for the caret badge.
     public void ShowState(bool? listening, string? text)
     {
         _state = listening;
@@ -161,7 +159,6 @@ public partial class DictationButtonWindow : Window
         if (!OperatingSystem.IsWindows() || TryGetPlatformHandle()?.Handle is not { } hwnd || hwnd == IntPtr.Zero)
             return;
 
-        // Clickable, but never activated: focus stays in the app being dictated into.
         var style = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
         SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(style | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW));
         SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,

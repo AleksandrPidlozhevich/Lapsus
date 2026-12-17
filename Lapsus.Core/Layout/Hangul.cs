@@ -2,9 +2,6 @@ using System.Text;
 
 namespace Lapsus.Core.Layout;
 
-// Korean is typed a letter (jamo) a key and the letters are gathered into syllable blocks by rule, not by
-// choice: ㅇㅏㄴㄴㅕㅇ can only be 안녕. Compose is that rule as the two-set (dubeolsik) keyboard applies it;
-// Decompose is its inverse, down to the keys.
 public static class Hangul
 {
     private const char FirstSyllable = '가';
@@ -19,7 +16,6 @@ public static class Hangul
     // Index 0 is "no final".
     private const string Finals = "\0ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
 
-    // Two keys that make one letter: a vowel after a vowel, a final after a final.
     private static readonly Dictionary<(char, char), char> Pairs = new()
     {
         [('ㅗ', 'ㅏ')] = 'ㅘ', [('ㅗ', 'ㅐ')] = 'ㅙ', [('ㅗ', 'ㅣ')] = 'ㅚ',
@@ -47,7 +43,6 @@ public static class Hangul
         return ch is >= FirstVowel and <= LastVowel;
     }
 
-    // Every syllable, and every letter two keys make, as the keys that type it.
     public static string Decompose(string text)
     {
         StringBuilder? sb = null;
@@ -117,7 +112,6 @@ public static class Hangul
         return sb.ToString();
     }
 
-    // The syllable being typed: any of an initial, a vowel and a final, '\0' where there is none yet.
     private struct Block
     {
         private char _initial;
@@ -163,7 +157,6 @@ public static class Hangul
             }
             else
             {
-                // The final was the next syllable's initial all along: 갑 + ㅣ is 가비, 값 + ㅣ is 갑시.
                 var moved = _final;
                 _final = '\0';
                 if (Splits.TryGetValue(moved, out var keys))

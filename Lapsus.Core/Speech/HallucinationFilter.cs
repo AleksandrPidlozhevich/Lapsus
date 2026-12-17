@@ -3,10 +3,6 @@ using System.Text.RegularExpressions;
 
 namespace Lapsus.Core.Speech;
 
-// Cleans what Whisper invents rather than hears. Two kinds, both seen in stage 1:
-//  - subtitle credits over silence ("Субтитры создавал DimaTorzok", "Продолжение следует...");
-//  - loops, where the decoder repeats a sentence until it runs out of room, often ending on a cut-off copy.
-// Silence itself is cut before decoding (VAD); this is the second line.
 public static partial class HallucinationFilter
 {
     private static readonly Lazy<(HashSet<string> Exact, string[] Contains)> Phrases = new(Load);
@@ -22,7 +18,6 @@ public static partial class HallucinationFilter
         {
             if (IsHallucination(sentence))
                 continue;
-            // A sentence said twice in a row is a loop, not emphasis; the speaker would not dictate it so.
             if (kept.Count > 0 && Normalize(kept[^1]) == Normalize(sentence))
                 continue;
             kept.Add(sentence);
@@ -50,7 +45,6 @@ public static partial class HallucinationFilter
         return false;
     }
 
-    // A loop that ran out of tokens ends on a partial copy of an earlier sentence: drop it.
     private static void DropCutOffRepeat(List<string> sentences)
     {
         if (sentences.Count < 2)
@@ -71,8 +65,6 @@ public static partial class HallucinationFilter
         }
     }
 
-    // A run of 1–10 words repeated back to back: three times for a phrase, four for a single word ("нет, нет,
-    // нет" is speech; a fourth is a loop). Keeps one copy.
     private static string CollapseRepeatedRuns(string text)
     {
         var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();

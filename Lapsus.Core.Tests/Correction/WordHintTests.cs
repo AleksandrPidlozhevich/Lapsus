@@ -11,8 +11,8 @@ public class WordHintTests
     }
 
     [Theory]
-    [InlineData("the")] // itself the commonest word: likelier done than halfway
-    [InlineData("t")] // one letter starts too much
+    [InlineData("the")] // commonest word: likelier done than halfway
+    [InlineData("t")]
     [InlineData("ther")] // "there" is one letter off: as quick to type
     public void Nothing_is_offered_where_typing_on_is_as_quick(string partial)
     {

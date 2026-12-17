@@ -23,8 +23,7 @@ internal sealed partial class MacOSInputBackend
         _watchdog.Change(periodMs, periodMs);
     }
 
-    // Only retune while the user still wants capture. The lock is the same one Stop holds across
-    // Disarm, so a tick already in flight cannot Change() the timer back on after capture stops.
+    // same lock Stop holds across Disarm, so an in-flight tick can't turn the timer back on
     private void RetuneWatchdog(bool running, bool permissionsGranted)
     {
         var period = CaptureWatchdogPolicy.NextPeriodMs(running, permissionsGranted);
@@ -43,7 +42,6 @@ internal sealed partial class MacOSInputBackend
         _watchdog.Change(Timeout.Infinite, Timeout.Infinite);
     }
 
-    // Runs on a timer thread.
     private void CheckPermissions()
     {
         var wanted = _wantCapture;

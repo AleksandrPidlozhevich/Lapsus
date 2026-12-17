@@ -9,25 +9,18 @@ using System.Threading.Tasks;
 
 namespace Lapsus.Input.Dictation;
 
-// Runs on the UI thread. Text goes nowhere if focus moved to another field.
 internal sealed class DictationSession : IDisposable
 {
     public static readonly TimeSpan MaxRecording = TimeSpan.FromMinutes(5);
 
-    // A recording left running in silence this long stops by itself.
     public static readonly TimeSpan MaxSilence = TimeSpan.FromSeconds(60);
 
-    // A dictation into the same field soon after the last one continues it (the prompt gets the earlier text).
     private static readonly TimeSpan ContinueWithin = TimeSpan.FromMinutes(2);
 
-    // RMS above this is someone speaking; never above DeadQuiet means the microphone gave pure zeros
-    // (switched off, or Windows privacy settings keep apps from it).
     private const float SpeechLevel = 0.01f;
     private const float DeadQuiet = 0.0003f;
 
-    // Speech is also measured against the speaker's own recent loudness: room noise, or a microphone's automatic
-    // gain lifting it between words, stays above SpeechLevel, and a pause then never came (logged 20–46 s
-    // dictations went out as one piece). The recent peak halves in about five seconds of 50 ms level reports.
+    // auto gain lifts room noise above SpeechLevel between words, so speech is also measured against the recent peak
     private const float PauseBelowPeak = 0.2f;
     private const float PeakDecay = 0.993f;
 
@@ -37,24 +30,13 @@ internal sealed class DictationSession : IDisposable
 
     private const int SampleRate = 16000;
 
-    // A long dictation is typed part by part while it goes on: once this much has been said since the last
-    // part, the next pause this long ends a part, which is recognised and typed while the user keeps talking.
     public static readonly TimeSpan PartAfter = TimeSpan.FromSeconds(2);
     public static readonly TimeSpan PauseEndsPart = TimeSpan.FromMilliseconds(500);
 
-    // Recognition of a part starts this far into the pause, so that its text is ready (~0.4 s on a GPU) by the
-    // time the pause is long enough to end it. Speech that resumes sooner throws that work away, never the audio.
     public static readonly TimeSpan EarlyAfter = TimeSpan.FromMilliseconds(300);
 
-    // Live words: while a part is being said, its audio so far is recognised again this often, and the words two
-    // recognitions in a row agree on are typed at once (LocalAgreement-2) — a word lands ~0.6–1 s after it is said,
-    // not at the next pause. The part's own recognition then types only the words after them. Only where a
-    // recognition takes a fraction of a second (IDictationEngine.CanStream).
     public static readonly TimeSpan StreamEvery = TimeSpan.FromMilliseconds(300);
 
-    // Each live recognition reads its part from the start, so a part said without a PauseEndsPart-long pause makes
-    // every one slower (Parakeet ~0.8 s at 15 s). Past this length, a pause this short ends it instead. The risk is
-    // a full stop mid-sentence at that boundary, only in long monologues.
     public static readonly TimeSpan LongLivePart = TimeSpan.FromSeconds(6);
     public static readonly TimeSpan ShortPauseEndsPart = TimeSpan.FromMilliseconds(300);
 
@@ -69,7 +51,6 @@ internal sealed class DictationSession : IDisposable
     private readonly Func<ITextTranslator?> _translator;
     private readonly DispatcherTimer? _watchdog;
 
-    // Translating dictation: nothing is typed while recording; the whole text is translated and typed at stop.
     private bool _translate;
     private string? _app;
 
@@ -84,7 +65,6 @@ internal sealed class DictationSession : IDisposable
     private bool _spokeSinceCut;
     private (object Target, string Text, DateTime At)? _previous;
 
-    // This dictation: Esc cancels it whole; what was already typed stays.
     private CancellationTokenSource? _dictation;
     private string? _continued;
     private string _typedBefore = "";
@@ -92,18 +72,13 @@ internal sealed class DictationSession : IDisposable
     private string _untyped = "";
     private Task _parts = Task.CompletedTask;
 
-    // A part cut at EarlyAfter whose recognition is under way, while the pause has yet to reach PauseEndsPart.
-    // Streamed: its live words, already typed.
     private (Task<DictationResult> Result, CancellationTokenSource Cancel, float[] Pcm, long LoudAt, string[] Streamed)? _early;
 
-    // Live words of the part being said; its audio so far waits in _carry.
     private readonly LiveWords _live = new();
     private Task _stream = Task.CompletedTask;
     private DateTime _streamedAt;
-    // How long the last live recognition took; kept across dictations, since it measures the machine.
     private TimeSpan _streamTook;
 
-    // Audio taken for an early part that speech then continued: it opens the next part.
     private float[] _carry = [];
     private Exception? _partFailed;
     private DateTime _lastCut;
@@ -135,8 +110,7 @@ internal sealed class DictationSession : IDisposable
 
     private State _current = State.Idle;
 
-    // Esc cancels until the dictation is over, recognition included; the model stays loaded as long, so an idle
-    // unload never lands between its parts.
+    // model stays held until the dictation is over so an idle unload never lands between parts
     public State Current
     {
         get => _current;
@@ -160,17 +134,13 @@ internal sealed class DictationSession : IDisposable
 
     public DictationHistory History { get; }
 
-    // The transcription in flight, for tests.
     internal Task? Pending { get; private set; }
 
-    // A press that starts a recording and is held at least this long is hold-to-talk: letting go stops it.
-    // A shorter one leaves it running until the next press.
     public static readonly TimeSpan HoldToTalk = TimeSpan.FromMilliseconds(350);
 
     private DateTime? _startedByPress;
     private bool _stopOnRelease;
 
-    // A click (the on-screen button) or a double tap: press and release at once.
     public void Toggle()
     {
         Press();
@@ -201,7 +171,6 @@ internal sealed class DictationSession : IDisposable
         if (Current != State.Listening)
             return;
 
-        // The keys that started it were part of another shortcut (Ctrl+Win+D): nothing was meant to be said.
         if (interrupted && startedAt is not null)
             Cancel();
         else if (stop || startedAt is { } at && _now() - at >= HoldToTalk)
@@ -248,10 +217,6 @@ internal sealed class DictationSession : IDisposable
                     StartEarly(lastLoud);
             }
 
-            // Only on new speech: a pause has nothing to add, and an early part already holds the audio.
-            // On a slow processor a recognition can outlast StreamEvery; the next then follows it at once. Each
-            // word waits for two of them, so a rest between them (it was as long as the recognition) doubled that.
-            // The recognizer keeps to its own threads (half the cores), the rest of the machine stays free.
             if (_early is null && _stream.IsCompleted && lastLoud > _lastCut && lastLoud > _streamedAt
                 && now - _streamedAt >= (StreamEvery > _streamTook ? StreamEvery : _streamTook)
                 && _engine.CanStream)
@@ -275,7 +240,6 @@ internal sealed class DictationSession : IDisposable
         }
         catch (Exception)
         {
-            // Live words are a preview of the part's own recognition, which still runs (and reports) when the part ends.
             return;
         }
         finally
@@ -302,7 +266,6 @@ internal sealed class DictationSession : IDisposable
         if (_early is not { } early || early.LoudAt == lastLoud.Ticks)
             return;
         early.Cancel.Cancel();
-        // No streaming ran while the early part waited, so its audio and live words open the next part again.
         _carry = early.Pcm;
         _live.Restore(early.Streamed);
         _early = null;
@@ -319,7 +282,6 @@ internal sealed class DictationSession : IDisposable
         return all;
     }
 
-    // Parts are recognised and typed in order while recording goes on.
     private void CutPart(DateTime now)
     {
         _lastCut = now;
@@ -327,7 +289,6 @@ internal sealed class DictationSession : IDisposable
         var before = _parts;
         if (_early is { } early)
         {
-            // What was said after the early cut stays in the microphone's buffer and opens the next part.
             _early = null;
             _parts = RecognisePartAsync(before, () => early.Result, early.Streamed, _dictation!.Token);
         }
@@ -340,7 +301,6 @@ internal sealed class DictationSession : IDisposable
         Pending = _parts;
     }
 
-    // Never throws: a failure is kept for the end of the dictation, which reports it if nothing was heard.
     private async Task RecognisePartAsync(
         Task before, Func<Task<DictationResult>> recognise, string[] streamed, CancellationToken cancel)
     {
@@ -362,7 +322,7 @@ internal sealed class DictationSession : IDisposable
         }
     }
 
-    // Parts and live words both hold the engine busy; finish both before Idle releases the model hold.
+    // finish parts and live words before Idle releases the model hold
     private async Task SettleBackgroundAsync()
     {
         try
@@ -382,8 +342,6 @@ internal sealed class DictationSession : IDisposable
         }
     }
 
-    // What precedes the caret and everything recognised so far: Whisper's context for the next part. The typed line
-    // already holds an earlier dictation into it; the remembered one stands in when a click cleared the line.
     private DictationRequest Request()
     {
         var before = _typedBefore.Trim().Length > 0 ? _typedBefore.Trim() : _continued;
@@ -391,13 +349,11 @@ internal sealed class DictationSession : IDisposable
         return new DictationRequest(_language, _languages, context.Length > 0 ? context : null);
     }
 
-    // streamed: the part's live words, typed already.
     private void Heard(DictationResult result, string[] streamed)
     {
         var text = result.Text.Length > 0 ? result.Text : string.Join(' ', streamed);
         if (text.Length == 0)
             return;
-        // Detection is a pass of its own (~0.25 s on a GPU); one per dictation is enough, a speaker rarely switches mid-way.
         _language = result.Language;
         _languages = [result.Language];
         _said = Joined(_said, text);
@@ -407,7 +363,6 @@ internal sealed class DictationSession : IDisposable
     private static string Joined(string first, string second) =>
         first.Length == 0 ? second : second.Length == 0 ? first : first + " " + second;
 
-    // Typed now if it can be; while the hotkey is held the badge shows it instead.
     private void TypeOrPreview()
     {
         TypeWhatIsReady();
@@ -415,7 +370,7 @@ internal sealed class DictationSession : IDisposable
             _indicator.ShowHeard(_untyped);
     }
 
-    // While the hotkey is held, letters would arrive with Ctrl down and act as shortcuts, so typing waits.
+    // letters typed with the hotkey held would arrive with Ctrl down and act as shortcuts
     private void TypeWhatIsReady()
     {
         if (_untyped.Length == 0 || _translate || _startedByPress is not null || _stopOnRelease || _target is null)
@@ -455,7 +410,7 @@ internal sealed class DictationSession : IDisposable
             translator.Prepare();
         }
 
-        // macOS records silence until the user allows the microphone, so ask before recording, not after.
+        // macOS records silence until the microphone is allowed, so ask before recording
         switch (_audio.Access)
         {
             case MicrophoneAccess.Denied:
@@ -483,7 +438,6 @@ internal sealed class DictationSession : IDisposable
             return;
         }
 
-        // The microphone is open: the model may now take its time, the speech is being kept.
         _modelHold?.Dispose();
         _modelHold = _engine.Hold(_language);
 
@@ -525,7 +479,6 @@ internal sealed class DictationSession : IDisposable
 
         if (pcm.Length > SampleRate / 2 && _peak < DeadQuiet)
         {
-            // Drop in-flight parts/live words before Idle releases the model hold.
             _dictation?.Cancel();
             await SettleBackgroundAsync().ConfigureAwait(true);
             Fail(Localizer.Instance["Diag_MicSilent"]);
@@ -624,7 +577,6 @@ internal sealed class DictationSession : IDisposable
         }
     }
 
-    // The loudest 50 ms, measured as the microphone's level reports are.
     private static float Loudest(float[] pcm)
     {
         const int window = SampleRate / 20;
@@ -671,7 +623,6 @@ internal sealed class DictationSession : IDisposable
         if (Current == State.Listening)
             _audio.Stop();
         _dictation?.Cancel();
-        // Idle clears DictationActive and releases the model hold.
         Current = State.Idle;
     }
 }

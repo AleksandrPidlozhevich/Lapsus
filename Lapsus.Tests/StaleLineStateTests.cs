@@ -110,7 +110,6 @@ public class StaleLineStateTests
         var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening();
         backend.Type("hello world");
 
-        // Ctrl+Backspace: the field lost "world"; the buffer must not still hold "worl".
         backend.Backspace(withModifier: true);
         backend.Type("ghbdtn");
         backend.PressHotkey();
@@ -134,7 +133,6 @@ public class StaleLineStateTests
         var backend = AutoCorrecting(new ScriptedCorrector("cfk", "car") { Async = true });
 
         backend.Type("cfk cfk ");
-        // The fixes come back to the UI thread, as in the app: pump it until both are in.
         var deadline = DateTime.UtcNow.AddSeconds(5);
         Dispatcher.UIThread.RunJobs();
         while (!backend.AutoFixQueue.IsCompleted && DateTime.UtcNow < deadline)
@@ -233,8 +231,6 @@ public class StaleLineStateTests
     [Fact]
     public void Auto_mode_injects_nothing_into_a_field_the_platform_blocks()
     {
-        // Windows keeps letters typed while a field's password check is still pending; if the check
-        // has not cleared the field by the time the word's fix runs, the fix must not land in it.
         var backend = AutoCorrecting();
         backend.Type("cfk");
         backend.BlockedReason = "password field";
@@ -339,7 +335,6 @@ public class StaleLineStateTests
     [Fact]
     public void A_neural_rewrite_is_dropped_when_the_line_was_cleared_while_it_ran()
     {
-        // Enter while the model thinks: backspaces would eat the line break and the paragraph above.
         var backend = RunNeuralRewrite(whileRunning: b => b.Type("\n"));
 
         Assert.Empty(backend.Injected);
@@ -398,7 +393,7 @@ public class StaleLineStateTests
     private static FakeInputBackend RunNeuralRewrite(
         Action<FakeInputBackend> whileRunning, Action<FakeInputBackend, GatedAsyncCorrector>? afterwards = null)
     {
-        // No sync context: the rewrite's continuation must not wait on a thread this test is blocking.
+        // no sync context: the continuation must not wait on the thread this test blocks
         var previous = SynchronizationContext.Current;
         SynchronizationContext.SetSynchronizationContext(null);
         try

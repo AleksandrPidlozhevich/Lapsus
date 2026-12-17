@@ -5,7 +5,6 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Audio;
 
-// Asking the queue for 16 kHz mono 16-bit PCM makes Core Audio do the resampling. Callbacks come on the queue's own thread (no run loop is given).
 [SupportedOSPlatform("macos")]
 internal sealed class MacAudioCapture : IAudioCapture
 {
@@ -18,7 +17,7 @@ internal sealed class MacAudioCapture : IAudioCapture
     private readonly object _gate = new();
     private readonly List<float> _samples = new(SampleRate * 30);
 
-    // Kept alive for as long as the class: the queue calls it from native code.
+    // kept alive: the queue calls it from native code
     private readonly AudioQueueInputCallback _callback;
     private IntPtr _queue;
     private volatile bool _running;
@@ -94,7 +93,6 @@ internal sealed class MacAudioCapture : IAudioCapture
         if (queue != IntPtr.Zero)
         {
             _running = false;
-            // Immediate: at most the block in progress (50 ms) is dropped, and nothing waits on the device.
             AudioQueueStop(queue, true);
             AudioQueueDispose(queue, true);
         }
@@ -121,7 +119,7 @@ internal sealed class MacAudioCapture : IAudioCapture
     {
         try
         {
-            // AudioQueueBuffer: mAudioDataBytesCapacity (UInt32, padded), mAudioData (void*), mAudioDataByteSize.
+            // AudioQueueBuffer: mAudioDataBytesCapacity (UInt32, padded), mAudioData (void*), mAudioDataByteSize
             var data = Marshal.ReadIntPtr(buffer, 8);
             var bytes = Marshal.ReadInt32(buffer, 16);
             var count = bytes / 2;
@@ -140,7 +138,7 @@ internal sealed class MacAudioCapture : IAudioCapture
             if (count > 0)
                 Level?.Invoke((float)Math.Sqrt(sum / count));
         }
-        // An exception crossing back into the audio queue's thread would end the process.
+        // an exception crossing into the audio queue's thread ends the process
         catch (Exception ex)
         {
             CrashLog.Log(ex, "AudioQueue input callback");
@@ -208,7 +206,7 @@ internal sealed class MacAudioCapture : IAudioCapture
     private static extern int AudioQueueDispose(IntPtr queue, [MarshalAs(UnmanagedType.U1)] bool immediate);
 }
 
-// Until microphone permission is granted, an input queue records silence, so dictation asks first instead of failing on an empty recording.
+// before permission is granted an input queue records silence, so ask first
 [SupportedOSPlatform("macos")]
 internal static class MacMicrophone
 {
@@ -231,8 +229,6 @@ internal static class MacMicrophone
         };
     }
 
-    // macOS shows its "Lapsus would like to access the microphone" dialog the first time an input queue
-    // starts; a short-lived queue is the simplest way to raise it without an Objective-C block.
     public static void RequestAccess()
     {
         System.Threading.Tasks.Task.Run(() =>

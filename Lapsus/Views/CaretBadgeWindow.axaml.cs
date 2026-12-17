@@ -41,7 +41,6 @@ public partial class CaretBadgeWindow : Window
 
     private static readonly IBrush Accent = new SolidColorBrush(Color.Parse("#2F6FED"));
 
-    // The text in the accent colour: the badge is marking an automatic fix, not just naming the layout.
     public bool Highlighted
     {
         set
@@ -53,7 +52,6 @@ public partial class CaretBadgeWindow : Window
         }
     }
 
-    // null: the plain text badge (the layout); true: the microphone listening; false: working on it.
     public bool? Microphone
     {
         set
@@ -91,8 +89,7 @@ public partial class CaretBadgeWindow : Window
                                          || hwnd == IntPtr.Zero)
             return;
 
-        // Topmost is set once by Avalonia; a full-screen game or another topmost app can push the badge
-        // under itself for good, so every move puts it back on top.
+        // Avalonia sets Topmost once and other topmost apps can bury the badge, so reassert on every move
         SetWindowPos(hwnd, HWND_TOPMOST, position.X, position.Y, 0, 0,
             SWP_NOSIZE | SWP_NOACTIVATE);
     }

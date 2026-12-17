@@ -150,7 +150,6 @@ public sealed class MixedLanguageTests
         Assert.Equal("вітання привет", result.Corrected);
     }
 
-    // Real-keyboard lines where the language changes mid-way; counts follow the fixture lists.
     private static readonly string[] English =
     [
         "you 28787591", "the 22761659", "to 17099834", "me 6444985", "this 5739788", "know 3892394",

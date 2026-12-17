@@ -29,19 +29,15 @@ public sealed class LlamaTranslator(
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly LLamaBatch _batch = new();
     private LLamaWeights? _weights;
-    // Reused across calls (memory cleared before each) rather than a StatelessExecutor's new context per call.
     private LLamaContext? _context;
     private string? _loadedPath;
     private bool _loadedGpu;
     private Timer? _idle;
 
-    // True while a translation (and the load before it) runs; raised on a worker thread.
     public event Action<bool>? Working;
 
-    // Each finished translation's text; raised on a worker thread.
     public event Action<string>? Translated;
 
-    // Settings are read on the caller's (UI) thread; loading and decoding run on a worker.
     public Task<string?> TranslateAsync(string text, string? app = null, CancellationToken cancellationToken = default)
     {
         if (modelPath() is not { } path)
@@ -72,7 +68,6 @@ public sealed class LlamaTranslator(
         }
     }
 
-    // Unlocked check; a redundant preload is harmless under the gate.
     public void Prepare()
     {
         if (_context is null || _loadedPath != modelPath() || _loadedGpu != (useGpu?.Invoke() ?? true))
@@ -93,7 +88,7 @@ public sealed class LlamaTranslator(
             }
             catch (Exception)
             {
-                // The next translation retries and reports the error.
+                // the next translation retries and reports it
             }
             finally
             {
@@ -103,7 +98,7 @@ public sealed class LlamaTranslator(
         });
     }
 
-    // A failed GPU load falls back to the CPU and is recorded as the GPU choice, so it is not retried.
+    // A failed GPU load is recorded as the GPU choice so it is not retried.
     private async Task EnsureLoadedAsync(string path, bool gpu, CancellationToken cancellationToken)
     {
         if (_context is not null && _loadedPath == path && _loadedGpu == gpu)
@@ -177,7 +172,7 @@ public sealed class LlamaTranslator(
             NativeLibraryConfig.All.WithLogCallback((_, _) => { });
 
         Free();
-        // CPU: GpuLayerCount 0 alone still left llama.cpp's compute buffers on Vulkan, hence the device list.
+        // GpuLayerCount 0 alone still leaves llama.cpp's compute buffers on Vulkan.
         var parameters = gpu
             ? new ModelParams(path) { ContextSize = ContextSize, GpuLayerCount = 99 }
             : new ModelParams(path)

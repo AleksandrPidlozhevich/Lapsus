@@ -77,7 +77,7 @@ public sealed class WordExceptionsTests
     [Fact]
     public void A_hyphenated_entry_is_matched_before_the_word_scanner_splits_it()
     {
-        // "-" is a letter on no installed layout, so the scanner splits "сфк-сфе" into two words.
+        // "-" is a letter on no installed layout, so the scanner splits the word
         var result = Build(new WordExceptions(["сфк-сфе"]))
             .CorrectPhrase("сфк-сфе", Script.Cyrillic, BundledKeyboardMaps.Ru, ToLatin);
 

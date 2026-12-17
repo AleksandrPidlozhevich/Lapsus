@@ -25,7 +25,6 @@ internal static class HotkeyNames
         var modifiers = HotkeyCombo.ModifiersOf(trigger);
         var mac = OperatingSystem.IsMacOS();
 
-        // Modifiers alone, held (the dictation chord).
         if (key == 0 && modifiers != HotkeyModifiers.None)
             return mac ? string.Concat(ModifierLabels(modifiers)) : string.Join('+', ModifierLabels(modifiers));
 
@@ -35,8 +34,6 @@ internal static class HotkeyNames
         return string.Join('+', ModifierLabels(modifiers).Append(WindowsKeyName(key)));
     }
 
-    // A key that may be recorded on its own (F-keys, Home, Page Up...), the same set the backends accept while capturing.
-    // Saved values are checked against it on load, so a recorded standalone key survives a restart.
     public static bool IsNamedKey(int key)
     {
         if (OperatingSystem.IsMacOS())
@@ -99,7 +96,6 @@ internal static class HotkeyNames
         };
     }
 
-    // Virtual keycodes as macOS reports them (ANSI layout), which is what the event tap sees.
     private static string MacKeyName(int key)
     {
         return key switch

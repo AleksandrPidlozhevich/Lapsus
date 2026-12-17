@@ -3,8 +3,6 @@ using System.Xml.Linq;
 
 namespace Lapsus.Tests;
 
-// The packaging scripts run the vpk pinned in dotnet-tools.json; the app updates itself with the Velopack
-// library Lapsus.csproj references. Of two different versions, one may write a feed the other cannot read.
 public class VelopackVersionTests
 {
     [Fact]

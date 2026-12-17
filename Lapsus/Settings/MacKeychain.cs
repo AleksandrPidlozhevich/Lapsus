@@ -32,7 +32,7 @@ internal static class MacKeychain
 
         var coreFoundation = NativeLibrary.Load(CoreFoundation);
         BooleanTrue = Constant(coreFoundation, "kCFBooleanTrue");
-        // The callback tables are structs: CFDictionaryCreate wants their addresses.
+        // CFDictionaryCreate wants the callback tables' addresses
         KeyCallBacks = NativeLibrary.GetExport(coreFoundation, "kCFTypeDictionaryKeyCallBacks");
         ValueCallBacks = NativeLibrary.GetExport(coreFoundation, "kCFTypeDictionaryValueCallBacks");
     }

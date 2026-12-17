@@ -60,8 +60,6 @@ public sealed class AppUpdateNoticeTests : IDisposable
     [Fact]
     public async Task A_copy_that_cannot_update_itself_never_announces_an_update()
     {
-        // Store builds and this test host alike: the check reports NotSupported and raises nothing,
-        // so the tray never shows the update item, dot or notification.
         var updater = new AppUpdater();
         var raised = false;
         updater.UpdateReadyToInstall += (_, _) => raised = true;
@@ -92,7 +90,7 @@ public sealed class AppUpdateNoticeTests : IDisposable
 
                 if (!menu.Contains(version) || !tooltip.Contains(version) || !title.Contains(version))
                     problems.Add($"{language.Code}: version missing");
-                // NOTIFYICONDATA: szTip 128, szInfoTitle 64, szInfo 256 characters, terminator included.
+                // NOTIFYICONDATA limits, terminator included
                 if (tooltip.Length > 127 || title.Length > 63 || body.Length > 255)
                     problems.Add($"{language.Code}: too long for the tray");
             }
@@ -117,7 +115,7 @@ public sealed class AppUpdateNoticeTests : IDisposable
     [Fact]
     public void The_avalonia_tray_internals_the_windows_balloon_reads_still_exist()
     {
-        // If an Avalonia upgrade renames them, the balloon silently stops; this makes it loud instead.
+        // an Avalonia rename would silently stop the balloon
         Assert.True(WindowsTrayBalloon.AvaloniaInternalsPresent());
     }
 }

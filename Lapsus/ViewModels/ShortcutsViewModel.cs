@@ -11,7 +11,6 @@ using System.Linq;
 
 namespace Lapsus.ViewModels;
 
-// No two hotkeys share a key.
 public sealed partial class ShortcutsViewModel : ObservableObject
 {
     private readonly IInputBackend _backend;
@@ -57,8 +56,7 @@ public sealed partial class ShortcutsViewModel : ObservableObject
         OperatingSystem.IsMacOS()
             ?
             [
-                // ⌃⌥Space is macOS symbolic hotkey 61, "select the next input source". It cycles
-                // layouts on its own, so the correction never gets to replace the typed word.
+                // ⌃⌥Space is macOS's next-input-source hotkey and switches layout before the fix lands
                 new HotkeyOption("⇧ ×2", HotkeyTriggers.DoubleShift),
                 new HotkeyOption("⌃ ×2", HotkeyTriggers.DoubleControl),
                 new HotkeyOption("⌥ ×2", HotkeyTriggers.DoubleAlt),
@@ -129,11 +127,9 @@ public sealed partial class ShortcutsViewModel : ObservableObject
 
         foreach (var (action, label, hint) in SelectionActionRows)
         {
-            // The glossary feeds voice typing, which the App Store edition does not have.
             if (action == SelectionAction.AddToGlossary && !AppEdition.HasPaidModules)
                 continue;
 #if MAS
-            // llama.cpp lives in Lapsus.Neural, which the App Store build does not compile in.
             if (action is SelectionAction.Translate or SelectionAction.ShowTranslation)
                 continue;
 #endif
@@ -227,7 +223,6 @@ public sealed partial class ShortcutsViewModel : ObservableObject
         if (!DictationSupported)
             return null;
 
-        // Only dictation understands modifiers held alone, so only it offers them.
         var options = _dictationKeyOptions;
         options.Insert(1, new HotkeyOption(HotkeyNames.Format(AppSettings.DictationChord), AppSettings.DictationChord));
         var saved = _settings.DictationHotkey;
@@ -235,7 +230,6 @@ public sealed partial class ShortcutsViewModel : ObservableObject
         if (option is null && (HotkeyCombo.IsCombo(saved) || HotkeyNames.IsNamedKey(saved)))
             option = AddRecordedOption(saved);
 
-        // A key another action already has leaves dictation without one rather than firing both.
         if (option is null || saved == SelectedHotkey.VirtualKey || SelectionActions.Any(r => r.Selected.VirtualKey == saved))
             option = options[0];
         if (option.VirtualKey != saved)
@@ -351,7 +345,7 @@ public sealed partial class ShortcutsViewModel : ObservableObject
         return fallback;
     }
 
-    // The list entry is returned so rows compare equal.
+    // return the list entry so rows compare equal
     private HotkeyOption AddRecordedOption(int trigger)
     {
         var option = _hotkeyOptions.FirstOrDefault(o => o.VirtualKey == trigger)
@@ -367,7 +361,6 @@ public sealed partial class ShortcutsViewModel : ObservableObject
         return option;
     }
 
-    // The settings window losing focus must not leave the keyboard hook swallowing keys.
     public void CancelHotkeyRecording()
     {
         _capture.CancelActive();

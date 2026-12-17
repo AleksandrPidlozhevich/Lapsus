@@ -1,7 +1,6 @@
 namespace Lapsus.Input;
 
-// CGEventCreateKeyboardEvent leaves the timestamp at 0. Chromium drops any key older than the last
-// real one, so a burst of deletes and the paste chord never reaches Electron.
+// CGEventCreateKeyboardEvent leaves the timestamp at 0, and Chromium drops keys older than the last real one
 internal static class InjectedEventTime
 {
     internal const ulong StepNanoseconds = 1_000_000;

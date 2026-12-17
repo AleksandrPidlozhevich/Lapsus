@@ -21,7 +21,6 @@ public sealed class TrailingPunctuationTests
     public TrailingPunctuationTests()
     {
         _arPath = TestDictionaries.List("ar", "بعد 900", "بك 800", "ذلك 700", "فقط 600", "مرحبا 500", "بع 400", "ذل 300");
-        // простою is rare beside просто, matching real list proportions.
         _ruPath = TestDictionaries.List("ru", "знаю 900", "просто 800", "простою 1", "привет 900", "как 900", "дела 800",
             "фею 300", "их 900", "мою 800");
         _enPath = TestDictionaries.List("en", "hello 900", "text 800", "guy 700", "fu 600", "big 500", "what 900", "at 900",
@@ -77,7 +76,7 @@ public sealed class TrailingPunctuationTests
     [Fact]
     public void A_full_stop_after_a_switched_word_stays_a_full_stop()
     {
-        // "простою" (ю on ".") must not beat "просто."
+        // ю sits on the "." key
         var result = Correct("ghjcnj.");
 
         Assert.True(result.Changed);
@@ -96,7 +95,7 @@ public sealed class TrailingPunctuationTests
     [Fact]
     public void A_key_the_target_layout_cannot_type_blocks_the_reading()
     {
-        // "b" is the empty Arabic lam-alef slot; must not become "bهلك".
+        // "b" is the empty Arabic lam-alef slot
         var result = Correct("big;");
 
         Assert.False(result.Changed);
@@ -144,7 +143,6 @@ public sealed class TrailingPunctuationTests
         Assert.Equal('Ф', OsRu.CharAtSlot(slot, shift));
     }
 
-    // Full base row; shifted symbols only over non-letter keys, as OS backends build them.
     private static readonly KeyboardMap OsEn = OsMap(BundledKeyboardMaps.CreateEnSlots(), [('/', '?'), ('7', '&')]);
 
     private static readonly KeyboardMap OsRu = OsMap(

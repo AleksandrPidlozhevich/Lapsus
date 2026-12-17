@@ -1,6 +1,5 @@
 namespace Lapsus.Core.Correction;
 
-// A line cut at whitespace into chunks (words with their punctuation), and put back together.
 internal static class PhraseChunks
 {
     public static List<(int Start, int Length)> Of(string text)
@@ -23,7 +22,6 @@ internal static class PhraseChunks
         return chunks;
     }
 
-    // The chunks of a line as words, or null when it has a different number of them.
     public static string[]? Words(string? advice, int count)
     {
         if (advice is null)

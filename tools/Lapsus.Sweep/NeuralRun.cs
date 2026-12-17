@@ -21,7 +21,6 @@ internal static class NeuralRun
         var llm = new OnnxGenAiLlm();
         llm.Load(modelDirectory, plan);
 
-        // The first generation pays for graph setup; keep it out of the latency figures.
         llm.WarmUpAsync().GetAwaiter().GetResult();
 
         return new LoadedModel(llm, Path.GetFileName(Path.TrimEndingDirectorySeparator(modelDirectory)), llm.ExecutionProvider);
@@ -88,8 +87,6 @@ internal static class NeuralRun
             return new Case(typed, string.Join(' ', words), Machine.En, slip);
         });
 
-        // Real sentences, where the model has context to read — the frequency-list lines above are words
-        // drawn at random, and no reader can tell "whn" meant "when" among them.
         var own = Sentences(machine.Target.Code);
         var english = Sentences("en");
         if (own.Count > 0)
@@ -110,7 +107,6 @@ internal static class NeuralRun
                 return new Case(sentence, sentence, machine.TargetSource);
             });
 
-            // Only what the layout can type in full; a hamza form it lacks would stay Arabic in the keys.
             var typeable = own.Where(sentence => Machine.Words(sentence).All(machine.Target.CanType)).ToList();
             var next = 0;
             run.Measure($"Neural — a natural {name} sentence typed on the English layout", typeable.Count, () =>
@@ -217,7 +213,7 @@ internal static class NeuralRun
                 if (recorder.Scored)
                     recorder.Elapsed.Add(clock.Elapsed.TotalMilliseconds);
 
-                // Keys typed in a script without capitals cannot carry them: "I will" comes back "i will".
+                // Keys typed in a script without capitals cannot carry them.
                 var caseBlind = Scripts.Dominant(typed) is Script.Hebrew or Script.Arabic or Script.Georgian or Script.Hangul;
                 var aloneRight = string.Equals(alone, expected, caseBlind ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
                 var gotRight = string.Equals(got, expected, caseBlind ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
@@ -290,7 +286,6 @@ internal static class NeuralRun
                 return;
             }
 
-            // Printed, not recorded: milliseconds depend on the machine, not on the change under test.
             Report.Line("corrections", times.Count.ToString());
             Report.Line("median / p95 / max",
                 $"{Percentile(times, 0.5):F0} / {Percentile(times, 0.95):F0} / {times[^1]:F0} ms");
@@ -325,7 +320,6 @@ internal static class NeuralRun
 
     private readonly record struct Fixture(Case Case, string Status);
 
-    // Pending rows included: those are the ones the dictionary brain still gets wrong.
     private static IEnumerable<Fixture> Fixtures(Machine machine)
     {
         var key = machine.Target.Key == "bg-phonetic" ? "bg" : machine.Target.Key;

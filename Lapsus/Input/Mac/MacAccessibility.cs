@@ -6,8 +6,7 @@ namespace Lapsus.Input;
 [SupportedOSPlatform("macos")]
 internal static class MacAccessibility
 {
-    // In the sandbox CGPreflightPostEventAccess keeps its first answer for the life of the process, while AXIsProcessTrusted follows the Accessibility switch as it is flipped; the event
-    // tap can be created as soon as it is on, so capture starts without a restart.
+    // in the sandbox CGPreflightPostEventAccess keeps its first answer; AXIsProcessTrusted follows the switch
     public static bool IsProcessTrusted()
     {
         return MacOSNativeMethods.AXIsProcessTrusted()

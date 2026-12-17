@@ -2,33 +2,24 @@ using Lapsus.Core.Layout;
 
 namespace Lapsus.Core.Correction;
 
-// The neural brain's main path. Every word gets the readings the dictionary brain weighs — as typed, the
-// dictionary's pick, through each layout, spell-fixed — and the model, reading them in context as plain
-// text, picks one. A small model cannot be trusted to write the answer ("djpnvb lfyyst bp api" comes back
-// as "текст"), but it reliably tells "возьми данные из api" from "возьми данные bp api".
 internal sealed class ReadingRanker(
     ILocalLlm llm, IPhraseCorrector? adviser, WordExceptions? exceptions, IReadOnlySet<string>? spellingLanguages = null)
 {
     // Plain text after a line break: nothing for the model to misread as an instruction.
     private const string Context = "\n";
 
-    // Per word in a script the rest of the line is not written in.
     internal const double MixedScriptPenalty = 4.0;
 
-    // A longer text is ranked a window at a time, cut after a sentence where one ends in reach: the model
-    // reads a window as one line, and a paragraph in one piece would cost a long prompt per doubtful word.
     private const int MaxWords = 24;
 
     private static readonly char[] SentenceEnds = ['.', '!', '?', '…'];
 
-    // A word of this many letters the dictionary knows is settled without asking the model.
     private const int MinLettersToSettle = 4;
 
     private readonly WordReadingsBuilder _readings = new(adviser, spellingLanguages);
 
     public readonly record struct Ranked(string Text, bool AskedModel);
 
-    // Null when there is nothing to rank or the model cannot score.
     public Ranked? Rank(
         string text,
         LayoutSource active,
@@ -68,7 +59,6 @@ internal sealed class ReadingRanker(
         return new Ranked(sb.Append(text, at, text.Length - at).ToString(), asked);
     }
 
-    // Chunk ranges of at most MaxWords, each ending after the last sentence end it reaches if it has one.
     private static IEnumerable<(int From, int To)> Windows(string text, List<(int Start, int Length)> chunks)
     {
         var from = 0;
@@ -102,9 +92,6 @@ internal sealed class ReadingRanker(
         var advised = PhraseChunks.Words(advice, typed.Length);
         var listed = exceptions?.ChunkSpans(text);
 
-        // Once the dictionary moved a word to another script the line is on the wrong layout: a known word
-        // agreeing with its neighbours ("ის" among "ანდ", "ნიგჰტს") proves nothing, and a word it spell-fixed
-        // in place ("لاشؤن" → "لان" among English) is more likely a remap it could not see.
         var switchedAny = advised is not null &&
                           typed.Where((word, i) => Scripts.Dominant(advised[i]) != Scripts.Dominant(word)).Any();
 
@@ -126,13 +113,10 @@ internal sealed class ReadingRanker(
         if (!doubtful.Contains(true))
             return new Ranked(PhraseChunks.Replace(text, chunks, current), false);
 
-        // A line the dictionary kept and knows every word of is not the model's to overrule: it reads
-        // "ну ні є" as less likely than "ye ys є".
+        // A small model rates some fully known lines below their wrong-layout keys.
         if (advice is null && typed.All(word => !WordReadingsBuilder.HasLetter(word) || _readings.Knows(word)))
             return new Ranked(text, false);
 
-        // Word by word, a line typed wholly on the wrong layout has only wrong neighbours to lean on;
-        // weigh it switched as a whole first.
         var starts = new List<string[]> { current };
         for (var c = 0; c < candidates.Count; c++)
             foreach (var asKeys in new[] { false, true })
@@ -168,8 +152,6 @@ internal sealed class ReadingRanker(
             if (!doubtful[i])
                 continue;
 
-            // Left context as chosen so far, the word, and one word of look-ahead — or, for a slip, all
-            // that follows: which spelling was meant often shows only further on.
             var head = PhraseChunks.Join(text, chunks, current, 0, i);
             var last = readings[i].Spellings ? typed.Length - 1 : Math.Min(i + 1, typed.Length - 1);
             // Separators are whitespace, so trimming drops the one Join leaves after the last word.
@@ -212,7 +194,6 @@ internal sealed class ReadingRanker(
         return prior;
     }
 
-    // The script most of the other words are in, if most of them share one.
     private static Script? LineScript(string[] words, int except)
     {
         var counts = new Dictionary<Script, int>();
@@ -238,10 +219,7 @@ internal sealed class ReadingRanker(
         return line is { } script && Scripts.Dominant(word) is { } own && own != script ? -MixedScriptPenalty : 0.0;
     }
 
-    // A long word the dictionary kept, or switched layout into, is settled; one it spell-fixed in place is
-    // left for the model to choose among the other spellings.
-    // A known word kept in the script its neighbours are written in is settled at any length: the model
-    // pays for Georgian or Ukrainian in many tokens and would trade "ორ" for "or".
+    // Known words in the line's script settle at any length, or the model trades short non-Latin words for Latin ones.
     private bool Settled(string word, string typed, Script? line)
     {
         if (word != typed && Scripts.Dominant(word) == Scripts.Dominant(typed))

@@ -50,7 +50,7 @@ public sealed partial class HotkeyRecorderViewModel : ViewModelBase
         if (started && IsRecording)
             return;
 
-        // Cancelled while the backend was still starting: the capture must not outlive the cancel.
+        // cancelled while the backend was still starting
         if (started)
             _capture.End();
 

@@ -16,7 +16,6 @@ internal static class WindowsClipboard
 
     private const int OpenRetryDelayMs = 15;
 
-    // A 4K screenshot is ~33 MB; below that the Ctrl+C a selection action sends would destroy it unrestorably.
     private const int MaxSnapshotBytes = 64 * 1024 * 1024;
 
     private const uint CfOwnerDisplay = 0x0080;
@@ -28,7 +27,7 @@ internal static class WindowsClipboard
 
     internal sealed class Snapshot
     {
-        // Too large to hold, or the clipboard could not be opened: restoring must leave it alone, not clear it.
+        // restoring must leave the clipboard alone, not clear it
         public static Snapshot Unreadable { get; } = new() { Complete = false };
 
         public bool Complete { get; private init; } = true;
@@ -275,16 +274,13 @@ internal static class WindowsClipboard
 
     internal enum RenderFor { Nobody, Ourselves, Target }
 
-    // The reader is known by the window that has the clipboard open. Unknown (opened with no window) counts as the
-    // target: the paste was just sent to it. Anyone else, a clipboard manager, gets nothing and the promise stands.
+    // an unknown reader (opened with no window) counts as the target; a clipboard manager gets nothing
     internal static RenderFor Decide(uint reader, uint ourselves, uint target) =>
         reader == ourselves && reader != 0 ? RenderFor.Ourselves
         : reader == 0 || reader == target ? RenderFor.Target
         : RenderFor.Nobody;
 
-    // Delayed rendering: the text is promised, not placed, so Windows asks for it at the moment the target reads it.
-    // The user's clipboard goes back only after that, never under a paste still in flight. UI thread only: the
-    // window's messages arrive on the thread that made it.
+    // delayed rendering; UI thread only, the window's messages arrive on the thread that made it
     internal static class Promise
     {
         private const uint WmRenderFormat = 0x0305;
@@ -292,7 +288,6 @@ internal static class WindowsClipboard
         private const uint WmDestroyClipboard = 0x0307;
         private static readonly IntPtr HwndMessage = new(-3);
 
-        // Kept out of Win+V history and cloud clipboard: it is a paste in transit, not something the user copied.
         private static readonly string[] HistoryOptOuts =
             ["ExcludeClipboardContentFromMonitorProcessing", "CanIncludeInClipboardHistory", "CanUploadToCloudClipboard"];
 
@@ -311,7 +306,7 @@ internal static class WindowsClipboard
 
             try
             {
-                // Sends WM_DESTROYCLIPBOARD to us when an earlier promise is still up; it resolves as Replaced.
+                // sends us WM_DESTROYCLIPBOARD if an earlier promise is still up
                 if (!EmptyClipboard())
                     return null;
 
@@ -362,7 +357,6 @@ internal static class WindowsClipboard
                             _outcome?.TrySetResult(PasteOutcome.Read);
                         return IntPtr.Zero;
 
-                    // Lapsus is closing with the promise still up: put the text in for real.
                     case WmRenderAllFormats when _text is { } all:
                         if (OpenClipboard(hwnd))
                         {
@@ -403,7 +397,6 @@ internal static class WindowsClipboard
             return pid;
         }
 
-        // The clipboard is already open, by the reader or by WM_RENDERALLFORMATS above.
         private static bool Place(string text)
         {
             var block = AllocText(text);

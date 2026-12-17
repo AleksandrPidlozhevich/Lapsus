@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Lapsus.Licensing;
 
-// A reminder only, never a feature gate.
+// reminder only, never a feature gate
 internal sealed class LicenseReminder(LicenseStatus status, LicenseViewModel viewModel)
 {
     private static readonly TimeSpan ReminderInterval = TimeSpan.FromDays(1);

@@ -3,7 +3,6 @@ using System.Runtime.Versioning;
 
 namespace Lapsus.Input;
 
-// One copy of the current input source, read once per keystroke and released after it.
 [SupportedOSPlatform("macos")]
 internal readonly struct MacKeyboardSource : IDisposable
 {
@@ -26,10 +25,9 @@ internal readonly struct MacKeyboardSource : IDisposable
         ? MacOSNativeMethods.TISGetInputSourceProperty(_source, MacOSNativeMethods.PropertyUnicodeKeyLayoutData)
         : IntPtr.Zero;
 
-    // An IME (Japanese, Chinese, ...) publishes no Unicode key layout.
+    // an IME publishes no Unicode key layout
     public bool IsInputMethod => IsValid && LayoutData == IntPtr.Zero;
 
-    // Tells layouts apart without reading the id as a string.
     public long Token
     {
         get

@@ -5,7 +5,6 @@ namespace Lapsus.Core.Spelling;
 
 public sealed class CharNgramModel
 {
-    // Below this a list teaches nothing reliable; use the vowel heuristic instead.
     public const int MinTrainingWords = 200;
 
     private const char Start = '';

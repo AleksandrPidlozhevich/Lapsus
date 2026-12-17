@@ -32,7 +32,7 @@ public static class MachineFingerprint
         }
         catch (Exception e) when (e is not OutOfMemoryException)
         {
-            // No fingerprint means no activation (reminder stays). Never grant an unverified license.
+            // never grant an unverified license
             return string.Empty;
         }
     }
@@ -53,9 +53,7 @@ public static class MachineFingerprint
         return key?.GetValue("MachineGuid") as string;
     }
 
-    // The same IOPlatformUUID `ioreg -rd1 -c IOPlatformExpertDevice` prints, read in process: the
-    // App Sandbox does not let the store build start ioreg, and the value must match what earlier
-    // versions sent so existing activations stay valid.
+    // read in process since the sandbox can't start ioreg; must match what earlier versions sent
     [SupportedOSPlatform("macos")]
     private static string? ReadMacPlatformUuid()
     {
@@ -90,7 +88,7 @@ public static class MachineFingerprint
 
     private const string IOKit = "/System/Library/Frameworks/IOKit.framework/IOKit";
 
-    // The matching dictionary is consumed by IOServiceGetMatchingService; it is not released here.
+    // consumed by IOServiceGetMatchingService, not released here
     [DllImport(IOKit)]
     private static extern IntPtr IOServiceMatching(string name);
 

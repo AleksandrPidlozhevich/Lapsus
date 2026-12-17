@@ -79,6 +79,26 @@ internal static class WindowsTextInjection
         SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
     }
 
+    public static void SendLanguageHotkey(ushort modifier)
+    {
+        var modifierScan = modifier == VK_LCONTROL ? (ushort)0x1D : (ushort)0x38;
+        INPUT[] inputs =
+        [
+            ScanInput(modifier, modifierScan, false),
+            ScanInput((ushort)VK_LSHIFT, 0x2A, false),
+            ScanInput((ushort)VK_LSHIFT, 0x2A, true),
+            ScanInput(modifier, modifierScan, true)
+        ];
+        SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
+    }
+
+    private static INPUT ScanInput(ushort vk, ushort scan, bool keyUp)
+    {
+        var input = KeyboardInput(vk, '\0', keyUp);
+        input.u.ki.wScan = scan;
+        return input;
+    }
+
     private static INPUT KeyboardInput(ushort vk, char scan, bool keyUp, bool unicode = false)
     {
         uint flags = 0;

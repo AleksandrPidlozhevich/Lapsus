@@ -71,7 +71,6 @@ sealed record Variant(string Name, bool Beam, bool Prompt, bool Detect, bool Sho
 
 static class Probe
 {
-    // The strongest lever for keeping English terms in Latin: show the decoder a sentence that already does it.
     static readonly Dictionary<string, string> MixedPrompts = new()
     {
         ["ru"] = "Закинул pull request в GitHub, после code review задеплою на staging и обновлю README.",
@@ -102,8 +101,6 @@ static class Probe
         samples.Add(Sample.Made("~silence", new float[16000 * 5]));
         samples.Add(Sample.Made("~noise", Noise(16000 * 5, 0.01f)));
 
-        // Vulkan first; the same native build also runs on CPU when the factory is told not to use the GPU,
-        // so one process can measure both devices.
         RuntimeOptions.RuntimeLibraryOrder = o.Runtime == "cpu"
             ? [RuntimeLibrary.Cpu]
             : [RuntimeLibrary.Vulkan, RuntimeLibrary.Cpu];
@@ -133,7 +130,6 @@ static class Probe
             Console.WriteLine();
             Console.WriteLine($"================ {device.ToUpperInvariant()} ================");
 
-            // Two loads in a row: the first may read the file from disk, the second comes from the OS file cache.
             var (factory, coldMs) = Load(modelPath, device == "gpu");
             Console.WriteLine($"runtime  {RuntimeOptions.LoadedLibrary}  {WhisperFactory.GetRuntimeInfo()?.Trim()}");
             factory.Dispose();
@@ -164,7 +160,6 @@ static class Probe
     {
         var sw = Stopwatch.StartNew();
         var factory = WhisperFactory.FromPath(modelPath, new WhisperFactoryOptions { UseGpu = gpu });
-        // The model weights load on the first processor, so build one to make the timing honest.
         using (factory.CreateBuilder().WithLanguage("en").Build()) { }
         return (factory, sw.ElapsedMilliseconds);
     }
@@ -188,8 +183,7 @@ static class Probe
             return builder.Build();
         }
 
-        // Whisper always encodes a 30 s window (1500 frames, 50 per second). For a short phrase the encoder
-        // can be told to look at only the frames that hold audio, plus a second of slack.
+        // Whisper always encodes a 30 s window; trim it to the frames that hold audio plus a second of slack.
         static int ContextFor(float[] pcm) =>
             Math.Clamp((int)Math.Ceiling((pcm.Length / 16000.0 + 1.0) * 50 / 64.0) * 64, 384, 1500);
 

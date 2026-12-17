@@ -127,7 +127,6 @@ public sealed class LicenseStore
         {
             if (OperatingSystem.IsWindows() && TryUnseal() is { Length: > 0 } sealedKey)
             {
-                // The plain file is the pre-DPAPI copy, or a leftover from a failed delete.
                 DeleteQuietly(_plainPath);
                 return sealedKey;
             }
@@ -152,8 +151,7 @@ public sealed class LicenseStore
     [SupportedOSPlatform("windows")]
     private void WriteSealed(string key)
     {
-        // A crash mid-write must not destroy the previous blob. Replace it only once the new
-        // bytes are complete, and drop the plain copy only after that replace has landed.
+        // replace the old blob only once the new one is complete, then drop the plain copy
         var temp = _sealedPath + ".tmp";
         try
         {
@@ -175,8 +173,6 @@ public sealed class LicenseStore
         DeleteQuietly(_sealedPath);
     }
 
-    // Null when the blob is missing or will not open (truncated write, different user).
-    // The caller then still has the plain file, if an earlier build left one.
     [SupportedOSPlatform("windows")]
     private string? TryUnseal()
     {
