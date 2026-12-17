@@ -198,6 +198,8 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     protected abstract Task<string?> CopySelectionAsync();
 
+    protected virtual Task<bool> SelectionIsReadOnlyAsync() => Task.FromResult(false);
+
     protected abstract Task<bool> PasteTextAsync(string text);
 
     protected abstract Task RestoreClipboardAsync();

@@ -384,6 +384,20 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     private Task<WindowsClipboard.PasteOutcome>? _pasteRead;
 
+    protected override async Task<bool> SelectionIsReadOnlyAsync()
+    {
+        try
+        {
+            // a page in a browser or a PDF: pasting there does nothing, so the translation goes to the popup
+            return await Task.Run(WindowsUiAutomation.Read).WaitAsync(TimeSpan.FromMilliseconds(500))
+                .ConfigureAwait(true) is { ReadOnly: true };
+        }
+        catch (TimeoutException)
+        {
+            return false;
+        }
+    }
+
     protected override async Task<string?> CopySelectionAsync()
     {
         _savedClipboard = await Task.Run(WindowsClipboard.CaptureSnapshot).ConfigureAwait(true);
