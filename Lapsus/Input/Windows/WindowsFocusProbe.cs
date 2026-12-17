@@ -163,6 +163,12 @@ internal sealed class WindowsFocusProbe
 
     private static string? ReadProcessName(IntPtr hwnd)
     {
+        var name = Path.GetFileNameWithoutExtension(ProcessPath(hwnd));
+        return string.IsNullOrEmpty(name) ? null : name;
+    }
+
+    internal static string? ProcessPath(IntPtr hwnd)
+    {
         GetWindowThreadProcessId(hwnd, out var pid);
         if (pid == 0)
             return null;
@@ -173,14 +179,12 @@ internal sealed class WindowsFocusProbe
 
         try
         {
-            var buffer = new StringBuilder(260);
+            var buffer = new StringBuilder(1024);
             var size = buffer.Capacity;
             if (!QueryFullProcessImageName(process, 0, buffer, ref size) || size <= 0)
                 return null;
 
-            var path = buffer.ToString(0, size);
-            var name = Path.GetFileNameWithoutExtension(path);
-            return string.IsNullOrEmpty(name) ? null : name;
+            return buffer.ToString(0, size);
         }
         finally
         {

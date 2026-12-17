@@ -33,7 +33,7 @@ public sealed partial class PauseViewModel : ObservableObject
     // The tray menu follows this.
     public event EventHandler? Changed;
 
-    public bool IsGameSupported => OperatingSystem.IsWindows();
+    public bool IsGameSupported => GameDetector.IsSupported;
 
     [ObservableProperty] private bool _inGames;
 
@@ -59,9 +59,7 @@ public sealed partial class PauseViewModel : ObservableObject
 
     private void Check()
     {
-        _pause.GameRunning = InGames && OperatingSystem.IsWindows() &&
-                             NativeMethods.SHQueryUserNotificationState(out var state) == 0 &&
-                             state == NativeMethods.QUNS_RUNNING_D3D_FULL_SCREEN;
+        _pause.GameRunning = InGames && GameDetector.GameInFront();
         if (_pause.IsPaused == _applied)
             return;
 
