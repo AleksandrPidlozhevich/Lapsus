@@ -188,6 +188,10 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
 
     public Task RunSelectionAction(SelectionAction action) => ApplySelectionActionAsync(action);
 
+    public bool SelectionReadOnly { get; set; }
+
+    protected override Task<bool> SelectionIsReadOnlyAsync() => Task.FromResult(SelectionReadOnly);
+
     protected override Task<string?> CopySelectionAsync()
     {
         return Task.FromResult(Selection);

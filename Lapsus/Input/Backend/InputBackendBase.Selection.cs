@@ -88,8 +88,9 @@ internal abstract partial class InputBackendBase<TFocus>
 
                 if (action is SelectionAction.Translate or SelectionAction.ShowTranslation)
                 {
-                    await TranslateSelectionAsync(selection, show: action == SelectionAction.ShowTranslation)
-                        .ConfigureAwait(true);
+                    var show = action == SelectionAction.ShowTranslation
+                               || await SelectionIsReadOnlyAsync().ConfigureAwait(true);
+                    await TranslateSelectionAsync(selection, show).ConfigureAwait(true);
                     return;
                 }
 

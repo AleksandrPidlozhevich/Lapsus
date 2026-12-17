@@ -114,6 +114,21 @@ public class SelectionTranslationTests
     }
 
     [Fact]
+    public async Task Translate_on_read_only_text_shows_it_in_the_window_instead_of_pasting()
+    {
+        var (backend, _) = Rig();
+        backend.Selection = "Bonjour";
+        backend.SelectionReadOnly = true;
+        TranslationShownEventArgs? shown = null;
+        backend.TranslationShown += (_, e) => shown = e;
+
+        await backend.RunSelectionAction(SelectionAction.Translate);
+
+        Assert.Equal("Hello", shown?.Translation);
+        Assert.Empty(backend.Pasted);
+    }
+
+    [Fact]
     public async Task Without_a_model_or_when_it_fails_nothing_is_changed_and_it_says_why()
     {
         var (backend, translator) = Rig();
