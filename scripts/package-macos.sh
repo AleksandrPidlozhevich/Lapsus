@@ -108,9 +108,11 @@ echo "==> Building disk image"
 # metadata, so a copy installed from the image updates itself like one installed from the .pkg.
 # ditto, not unzip: it keeps the bundle's extended attributes and signature intact.
 DMG_STAGE="$BUILD_DIR/dmg"
+DMG_RW="$BUILD_DIR/$APP_NAME-rw.dmg"
 DMG="$OUTPUT_DIR/$APP_NAME-osx.dmg"
-rm -rf "$DMG_STAGE" "$DMG"
-mkdir -p "$DMG_STAGE"
+DMG_BG_SVG="$ROOT/Lapsus/Packaging/Mac/dmg-background.svg"
+rm -rf "$DMG_STAGE" "$DMG_RW" "$DMG"
+mkdir -p "$DMG_STAGE/.background"
 ditto -x -k "$OUTPUT_DIR/$APP_NAME-osx-Portable.zip" "$DMG_STAGE"
 APP_BUNDLE="$(find "$DMG_STAGE" -maxdepth 2 -name '*.app' -type d | head -n 1)"
 if [ -z "$APP_BUNDLE" ]; then
@@ -120,16 +122,90 @@ fi
 if [ "$(dirname "$APP_BUNDLE")" != "$DMG_STAGE" ]; then
   mv "$APP_BUNDLE" "$DMG_STAGE/"
 fi
+APP_BUNDLE_NAME="$(basename "$APP_BUNDLE")"
 ln -s /Applications "$DMG_STAGE/Applications"
+
+# Render the Finder background at 1x and 2x and pack both into a single multi-resolution TIFF so
+# Retina Macs get a crisp image while standard displays still match the 660x400 window bounds.
+sips -s format png "$DMG_BG_SVG" --out "$BUILD_DIR/dmg-bg.png" --resampleHeightWidth 400 660 >/dev/null
+sips -s format png "$DMG_BG_SVG" --out "$BUILD_DIR/dmg-bg@2x.png" --resampleHeightWidth 800 1320 >/dev/null
+tiffutil -cathidpicheck "$BUILD_DIR/dmg-bg.png" "$BUILD_DIR/dmg-bg@2x.png" \
+  -out "$DMG_STAGE/.background/background.tiff" >/dev/null
+rm -f "$BUILD_DIR/dmg-bg.png" "$BUILD_DIR/dmg-bg@2x.png"
+
+# Give the mounted volume the app's own icon instead of the generic white disk icon.
+cp "$ICNS" "$DMG_STAGE/.VolumeIcon.icns"
+
+# Create a read-write image first so Finder can write .DS_Store with window geometry, icon positions,
+# and the background picture; then convert it to a compressed read-only UDZO image.
 # hdiutil now and then fails with "Resource busy" on CI runners; a retry is the usual cure.
 for attempt in 1 2 3; do
-  if hdiutil create -volname "$APP_NAME" -srcfolder "$DMG_STAGE" -ov -format UDZO "$DMG" >/dev/null; then
+  if hdiutil create -volname "$APP_NAME" -srcfolder "$DMG_STAGE" -ov -format UDRW "$DMG_RW" >/dev/null; then
     break
   fi
-  [ "$attempt" = 3 ] && { echo "hdiutil create failed" >&2; exit 1; }
+  [ "$attempt" = 3 ] && { echo "hdiutil create (UDRW) failed" >&2; exit 1; }
   sleep 5
 done
-rm -rf "$DMG_STAGE"
+
+ATTACH_OUT="$(hdiutil attach -readwrite -noverify -noautoopen "$DMG_RW")"
+DEVICE="$(echo "$ATTACH_OUT" | awk 'NR==1{print $1}')"
+MOUNT_DIR="$(echo "$ATTACH_OUT" | sed -n 's/^.*\(\/Volumes\/.*\)$/\1/p' | head -n 1)"
+if [ -z "$DEVICE" ] || [ -z "$MOUNT_DIR" ]; then
+  echo "Failed to mount $DMG_RW" >&2
+  exit 1
+fi
+
+# Mark the volume as having a custom icon if SetFile (Xcode CLT) is present.
+if command -v SetFile >/dev/null 2>&1; then
+  SetFile -a C "$MOUNT_DIR" || true
+fi
+
+# Style the Finder window: hide chrome, set exact bounds (660x400 content + 28px titlebar),
+# place Lapsus.app on the left card and Applications on the right card.
+osascript <<APPLESCRIPT
+tell application "Finder"
+  tell disk "$APP_NAME"
+    open
+    set current view of container window to icon view
+    set toolbar visible of container window to false
+    set statusbar visible of container window to false
+    set the bounds of container window to {100, 100, 760, 528}
+    set viewOptions to the icon view options of container window
+    set arrangement of viewOptions to not arranged
+    set icon size of viewOptions to 128
+    set background picture of viewOptions to file ".background:background.tiff"
+    set position of item "$APP_BUNDLE_NAME" of container window to {180, 190}
+    set position of item "Applications" of container window to {480, 190}
+    close
+    open
+    update without registering applications
+    delay 2
+    close
+  end tell
+end tell
+APPLESCRIPT
+
+# Ask macOS to auto-open the Finder window when the user double-clicks the .dmg.
+bless --folder "$MOUNT_DIR" --openfolder "$MOUNT_DIR" >/dev/null 2>&1 || true
+sync
+
+for attempt in 1 2 3; do
+  if hdiutil detach "$DEVICE" >/dev/null 2>&1; then
+    break
+  fi
+  [ "$attempt" = 3 ] && hdiutil detach -force "$DEVICE" >/dev/null 2>&1 || true
+  sleep 3
+done
+
+for attempt in 1 2 3; do
+  if hdiutil convert "$DMG_RW" -format UDZO -imagekey zlib-level=9 -ov -o "$DMG" >/dev/null; then
+    break
+  fi
+  [ "$attempt" = 3 ] && { echo "hdiutil convert failed" >&2; exit 1; }
+  sleep 5
+done
+
+rm -rf "$DMG_STAGE" "$DMG_RW"
 
 echo "==> Done: $OUTPUT_DIR"
 echo "    Upload every file in that folder to a GitHub Release tagged v$VERSION."
