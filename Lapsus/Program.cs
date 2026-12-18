@@ -27,6 +27,8 @@ internal sealed class Program
         if (instance is null)
             return 0;
 
+        CrashLog.BeginSession(typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "?");
+
         try
         {
             return BuildAvaloniaApp()

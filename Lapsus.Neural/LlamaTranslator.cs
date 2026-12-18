@@ -32,7 +32,10 @@ public sealed class LlamaTranslator(
     private LLamaContext? _context;
     private string? _loadedPath;
     private bool _loadedGpu;
+    private static readonly TimeSpan IdleCheck = TimeSpan.FromSeconds(10);
+
     private Timer? _idle;
+    private long _lastUse;
 
     public event Action<bool>? Working;
 
@@ -63,13 +66,14 @@ public sealed class LlamaTranslator(
         finally
         {
             Working?.Invoke(false);
-            ScheduleUnload();
             _gate.Release();
+            ScheduleUnload();
         }
     }
 
     public void Prepare()
     {
+        Interlocked.Exchange(ref _lastUse, Environment.TickCount64);
         if (_context is null || _loadedPath != modelPath() || _loadedGpu != (useGpu?.Invoke() ?? true))
             _ = PreloadAsync();
     }
@@ -116,9 +120,30 @@ public sealed class LlamaTranslator(
 
     public void ScheduleUnload()
     {
-        var after = unloadAfter is null ? DefaultUnload : unloadAfter();
-        LazyInitializer.EnsureInitialized(ref _idle, () => new Timer(_ => _ = UnloadAsync()))
-            .Change(after ?? Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+        Interlocked.Exchange(ref _lastUse, Environment.TickCount64);
+        var first = UnloadDelay() is { } after && after < IdleCheck ? after : IdleCheck;
+        LazyInitializer.EnsureInitialized(ref _idle, () => new Timer(_ => UnloadIfIdle())).Change(first, IdleCheck);
+    }
+
+    private TimeSpan? UnloadDelay() => unloadAfter is null ? DefaultUnload : unloadAfter();
+
+    private bool IdleTooLong() =>
+        UnloadDelay() is { } delay && Environment.TickCount64 - Interlocked.Read(ref _lastUse) >= delay.TotalMilliseconds;
+
+    private void UnloadIfIdle()
+    {
+        // weights outlive a context that failed to load
+        if (_weights is null || !IdleTooLong() || !_gate.Wait(0))
+            return;
+        try
+        {
+            if (IdleTooLong())
+                Free();
+        }
+        finally
+        {
+            _gate.Release();
+        }
     }
 
     private async Task<string> RunAsync(string prompt, CancellationToken cancellationToken)

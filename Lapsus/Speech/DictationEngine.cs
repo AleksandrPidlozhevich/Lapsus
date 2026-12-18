@@ -4,6 +4,7 @@ using Lapsus.Core.Speech;
 using Lapsus.Core.Spelling;
 using Lapsus.Input.Dictation;
 using Lapsus.Settings;
+using Lapsus.Startup;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -330,7 +331,8 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
 
     private void UnloadIfIdle()
     {
-        if (_disposed || Volatile.Read(ref _busy) > 0 || _settings().SpeechUnloadAfter.Delay() is not { } delay)
+        if (_disposed || Volatile.Read(ref _busy) > 0
+                      || _settings().SpeechUnloadAfter.Delay(ProcessFootprint.MemoryIsTight()) is not { } delay)
             return;
 
         var now = DateTime.UtcNow;

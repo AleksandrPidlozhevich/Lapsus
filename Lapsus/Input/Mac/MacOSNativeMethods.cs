@@ -540,6 +540,9 @@ internal static class MacOSNativeMethods
     public static extern IntPtr AXObserverGetRunLoopSource(IntPtr observer);
 
     [DllImport("/usr/lib/libSystem.B.dylib")]
+    internal static extern int sysctlbyname(string name, out int value, ref nint size, nint newValue, nint newSize);
+
+    [DllImport("/usr/lib/libSystem.B.dylib")]
     public static extern int getpid();
 
     [DllImport("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")]

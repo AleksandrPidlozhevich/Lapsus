@@ -302,6 +302,17 @@ public sealed class VoiceSettingsTests : IDisposable
     }
 
     [Theory]
+    [InlineData(SpeechUnloadAfter.Immediately, 0)]
+    [InlineData(SpeechUnloadAfter.Min2, 1)]
+    [InlineData(SpeechUnloadAfter.Hour1, 1)]
+    [InlineData(SpeechUnloadAfter.Never, null)]
+    public void Short_memory_frees_a_model_sooner_but_never_one_the_user_keeps(SpeechUnloadAfter value, int? minutes)
+    {
+        Assert.Equal(minutes is { } m ? TimeSpan.FromMinutes(m) : null, value.Delay(memoryTight: true));
+        Assert.Equal(value.Delay(), value.Delay(memoryTight: false));
+    }
+
+    [Theory]
     [InlineData(0.4, 512)]
     [InlineData(1.0, 512)]
     [InlineData(1.5, 384)]

@@ -12,19 +12,22 @@ internal static class CaptureLog
     internal static string LogPath { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Lapsus", "capture.log");
 
-    public static void Write(string message)
+    public static void Write(string message) =>
+        Append(LogPath, $"[{DateTimeOffset.Now:u}] {message}{Environment.NewLine}");
+
+    internal static void Append(string path, string text)
     {
         try
         {
             lock (Gate)
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(LogPath)!);
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
-                var info = new FileInfo(LogPath);
+                var info = new FileInfo(path);
                 if (info.Exists && info.Length > MaxBytes)
-                    File.Move(LogPath, LogPath + ".1", overwrite: true);
+                    File.Move(path, path + ".1", overwrite: true);
 
-                File.AppendAllText(LogPath, $"[{DateTimeOffset.Now:u}] {message}{Environment.NewLine}");
+                File.AppendAllText(path, text);
             }
         }
         catch

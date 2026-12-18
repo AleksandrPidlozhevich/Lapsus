@@ -18,6 +18,8 @@ internal static class ShutdownGuard
         if (Interlocked.Exchange(ref _armed, 1) != 0)
             return;
 
+        CrashLog.EndSession();
+
         var thread = new Thread(Watch)
         {
             IsBackground = true,

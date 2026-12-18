@@ -51,6 +51,8 @@ public sealed partial class ModelsViewModel : ObservableObject
         DeviceOptions = BuildDeviceOptions();
         _selectedDevice = DeviceOptions.FirstOrDefault(o => o.Preference == settings.ComputeDevice)
                           ?? DeviceOptions[0];
+        _unloadOptions = BuildUnloadOptions();
+        _selectedUnload = _unloadOptions.FirstOrDefault(o => o.Value == settings.NeuralUnloadAfter);
 
         Found.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasFound));
         Server = new ServerConnectionViewModel(settings.NeuralServer, () => store.Save(settings), "server-key-neural",
@@ -138,8 +140,31 @@ public sealed partial class ModelsViewModel : ObservableObject
             _ = _rebuildBrain();
     }
 
+    [ObservableProperty] private IReadOnlyList<UnloadOption> _unloadOptions;
+
+    [ObservableProperty] private UnloadOption? _selectedUnload;
+
+    // not "immediately": the dictionary answers during a load, so the model never would
+    private static IReadOnlyList<UnloadOption> BuildUnloadOptions() =>
+    [
+        .. Enum.GetValues<SpeechUnloadAfter>()
+            .Where(v => v != SpeechUnloadAfter.Immediately)
+            .Select(v => new UnloadOption(VoiceViewModel.UnloadName(v), v))
+    ];
+
+    partial void OnSelectedUnloadChanged(UnloadOption? value)
+    {
+        if (value is null || _settings.NeuralUnloadAfter == value.Value)
+            return;
+
+        _settings.NeuralUnloadAfter = value.Value;
+        _store.Save(_settings);
+    }
+
     public void RefreshLabels()
     {
+        UnloadOptions = BuildUnloadOptions();
+        SelectedUnload = UnloadOptions.FirstOrDefault(o => o.Value == _settings.NeuralUnloadAfter);
         var preference = SelectedDevice?.Preference ?? ComputeDevicePreference.Auto;
         DeviceOptions = BuildDeviceOptions();
         OnPropertyChanged(nameof(DeviceOptions));

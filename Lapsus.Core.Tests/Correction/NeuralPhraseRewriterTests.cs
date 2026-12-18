@@ -136,6 +136,20 @@ public class NeuralPhraseRewriterTests
         }
 
         [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void Every_correction_keeps_the_model_awake_or_wakes_it(bool loaded)
+        {
+            var advice = new PhraseCorrection("ntrcn", "текст", true, KeyboardLayout.Uk, "uk");
+            var llm = new FakeLlm { Loaded = loaded };
+            var rewriter = new NeuralPhraseRewriter(llm, new FakeAdviser(advice, Script.Cyrillic, Script.Latin));
+
+            rewriter.CorrectPhrase("ntrcn", Active, [Active], Candidates);
+
+            Assert.Equal(1, llm.KeptAwake);
+        }
+
+        [Theory]
         [InlineData(true, null)]
         [InlineData(false, 0)]
         public void A_space_fix_without_typo_fixes_or_time_takes_the_dictionary_answer(bool keysOnly, int? budgetMs)
@@ -493,6 +507,10 @@ public class NeuralPhraseRewriterTests
         public bool Loaded { get; set; } = true;
 
         public bool IsLoaded => Loaded;
+
+        public int KeptAwake { get; private set; }
+
+        public void KeepAwake() => KeptAwake++;
 
         public void Unload()
         {

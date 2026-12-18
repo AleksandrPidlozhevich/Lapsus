@@ -77,6 +77,8 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
         if (string.IsNullOrEmpty(text))
             return new PhraseCorrection(text, text, false, null);
 
+        _llm.KeepAwake();
+
         if (AdviserStandsIn)
             return _adviser!.CorrectPhrase(text, active, installed, candidates, preferred, hints);
 

@@ -1,12 +1,18 @@
+using Avalonia.Threading;
 using Lapsus.Core.Correction;
 using Lapsus.Core.Input;
 using Lapsus.Core.Layout;
 using Lapsus.Core.Models;
 using Lapsus.Core.Spelling;
+using Lapsus.Input;
+using Lapsus.Input.Dictation;
 using Lapsus.Neural;
 using Lapsus.Settings;
+using Lapsus.Speech;
+using Lapsus.Startup;
 using Lapsus.ViewModels;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -23,14 +29,34 @@ internal sealed class BrainBuilder(
 
     private (string Path, ComputeDevicePreference Device)? _loadedModel;
 
+    private IReadOnlyList<ExecutionAttempt> _plan = [];
+
+    private string _modelName = "";
+
+    private long _wakeAgainAt;
+
+    private bool _dictionaryStandsIn;
+
+    private long _lastUse;
+
+    private DispatcherTimer? _idle;
+
+    private DispatcherTimer? _compact;
+
     private RemoteLlm? _remote;
 
     private bool _shutDown;
 
     public SettingsViewModel? Settings { get; set; }
 
-    public ILocalLlm? LoadedModel => _remote is { IsLoaded: true } remote ? remote
-        : _llm is { IsLoaded: true } llm ? llm : null;
+    public ILocalLlm? ModelInUse()
+    {
+        if (_remote is { IsLoaded: true } remote)
+            return remote;
+
+        _llm?.KeepAwake();
+        return _llm is { IsLoaded: true } llm ? llm : null;
+    }
 
     public async Task RebuildAsync()
     {
@@ -76,6 +102,89 @@ internal sealed class BrainBuilder(
             backend.SetCorrector(corrector);
 
             backend.AutoMode = settings.AutoMode;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+
+        CompactWhenNotTyping();
+    }
+
+    private void CompactWhenNotTyping()
+    {
+        if (_compact is null)
+        {
+            _compact = new DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
+            _compact.Tick += (_, _) =>
+            {
+                // the GC pause could drop recorded audio
+                if (backend is IDictationHost { DictationActive: true }
+                    || LayoutBadge.MsSinceInput() < LayoutBadge.ActiveAfterInput.TotalMilliseconds)
+                    return;
+                _compact.Stop();
+                _ = Task.Run(ProcessFootprint.Compact);
+            };
+        }
+
+        _compact.Stop();
+        _compact.Start();
+    }
+
+    private void OnModelWanted()
+    {
+        Interlocked.Exchange(ref _lastUse, DateTime.UtcNow.Ticks);
+        if (_llm is { IsLoaded: false })
+            Dispatcher.UIThread.Post(() => _ = WakeAsync());
+    }
+
+    private void SleepIfIdle()
+    {
+        if (_dictionaryStandsIn && _llm is { IsLoaded: true } && IdleTooLong())
+            _ = SleepAsync(onlyIfIdle: true);
+    }
+
+    private bool IdleTooLong() =>
+        Settings?.SettingsSnapshot().NeuralUnloadAfter.Delay(ProcessFootprint.MemoryIsTight()) is { } delay
+        && DictationEngine.IsIdle(Interlocked.Read(ref _lastUse), DateTime.UtcNow, delay);
+
+    public async Task SleepAsync(bool onlyIfIdle = false)
+    {
+        await _gate.WaitAsync().ConfigureAwait(true);
+        try
+        {
+            if (_llm is { IsLoaded: true } llm && (!onlyIfIdle || IdleTooLong()))
+                await Task.Run(llm.Unload).ConfigureAwait(true);
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    public Task WakeAfterGameAsync() =>
+        !_dictionaryStandsIn || Settings?.SettingsSnapshot().NeuralUnloadAfter == SpeechUnloadAfter.Never
+            ? WakeAsync()
+            : Task.CompletedTask;
+
+    private async Task WakeAsync()
+    {
+        await _gate.WaitAsync().ConfigureAwait(true);
+        try
+        {
+            if (_shutDown || _loadedModel is not { } model || _llm is not { IsLoaded: false } llm
+                || Environment.TickCount64 < _wakeAgainAt)
+                return;
+
+            await Task.Run(() => llm.Load(model.Path, _plan)).ConfigureAwait(true);
+            Interlocked.Exchange(ref _lastUse, DateTime.UtcNow.Ticks);
+            _ = llm.WarmUpAsync();
+            Settings?.Models.ReportReady(_modelName, llm.ExecutionProvider);
+        }
+        catch (Exception ex)
+        {
+            _wakeAgainAt = Environment.TickCount64 + 60_000;
+            Settings?.Models.ReportLoadFailed(ex.Message);
         }
         finally
         {
@@ -142,11 +251,22 @@ internal sealed class BrainBuilder(
 
                 await Task.Run(() => llm.Load(path, plan)).ConfigureAwait(true);
                 _loadedModel = wanted;
+                _plan = plan;
+                _modelName = display;
+                Interlocked.Exchange(ref _lastUse, DateTime.UtcNow.Ticks);
+                if (_idle is null)
+                {
+                    llm.Wanted += OnModelWanted;
+                    _idle = new DispatcherTimer(TimeSpan.FromMinutes(1), DispatcherPriority.Background,
+                        (_, _) => SleepIfIdle());
+                }
 
                 _ = llm.WarmUpAsync();
             }
 
-            var corrector = new NeuralPhraseRewriter(llm, await BuildAdviserAsync(), exceptions,
+            var adviser = await BuildAdviserAsync();
+            _dictionaryStandsIn = adviser is { IsReady: true };
+            var corrector = new NeuralPhraseRewriter(llm, adviser, exceptions,
                 spellingLanguages: SpellingLanguages.For(modelId));
             models.ReportReady(display, llm.ExecutionProvider);
             return corrector;
