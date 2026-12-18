@@ -257,7 +257,7 @@ public sealed class LayoutBadge : IDisposable
         : OperatingSystem.IsMacOS() ? MacFrontmost.ProcessId()
         : 0;
 
-    private static uint MsSinceInput() =>
+    internal static uint MsSinceInput() =>
         OperatingSystem.IsWindows() ? MillisecondsSinceInput()
         : OperatingSystem.IsMacOS() ? MacOSNativeMethods.MillisecondsSinceInput()
         : 0;

@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Threading;
+using Lapsus.Input;
 using Lapsus.ViewModels;
 using Lapsus.Views;
 using System;
@@ -71,6 +72,9 @@ internal sealed class LicenseReminder(LicenseStatus status, LicenseViewModel vie
 
     private void Show()
     {
+        if (GameDetector.GameInFront())
+            return;
+
         _shownAt = DateTimeOffset.UtcNow;
 
         if (_window is not null)

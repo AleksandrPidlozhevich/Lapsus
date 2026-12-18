@@ -44,6 +44,7 @@ public partial class App : Application
     private DictationEngine? _dictationEngine;
     private DictationSession? _dictation;
     private DictationIndicator? _dictationIndicator;
+    private LlamaTranslator? _translator;
     private readonly DictationHistory _translations = new(() => DateTime.UtcNow);
 
     private LicenseReminder? _licenseReminder;
@@ -141,6 +142,7 @@ public partial class App : Application
 
             SetupDictation(settings, store);
             SetupTranslation(settings, store);
+            _settingsViewModel.Pausing.GameChanged += () => _ = OnGameChangedAsync(settings);
 
             SetupTrayIcon(desktop);
             ActualThemeVariantChanged += (_, _) => ApplyThemedIcon();
@@ -171,6 +173,9 @@ public partial class App : Application
             else
                 Dispatcher.UIThread.Post(
                     () => AnnounceMissingDictionaries(settings, store), DispatcherPriority.Background);
+
+            // last: a failure before the tray icon exists must end the app
+            Dispatcher.UIThread.UnhandledException += CrashLog.OnUiException;
         }
 
         base.OnFrameworkInitializationCompleted();
@@ -206,7 +211,7 @@ public partial class App : Application
         var speech = new SpeechModelStore();
         var dictionaries = _dictionaryStore;
         _dictationEngine = new DictationEngine(speech, _settingsViewModel.SettingsSnapshot, dictionaries.Installed,
-            () => _brain?.LoadedModel);
+            () => _brain?.ModelInUse());
         string HotkeyName() => HotkeyNames.Format(settings.DictationHotkey);
         _dictationIndicator = new DictationIndicator(_layoutBadge,
             () => Localizer.Instance.Format("Voice_ListeningHint", HotkeyName()),
@@ -229,7 +234,8 @@ public partial class App : Application
         history.Changed += () => stats.NoteDictation(history.Recent()[0]);
 
         void UpdateButton() => _dictationIndicator?.SetButton(
-            supported && OperatingSystem.IsWindows() && settings.DictationEnabled && settings.DictationShowButton,
+            supported && OperatingSystem.IsWindows() && settings.DictationEnabled && settings.DictationShowButton
+            && !GameRunning,
             settings.DictationHotkey == 0 ? "" : HotkeyName(),
             Localizer.Instance.Format("Voice_ButtonTip", settings.DictationHotkey == 0 ? "—" : HotkeyName()));
 
@@ -244,7 +250,7 @@ public partial class App : Application
             }
             else if (settings.SpeechUnloadAfter == SpeechUnloadAfter.Never)
             {
-                PreloadSpeechLater();
+                PreloadKeptModelsLater(settings);
             }
         }
 
@@ -271,21 +277,58 @@ public partial class App : Application
             if (e.PropertyName == nameof(VoiceViewModel.Hint))
                 UpdateButton();
         };
+        _settingsViewModel.Pausing.GameChanged += UpdateButton;
         host.GlossaryTermSelected += term => _settingsViewModel.Voice?.AddGlossaryTerm(term);
         _settingsViewModel.Voice.GlossaryChanged += terms => _exceptions?.SetGlossary(terms);
         Apply(supported && settings.DictationEnabled);
     }
 
-    private void PreloadSpeechLater()
+    private bool GameRunning => _settingsViewModel?.Pausing.GameRunning == true;
+
+    private void PreloadKeptModelsLater(AppSettings settings) => DispatcherTimer.RunOnce(() =>
     {
-        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
-        timer.Tick += (_, _) =>
+        if (_exiting || GameRunning)
+            return;
+        if (settings is { DictationEnabled: true, SpeechUnloadAfter: SpeechUnloadAfter.Never })
+            _dictationEngine?.Preload();
+        if (settings.TranslationUnloadAfter == SpeechUnloadAfter.Never)
+            _ = _translator?.PreloadAsync();
+    }, TimeSpan.FromSeconds(30));
+
+    private async Task OnGameChangedAsync(AppSettings settings)
+    {
+        try
         {
-            timer.Stop();
-            if (!_exiting)
-                _dictationEngine?.Preload();
-        };
-        timer.Start();
+            if (_exiting)
+                return;
+
+            ProcessFootprint.StepAside(GameRunning);
+            if (!GameRunning)
+            {
+                PreloadKeptModelsLater(settings);
+                if (_brain is not null)
+                    await _brain.WakeAfterGameAsync();
+                return;
+            }
+
+            _dictation?.Cancel();
+            await Task.WhenAll(
+                Task.Run(() => _dictationEngine?.Unload()),
+                _translator?.UnloadAsync() ?? Task.CompletedTask,
+                _brain?.SleepAsync() ?? Task.CompletedTask);
+
+            if (!GameRunning || _exiting)
+                return;
+            await Task.Run(() =>
+            {
+                ProcessFootprint.Compact();
+                ProcessFootprint.ReleaseWorkingSet();
+            });
+        }
+        catch (Exception ex)
+        {
+            CrashLog.Log(ex, "stepping aside for a game");
+        }
     }
 
     // never freed at exit: native threads may still be decoding
@@ -329,7 +372,8 @@ public partial class App : Application
 
         var translator = new LlamaTranslator(() => card?.InstalledModelPath, OptionsFor,
             () => settings.TranslationDevice != ComputeDevicePreference.Cpu,
-            () => settings.TranslationUnloadAfter.Delay());
+            () => settings.TranslationUnloadAfter.Delay(ProcessFootprint.MemoryIsTight()));
+        _translator = translator;
         void PreloadIfKept()
         {
             if (settings.TranslationUnloadAfter == SpeechUnloadAfter.Never)
@@ -356,7 +400,7 @@ public partial class App : Application
         _settingsViewModel.Translation = card;
         Apply();
         if (settings.TranslationUnloadAfter == SpeechUnloadAfter.Never)
-            DispatcherTimer.RunOnce(PreloadIfKept, TimeSpan.FromSeconds(30));
+            PreloadKeptModelsLater(settings);
 
         translator.Translated += text => Dispatcher.UIThread.Post(() =>
         {
@@ -390,7 +434,9 @@ public partial class App : Application
 
     private async Task CheckForUpdateLaterAsync()
     {
-        await Task.Delay(TimeSpan.FromMinutes(3)).ConfigureAwait(true);
+        do
+            await Task.Delay(TimeSpan.FromMinutes(3)).ConfigureAwait(true);
+        while (GameDetector.GameInFront());
         await _updater.CheckSilentlyAsync().ConfigureAwait(true);
     }
 

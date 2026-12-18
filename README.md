@@ -65,7 +65,7 @@ Updates come from the tray menu. Nothing else to install.
 - **Voice typing** (opt-in): hold Ctrl+Win (⌃⌥ on Mac) while you speak and let go; a short press records until the next one. English terms stay Latin (`pull request`, `GitHub`); a glossary teaches your own names. [More below.](#voice-typing-optional)
 - **Translate** (opt-in, offline): select text and press a key — it is replaced by its translation into the one language you chose. A second voice key types what you said already translated. [More below.](#translation-optional)
 - **Stay out of the way**: skip named apps entirely, or “Hotkey only” (hotkey + selection keys, no Space fix — for editors/terminals). Password fields never reach the buffer. Chinese / Japanese / Korean IME typing is left to the IME; with the English layout on, `dkssud` still fixes on the hotkey, and a selection fixes either way round.
-- **Pause** from the tray (15 min, an hour, or until you bring it back). On Windows it steps aside during a full-screen game.
+- **Pause** from the tray (15 min, an hour, or until you bring it back). During a full-screen game it steps aside by itself: no keyboard hook, no floating microphone button, every AI model out of memory, and on Windows a low process priority.
 - **New layout notice**: if a layout has no dictionary yet, Library offers it in one click — nothing downloads until you ask.
 - **Export / import** settings, leave-alone words and excluded apps to another computer.
 - **First launch** walks through what Lapsus does, downloads word lists for your layouts, and gives a field to try the hotkey. Settings can show it again and keeps a count of fixes.
@@ -102,7 +102,7 @@ Not bundled — nothing downloads until you click Download in **Settings → Lib
 
 ## Local models (optional)
 
-**Settings → AI** turns the neural brain on. Four curated packs — Qwen3 0.6B (default), Qwen2.5 0.5B, Qwen3 1.7B, Phi-3.5 mini — plus a Hugging Face search that keeps only runnable ONNX GenAI packs. Pick **Auto / CPU / GPU** (DirectML on Windows, WebGPU on Apple Silicon, CUDA where a pack ships it; always falls back to CPU). A short correction is roughly a third of a second on a small pack. Files: `%APPDATA%\Lapsus\models\{id}`.
+**Settings → AI** turns the neural brain on. Four curated packs — Qwen3 0.6B (default), Qwen2.5 0.5B, Qwen3 1.7B, Phi-3.5 mini — plus a Hugging Face search that keeps only runnable ONNX GenAI packs. Pick **Auto / CPU / GPU** (DirectML on Windows, WebGPU on Apple Silicon, CUDA where a pack ships it; always falls back to CPU). A short correction is roughly a third of a second on a small pack. After 15 minutes without corrections (or when you choose) the model leaves memory; the next correction brings it back, and the dictionary answers while it loads. When the computer runs short of memory, every idle AI model (voice and translation too) leaves after a minute; one set to “Never” stays. Files: `%APPDATA%\Lapsus\models\{id}`.
 
 ## Voice typing (optional)
 

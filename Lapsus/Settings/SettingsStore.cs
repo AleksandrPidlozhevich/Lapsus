@@ -37,6 +37,17 @@ public sealed class SettingsStore
                        ?? new AppSettings();
             }
         }
+        catch (JsonException ex)
+        {
+            CrashLog.Log(ex, "reading settings.json; defaults used, the file is kept as settings.json.broken");
+            try
+            {
+                File.Copy(_path, _path + ".broken", overwrite: true);
+            }
+            catch (Exception copy) when (copy is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
         catch
         {
 
@@ -160,7 +171,14 @@ public sealed class SettingsStore
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
             var json = JsonSerializer.Serialize(settings, SettingsJsonContext.Default.AppSettings);
-            File.WriteAllText(_path, json);
+            // swapped in whole, so a power cut cannot leave half a file
+            var fresh = _path + ".tmp";
+            using (var file = File.Create(fresh))
+            {
+                file.Write(Encoding.UTF8.GetBytes(json));
+                file.Flush(flushToDisk: true);
+            }
+            File.Move(fresh, _path, overwrite: true);
             Saved?.Invoke();
         }
         catch

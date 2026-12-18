@@ -29,6 +29,10 @@ public sealed partial class PauseViewModel : ObservableObject
 
     public event EventHandler? Changed;
 
+    public bool GameRunning => _pause.GameRunning;
+
+    public event Action? GameChanged;
+
     public bool IsGameSupported => GameDetector.IsSupported;
 
     [ObservableProperty] private bool _inGames;
@@ -54,7 +58,16 @@ public sealed partial class PauseViewModel : ObservableObject
 
     private void Check()
     {
-        _pause.GameRunning = InGames && GameDetector.GameInFront();
+        var game = InGames && GameDetector.GameInFront();
+        var gameChanged = game != _pause.GameRunning;
+        _pause.GameRunning = game;
+        ApplyPause();
+        if (gameChanged)
+            GameChanged?.Invoke();
+    }
+
+    private void ApplyPause()
+    {
         if (_pause.IsPaused == _applied)
             return;
 

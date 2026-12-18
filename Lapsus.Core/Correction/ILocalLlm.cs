@@ -6,6 +6,10 @@ public interface ILocalLlm : IDisposable
 
     void Unload();
 
+    void KeepAwake()
+    {
+    }
+
     Task<IReadOnlyList<double>?> ScoreAsync(
         string context, IReadOnlyList<string> texts, bool ends, CancellationToken cancellationToken = default)
     {

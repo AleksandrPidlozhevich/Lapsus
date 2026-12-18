@@ -28,6 +28,10 @@ public sealed class OnnxGenAiLlm : ILocalLlm
 
     public string ExecutionProvider { get; private set; } = "";
 
+    public event Action? Wanted;
+
+    public void KeepAwake() => Wanted?.Invoke();
+
     public bool IsLoaded
     {
         get
@@ -97,7 +101,9 @@ public sealed class OnnxGenAiLlm : ILocalLlm
 
         }
 
-        _idle.Wait(UnloadIdleTimeout);
+        // leak rather than free memory a native thread still reads
+        if (!_idle.Wait(UnloadIdleTimeout))
+            return;
 
         OnnxModelLoader.SafeDispose(generator);
         OnnxModelLoader.SafeDispose(tokenizer);
@@ -162,7 +168,7 @@ public sealed class OnnxGenAiLlm : ILocalLlm
                 throw new InvalidOperationException("No ONNX model is loaded.");
             generator = _generator;
             runToken = _runCts.Token;
-            if (Interlocked.Increment(ref _activeCompletions) == 1)
+            if (++_activeCompletions == 1)
                 _idle.Reset();
         }
 
@@ -183,8 +189,10 @@ public sealed class OnnxGenAiLlm : ILocalLlm
         }
         finally
         {
-            if (Interlocked.Decrement(ref _activeCompletions) == 0)
-                _idle.Set();
+            // under the lock, or a run starting here reads as idle
+            lock (_gate)
+                if (--_activeCompletions == 0)
+                    _idle.Set();
         }
     }
 
@@ -220,8 +228,6 @@ public sealed class OnnxGenAiLlm : ILocalLlm
         }
 
         Unload();
-        _idle.Dispose();
-        _runGate.Dispose();
         GC.SuppressFinalize(this);
     }
 }

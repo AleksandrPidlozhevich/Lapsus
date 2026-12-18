@@ -23,4 +23,10 @@ public static class SpeechUnloadAfterExtensions
         SpeechUnloadAfter.Hour1 => TimeSpan.FromHours(1),
         _ => null
     };
+
+    private static readonly TimeSpan WhenTight = TimeSpan.FromMinutes(1);
+
+    // "Never" holds even when memory is tight
+    public static TimeSpan? Delay(this SpeechUnloadAfter value, bool memoryTight) =>
+        value.Delay() is { } delay && memoryTight && delay > WhenTight ? WhenTight : value.Delay();
 }

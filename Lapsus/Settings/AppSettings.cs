@@ -92,6 +92,9 @@ public sealed class AppSettings
     [JsonConverter(typeof(JsonStringEnumConverter<ComputeDevicePreference>))]
     public ComputeDevicePreference ComputeDevice { get; set; } = ComputeDevicePreference.Auto;
 
+    [JsonConverter(typeof(JsonStringEnumConverter<SpeechUnloadAfter>))]
+    public SpeechUnloadAfter NeuralUnloadAfter { get; set; } = SpeechUnloadAfter.Min15;
+
     public ServerConnection NeuralServer { get; set; } = new();
 
     public DateOnly? OrganizationDetectedOn { get; set; }
