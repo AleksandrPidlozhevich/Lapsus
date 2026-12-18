@@ -48,7 +48,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         {
             _hideHint.Stop();
             if (_listening)
-                Show(microphone: true, "");
+                Show(VoiceWaveMode.Listening, "");
         };
         _follow = new DispatcherTimer(DispatcherPriority.Background) { Interval = FollowInterval };
         _follow.Tick += (_, _) => Follow();
@@ -86,7 +86,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         _translating = false;
         if (_sounds())
             DictationSounds.Play(start: true);
-        Show(microphone: true, _listeningHint());
+        Show(VoiceWaveMode.Listening, _listeningHint());
         _hideHint.Start();
     }
 
@@ -114,7 +114,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         if (!_listening || !_hideHint.IsEnabled)
             return;
         _hideHint.Stop();
-        Show(microphone: true, "");
+        Show(VoiceWaveMode.Listening, "");
     }
 
     public void ShowWorking()
@@ -124,10 +124,12 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         _translating = false;
         if (_sounds())
             DictationSounds.Play(start: false);
-        Show(microphone: false, "");
+        Show(VoiceWaveMode.Working, "");
     }
 
-    // a translation: the same working dots at the caret, but nothing on the button to cancel
+    public void ShowTranslating() => Show(VoiceWaveMode.Translating, "");
+
+    // a translation of the selection, not of dictated words: nothing on the button to cancel
     private bool _translating;
 
     public void ShowBusy()
@@ -135,7 +137,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         _listening = false;
         _translating = true;
         _hideHint.Stop();
-        Show(microphone: false, "");
+        Show(VoiceWaveMode.Translating, "");
     }
 
     public void ShowMessage(string message)
@@ -151,7 +153,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
             if (_window is { IsVisible: true })
                 _window.Hide();
         }
-        Show(microphone: null, message);
+        Show(VoiceWaveMode.Off, message);
         _hideMessage.Start();
     }
 
@@ -166,10 +168,10 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
         _away = false;
         _overFullScreen = false;
         _placement++;
-        _button?.ShowState(null, null);
+        _button?.ShowState(VoiceWaveMode.Off, null, dictating: false);
         if (_window is { } window)
         {
-            window.Microphone = null;
+            window.Mode = VoiceWaveMode.Off;
             if (window.IsVisible)
                 window.Hide();
         }
@@ -177,7 +179,7 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
             _layoutBadge.Suspended = false;
     }
 
-    private void Show(bool? microphone, string text)
+    private void Show(VoiceWaveMode wave, string text)
     {
         _hideMessage.Stop();
         if (_layoutBadge is not null)
@@ -204,13 +206,10 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
             }
         }
 
-        _state = (microphone, text);
+        _state = (wave, text);
         if (_onButton)
         {
-            if (_translating)
-                _button?.ShowState(null, "…");
-            else
-                _button?.ShowState(microphone, text);
+            _button?.ShowState(wave, text, dictating: wave != VoiceWaveMode.Off && !_translating);
             return;
         }
 
@@ -222,15 +221,16 @@ internal sealed class DictationIndicator : IDictationIndicator, IDisposable
             Place(window, resized: true);
     }
 
-    private (bool? Microphone, string Text) _state;
+    private (VoiceWaveMode Wave, string Text) _state;
 
     private void Render(CaretBadgeWindow window)
     {
-        var (microphone, text) = _state;
-        window.Microphone = microphone;
+        var (wave, text) = _state;
+        window.Mode = wave;
         window.Text = text;
-        window.Opacity = microphone == true && text.Length == 0 ? QuietOpacity : 1;
-        _button?.ShowState(_translating ? null : microphone, null);
+        window.Opacity = wave == VoiceWaveMode.Listening && text.Length == 0 ? QuietOpacity : 1;
+        var onButton = _translating ? VoiceWaveMode.Off : wave;
+        _button?.ShowState(onButton, null, dictating: onButton != VoiceWaveMode.Off);
     }
 
     private CaretBounds _anchor;

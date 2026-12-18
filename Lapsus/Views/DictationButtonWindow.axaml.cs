@@ -135,30 +135,31 @@ public partial class DictationButtonWindow : Window
     {
         _idleText = hotkey;
         ToolTip.SetTip(_pill, tip);
-        ShowState(_state, _text);
+        ShowState(_state, _text, _dictating);
     }
 
-    private bool? _state;
+    private VoiceWaveMode _state;
+    private bool _dictating;
     private string? _text;
 
-    public void ShowState(bool? listening, string? text)
+    // dictating: there is something to cancel, unlike a translation of the selection
+    public void ShowState(VoiceWaveMode state, string? text, bool dictating)
     {
-        _state = listening;
+        _state = state;
         _text = text;
-        var dictating = listening is not null;
+        _dictating = dictating;
+        var busy = state != VoiceWaveMode.Off;
+        var listening = state == VoiceWaveMode.Listening;
         _pill.Classes.Set("active", dictating);
-        _micDisc.IsVisible = !dictating;
-        _cancel.IsVisible = _wave.IsVisible = dictating;
-        _done.IsVisible = _elapsed.IsVisible = listening == true;
-        _wave.Mode = listening switch
-        {
-            true => VoiceWaveMode.Listening,
-            false => VoiceWaveMode.Working,
-            null => VoiceWaveMode.Off,
-        };
+        _pill.Classes.Set("waveOnly", busy && !dictating);
+        _micDisc.IsVisible = !busy;
+        _cancel.IsVisible = dictating;
+        _wave.IsVisible = busy;
+        _done.IsVisible = _elapsed.IsVisible = listening;
+        _wave.Mode = state;
         _label.Text = text is { Length: > 0 } ? text
-            : listening == true ? Localizer.Instance["Voice_Listening"]
-            : dictating ? "" : _idleText;
+            : listening ? Localizer.Instance["Voice_Listening"]
+            : busy ? "" : _idleText;
         _label.IsVisible = _label.Text.Length > 0;
     }
 

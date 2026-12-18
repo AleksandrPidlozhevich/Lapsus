@@ -10,7 +10,7 @@ using System.Threading;
 
 namespace Lapsus.Views;
 
-public enum VoiceWaveMode { Off, Listening, Working }
+public enum VoiceWaveMode { Off, Listening, Working, Translating }
 
 public sealed class VoiceWave : Control
 {
@@ -22,13 +22,24 @@ public sealed class VoiceWave : Control
     private const double StepSeconds = 0.07;
     private const int Shades = 11;
 
+    private const double IconSize = 16;
+    private const double WordsFrom = 22;
+    private const double WordGap = 4;
+    private const double WordHeight = 6;
+    private const double PassSeconds = 1.3;
+    private const double FlipSeconds = 0.45;
+    private const double FlipDelay = 0.18;
+    private static readonly double[] Words = [17, 10, 14, 8];
+    private static readonly Geometry TranslateIcon = Geometry.Parse(
+        "M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z");
+
     private readonly double[] _history = new double[Dots];
     private float _level;
     private double _smoothed;
     private double _sinceStep;
     private double _lastFrame;
     private double _clock;
-    private double _listeningFrom;
+    private double _modeFrom;
     private int _shownSeconds;
     private VoiceWaveMode _mode;
     private readonly Stopwatch _time = Stopwatch.StartNew();
@@ -55,7 +66,7 @@ public sealed class VoiceWave : Control
             _mode = value;
             Array.Clear(_history);
             _smoothed = 0;
-            _lastFrame = _listeningFrom = _time.Elapsed.TotalSeconds;
+            _lastFrame = _clock = _modeFrom = _time.Elapsed.TotalSeconds;
             _shownSeconds = -1;
             ShowClock(_lastFrame);
             Animate();
@@ -104,7 +115,7 @@ public sealed class VoiceWave : Control
 
     private void ShowClock(double now)
     {
-        var seconds = (int)(now - _listeningFrom);
+        var seconds = (int)(now - _modeFrom);
         if (_mode != VoiceWaveMode.Listening || Clock is null || seconds == _shownSeconds)
             return;
         _shownSeconds = seconds;
@@ -142,6 +153,11 @@ public sealed class VoiceWave : Control
     {
         if (_mode == VoiceWaveMode.Off)
             return;
+        if (_mode == VoiceWaveMode.Translating)
+        {
+            RenderTranslating(context);
+            return;
+        }
 
         var mid = Bounds.Height / 2;
         for (var i = 0; i < Dots; i++)
@@ -165,6 +181,27 @@ public sealed class VoiceWave : Control
 
             var radius = MinRadius + (MaxRadius - MinRadius) * value;
             context.DrawEllipse(Shade(strength), null, centre, radius, radius);
+        }
+    }
+
+    // words turn over one after another, faint to solid on one pass and back on the next
+    private void RenderTranslating(DrawingContext context)
+    {
+        var mid = Bounds.Height / 2;
+        using (context.PushTransform(Matrix.CreateScale(IconSize / 24, IconSize / 24)
+                                     * Matrix.CreateTranslation(0, mid - IconSize / 2)))
+            context.DrawGeometry(Shade(1), null, TranslateIcon);
+
+        var time = _clock - _modeFrom;
+        var solid = (int)(time / PassSeconds) % 2 == 1;
+        var x = WordsFrom;
+        for (var i = 0; i < Words.Length; i++)
+        {
+            var turn = Math.Clamp((time % PassSeconds - i * FlipDelay) / FlipSeconds, 0, 1);
+            var height = Math.Max(1, WordHeight * Math.Abs(Math.Cos(turn * Math.PI)));
+            context.DrawRectangle(Shade(turn >= 0.5 != solid ? 1 : 0.15), null,
+                new Rect(x, mid - height / 2, Words[i], height), height / 2, height / 2);
+            x += Words[i] + WordGap;
         }
     }
 }

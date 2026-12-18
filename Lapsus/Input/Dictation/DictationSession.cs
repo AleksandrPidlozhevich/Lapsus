@@ -568,6 +568,7 @@ internal sealed class DictationSession : IDisposable
         {
             var translator = _translator() ?? throw new InvalidOperationException(Localizer.Instance["Diag_NoTranslationModel"]);
             var said = _untyped;
+            _indicator.ShowTranslating();
             if (await translator.TranslateAsync(said, _app, cancel).ConfigureAwait(true) is { Length: > 0 } translated)
                 _untyped = translated;
         }

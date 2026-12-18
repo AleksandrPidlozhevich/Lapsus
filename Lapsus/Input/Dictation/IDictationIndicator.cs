@@ -11,6 +11,8 @@ internal interface IDictationIndicator
 
     void ShowWorking();
 
+    void ShowTranslating();
+
     void ShowMessage(string message);
 
     void Hide();
