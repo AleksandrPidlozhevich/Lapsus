@@ -50,20 +50,14 @@ public partial class CaretBadgeWindow : Window
         }
     }
 
-    // true: recording; false: working the words out; null: not dictating
-    public bool? Microphone
+    public VoiceWaveMode Mode
     {
         set
         {
-            _card.Classes.Set("voice", value is not null);
-            _voice.IsVisible = value is not null;
-            _elapsed.IsVisible = value == true;
-            _wave.Mode = value switch
-            {
-                true => VoiceWaveMode.Listening,
-                false => VoiceWaveMode.Working,
-                null => VoiceWaveMode.Off,
-            };
+            _card.Classes.Set("voice", value != VoiceWaveMode.Off);
+            _voice.IsVisible = value != VoiceWaveMode.Off;
+            _elapsed.IsVisible = value == VoiceWaveMode.Listening;
+            _wave.Mode = value;
         }
     }
 

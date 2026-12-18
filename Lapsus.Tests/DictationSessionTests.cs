@@ -175,6 +175,7 @@ public class DictationSessionTests
         public void ShowHeard(string text) => Heard = text;
         public void SetLevel(float level) { }
         public void ShowWorking() => State = "working";
+        public void ShowTranslating() => State = "translating";
 
         public void ShowMessage(string message)
         {
@@ -248,7 +249,16 @@ public class DictationSessionTests
     [Fact]
     public async Task A_translated_dictation_types_nothing_while_speaking_then_the_whole_translation()
     {
-        var rig = new Rig { Translator = new Translator(text => $"EN[{text}]") };
+        Rig rig = null!;
+        string? shown = null;
+        rig = new Rig
+        {
+            Translator = new Translator(text =>
+            {
+                shown = rig.Badge.State;
+                return $"EN[{text}]";
+            })
+        };
         rig.Engine.CanStream = true;
         rig.Engine.Answers.Enqueue("Привет, как");
         rig.Engine.Answers.Enqueue("Привет, как дела");
@@ -265,6 +275,7 @@ public class DictationSessionTests
         await rig.Session.Pending!;
 
         Assert.Equal(["EN[Привет, как дела у тебя?]"], rig.Host.Typed);
+        Assert.Equal("translating", shown);
     }
 
     [Fact]

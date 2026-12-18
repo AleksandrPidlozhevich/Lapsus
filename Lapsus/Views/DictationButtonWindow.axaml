@@ -20,6 +20,10 @@
         <Style Selector="Border#Pill.active TextBlock#Label">
             <Setter Property="Opacity" Value="0.55" />
         </Style>
+        <!-- The empty columns on the right still take their spacing: give it back so the wave sits in the middle. -->
+        <Style Selector="Border#Pill.waveOnly views|VoiceWave">
+            <Setter Property="Margin" Value="0,0,-30,0" />
+        </Style>
         <Style Selector="Border.round">
             <Setter Property="Width" Value="28" />
             <Setter Property="Height" Value="28" />
@@ -46,7 +50,7 @@
             CornerRadius="21"
             Padding="5"
             Cursor="Hand">
-        <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="10">
+        <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="10" MinHeight="28">
             <Border x:Name="CancelButton" Grid.Column="0" Classes="round" IsVisible="False">
                 <Path Stroke="#8B8D98" StrokeThickness="1.6" StrokeLineCap="Round"
                       HorizontalAlignment="Center" VerticalAlignment="Center"

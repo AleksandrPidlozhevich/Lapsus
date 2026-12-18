@@ -611,7 +611,6 @@
                             <Border Classes="shine" />
                             <!-- The version reads left to right in every language. -->
                             <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,3,12,3">
-                                <Ellipse Classes="pulse" Fill="White" Width="7" Height="7" VerticalAlignment="Center" />
                                 <TextBlock Text="{Binding Updates.UpdateVersion}" FontSize="12" FontWeight="Bold"
                                            FlowDirection="LeftToRight" VerticalAlignment="Center" />
                                 <TextBlock Text="{Binding L[Update_Now]}" FontSize="12" VerticalAlignment="Center" />
