@@ -297,6 +297,9 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         if (InTerminal())
             return TryInject(backspaces, text);
 
+        if (backspaces + text.Length < PasteFromChars && WindowsUiAutomation.IsBrowserEngineWindow(_focus.Read().Focus))
+            return TryInject(backspaces, text);
+
         var saved = text.Length == 0 ? null : await Task.Run(WindowsClipboard.CaptureSnapshot).ConfigureAwait(true);
         if (saved is { Complete: false })
             return TryInject(backspaces, text);
