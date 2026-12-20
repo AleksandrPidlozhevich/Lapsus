@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lapsus
+Comment=Fix keyboard layout and typos
+Exec=/opt/lapsus/Lapsus
+Icon=lapsus
+Terminal=false
+Categories=Utility;
+Keywords=keyboard;layout;typo;spelling;
+StartupWMClass=Lapsus

@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Geleerde vergeten ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-extensie</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Toont Lapsus het actieve venster en de indeling en geeft toegang tot het toetsenbord.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus voor Linux heeft de GNOME-desktop en een eigen GNOME-extensie nodig. Meld je na de installatie één keer af en weer aan en druk dan hier op de knop. De status wordt vanzelf bijgewerkt.</value>
+  </data>
 </root>

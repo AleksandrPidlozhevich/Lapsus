@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Forget what was learned ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME extension</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Shows Lapsus the window in front and the layout, and gives it the keyboard.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus for Linux needs the GNOME desktop and its own GNOME extension. After installing Lapsus, log out and back in once, then press the button here. The status updates by itself.</value>
+  </data>
 </root>

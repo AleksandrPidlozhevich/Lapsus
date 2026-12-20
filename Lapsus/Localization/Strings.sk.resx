@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Zabudnúť naučené ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Rozšírenie GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Ukazuje aplikácii Lapsus okno v popredí a rozloženie a dáva jej prístup ku klávesnici.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus pre Linux potrebuje prostredie GNOME a vlastné rozšírenie GNOME. Po inštalácii sa raz odhláste a znova prihláste a potom stlačte tlačidlo tu. Stav sa aktualizuje sám.</value>
+  </data>
 </root>

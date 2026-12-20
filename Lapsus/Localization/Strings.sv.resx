@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Glöm det inlärda ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-tillägg</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Visar Lapsus det aktiva fönstret och layouten och ger åtkomst till tangentbordet.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus för Linux kräver skrivbordsmiljön GNOME och ett eget GNOME-tillägg. Logga ut och in igen en gång efter installationen och tryck sedan på knappen här. Statusen uppdateras av sig själv.</value>
+  </data>
 </root>

@@ -45,6 +45,8 @@ internal static class AudioCaptureFactory
 #endif
         if (OperatingSystem.IsMacOS())
             return new MacAudioCapture();
+        if (OperatingSystem.IsLinux())
+            return new LinuxAudioCapture();
         return new NullAudioCapture();
     }
 

@@ -645,7 +645,7 @@
                 BorderBrush="{DynamicResource LapsusBorderBrush}" BorderThickness="0,1,0,0"
                 Padding="20,12">
             <StackPanel Spacing="10">
-                <TextBlock Text="{Binding L[Perm_Explain]}" FontSize="11" Opacity="0.8"
+                <TextBlock Text="{Binding Permissions.Explanation}" FontSize="11" Opacity="0.8"
                            TextWrapping="Wrap" />
                 <views:PermissionsPanel DataContext="{Binding Permissions}" />
             </StackPanel>

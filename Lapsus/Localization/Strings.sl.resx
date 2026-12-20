@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Pozabi naučeno ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Razširitev GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Lapsusu pokaže okno v ospredju in razporeditev ter mu omogoči dostop do tipkovnice.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus za Linux potrebuje namizje GNOME in svojo razširitev GNOME. Po namestitvi se enkrat odjavite in znova prijavite, nato pritisnite gumb tukaj. Stanje se posodobi samo.</value>
+  </data>
 </root>

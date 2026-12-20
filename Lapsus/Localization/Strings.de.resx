@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Gelerntes vergessen ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-Erweiterung</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Zeigt Lapsus das aktive Fenster und die Tastaturbelegung und gibt Zugriff auf die Tastatur.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus für Linux braucht den GNOME-Desktop und eine eigene GNOME-Erweiterung. Melden Sie sich nach der Installation einmal ab und wieder an und drücken Sie dann hier auf die Schaltfläche. Der Status aktualisiert sich von selbst.</value>
+  </data>
 </root>

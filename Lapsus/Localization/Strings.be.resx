@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Забыць запомненае ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Пашырэнне GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Паказвае Lapsus актыўнае акно і раскладку і дае доступ да клавіятуры.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus для Linux патрэбныя працоўны стол GNOME і ўласнае пашырэнне GNOME. Пасля ўсталявання Lapsus адзін раз выйдзіце з сеанса і ўвайдзіце зноў, потым націсніце кнопку тут. Статус абнаўляецца сам.</value>
+  </data>
 </root>

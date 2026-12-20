@@ -21,6 +21,8 @@ internal static class DictationSounds
                 Windows.Play(start, wav);
             else if (OperatingSystem.IsMacOS())
                 Mac.Play(start, wav);
+            else if (OperatingSystem.IsLinux())
+                LinuxPulse.PlayInBackground(wav, Rate);
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
         {

@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Заборави научено ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME проширење</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Показује Lapsus-у активни прозор и распоред и даје му приступ тастатури.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus за Linux захтева радно окружење GNOME и сопствено GNOME проширење. После инсталације се једном одјавите и поново пријавите, па притисните дугме овде. Статус се сам ажурира.</value>
+  </data>
 </root>

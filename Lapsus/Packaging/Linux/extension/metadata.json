@@ -1,0 +1,8 @@
+{
+  "uuid": "lapsus@getlapsus.com",
+  "name": "Lapsus",
+  "description": "Tells Lapsus which window and keyboard layout are in use, and switches the layout for it.",
+  "url": "https://getlapsus.com/",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "version": 1
+}

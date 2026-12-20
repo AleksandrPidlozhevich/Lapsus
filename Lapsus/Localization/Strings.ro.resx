@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Uită ce s-a învățat ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Extensie GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Îi arată lui Lapsus fereastra activă și aranjamentul și îi dă acces la tastatură.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus pentru Linux are nevoie de mediul GNOME și de propria extensie GNOME. După instalare, deconectează-te și conectează-te din nou o dată, apoi apasă butonul de aici. Starea se actualizează singură.</value>
+  </data>
 </root>

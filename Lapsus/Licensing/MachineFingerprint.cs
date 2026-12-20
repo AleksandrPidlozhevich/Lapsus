@@ -1,6 +1,7 @@
 using Lapsus.Input;
 using Microsoft.Win32;
 using System;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
@@ -41,6 +42,9 @@ public static class MachineFingerprint
     {
         if (OperatingSystem.IsWindows())
             return ReadWindowsMachineGuid();
+
+        if (OperatingSystem.IsLinux())
+            return File.ReadAllText("/etc/machine-id");
 
         return OperatingSystem.IsMacOS() ? ReadMacPlatformUuid() : null;
     }

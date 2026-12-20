@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>انسَ ما تم تعلّمه ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>إضافة GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>تُظهر لـ Lapsus النافذة النشطة وتخطيط لوحة المفاتيح وتمنحه الوصول إلى لوحة المفاتيح.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>يحتاج Lapsus على Linux إلى سطح مكتب GNOME وإلى إضافة GNOME الخاصة به. بعد التثبيت سجّل الخروج ثم الدخول مرة واحدة، ثم اضغط الزر هنا. تتحدّث الحالة تلقائيًا.</value>
+  </data>
 </root>

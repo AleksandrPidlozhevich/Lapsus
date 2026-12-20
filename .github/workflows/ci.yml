@@ -1,9 +1,9 @@
-# Build and test on both desktop OSes.
+# Build and test on every desktop OS.
 #
 # The macOS job matters more than it looks: Lapsus/Input/Mac/* has no tests at all and is
 # compiled nowhere but a developer's machine, so a [SupportedOSPlatform] break there is
 # invisible until someone packages a release. Building is most of the value; the tests are
-# OS-independent and run on both anyway.
+# OS-independent and run everywhere anyway.
 #
 # Not run per commit: Release calls this workflow, so it runs on a version tag or a manual
 # release build and packaging waits on it. Run it by hand to check a branch in between.
@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, macos-latest, ubuntu-latest]
 
     steps:
       - uses: actions/checkout@v4

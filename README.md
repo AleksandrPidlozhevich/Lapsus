@@ -7,11 +7,11 @@
 
 ### Types the word you meant, not the keys you hit.
 
-Wrong-layout and typo corrector for Windows and macOS. Works in any app, runs only on your machine.
+Wrong-layout and typo corrector for Windows, macOS and Linux (Ubuntu). Works in any app, runs only on your machine.
 
 [![Website](https://img.shields.io/badge/website-getlapsus.com-2f6fed)](https://getlapsus.com/)
 [![Release](https://img.shields.io/github/v/release/AleksandrPidlozhevich/Lapsus?label=download&color=2f6fed)](https://github.com/AleksandrPidlozhevich/Lapsus/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-2f6fed)](#install)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Ubuntu-2f6fed)](#install)
 [![Telemetry](https://img.shields.io/badge/telemetry-none-16a34a)](#privacy)
 
 </div>
@@ -44,14 +44,16 @@ Press one hotkey — the line is fixed in place. No retyping, no waiting for the
 </p>
 <p>
   <a href="https://github.com/AleksandrPidlozhevich/Lapsus/releases/latest/download/Lapsus-osx.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon%20(.dmg)-111827?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple silicon (.dmg)"></a>
+  <a href="https://github.com/AleksandrPidlozhevich/Lapsus/releases/latest/download/Lapsus-linux-amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-24.04%2B%20(.deb)-e95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu 24.04 or newer (.deb)"></a>
 </p>
 
 Also on [getlapsus.com](https://getlapsus.com/) and the [latest release](https://github.com/AleksandrPidlozhevich/Lapsus/releases/latest).
 
 - **Windows** — `Setup.exe` installs per-user (no admin). Not code-signed, so SmartScreen may warn — *More info* → *Run anyway*. Portable `.zip` needs no installer. MSI is for IT ([msiexec notes](#msi-for-it)).
 - **macOS** — Apple silicon `.dmg`, notarized by Apple. Grant **Accessibility** and **Input Monitoring** on first run.
+- **Ubuntu** 24.04 or newer, 64-bit Intel/AMD, GNOME desktop — `sudo apt install ./Lapsus-linux-amd64.deb`, log out and back in, open Lapsus and press the button that switches its GNOME extension on ([what is different](#linux)).
 
-Updates come from the tray menu. Nothing else to install.
+Updates come from the tray menu; on Ubuntu, install the new `.deb`. Nothing else to install.
 
 ## What it can do
 
@@ -129,6 +131,16 @@ The **Translation** card at the bottom of the **Hotkeys** tab downloads the mode
 Everything runs on your computer. No telemetry, no account, no cloud for your text. Voice stays in memory until it is typed. The only typing Lapsus keeps is the word pairs you can let it learn: off by default, never sent, and one click forgets them.
 
 Online only when you download dictionaries or models, check for updates, or activate a license. Full policy: [getlapsus.com/en/privacy/app](https://getlapsus.com/en/privacy/app/).
+
+## Linux
+
+Wayland shows an ordinary program neither the keys, nor the window in front, nor the clipboard, so Lapsus takes the keyboard from the kernel and asks a small GNOME extension of its own for the rest.
+
+- **Keyboard access is per user, not per program.** The package lets the person sitting at the computer read its keyboards and mice, which means any program they run could do so too. Without that no hotkey can be swallowed on Wayland.
+- On the lock screen and in another user's session Lapsus lets the keyboard go.
+- Needs GNOME 46–50; KDE, Xfce and others do not work yet, nor do Snap and Flatpak.
+- Not there yet: the layout badge and word hints at the caret, the floating microphone button, stepping aside for games, choosing a microphone (the one from GNOME's sound settings is used), AI on the graphics card.
+- Files are in `~/.config/Lapsus`.
 
 ## Price
 

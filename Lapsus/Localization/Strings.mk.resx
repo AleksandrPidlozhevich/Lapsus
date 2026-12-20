@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Заборави го наученото ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Проширување за GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Му го покажува на Lapsus активниот прозорец и распоредот и му дава пристап до тастатурата.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus за Linux бара работна околина GNOME и сопствено проширување за GNOME. По инсталирањето одјавете се и најавете се повторно, па притиснете го копчето тука. Статусот се ажурира сам.</value>
+  </data>
 </root>

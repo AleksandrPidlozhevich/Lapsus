@@ -41,15 +41,16 @@ before, and the reminder keeps appearing.
 
 At every launch Lapsus checks whether this computer is administered by an organisation:
 
-| Windows | macOS |
-|---|---|
-| Joined to an Active Directory domain | Enrolled with an MDM server (including DEP/ABM) |
-| Joined to Entra ID (Azure AD) | Bound to an Active Directory domain |
-| Enrolled with a real MDM server | |
+| Windows | macOS | Linux |
+|---|---|---|
+| Joined to an Active Directory domain | Enrolled with an MDM server (including DEP/ABM) | Joined to a domain, Active Directory or FreeIPA (`realm list`) |
+| Joined to Entra ID (Azure AD) | Bound to an Active Directory domain | Set up for sign-in with an organisation's account, Entra ID or Google (`authd`) |
+| Enrolled with a real MDM server | | Registered with Canonical Landscape |
 
-All three mean a company runs the machine. Nothing weaker counts — in particular the **Windows
-edition is not checked**, because Enterprise LTSC and Education turn up on plenty of home machines
-(students get Education keys for free) and nagging those people forever would be wrong.
+Any of these means an organisation runs the machine. Nothing weaker counts — in particular the
+**Windows edition is not checked**, because Enterprise LTSC and Education turn up on plenty of home
+machines (students get Education keys for free) and nagging those people forever would be wrong. For
+the same reason **Ubuntu Pro is not checked**: it is free for private people.
 
 This check runs entirely on your computer: nothing is sent, nothing is collected, and no feature is
 switched off whatever it finds. On a free install Lapsus makes no network requests at all.
@@ -66,7 +67,7 @@ with nothing outside Lapsus. What you type, which apps you use and your files ar
 an app that reads every keystroke, that is not a detail, it is the whole basis on which you would
 install it at all.
 
-If a company machine is not domain-joined or MDM-enrolled, Lapsus will never notice and will never
+If a company machine is not managed in one of these ways, Lapsus will never notice and will never
 ask. The obligation is still there; the app simply is not the thing enforcing it.
 
 ## Why there is no copy protection

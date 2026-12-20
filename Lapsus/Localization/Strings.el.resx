@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Ξέχασε όσα έμαθε ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Επέκταση GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Δείχνει στο Lapsus το ενεργό παράθυρο και τη διάταξη και του δίνει πρόσβαση στο πληκτρολόγιο.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Το Lapsus για Linux χρειάζεται την επιφάνεια εργασίας GNOME και τη δική του επέκταση GNOME. Μετά την εγκατάσταση αποσυνδεθείτε και συνδεθείτε ξανά μία φορά και πατήστε το κουμπί εδώ. Η κατάσταση ενημερώνεται μόνη της.</value>
+  </data>
 </root>

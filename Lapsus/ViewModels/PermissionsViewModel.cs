@@ -71,7 +71,8 @@ public sealed partial class PermissionsViewModel : ObservableObject
         _microphoneWanted = microphoneWanted;
         Items =
         [
-            new PermissionItem(PermissionKind.Accessibility, "Accessibility", Refresh),
+            new PermissionItem(PermissionKind.Accessibility,
+                OperatingSystem.IsLinux() ? "LinuxExtension" : "Accessibility", Refresh),
             new PermissionItem(PermissionKind.Microphone, "Microphone", Refresh)
         ];
         _timer = new DispatcherTimer { Interval = Poll };
@@ -80,11 +81,15 @@ public sealed partial class PermissionsViewModel : ObservableObject
         {
             foreach (var item in Items)
                 item.RefreshText();
+            OnPropertyChanged(nameof(Explanation));
         });
         Refresh();
     }
 
     public IReadOnlyList<PermissionItem> Items { get; }
+
+    public string Explanation =>
+        Localizer.Instance[OperatingSystem.IsLinux() ? "Perm_Explain_Linux" : "Perm_Explain"];
 
     public bool AnyMissing => Items.Any(i => i.IsMissing);
 
@@ -98,8 +103,9 @@ public sealed partial class PermissionsViewModel : ObservableObject
         var wasMissing = AnyMissing;
         foreach (var item in Items)
         {
-            item.IsWanted = OperatingSystem.IsMacOS()
-                            && (item.Kind != PermissionKind.Microphone || _microphoneWanted());
+            item.IsWanted = item.Kind == PermissionKind.Microphone
+                ? OperatingSystem.IsMacOS() && _microphoneWanted()
+                : OperatingSystem.IsMacOS() || OperatingSystem.IsLinux();
             item.State = SystemPermissions.State(item.Kind);
         }
 

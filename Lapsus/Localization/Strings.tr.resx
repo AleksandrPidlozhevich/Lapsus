@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Öğrenileni unut ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME uzantısı</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Lapsus'a etkin pencereyi ve klavye düzenini gösterir, klavyeye erişim verir.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Linux için Lapsus, GNOME masaüstünü ve kendi GNOME uzantısını gerektirir. Kurulumdan sonra bir kez oturumu kapatıp yeniden açın, ardından buradaki düğmeye basın. Durum kendiliğinden güncellenir.</value>
+  </data>
 </root>

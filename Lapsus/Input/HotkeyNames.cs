@@ -62,7 +62,7 @@ internal static class HotkeyNames
             if (modifiers.HasFlag(HotkeyModifiers.Control)) labels.Add("Ctrl");
             if (modifiers.HasFlag(HotkeyModifiers.Alt)) labels.Add("Alt");
             if (modifiers.HasFlag(HotkeyModifiers.Shift)) labels.Add("Shift");
-            if (modifiers.HasFlag(HotkeyModifiers.Meta)) labels.Add("Win");
+            if (modifiers.HasFlag(HotkeyModifiers.Meta)) labels.Add(OperatingSystem.IsLinux() ? "Super" : "Win");
         }
 
         return labels;

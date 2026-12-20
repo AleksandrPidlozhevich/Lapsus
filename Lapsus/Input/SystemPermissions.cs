@@ -24,6 +24,11 @@ internal static class SystemPermissions
 
     public static PermissionState State(PermissionKind kind)
     {
+        if (OperatingSystem.IsLinux() && kind == PermissionKind.Accessibility)
+            return LinuxKeyDevices.HasAccess() && LinuxShell.Instance.IsAvailable
+                ? PermissionState.Granted
+                : PermissionState.NotAsked;
+
         if (!OperatingSystem.IsMacOS())
             return PermissionState.Granted;
 
@@ -48,6 +53,8 @@ internal static class SystemPermissions
         {
             if (OperatingSystem.IsMacOS())
                 RequestOnMac(kind);
+            else if (OperatingSystem.IsLinux())
+                LinuxShell.EnableExtension();
         });
     }
 

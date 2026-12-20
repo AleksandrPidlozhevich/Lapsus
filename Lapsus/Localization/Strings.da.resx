@@ -1252,4 +1252,13 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Glem det lærte ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-udvidelse</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Viser Lapsus det aktive vindue og layoutet og giver adgang til tastaturet.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus til Linux kræver GNOME-skrivebordet og sin egen GNOME-udvidelse. Log ud og ind igen én gang efter installationen, og tryk så på knappen her. Status opdateres af sig selv.</value>
+  </data>
 </root>
