@@ -74,10 +74,10 @@
     <value>Bližnjica vedno zamenja jezik. To velja samo za samodejno po preslednici in popravek izbora.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Bližnjica vedno preklopi razporeditev</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Tudi če ni ničesar za popraviti, bližnjica preklopi na naslednjo nameščeno razporeditev.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Zaženi ob prijavi</value>

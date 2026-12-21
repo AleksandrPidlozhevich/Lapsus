@@ -74,10 +74,10 @@
     <value>Skrót zawsze zmienia język. Ta opcja dotyczy tylko auto po spacji i poprawiania zaznaczenia.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Skrót zawsze przełącza układ</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Gdy nie ma nic do poprawienia, skrót i tak przełącza na następny zainstalowany układ.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Uruchamiaj przy logowaniu</value>

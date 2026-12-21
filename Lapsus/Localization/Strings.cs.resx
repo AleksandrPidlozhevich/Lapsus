@@ -74,10 +74,10 @@
     <value>Klávesová zkratka vždy přepne jazyk. Toto platí jen pro auto po mezerníku a opravu výběru.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Klávesová zkratka vždy přepne rozložení</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Když není co opravit, zkratka přesto přepne na další nainstalované rozložení.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Spouštět po přihlášení</value>

@@ -74,10 +74,10 @@
     <value>La tecla de acceso siempre cambia el idioma. Esto solo aplica al auto después de Espacio y a corregir la selección.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>La tecla de acceso siempre cambia la distribución</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Aunque no haya nada que corregir, la tecla de acceso pasa a la siguiente distribución instalada.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Iniciar al iniciar sesión</value>

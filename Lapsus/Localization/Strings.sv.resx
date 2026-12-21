@@ -74,10 +74,10 @@
     <value>Genvägen byter alltid språk. Detta gäller bara auto efter mellanslag och rättning av markeringen.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Genvägen byter alltid layout</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Även när det inte finns något att rätta byter genvägen till nästa installerade layout.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Starta vid inloggning</value>

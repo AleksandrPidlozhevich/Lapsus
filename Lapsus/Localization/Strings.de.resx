@@ -74,10 +74,10 @@
     <value>Die Tastenkombination wechselt die Sprache immer. Dies gilt nur für Auto nach Leertaste und die Korrektur der Auswahl.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Tastenkombination wechselt immer das Layout</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Auch wenn es nichts zu korrigieren gibt, wechselt die Tastenkombination zum nächsten installierten Layout.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Beim Anmelden starten</value>

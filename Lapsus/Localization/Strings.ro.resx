@@ -74,10 +74,10 @@
     <value>Scurtătura schimbă întotdeauna limba. Aceasta se aplică doar la auto după Spațiu și la corectarea selecției.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Scurtătura comută întotdeauna aranjamentul</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Chiar dacă nu este nimic de corectat, scurtătura trece la următorul aranjament instalat.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Pornește la autentificare</value>

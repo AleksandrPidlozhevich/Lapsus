@@ -325,7 +325,7 @@ public partial class SettingsViewModel : ViewModelBase
 
     public string CaptureLabel => L[!Enabled ? "Capture_Off" : Pausing.IsPaused ? "Capture_Paused" : "Capture_On"];
 
-    public bool IsWorking => Enabled && (_startError is null || _backend.IsRunning);
+    public bool IsWorking => Capturing && (_startError is null || _backend.IsRunning);
 
     private bool Capturing => Enabled && !Pausing.IsPaused;
 
@@ -640,8 +640,7 @@ public partial class SettingsViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            var detail = ex is TypeInitializationException { InnerException: { } inner } ? inner.Message : ex.Message;
-            _startError = L.Format("Status_StartFailed", detail);
+            _startError = ex is TypeInitializationException { InnerException: { } inner } ? inner.Message : ex.Message;
         }
 
         RefreshPermissionState();
@@ -705,9 +704,16 @@ public partial class SettingsViewModel : ViewModelBase
             return;
         }
 
+        if (Pausing.IsPaused)
+        {
+            StatusText = CaptureLabel;
+            return;
+        }
+
         if (!IsWorking)
         {
-            StatusText = _startError!;
+            // asked again: the stored text is in the language of the moment it failed
+            StatusText = L.Format("Status_StartFailed", SystemPermissions.LinuxProblem ?? _startError!);
             return;
         }
 

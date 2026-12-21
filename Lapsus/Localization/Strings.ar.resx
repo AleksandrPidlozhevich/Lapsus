@@ -74,10 +74,10 @@
     <value>مفتاح الاختصار يبدّل اللغة دائماً. هذا ينطبق فقط على التصحيح التلقائي بعد المسافة وتصحيح التحديد.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>مفتاح الاختصار يبدّل التخطيط دائماً</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>إذا لم يكن هناك ما يُصحَّح، يبدّل مفتاح الاختصار إلى التخطيط المثبّت التالي.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>التشغيل عند بدء الجلسة</value>

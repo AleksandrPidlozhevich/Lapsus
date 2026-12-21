@@ -74,10 +74,10 @@
     <value>Il tasto di scelta rapida cambia sempre la lingua. Questo vale solo per l'auto dopo Spazio e per la correzione della selezione.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Il tasto di scelta rapida cambia sempre il layout</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Anche se non c'è nulla da correggere, il tasto passa al layout installato successivo.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Avvia all'accesso</value>

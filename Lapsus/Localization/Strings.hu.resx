@@ -74,10 +74,10 @@
     <value>A gyorsbillentyű mindig váltja a nyelvet. Ez csak a Szóköz utáni automatikus javításra és a kijelölés javítására vonatkozik.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>A gyorsbillentyű mindig vált kiosztást</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Ha nincs mit javítani, a gyorsbillentyű akkor is a következő telepített kiosztásra vált.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Indítás bejelentkezéskor</value>

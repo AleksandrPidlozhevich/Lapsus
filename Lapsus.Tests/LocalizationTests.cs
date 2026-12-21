@@ -58,6 +58,20 @@ public class LocalizationTests
 
     [Theory]
     [MemberData(nameof(TranslatedLanguages))]
+    public void No_sentence_is_left_in_English(string code)
+    {
+        var culture = CultureInfo.GetCultureInfo(code);
+        var english = NeutralKeys
+            .Where(key => Resources.GetString(key, CultureInfo.InvariantCulture) is { } text
+                          && text.Split(' ').Length > 3 && text == Resources.GetString(key, culture))
+            .Order()
+            .ToArray();
+
+        Assert.True(english.Length == 0, $"{code} is still English for: {string.Join(", ", english)}");
+    }
+
+    [Theory]
+    [MemberData(nameof(TranslatedLanguages))]
     public void Placeholders_survive_translation(string code)
     {
         var culture = CultureInfo.GetCultureInfo(code);
