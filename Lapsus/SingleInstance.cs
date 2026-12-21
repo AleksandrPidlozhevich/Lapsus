@@ -30,7 +30,12 @@ internal sealed class SingleInstance : IDisposable
 
     public static SingleInstance? TryAcquire(bool waitForPrevious = false)
     {
-        var mutex = new Mutex(true, MutexName, out var createdNew);
+        // on Unix the default scope is the process session, and a terminal, the menu and autostart each have their own
+        bool createdNew;
+        var mutex = OperatingSystem.IsWindows()
+            ? new Mutex(true, MutexName, out createdNew)
+            : new Mutex(true, MutexName,
+                new NamedWaitHandleOptions { CurrentUserOnly = true, CurrentSessionOnly = false }, out createdNew);
 
         if (!createdNew && waitForPrevious)
         {

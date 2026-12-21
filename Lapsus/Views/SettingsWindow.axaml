@@ -69,7 +69,8 @@
                                 Content="{Binding CancelLabel}" Command="{Binding CancelCommand}" />
                     </Grid>
 
-                    <TextBlock Classes="hint" Text="{Binding HintText}" />
+                    <TextBlock Classes="hint" Text="{Binding HintText}"
+                               IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNull}}" />
                 </StackPanel>
             </Border>
         </DataTemplate>

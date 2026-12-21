@@ -66,6 +66,8 @@ public sealed partial class PermissionItem : ObservableObject
         await Task.Delay(TimeSpan.FromSeconds(1)).ConfigureAwait(true);
         _asked();
         _requestFailed = !IsGranted;
+        if (_requestFailed)
+            CaptureLog.Write($"Still not allowed after the request: {SystemPermissions.LinuxProblem}");
         OnPropertyChanged(nameof(Why));
     }
 }
@@ -100,8 +102,10 @@ public sealed partial class PermissionsViewModel : ObservableObject
 
     public IReadOnlyList<PermissionItem> Items { get; }
 
-    public string Explanation =>
-        Localizer.Instance[OperatingSystem.IsLinux() ? "Perm_Explain_Linux" : "Perm_Explain"];
+    public string Explanation => Localizer.Instance[
+        !OperatingSystem.IsLinux() ? "Perm_Explain"
+        : LinuxKeyDevices.HasAccess() ? "Perm_Explain_Linux"
+        : "Status_LinuxKeyboardAccess"];
 
     public bool AnyMissing => Items.Any(i => i.IsMissing);
 
@@ -123,6 +127,8 @@ public sealed partial class PermissionsViewModel : ObservableObject
 
         if (wasMissing != AnyMissing)
             OnPropertyChanged(nameof(AnyMissing));
+        if (OperatingSystem.IsLinux())
+            OnPropertyChanged(nameof(Explanation));
 
         if (AnyMissing)
             _timer.Start();
