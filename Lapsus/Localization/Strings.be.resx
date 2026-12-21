@@ -74,10 +74,10 @@
     <value>Гарачая клавіша заўсёды мяняе мову. Гэты пераключальнік толькі для аўта пасля прабелу і выпраўлення вылучанага.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Гарачая клавіша заўсёды пераключае раскладку</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Калі выпраўляць няма чаго, гарачая клавіша ўсё роўна пераключае на наступную ўсталяваную раскладку.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Запускаць пры ўваходзе</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Забыць запомненае ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Пашырэнне GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Паказвае Lapsus актыўнае акно і раскладку і дае доступ да клавіятуры.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus для Linux патрэбныя працоўны стол GNOME і ўласнае пашырэнне GNOME. Пасля ўсталявання Lapsus адзін раз выйдзіце з сеанса і ўвайдзіце зноў, потым націсніце кнопку тут. Статус абнаўляецца сам.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus не мае доступу да клавіятуры. Пераўсталюйце пакет .deb і перазагрузіце камп’ютар.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Пашырэнне Lapsus для GNOME не працуе. Адзін раз выйдзіце з сеанса і ўвайдзіце зноў, потым дазвольце яго ў наладах Lapsus. Іншыя працоўныя сталы не падтрымліваюцца.</value>
   </data>
 </root>

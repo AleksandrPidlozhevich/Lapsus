@@ -6,6 +6,7 @@ using Lapsus.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Lapsus.ViewModels;
 
@@ -13,6 +14,7 @@ public sealed partial class PermissionItem : ObservableObject
 {
     private readonly string _key;
     private readonly Action _asked;
+    private bool _requestFailed;
 
     internal PermissionItem(PermissionKind kind, string key, Action asked)
     {
@@ -24,7 +26,7 @@ public sealed partial class PermissionItem : ObservableObject
     internal PermissionKind Kind { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsGranted), nameof(IsMissing), nameof(StatusText), nameof(ActionText))]
+    [NotifyPropertyChangedFor(nameof(IsGranted), nameof(IsMissing), nameof(StatusText), nameof(ActionText), nameof(Why))]
     private PermissionState _state = PermissionState.Granted;
 
     [ObservableProperty]
@@ -37,7 +39,8 @@ public sealed partial class PermissionItem : ObservableObject
 
     public string Title => Localizer.Instance[$"Perm_{_key}"];
 
-    public string Why => Localizer.Instance[$"Perm_{_key}_Why"];
+    public string Why =>
+        (_requestFailed ? SystemPermissions.LinuxProblem : null) ?? Localizer.Instance[$"Perm_{_key}_Why"];
 
     public string StatusText => Localizer.Instance[State switch
     {
@@ -51,10 +54,21 @@ public sealed partial class PermissionItem : ObservableObject
     internal void RefreshText() => OnPropertyChanged(string.Empty);
 
     [RelayCommand]
-    private void Allow()
+    private async Task AllowAsync()
     {
-        SystemPermissions.Request(Kind);
+        var request = SystemPermissions.Request(Kind);
         _asked();
+        if (!OperatingSystem.IsLinux())
+            return;
+
+        await request.ConfigureAwait(true);
+        // the shell starts the extension a moment after the command returns
+        await Task.Delay(TimeSpan.FromSeconds(1)).ConfigureAwait(true);
+        _asked();
+        _requestFailed = !IsGranted;
+        if (_requestFailed)
+            CaptureLog.Write($"Still not allowed after the request: {SystemPermissions.LinuxProblem}");
+        OnPropertyChanged(nameof(Why));
     }
 }
 
@@ -71,7 +85,8 @@ public sealed partial class PermissionsViewModel : ObservableObject
         _microphoneWanted = microphoneWanted;
         Items =
         [
-            new PermissionItem(PermissionKind.Accessibility, "Accessibility", Refresh),
+            new PermissionItem(PermissionKind.Accessibility,
+                OperatingSystem.IsLinux() ? "LinuxExtension" : "Accessibility", Refresh),
             new PermissionItem(PermissionKind.Microphone, "Microphone", Refresh)
         ];
         _timer = new DispatcherTimer { Interval = Poll };
@@ -80,11 +95,17 @@ public sealed partial class PermissionsViewModel : ObservableObject
         {
             foreach (var item in Items)
                 item.RefreshText();
+            OnPropertyChanged(nameof(Explanation));
         });
         Refresh();
     }
 
     public IReadOnlyList<PermissionItem> Items { get; }
+
+    public string Explanation => Localizer.Instance[
+        !OperatingSystem.IsLinux() ? "Perm_Explain"
+        : LinuxKeyDevices.HasAccess() ? "Perm_Explain_Linux"
+        : "Status_LinuxKeyboardAccess"];
 
     public bool AnyMissing => Items.Any(i => i.IsMissing);
 
@@ -98,13 +119,16 @@ public sealed partial class PermissionsViewModel : ObservableObject
         var wasMissing = AnyMissing;
         foreach (var item in Items)
         {
-            item.IsWanted = OperatingSystem.IsMacOS()
-                            && (item.Kind != PermissionKind.Microphone || _microphoneWanted());
+            item.IsWanted = item.Kind == PermissionKind.Microphone
+                ? OperatingSystem.IsMacOS() && _microphoneWanted()
+                : OperatingSystem.IsMacOS() || OperatingSystem.IsLinux();
             item.State = SystemPermissions.State(item.Kind);
         }
 
         if (wasMissing != AnyMissing)
             OnPropertyChanged(nameof(AnyMissing));
+        if (OperatingSystem.IsLinux())
+            OnPropertyChanged(nameof(Explanation));
 
         if (AnyMissing)
             _timer.Start();

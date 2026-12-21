@@ -204,7 +204,7 @@ public sealed partial class ShortcutsViewModel : ObservableObject
     }
 
     public bool DictationSupported =>
-        _supported && (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS())
+        _supported && (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() || OperatingSystem.IsLinux())
         && _backend is IDictationHost;
 
     public SelectionHotkeyViewModel? DictationHotkeyRow { get; }

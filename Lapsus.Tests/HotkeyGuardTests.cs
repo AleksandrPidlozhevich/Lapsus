@@ -1,5 +1,6 @@
 using Avalonia.Threading;
 using Lapsus.Core.Input;
+using Lapsus.ViewModels;
 
 namespace Lapsus.Tests;
 
@@ -78,5 +79,20 @@ public class HotkeyGuardTests
         backend.BlockedReason = "password field";
 
         Assert.Null(backend.DictationBlockedReason());
+    }
+
+    [Fact]
+    public async Task Recording_a_hotkey_shows_why_the_capture_did_not_start()
+    {
+        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")) { StartFailure = "no keyboard" };
+        var recorder = new HotkeyRecorderViewModel(new HotkeyCapture(backend, () => true, _ => { }), _ => { });
+
+        await recorder.StartCommand.ExecuteAsync(null);
+        Assert.True(recorder.IsRecording);
+        Assert.Contains("no keyboard", recorder.PromptText);
+
+        recorder.CancelCommand.Execute(null);
+        Assert.False(recorder.IsRecording);
+        Assert.DoesNotContain("no keyboard", recorder.PromptText);
     }
 }

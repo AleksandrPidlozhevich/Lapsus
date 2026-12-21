@@ -74,10 +74,10 @@
     <value>De sneltoets wisselt de taal altijd. Dit geldt alleen voor auto na Spatie en het corrigeren van de selectie.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Sneltoets wisselt altijd de indeling</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Ook als er niets te corrigeren is, gaat de sneltoets naar de volgende geïnstalleerde indeling.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Starten bij aanmelden</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Geleerde vergeten ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-extensie</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Toont Lapsus het actieve venster en de indeling en geeft toegang tot het toetsenbord.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus voor Linux heeft de GNOME-desktop en een eigen GNOME-extensie nodig. Meld je na de installatie één keer af en weer aan en druk dan hier op de knop. De status wordt vanzelf bijgewerkt.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus heeft geen toegang tot het toetsenbord. Installeer het .deb-pakket opnieuw en start de computer opnieuw op.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>De Lapsus-extensie voor GNOME draait niet. Meld je één keer af en weer aan en sta de extensie dan toe in de Lapsus-instellingen. Andere desktops worden niet ondersteund.</value>
   </data>
 </root>

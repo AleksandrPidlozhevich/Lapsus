@@ -74,10 +74,10 @@
     <value>ცხელი ღილაკი ყოველთვის ცვლის ენას. ეს მხოლოდ გამოტოვების შემდეგ ავტოსა და მონიშნულის გასწორებას ეხება.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>ცხელი ღილაკი ყოველთვის ცვლის განლაგებას</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>თუ გასასწორებელი არაფერია, ცხელი ღილაკი მაინც გადართავს შემდეგ დაყენებულ განლაგებაზე.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>გაშვება სისტემაში შესვლისას</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>ნასწავლის დავიწყება ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-ის გაფართოება</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>აჩვენებს Lapsus-ს აქტიურ ფანჯარას და განლაგებას და აძლევს წვდომას კლავიატურაზე.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus-ს Linux-ზე სჭირდება GNOME სამუშაო გარემო და საკუთარი GNOME გაფართოება. დაყენების შემდეგ ერთხელ გამოდით სისტემიდან და ხელახლა შედით, შემდეგ დააჭირეთ ღილაკს აქ. სტატუსი თავად განახლდება.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus-ს კლავიატურაზე წვდომა არ აქვს. ხელახლა დააყენეთ .deb პაკეტი და გადატვირთეთ კომპიუტერი.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Lapsus-ის GNOME გაფართოება არ მუშაობს. ერთხელ გამოდით სისტემიდან და ხელახლა შედით, შემდეგ დაუშვით ის Lapsus-ის პარამეტრებში. სხვა სამუშაო გარემოები არ არის მხარდაჭერილი.</value>
   </data>
 </root>

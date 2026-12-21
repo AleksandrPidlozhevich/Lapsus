@@ -1252,4 +1252,19 @@
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Մոռանալ սովորածը ({0})</value>
   </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME ընդլայնում</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Lapsus-ին ցույց է տալիս ակտիվ պատուհանն ու դասավորությունը և տալիս է մուտք դեպի ստեղնաշար։</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Linux-ի Lapsus-ին անհրաժեշտ են GNOME աշխատասեղանը և իր սեփական GNOME ընդլայնումը։ Տեղադրելուց հետո մեկ անգամ դուրս եկեք համակարգից և նորից մուտք գործեք, ապա սեղմեք այստեղի կոճակը։ Կարգավիճակն ինքն է թարմացվում։</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus-ը ստեղնաշարին հասանելիություն չունի։ Վերատեղադրեք .deb փաթեթը և վերագործարկեք համակարգիչը։</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>GNOME-ի Lapsus ընդլայնումը չի աշխատում։ Մեկ անգամ դուրս եկեք համակարգից և նորից մուտք գործեք, ապա թույլատրեք այն Lapsus-ի կարգավորումներում։ Այլ աշխատասեղաններ չեն աջակցվում։</value>
+  </data>
 </root>

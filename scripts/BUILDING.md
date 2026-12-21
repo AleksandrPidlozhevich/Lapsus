@@ -1,9 +1,9 @@
 # Building Lapsus installers
 
-This explains how to build the Lapsus installer yourself, on macOS or on Windows. You don't
+This explains how to build the Lapsus installer yourself, on macOS, Windows or Ubuntu. You don't
 need to be a developer — just follow the steps for your platform.
 
-## What you need first (both platforms)
+## What you need first (all platforms)
 
 1. **.NET SDK 10** — download and install from https://dotnet.microsoft.com/download
    (Lapsus is built against .NET 10, so an older SDK won't do; after installing, check that
@@ -95,11 +95,28 @@ same for the ARM64 build, so keep the two out of one folder if you build both.
 protected your PC" the first time it's run on another machine. Click "More info" then
 "Run anyway" to continue — that's expected for a self-built, unsigned copy.
 
+## Ubuntu
+
+```
+bash scripts/package-linux.sh
+```
+The package is `build/linux/Releases/Lapsus-linux-amd64.deb`. Install it with
+`sudo apt install ./build/linux/Releases/Lapsus-linux-amd64.deb`, then log out and back in: GNOME sees
+a new extension only after that.
+
+Two things to know when working on the Linux code:
+
+- **A breakpoint freezes the keyboard.** Lapsus holds it while it runs. Switch to another console with
+  the mouse or over SSH and end the process; the kernel gives the keyboard back at once.
+- A new GNOME release needs its number added to `shell-version` in
+  `Lapsus/Packaging/Linux/extension/metadata.json` after trying the extension on it; without that GNOME
+  leaves the extension off.
+
 ## Publishing a release
 
 Building only produces files; nothing updates until they are published. Create one GitHub
 Release tagged `v<version>` — matching the `VERSION` file — and upload **every** file from
-`build\windows\Releases\` and `build/macos/Releases/` to it. That release *is* the update
+`build\windows\Releases\`, `build/macos/Releases/` and `build/linux/Releases/` to it. That release *is* the update
 feed `Lapsus/Updates/AppUpdater.cs` reads; there is nothing else to host.
 
 Upload the whole folder, not just the installer. `RELEASES`, `releases.win.json` and the

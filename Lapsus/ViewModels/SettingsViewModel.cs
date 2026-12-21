@@ -43,6 +43,7 @@ public partial class SettingsViewModel : ViewModelBase
     private bool _skipBrainRebuild;
 
     private bool _rebuildingPreferences;
+    private string? _startError;
 
     public SettingsViewModel(
         IInputBackend backend, SettingsStore store, AppSettings settings, bool supported,
@@ -323,6 +324,8 @@ public partial class SettingsViewModel : ViewModelBase
     }
 
     public string CaptureLabel => L[!Enabled ? "Capture_Off" : Pausing.IsPaused ? "Capture_Paused" : "Capture_On"];
+
+    public bool IsWorking => Capturing && (_startError is null || _backend.IsRunning);
 
     private bool Capturing => Enabled && !Pausing.IsPaused;
 
@@ -620,6 +623,7 @@ public partial class SettingsViewModel : ViewModelBase
 
     private async void ApplyEnabled()
     {
+        _startError = null;
         try
         {
             // macOS Start can take seconds; WH_KEYBOARD_LL needs a message-pumping thread or Windows drops it
@@ -636,10 +640,7 @@ public partial class SettingsViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            var detail = ex is TypeInitializationException { InnerException: { } inner } ? inner.Message : ex.Message;
-            StatusText = L.Format("Status_StartFailed", detail);
-            RefreshPermissionState();
-            return;
+            _startError = ex is TypeInitializationException { InnerException: { } inner } ? inner.Message : ex.Message;
         }
 
         RefreshPermissionState();
@@ -690,6 +691,7 @@ public partial class SettingsViewModel : ViewModelBase
     {
         OnPropertyChanged(nameof(NeedsNeuralModel));
         OnPropertyChanged(nameof(TryText));
+        OnPropertyChanged(nameof(IsWorking));
         if (!_supported)
         {
             StatusText = L["Status_UnsupportedPlatform"];
@@ -699,6 +701,19 @@ public partial class SettingsViewModel : ViewModelBase
         if (!Enabled)
         {
             StatusText = L["Status_Disabled"];
+            return;
+        }
+
+        if (Pausing.IsPaused)
+        {
+            StatusText = CaptureLabel;
+            return;
+        }
+
+        if (!IsWorking)
+        {
+            // asked again: the stored text is in the language of the moment it failed
+            StatusText = L.Format("Status_StartFailed", SystemPermissions.LinuxProblem ?? _startError!);
             return;
         }
 

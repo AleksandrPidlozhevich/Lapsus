@@ -74,10 +74,10 @@
     <value>Scurtătura schimbă întotdeauna limba. Aceasta se aplică doar la auto după Spațiu și la corectarea selecției.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Scurtătura comută întotdeauna aranjamentul</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Chiar dacă nu este nimic de corectat, scurtătura trece la următorul aranjament instalat.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Pornește la autentificare</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Uită ce s-a învățat ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Extensie GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Îi arată lui Lapsus fereastra activă și aranjamentul și îi dă acces la tastatură.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus pentru Linux are nevoie de mediul GNOME și de propria extensie GNOME. După instalare, deconectează-te și conectează-te din nou o dată, apoi apasă butonul de aici. Starea se actualizează singură.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus nu are acces la tastatură. Reinstalează pachetul .deb și repornește computerul.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Extensia Lapsus pentru GNOME nu rulează. Deconectează-te și conectează-te din nou o dată, apoi permite-o în setările Lapsus. Alte medii desktop nu sunt acceptate.</value>
   </data>
 </root>

@@ -74,10 +74,10 @@
     <value>Prečica uvek menja jezik. Ovo važi samo za auto posle razmaka i ispravku označenog.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Prečica uvek menja raspored</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Kad nema šta da se ispravi, prečica ipak prelazi na sledeći instalirani raspored.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Pokreni pri prijavljivanju</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Заборави научено ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME proširenje</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Pokazuje Lapsus-u aktivni prozor i raspored i daje mu pristup tastaturi.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus za Linux zahteva radno okruženje GNOME i sopstveno GNOME proširenje. Posle instalacije se jednom odjavite i ponovo prijavite, pa pritisnite dugme ovde. Status se sam ažurira.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus nema pristup tastaturi. Ponovo instalirajte paket .deb i ponovo pokrenite računar.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Lapsus proširenje za GNOME ne radi. Jednom se odjavite i ponovo prijavite, pa ga dozvolite u podešavanjima Lapsus-a. Druga radna okruženja nisu podržana.</value>
   </data>
 </root>

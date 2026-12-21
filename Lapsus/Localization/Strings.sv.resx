@@ -74,10 +74,10 @@
     <value>Genvägen byter alltid språk. Detta gäller bara auto efter mellanslag och rättning av markeringen.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Genvägen byter alltid layout</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Även när det inte finns något att rätta byter genvägen till nästa installerade layout.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Starta vid inloggning</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Glöm det inlärda ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-tillägg</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Visar Lapsus det aktiva fönstret och layouten och ger åtkomst till tangentbordet.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus för Linux kräver skrivbordsmiljön GNOME och ett eget GNOME-tillägg. Logga ut och in igen en gång efter installationen och tryck sedan på knappen här. Statusen uppdateras av sig själv.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus har inte åtkomst till tangentbordet. Installera om .deb-paketet och starta om datorn.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Lapsus-tillägget för GNOME körs inte. Logga ut och in igen en gång och tillåt det sedan i Lapsus inställningar. Andra skrivbordsmiljöer stöds inte.</value>
   </data>
 </root>

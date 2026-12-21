@@ -74,10 +74,10 @@
     <value>Die Tastenkombination wechselt die Sprache immer. Dies gilt nur für Auto nach Leertaste und die Korrektur der Auswahl.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Tastenkombination wechselt immer das Layout</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Auch wenn es nichts zu korrigieren gibt, wechselt die Tastenkombination zum nächsten installierten Layout.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Beim Anmelden starten</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Gelerntes vergessen ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-Erweiterung</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Zeigt Lapsus das aktive Fenster und die Tastaturbelegung und gibt Zugriff auf die Tastatur.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus für Linux braucht den GNOME-Desktop und eine eigene GNOME-Erweiterung. Melden Sie sich nach der Installation einmal ab und wieder an und drücken Sie dann hier auf die Schaltfläche. Der Status aktualisiert sich von selbst.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus hat keinen Zugriff auf die Tastatur. Installieren Sie das .deb-Paket neu und starten Sie den Computer neu.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Die Lapsus-Erweiterung für GNOME läuft nicht. Melden Sie sich einmal ab und wieder an und erlauben Sie sie dann in den Lapsus-Einstellungen. Andere Desktops werden nicht unterstützt.</value>
   </data>
 </root>

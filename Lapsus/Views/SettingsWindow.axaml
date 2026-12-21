@@ -69,7 +69,8 @@
                                 Content="{Binding CancelLabel}" Command="{Binding CancelCommand}" />
                     </Grid>
 
-                    <TextBlock Classes="hint" Text="{Binding HintText}" />
+                    <TextBlock Classes="hint" Text="{Binding HintText}"
+                               IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNull}}" />
                 </StackPanel>
             </Border>
         </DataTemplate>
@@ -277,7 +278,11 @@
                                          AutomationProperties.Name="{Binding L[Model_SearchLabel]}" />
                                 <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
                                 <ContentPresenter DockPanel.Dock="Bottom" Content="{TemplateBinding Tag}" />
-                                <Panel>
+                                <Grid>
+                                    <!-- Capped, so a taller window leaves free space below the list instead of inflating its rows. -->
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" MaxHeight="396" />
+                                    </Grid.RowDefinitions>
                                     <!-- One highlight that glides to the clicked item (moved from code-behind). -->
                                     <Border Name="PART_Indicator" VerticalAlignment="Top" IsHitTestVisible="False"
                                             CornerRadius="6" Background="{DynamicResource LapsusRowBrush}">
@@ -291,7 +296,7 @@
                                     </Border>
                                     <ItemsPresenter Name="PART_ItemsPresenter"
                                                     ItemsPanel="{TemplateBinding ItemsPanel}" />
-                                </Panel>
+                                </Grid>
                             </DockPanel>
                         </Border>
                         <ContentPresenter Name="PART_SelectedContentHost"
@@ -576,7 +581,7 @@
         <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="20,14,20,0">
             <Viewbox Grid.Column="0" Stretch="Uniform" MaxHeight="52"
                      HorizontalAlignment="Left" VerticalAlignment="Center">
-                <Svg x:Name="AppLogo" Width="320" Height="124" Path="/Assets/theme-dark.svg" />
+                <Svg x:Name="AppLogo" FlowDirection="LeftToRight" Width="320" Height="124" Path="/Assets/theme-dark.svg" />
             </Viewbox>
 
             <TextBlock Grid.Column="1" Classes="hint" Text="{Binding L[Subtitle]}"
@@ -589,7 +594,7 @@
                 Padding="20,10">
             <Grid ColumnDefinitions="Auto,*,Auto,Auto">
 
-                <Ellipse Grid.Column="0" Classes="statusDot" Classes.on="{Binding Enabled}"
+                <Ellipse Grid.Column="0" Classes="statusDot" Classes.on="{Binding IsWorking}"
                          Width="8" Height="8" Margin="0,0,10,0" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1" Text="{Binding StatusText}"
                            ToolTip.Tip="{Binding StatusText}"
@@ -645,7 +650,7 @@
                 BorderBrush="{DynamicResource LapsusBorderBrush}" BorderThickness="0,1,0,0"
                 Padding="20,12">
             <StackPanel Spacing="10">
-                <TextBlock Text="{Binding L[Perm_Explain]}" FontSize="11" Opacity="0.8"
+                <TextBlock Text="{Binding Permissions.Explanation}" FontSize="11" Opacity="0.8"
                            TextWrapping="Wrap" />
                 <views:PermissionsPanel DataContext="{Binding Permissions}" />
             </StackPanel>

@@ -49,6 +49,28 @@ internal static class LayoutLanguageResolver
         };
     }
 
+    // "us+dvorak" or "xkb:us:dvorak:eng"; a script mismatch is a variant such as "us+rus"
+    public static string? FromXkbLayout(string id, Script? script)
+    {
+        var name = id.StartsWith("xkb:", StringComparison.Ordinal) ? id.Split(':')[1] : id.Split('+')[0];
+        return (name, script) switch
+        {
+            // GNOME pairs "kr" with Hangul; alone it types Latin
+            ("us" or "gb" or "au" or "kr", Script.Latin) => "en",
+            ("ru", Script.Cyrillic) => "ru",
+            ("ua", Script.Cyrillic) => "uk",
+            ("by", Script.Cyrillic) => "be",
+            ("bg", Script.Cyrillic) => "bg",
+            ("mk", Script.Cyrillic) => "mk",
+            ("gr", Script.Greek) => "el",
+            ("il", Script.Hebrew) => "he",
+            (_, Script.Arabic) when name is "ara" or "eg" or "iq" or "ma" or "sy" or "dz" => "ar",
+            ("ge", Script.Georgian) => "ka",
+            ("am", Script.Armenian) => "hy",
+            _ => null
+        };
+    }
+
     public static string? IsoLanguageOf(IntPtr hkl)
     {
         try

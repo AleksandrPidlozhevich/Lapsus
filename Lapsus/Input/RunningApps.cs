@@ -11,15 +11,24 @@ public sealed record RunningApp(string ProcessName, string Title);
 
 internal static class RunningApps
 {
-    public static bool IsSupported => OperatingSystem.IsWindows() || OperatingSystem.IsMacOS();
+    public static bool IsSupported =>
+        OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() || OperatingSystem.IsLinux();
 
     public static IReadOnlyList<RunningApp> List()
     {
         if (OperatingSystem.IsWindows())
             return ListWindows();
 
+        if (OperatingSystem.IsLinux())
+            return ListLinux();
+
         return OperatingSystem.IsMacOS() ? ListMac() : [];
     }
+
+    [SupportedOSPlatform("linux")]
+    private static IReadOnlyList<RunningApp> ListLinux() => LinuxShell.Ask(shell => shell.ListAppsAsync()) is { } apps
+        ? [.. apps.Select(app => new RunningApp(app.Id, app.Title)).OrderBy(app => app.Title, StringComparer.CurrentCultureIgnoreCase)]
+        : [];
 
     [SupportedOSPlatform("windows")]
     private static IReadOnlyList<RunningApp> ListWindows()

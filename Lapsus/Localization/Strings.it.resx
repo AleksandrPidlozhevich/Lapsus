@@ -74,10 +74,10 @@
     <value>Il tasto di scelta rapida cambia sempre la lingua. Questo vale solo per l'auto dopo Spazio e per la correzione della selezione.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Il tasto di scelta rapida cambia sempre il layout</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Anche se non c'è nulla da correggere, il tasto passa al layout installato successivo.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Avvia all'accesso</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Dimentica ciò che è stato appreso ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Estensione GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Mostra a Lapsus la finestra attiva e il layout e gli dà accesso alla tastiera.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus per Linux richiede il desktop GNOME e la propria estensione GNOME. Dopo l’installazione esci dalla sessione e rientra una volta, poi premi il pulsante qui. Lo stato si aggiorna da solo.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus non ha accesso alla tastiera. Reinstalla il pacchetto .deb e riavvia il computer.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>L’estensione di Lapsus per GNOME non è in esecuzione. Esci dalla sessione e rientra una volta, poi consentila nelle impostazioni di Lapsus. Gli altri desktop non sono supportati.</value>
   </data>
 </root>

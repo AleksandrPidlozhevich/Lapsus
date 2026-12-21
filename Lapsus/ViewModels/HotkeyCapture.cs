@@ -11,7 +11,8 @@ public sealed class HotkeyCapture(IInputBackend backend, Func<bool> isEnabled, A
 
     private bool _startedForRecording;
 
-    public async Task<bool> BeginAsync(Action<HotkeyCaptureEvent> sink, Action stopOwner)
+    // the reason when capture could not start, otherwise null
+    public async Task<string?> BeginAsync(Action<HotkeyCaptureEvent> sink, Action stopOwner)
     {
         _stopOwner?.Invoke();
 
@@ -26,8 +27,10 @@ public sealed class HotkeyCapture(IInputBackend backend, Func<bool> isEnabled, A
             }
             catch (Exception ex)
             {
-                reportFailure(Localizer.Instance.Format("Status_StartFailed", ex.Message));
-                return false;
+                var failure = Localizer.Instance.Format("Status_StartFailed", ex.Message);
+                _stopOwner = stopOwner;
+                reportFailure(failure);
+                return failure;
             }
 
             _startedForRecording = true;
@@ -35,7 +38,7 @@ public sealed class HotkeyCapture(IInputBackend backend, Func<bool> isEnabled, A
 
         _stopOwner = stopOwner;
         backend.BeginHotkeyCapture(sink);
-        return true;
+        return null;
     }
 
     public void End()

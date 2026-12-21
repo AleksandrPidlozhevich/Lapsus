@@ -2,6 +2,8 @@ using Lapsus.Startup;
 using Microsoft.Win32;
 using System;
 using System.Diagnostics;
+using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
@@ -46,6 +48,9 @@ internal static class ManagedDeviceProbe
 
             if (OperatingSystem.IsWindows())
                 return DetectWindows();
+
+            if (OperatingSystem.IsLinux())
+                return DetectLinux();
 
             return OperatingSystem.IsMacOS() ? DetectMacOs() : DeviceOwnership.Unknown;
         }
@@ -136,6 +141,22 @@ internal static class ManagedDeviceProbe
 
         return enrollment is null ? DeviceOwnership.Unknown : DeviceOwnership.Personal;
     }
+
+    // Ubuntu Pro is no sign of a company: private people get it free
+    [SupportedOSPlatform("linux")]
+    private static DeviceOwnership DetectLinux() => LinuxIsManaged(
+        RunTool("/usr/sbin/realm", "list"),
+        "/etc/authd/brokers.d",
+        // the unit refuses to start on a computer that is not registered with Landscape
+        RunTool("/usr/bin/systemctl", "is-active landscape-client"))
+        ? DeviceOwnership.Managed
+        : DeviceOwnership.Personal;
+
+    // a domain (Active Directory, FreeIPA), sign-in with a company account (authd), or Landscape
+    internal static bool LinuxIsManaged(string? joinedRealms, string signInBrokers, string? landscape) =>
+        !string.IsNullOrWhiteSpace(joinedRealms)
+        || (Directory.Exists(signInBrokers) && Directory.EnumerateFiles(signInBrokers, "*.conf").Any())
+        || landscape?.Trim() == "active";
 
     private static string? RunTool(string fileName, string arguments)
     {

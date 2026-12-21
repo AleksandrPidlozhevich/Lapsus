@@ -74,10 +74,10 @@
     <value>Klávesová skratka vždy prepne jazyk. Toto platí len pre auto po medzerníku a opravu výberu.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Klávesová skratka vždy prepne rozloženie</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Keď nie je čo opraviť, skratka aj tak prepne na ďalšie nainštalované rozloženie.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Spúšťať po prihlásení</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Zabudnúť naučené ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Rozšírenie GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Ukazuje aplikácii Lapsus okno v popredí a rozloženie a dáva jej prístup ku klávesnici.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus pre Linux potrebuje prostredie GNOME a vlastné rozšírenie GNOME. Po inštalácii sa raz odhláste a znova prihláste a potom stlačte tlačidlo tu. Stav sa aktualizuje sám.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus nemá prístup ku klávesnici. Preinštalujte balík .deb a reštartujte počítač.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Rozšírenie Lapsus pre GNOME nebeží. Raz sa odhláste a znova prihláste a potom ho povoľte v nastaveniach Lapsus. Iné prostredia nie sú podporované.</value>
   </data>
 </root>

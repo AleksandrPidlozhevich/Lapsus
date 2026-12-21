@@ -74,10 +74,10 @@
     <value>A gyorsbillentyű mindig váltja a nyelvet. Ez csak a Szóköz utáni automatikus javításra és a kijelölés javítására vonatkozik.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>A gyorsbillentyű mindig vált kiosztást</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Ha nincs mit javítani, a gyorsbillentyű akkor is a következő telepített kiosztásra vált.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Indítás bejelentkezéskor</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Tanultak elfelejtése ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-bővítmény</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Megmutatja a Lapsusnak az aktív ablakot és a kiosztást, és hozzáférést ad a billentyűzethez.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>A Linuxos Lapsushoz a GNOME asztali környezet és a saját GNOME-bővítménye kell. Telepítés után egyszer jelentkezzen ki, majd be, és nyomja meg itt a gombot. Az állapot magától frissül.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>A Lapsus nem fér hozzá a billentyűzethez. Telepítse újra a .deb csomagot, és indítsa újra a számítógépet.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>A Lapsus GNOME-bővítménye nem fut. Egyszer jelentkezzen ki, majd be, és engedélyezze a Lapsus beállításaiban. Más asztali környezet nem támogatott.</value>
   </data>
 </root>

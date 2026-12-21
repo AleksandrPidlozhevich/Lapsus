@@ -74,10 +74,10 @@
     <value>Le raccourci change toujours la langue. Ceci ne s'applique qu'à l'auto après Espace et à la correction de la sélection.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Le raccourci change toujours la disposition</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Même s'il n'y a rien à corriger, le raccourci passe à la disposition installée suivante.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Lancer à l'ouverture de session</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Oublier ce qui a été appris ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Extension GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Indique à Lapsus la fenêtre active et la disposition, et lui donne accès au clavier.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus pour Linux a besoin du bureau GNOME et de sa propre extension GNOME. Après l’installation, fermez la session et rouvrez-la une fois, puis appuyez sur le bouton ici. L’état se met à jour tout seul.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus n’a pas accès au clavier. Réinstallez le paquet .deb et redémarrez l’ordinateur.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>L’extension Lapsus pour GNOME ne fonctionne pas. Fermez la session et rouvrez-la une fois, puis autorisez-la dans les réglages de Lapsus. Les autres bureaux ne sont pas pris en charge.</value>
   </data>
 </root>

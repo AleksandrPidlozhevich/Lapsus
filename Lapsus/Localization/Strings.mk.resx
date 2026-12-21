@@ -74,10 +74,10 @@
     <value>Кратенката секогаш го менува јазикот. Ова важи само за авто по празно и поправка на означеното.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Кратенката секогаш го менува распоредот</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Кога нема што да се поправи, кратенката сепак преминува на следниот инсталиран распоред.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Стартувај при најава</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Заборави го наученото ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Проширување за GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Му го покажува на Lapsus активниот прозорец и распоредот и му дава пристап до тастатурата.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus за Linux бара работна околина GNOME и сопствено проширување за GNOME. По инсталирањето одјавете се и најавете се повторно, па притиснете го копчето тука. Статусот се ажурира сам.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus нема пристап до тастатурата. Преинсталирајте го пакетот .deb и рестартирајте го компјутерот.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Проширувањето на Lapsus за GNOME не работи. Одјавете се и најавете се повторно еднаш, па дозволете го во поставките на Lapsus. Други работни околини не се поддржани.</value>
   </data>
 </root>

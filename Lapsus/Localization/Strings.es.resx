@@ -74,10 +74,10 @@
     <value>La tecla de acceso siempre cambia el idioma. Esto solo aplica al auto después de Espacio y a corregir la selección.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>La tecla de acceso siempre cambia la distribución</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Aunque no haya nada que corregir, la tecla de acceso pasa a la siguiente distribución instalada.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Iniciar al iniciar sesión</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Olvidar lo aprendido ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Extensión de GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Muestra a Lapsus la ventana activa y la distribución, y le da acceso al teclado.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus para Linux necesita el escritorio GNOME y su propia extensión de GNOME. Después de instalar Lapsus, cierra la sesión y vuelve a entrar una vez, y pulsa el botón aquí. El estado se actualiza solo.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus no tiene acceso al teclado. Reinstala el paquete .deb y reinicia el ordenador.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>La extensión de Lapsus para GNOME no está en marcha. Cierra la sesión y vuelve a entrar una vez, y luego permítela en los ajustes de Lapsus. No se admiten otros escritorios.</value>
   </data>
 </root>

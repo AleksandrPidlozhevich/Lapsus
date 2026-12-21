@@ -74,10 +74,10 @@
     <value>Genvejen skifter altid sprog. Dette gælder kun auto efter Mellemrum og rettelse af markeringen.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Genvejen skifter altid layout</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Når der ikke er noget at rette, skifter genvejen stadig til det næste installerede layout.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Start ved login</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Glem det lærte ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>GNOME-udvidelse</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Viser Lapsus det aktive vindue og layoutet og giver adgang til tastaturet.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus til Linux kræver GNOME-skrivebordet og sin egen GNOME-udvidelse. Log ud og ind igen én gang efter installationen, og tryk så på knappen her. Status opdateres af sig selv.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus har ikke adgang til tastaturet. Geninstaller .deb-pakken, og genstart computeren.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Lapsus-udvidelsen til GNOME kører ikke. Log ud og ind igen én gang, og tillad den så i Lapsus-indstillingerne. Andre skrivebordsmiljøer understøttes ikke.</value>
   </data>
 </root>

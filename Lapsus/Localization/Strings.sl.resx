@@ -74,10 +74,10 @@
     <value>Bližnjica vedno zamenja jezik. To velja samo za samodejno po preslednici in popravek izbora.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Bližnjica vedno preklopi razporeditev</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Tudi če ni ničesar za popraviti, bližnjica preklopi na naslednjo nameščeno razporeditev.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Zaženi ob prijavi</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Pozabi naučeno ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Razširitev GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Lapsusu pokaže okno v ospredju in razporeditev ter mu omogoči dostop do tipkovnice.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Lapsus za Linux potrebuje namizje GNOME in svojo razširitev GNOME. Po namestitvi se enkrat odjavite in znova prijavite, nato pritisnite gumb tukaj. Stanje se posodobi samo.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus nima dostopa do tipkovnice. Znova namestite paket .deb in znova zaženite računalnik.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Razširitev Lapsus za GNOME ne deluje. Enkrat se odjavite in znova prijavite, nato jo dovolite v nastavitvah Lapsus. Druga namizja niso podprta.</value>
   </data>
 </root>

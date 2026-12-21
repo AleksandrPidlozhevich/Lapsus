@@ -1,10 +1,10 @@
 using Lapsus.Core.Input;
-using System.Runtime.Versioning;
 using static Lapsus.Input.NativeMethods;
 
 namespace Lapsus.Input;
 
-[SupportedOSPlatform("windows")]
+// Linux turns its keys into virtual keys first and uses this too; only the VK_ constants come from Windows
+#pragma warning disable CA1416
 internal sealed class WindowsModifierKeys
 {
     public bool Shift { get; private set; }

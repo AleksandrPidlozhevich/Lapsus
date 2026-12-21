@@ -74,10 +74,10 @@
     <value>מקש הקיצור תמיד מחליף את השפה. זה חל רק על תיקון אוטומטי אחרי רווח ועל תיקון הבחירה.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>מקש הקיצור תמיד מחליף את הפריסה</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>גם כשאין מה לתקן, מקש הקיצור עובר לפריסה המותקנת הבאה.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>הפעלה עם הכניסה למחשב</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>לשכוח את מה שנלמד ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>הרחבת GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>מראה ל-Lapsus את החלון הפעיל ואת הפריסה ונותנת לו גישה למקלדת.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>‏Lapsus ל-Linux זקוק לשולחן העבודה GNOME ולהרחבת GNOME משלו. אחרי ההתקנה יש להתנתק ולהתחבר מחדש פעם אחת, ואז ללחוץ על הכפתור כאן. המצב מתעדכן מעצמו.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>‏ל-Lapsus אין גישה למקלדת. יש להתקין מחדש את חבילת ה-deb ולהפעיל מחדש את המחשב.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>הרחבת Lapsus ל-GNOME אינה פועלת. יש להתנתק ולהתחבר מחדש פעם אחת, ואז לאשר אותה בהגדרות Lapsus. שולחנות עבודה אחרים אינם נתמכים.</value>
   </data>
 </root>

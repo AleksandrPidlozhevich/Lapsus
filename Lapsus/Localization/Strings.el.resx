@@ -74,10 +74,10 @@
     <value>Η συντόμευση αλλάζει πάντα τη γλώσσα. Αυτό ισχύει μόνο για αυτόματο μετά το Διάστημα και τη διόρθωση της επιλογής.</value>
   </data>
   <data name="HotkeyCyclesLayout" xml:space="preserve">
-    <value>Hotkey always switches the layout</value>
+    <value>Η συντόμευση αλλάζει πάντα τη διάταξη</value>
   </data>
   <data name="HotkeyCyclesLayout_Hint" xml:space="preserve">
-    <value>With nothing to correct, the hotkey still switches to the next installed layout.</value>
+    <value>Όταν δεν υπάρχει τίποτα για διόρθωση, η συντόμευση περνά και πάλι στην επόμενη εγκατεστημένη διάταξη.</value>
   </data>
   <data name="StartAtLogin" xml:space="preserve">
     <value>Εκκίνηση κατά τη σύνδεση</value>
@@ -1251,5 +1251,20 @@
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
     <value>Ξέχασε όσα έμαθε ({0})</value>
+  </data>
+  <data name="Perm_LinuxExtension" xml:space="preserve">
+    <value>Επέκταση GNOME</value>
+  </data>
+  <data name="Perm_LinuxExtension_Why" xml:space="preserve">
+    <value>Δείχνει στο Lapsus το ενεργό παράθυρο και τη διάταξη και του δίνει πρόσβαση στο πληκτρολόγιο.</value>
+  </data>
+  <data name="Perm_Explain_Linux" xml:space="preserve">
+    <value>Το Lapsus για Linux χρειάζεται την επιφάνεια εργασίας GNOME και τη δική του επέκταση GNOME. Μετά την εγκατάσταση αποσυνδεθείτε και συνδεθείτε ξανά μία φορά και πατήστε το κουμπί εδώ. Η κατάσταση ενημερώνεται μόνη της.</value>
+  </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Το Lapsus δεν έχει πρόσβαση στο πληκτρολόγιο. Εγκαταστήστε ξανά το πακέτο .deb και επανεκκινήστε τον υπολογιστή.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Η επέκταση του Lapsus για το GNOME δεν εκτελείται. Αποσυνδεθείτε και συνδεθείτε ξανά μία φορά και μετά επιτρέψτε την στις ρυθμίσεις του Lapsus. Άλλα περιβάλλοντα εργασίας δεν υποστηρίζονται.</value>
   </data>
 </root>

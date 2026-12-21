@@ -24,7 +24,7 @@ public sealed class AppUpdater
 
     private UpdateInfo? _pending;
 
-    public static bool CanSelfUpdate => !PackageIdentity.IsPackaged;
+    public static bool CanSelfUpdate => !PackageIdentity.IsPackaged && !OperatingSystem.IsLinux();
 
     private static UpdateManager? TryCreate()
     {

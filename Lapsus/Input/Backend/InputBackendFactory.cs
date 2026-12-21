@@ -13,6 +13,8 @@ internal static class InputBackendFactory
             return new WindowsInputBackend(corrector, excludedApps);
         if (OperatingSystem.IsMacOS())
             return new MacOSInputBackend(corrector, excludedApps);
+        if (OperatingSystem.IsLinux())
+            return new LinuxInputBackend(corrector, excludedApps);
         return new NullInputBackend();
     }
 
