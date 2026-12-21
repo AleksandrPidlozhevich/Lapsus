@@ -278,25 +278,23 @@
                                          AutomationProperties.Name="{Binding L[Model_SearchLabel]}" />
                                 <!-- TabControl has no footer slot; the window puts the sidebar footer in Tag. -->
                                 <ContentPresenter DockPanel.Dock="Bottom" Content="{TemplateBinding Tag}" />
-                                <Grid>
-                                    <!-- Capped, so a taller window leaves free space below the list instead of inflating its rows. -->
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="*" MaxHeight="396" />
-                                    </Grid.RowDefinitions>
-                                    <!-- One highlight that glides to the clicked item (moved from code-behind). -->
-                                    <Border Name="PART_Indicator" VerticalAlignment="Top" IsHitTestVisible="False"
-                                            CornerRadius="6" Background="{DynamicResource LapsusRowBrush}">
-                                        <Border.RenderTransform>
-                                            <TranslateTransform />
-                                        </Border.RenderTransform>
-                                        <!-- The logo's "L" corner, framing the open section. -->
-                                        <Border Width="30" HorizontalAlignment="Left"
-                                                BorderThickness="2,0,0,2" CornerRadius="0,0,0,6"
-                                                BorderBrush="{DynamicResource LapsusSelectionBrush}" />
-                                    </Border>
-                                    <ItemsPresenter Name="PART_ItemsPresenter"
-                                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
-                                </Grid>
+                                <ScrollViewer Name="PART_SectionsScroll" HorizontalScrollBarVisibility="Disabled">
+                                    <Panel>
+                                        <!-- One highlight that glides to the clicked item (moved from code-behind). -->
+                                        <Border Name="PART_Indicator" VerticalAlignment="Top" IsHitTestVisible="False"
+                                                CornerRadius="6" Background="{DynamicResource LapsusRowBrush}">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform />
+                                            </Border.RenderTransform>
+                                            <!-- The logo's "L" corner, framing the open section. -->
+                                            <Border Width="30" HorizontalAlignment="Left"
+                                                    BorderThickness="2,0,0,2" CornerRadius="0,0,0,6"
+                                                    BorderBrush="{DynamicResource LapsusSelectionBrush}" />
+                                        </Border>
+                                        <ItemsPresenter Name="PART_ItemsPresenter"
+                                                        ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                    </Panel>
+                                </ScrollViewer>
                             </DockPanel>
                         </Border>
                         <ContentPresenter Name="PART_SelectedContentHost"
@@ -307,9 +305,13 @@
             </Setter>
         </Style>
 
+        <!-- Fluent leaves 2px under the list, which would keep the "more below" fade on at its very end. -->
+        <Style Selector="TabControl.settings[TabStripPlacement=Top] /template/ ItemsPresenter#PART_ItemsPresenter">
+            <Setter Property="Margin" Value="0" />
+        </Style>
         <Style Selector="TabControl.settings > TabItem">
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="MinHeight" Value="40" />
             <Setter Property="Padding" Value="10,8" />
             <Setter Property="Template">
                 <ControlTemplate>
@@ -364,6 +366,7 @@
         </Style>
         <!-- Sections the search did not find fold away; their own IsVisible bindings stay untouched. -->
         <Style Selector="TabControl.settings > TabItem.filteredOut">
+            <Setter Property="MinHeight" Value="0" />
             <Setter Property="MaxHeight" Value="0" />
             <Setter Property="ClipToBounds" Value="True" />
             <Setter Property="IsHitTestVisible" Value="False" />
@@ -672,8 +675,7 @@
             </TabControl.Tag>
             <TabControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <!-- Rows share the sidebar height, so the list reaches the footer. -->
-                    <UniformGrid Columns="1" />
+                    <StackPanel />
                 </ItemsPanelTemplate>
             </TabControl.ItemsPanel>
 
@@ -980,7 +982,11 @@
                                 <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                                     <TextBox Grid.Column="0" Text="{Binding Exclusions.NewExcludedApp, Mode=TwoWay}"
                                              PlaceholderText="{Binding L[ExcludedApps_Placeholder]}"
-                                             HorizontalAlignment="Stretch" />
+                                             HorizontalAlignment="Stretch">
+                                        <TextBox.KeyBindings>
+                                            <KeyBinding Gesture="Enter" Command="{Binding Exclusions.AddExcludedAppCommand}" />
+                                        </TextBox.KeyBindings>
+                                    </TextBox>
                                     <Button Grid.Column="1" Content="{Binding L[Add_Label]}"
                                             Margin="8,0,0,0" Command="{Binding Exclusions.AddExcludedAppCommand}" />
                                 </Grid>

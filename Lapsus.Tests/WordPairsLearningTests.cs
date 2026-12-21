@@ -46,6 +46,17 @@ public class WordPairsLearningTests
         Assert.Equal((4, "ten "), Assert.Single(backend.Injected));
     }
 
+    [Fact]
+    public void Posted_fixes_run_even_if_another_thread_touched_the_dispatcher_first()
+    {
+        var other = new Thread(() => UiThread.BindToThisThread());
+        other.Start();
+        other.Join();
+        Assert.False(Dispatcher.UIThread.CheckAccess());
+
+        Without_learned_pairs_the_dictionary_s_pick_stands();
+    }
+
     private sealed class TypoCorrector : IPhraseCorrector
     {
         public bool IsReady => true;
