@@ -27,6 +27,9 @@ internal sealed class Program
         if (instance is null)
             return 0;
 
+        if (OperatingSystem.IsWindows())
+            VcRuntime.Load();
+
         CrashLog.BeginSession(typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "?");
 
         try

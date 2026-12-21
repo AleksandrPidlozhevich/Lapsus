@@ -51,6 +51,8 @@ expected for a self-built copy — right-click the app and choose "Open" to bypa
    - **PowerShell 7** (`pwsh`) — the modern one, if you have it installed.
    - **Windows PowerShell 5** (`powershell`) — the one already on every Windows machine,
      listed in the Start menu as "Windows PowerShell". Nothing extra to install.
+   You also need **Visual Studio** or its free **Build Tools** with the C++ build tools: the script
+   takes the Visual C++ runtime files from there and puts them in the installer.
 2. Go to the project folder, for example:
    ```
    cd C:\Users\<you>\RiderProjects\Lapsus

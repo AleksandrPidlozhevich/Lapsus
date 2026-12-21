@@ -45,6 +45,7 @@ public sealed partial class AboutViewModel : ObservableObject
         new("Svg.Controls.Skia.Avalonia 12.0.0.17", "MIT", "https://github.com/wieslawsoltes/Svg.Skia"),
         new("Velopack 1.2.0", "MIT", "https://github.com/velopack/velopack"),
         new(OnnxGenAiCredit, "MIT", "https://github.com/microsoft/onnxruntime-genai"),
+        new("Microsoft Visual C++ Runtime", "Microsoft Software License", "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist"),
         new("SymSpell 6.7.3", "MIT", "https://github.com/wolfgarbe/symspell"),
         new("Whisper.net 1.9.1", "MIT", "https://github.com/sandrohanea/whisper.net"),
         new("whisper.cpp", "MIT", "https://github.com/ggml-org/whisper.cpp"),

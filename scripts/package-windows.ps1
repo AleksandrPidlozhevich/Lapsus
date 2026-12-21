@@ -61,6 +61,8 @@ dotnet publish (Join-Path $root 'Lapsus\Lapsus.csproj') -c Release -r $Rid --sel
     -p:PublishSingleFile=false -p:PublishReadyToRun=true -o $publishDir
 if ($LASTEXITCODE -ne 0) { Write-Error "dotnet publish failed ($LASTEXITCODE)" }
 
+& (Join-Path $PSScriptRoot 'add-vc-runtime.ps1') -Rid $Rid -Destination $publishDir
+
 Write-Host '==> vpk pack'
 # --shortcuts StartMenuRoot: Lapsus lives in the tray, so a desktop icon is clutter for something you
 # launch once. Note the tempting `Startup` value is deliberately NOT used — the app has its own "run at
