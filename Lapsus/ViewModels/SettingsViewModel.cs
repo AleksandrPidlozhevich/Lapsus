@@ -73,7 +73,7 @@ public partial class SettingsViewModel : ViewModelBase
         });
         Shortcuts = new ShortcutsViewModel(
             backend, store, settings, supported, capture, () => Voice?.RefreshLabels(), UpdateStatus);
-        Updates = new UpdatesViewModel(updater, message => StatusText = message);
+        Updates = new UpdatesViewModel(updater, message => FlashStatus(message, TimeSpan.FromSeconds(8)));
         Appearance = new AppearanceViewModel(store, settings);
 
         _enabled = settings.Enabled;
@@ -458,11 +458,12 @@ public partial class SettingsViewModel : ViewModelBase
     public string TrySample => OnboardingViewModel.SampleFor(LayoutLanguages());
 
     // Brief "Saved" in the status bar after the user changes something; the usual status comes back after.
-    public void FlashSaved()
+    public void FlashSaved() => FlashStatus(L["Status_Saved"] + " ✓", TimeSpan.FromSeconds(2));
+
+    private void FlashStatus(string message, TimeSpan time)
     {
-        var saved = L["Status_Saved"] + " ✓";
-        StatusText = saved;
-        DispatcherTimer.RunOnce(() => { if (StatusText == saved) UpdateStatus(); }, TimeSpan.FromSeconds(2));
+        StatusText = message;
+        DispatcherTimer.RunOnce(() => { if (StatusText == message) UpdateStatus(); }, time);
     }
 
     public event Action? SettingsSaved
