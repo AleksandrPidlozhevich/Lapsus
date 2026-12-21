@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Lapsus for Linux needs the GNOME desktop and its own GNOME extension. After installing Lapsus, log out and back in once, then press the button here. The status updates by itself.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus has no access to the keyboard. Reinstall the .deb package and restart the computer.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>The Lapsus extension for GNOME isn't running. Log out and back in once, then allow it in Lapsus settings. Other desktops are not supported.</value>
+  </data>
 </root>

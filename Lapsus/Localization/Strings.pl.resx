@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Lapsus dla systemu Linux wymaga środowiska GNOME i własnego rozszerzenia GNOME. Po instalacji wyloguj się i zaloguj ponownie, a potem naciśnij przycisk tutaj. Stan odświeża się sam.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus nie ma dostępu do klawiatury. Zainstaluj ponownie pakiet .deb i uruchom ponownie komputer.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Rozszerzenie Lapsus dla GNOME nie działa. Wyloguj się i zaloguj ponownie, a potem zezwól na nie w ustawieniach Lapsus. Inne środowiska nie są obsługiwane.</value>
+  </data>
 </root>

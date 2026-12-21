@@ -1,4 +1,5 @@
 using Lapsus.Audio;
+using Lapsus.Localization;
 using System;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
@@ -46,10 +47,16 @@ internal static class SystemPermissions
         };
     }
 
+    public static string? LinuxProblem =>
+        !OperatingSystem.IsLinux() ? null
+        : !LinuxKeyDevices.HasAccess() ? Localizer.Instance["Status_LinuxKeyboardAccess"]
+        : !LinuxShell.Instance.IsAvailable ? Localizer.Instance["Status_LinuxExtension"]
+        : null;
+
     // once asked, macOS never shows its dialog again, so System Settings opens instead
-    public static void Request(PermissionKind kind)
+    public static Task Request(PermissionKind kind)
     {
-        Task.Run(() =>
+        return Task.Run(() =>
         {
             if (OperatingSystem.IsMacOS())
                 RequestOnMac(kind);

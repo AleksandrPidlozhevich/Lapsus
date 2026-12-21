@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Lapsus per Linux richiede il desktop GNOME e la propria estensione GNOME. Dopo l’installazione esci dalla sessione e rientra una volta, poi premi il pulsante qui. Lo stato si aggiorna da solo.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus non ha accesso alla tastiera. Reinstalla il pacchetto .deb e riavvia il computer.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>L’estensione di Lapsus per GNOME non è in esecuzione. Esci dalla sessione e rientra una volta, poi consentila nelle impostazioni di Lapsus. Gli altri desktop non sono supportati.</value>
+  </data>
 </root>

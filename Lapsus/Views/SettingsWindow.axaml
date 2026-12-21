@@ -589,7 +589,7 @@
                 Padding="20,10">
             <Grid ColumnDefinitions="Auto,*,Auto,Auto">
 
-                <Ellipse Grid.Column="0" Classes="statusDot" Classes.on="{Binding Enabled}"
+                <Ellipse Grid.Column="0" Classes="statusDot" Classes.on="{Binding IsWorking}"
                          Width="8" Height="8" Margin="0,0,10,0" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1" Text="{Binding StatusText}"
                            ToolTip.Tip="{Binding StatusText}"

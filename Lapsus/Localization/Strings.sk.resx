@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Lapsus pre Linux potrebuje prostredie GNOME a vlastné rozšírenie GNOME. Po inštalácii sa raz odhláste a znova prihláste a potom stlačte tlačidlo tu. Stav sa aktualizuje sám.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus nemá prístup ku klávesnici. Preinštalujte balík .deb a reštartujte počítač.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Rozšírenie Lapsus pre GNOME nebeží. Raz sa odhláste a znova prihláste a potom ho povoľte v nastaveniach Lapsus. Iné prostredia nie sú podporované.</value>
+  </data>
 </root>

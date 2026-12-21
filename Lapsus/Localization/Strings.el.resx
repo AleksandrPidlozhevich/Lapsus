@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Το Lapsus για Linux χρειάζεται την επιφάνεια εργασίας GNOME και τη δική του επέκταση GNOME. Μετά την εγκατάσταση αποσυνδεθείτε και συνδεθείτε ξανά μία φορά και πατήστε το κουμπί εδώ. Η κατάσταση ενημερώνεται μόνη της.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Το Lapsus δεν έχει πρόσβαση στο πληκτρολόγιο. Εγκαταστήστε ξανά το πακέτο .deb και επανεκκινήστε τον υπολογιστή.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Η επέκταση του Lapsus για το GNOME δεν εκτελείται. Αποσυνδεθείτε και συνδεθείτε ξανά μία φορά και μετά επιτρέψτε την στις ρυθμίσεις του Lapsus. Άλλα περιβάλλοντα εργασίας δεν υποστηρίζονται.</value>
+  </data>
 </root>

@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Lapsus för Linux kräver skrivbordsmiljön GNOME och ett eget GNOME-tillägg. Logga ut och in igen en gång efter installationen och tryck sedan på knappen här. Statusen uppdateras av sig själv.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus har inte åtkomst till tangentbordet. Installera om .deb-paketet och starta om datorn.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Lapsus-tillägget för GNOME körs inte. Logga ut och in igen en gång och tillåt det sedan i Lapsus inställningar. Andra skrivbordsmiljöer stöds inte.</value>
+  </data>
 </root>

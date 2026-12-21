@@ -97,15 +97,20 @@ internal sealed class LinuxInputBackend : InputBackendBase<LinuxFocus>
         try
         {
             // subscribed first, so a change of layouts meanwhile is not missed
-            if (!LinuxKeyDevices.HasAccess() || !TryLoadKeyboard())
-                throw new InvalidOperationException(Localizer.Instance["Perm_Explain_Linux"]);
+            var loaded = TryLoadKeyboard();
+            if (!LinuxKeyDevices.HasAccess())
+                throw new InvalidOperationException(Localizer.Instance["Status_LinuxKeyboardAccess"]);
+            if (!loaded)
+                throw new InvalidOperationException(Localizer.Instance["Status_LinuxExtension"]);
 
             _devices.Paused = !_shell.IsAvailable;
             _devices.Start();
         }
-        catch
+        catch (Exception ex)
         {
             Unsubscribe();
+            CaptureLog.Write($"Capture did not start (keyboard access: {LinuxKeyDevices.HasAccess()}, " +
+                             $"GNOME extension: {_shell.IsAvailable}): {ex.Message}");
             throw;
         }
 

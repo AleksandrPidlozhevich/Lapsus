@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Linux용 Lapsus에는 GNOME 데스크톱과 전용 GNOME 확장이 필요합니다. 설치 후 한 번 로그아웃했다가 다시 로그인한 다음 여기의 버튼을 누르세요. 상태는 자동으로 갱신됩니다.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus가 키보드에 접근할 수 없습니다. .deb 패키지를 다시 설치하고 컴퓨터를 다시 시작하세요.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>GNOME용 Lapsus 확장이 실행되고 있지 않습니다. 한 번 로그아웃했다가 다시 로그인한 다음 Lapsus 설정에서 허용하세요. 다른 데스크톱은 지원되지 않습니다.</value>
+  </data>
 </root>

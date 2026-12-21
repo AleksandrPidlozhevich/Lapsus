@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Lapsus за Linux бара работна околина GNOME и сопствено проширување за GNOME. По инсталирањето одјавете се и најавете се повторно, па притиснете го копчето тука. Статусот се ажурира сам.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>Lapsus нема пристап до тастатурата. Преинсталирајте го пакетот .deb и рестартирајте го компјутерот.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Проширувањето на Lapsus за GNOME не работи. Одјавете се и најавете се повторно еднаш, па дозволете го во поставките на Lapsus. Други работни околини не се поддржани.</value>
+  </data>
 </root>

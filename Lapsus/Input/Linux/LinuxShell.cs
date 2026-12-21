@@ -282,10 +282,15 @@ internal sealed class LinuxShell
                 RedirectStandardOutput = true, RedirectStandardError = true
             });
             var output = process?.StandardOutput.ReadToEnd();
-            return process is not null && process.WaitForExit(3000) && process.ExitCode == 0 ? output : null;
+            if (process is not null && process.WaitForExit(3000) && process.ExitCode == 0)
+                return output;
+
+            CaptureLog.Write($"{tool} {arguments[0]} failed: {process?.StandardError.ReadToEnd().Trim()}");
+            return null;
         }
-        catch (System.ComponentModel.Win32Exception)
+        catch (System.ComponentModel.Win32Exception ex)
         {
+            CaptureLog.Write($"{tool} could not be run: {ex.Message}");
             return null;
         }
     }

@@ -6,6 +6,7 @@ using Lapsus.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Lapsus.ViewModels;
 
@@ -13,6 +14,7 @@ public sealed partial class PermissionItem : ObservableObject
 {
     private readonly string _key;
     private readonly Action _asked;
+    private bool _requestFailed;
 
     internal PermissionItem(PermissionKind kind, string key, Action asked)
     {
@@ -24,7 +26,7 @@ public sealed partial class PermissionItem : ObservableObject
     internal PermissionKind Kind { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsGranted), nameof(IsMissing), nameof(StatusText), nameof(ActionText))]
+    [NotifyPropertyChangedFor(nameof(IsGranted), nameof(IsMissing), nameof(StatusText), nameof(ActionText), nameof(Why))]
     private PermissionState _state = PermissionState.Granted;
 
     [ObservableProperty]
@@ -37,7 +39,8 @@ public sealed partial class PermissionItem : ObservableObject
 
     public string Title => Localizer.Instance[$"Perm_{_key}"];
 
-    public string Why => Localizer.Instance[$"Perm_{_key}_Why"];
+    public string Why =>
+        (_requestFailed ? SystemPermissions.LinuxProblem : null) ?? Localizer.Instance[$"Perm_{_key}_Why"];
 
     public string StatusText => Localizer.Instance[State switch
     {
@@ -51,10 +54,19 @@ public sealed partial class PermissionItem : ObservableObject
     internal void RefreshText() => OnPropertyChanged(string.Empty);
 
     [RelayCommand]
-    private void Allow()
+    private async Task AllowAsync()
     {
-        SystemPermissions.Request(Kind);
+        var request = SystemPermissions.Request(Kind);
         _asked();
+        if (!OperatingSystem.IsLinux())
+            return;
+
+        await request.ConfigureAwait(true);
+        // the shell starts the extension a moment after the command returns
+        await Task.Delay(TimeSpan.FromSeconds(1)).ConfigureAwait(true);
+        _asked();
+        _requestFailed = !IsGranted;
+        OnPropertyChanged(nameof(Why));
     }
 }
 

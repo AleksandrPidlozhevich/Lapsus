@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>Lapsus для Linux нужны рабочий стол GNOME и собственное расширение GNOME. После установки Lapsus один раз выйдите из сеанса и войдите снова, затем нажмите кнопку здесь. Статус обновляется сам.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>У Lapsus нет доступа к клавиатуре. Переустановите пакет .deb и перезагрузите компьютер.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>Расширение Lapsus для GNOME не работает. Один раз выйдите из сеанса и войдите снова, затем разрешите его в настройках Lapsus. Другие рабочие столы не поддерживаются.</value>
+  </data>
 </root>

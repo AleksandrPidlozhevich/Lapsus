@@ -1261,4 +1261,10 @@
   <data name="Perm_Explain_Linux" xml:space="preserve">
     <value>‏Lapsus ל-Linux זקוק לשולחן העבודה GNOME ולהרחבת GNOME משלו. אחרי ההתקנה יש להתנתק ולהתחבר מחדש פעם אחת, ואז ללחוץ על הכפתור כאן. המצב מתעדכן מעצמו.</value>
   </data>
+  <data name="Status_LinuxKeyboardAccess" xml:space="preserve">
+    <value>‏ל-Lapsus אין גישה למקלדת. יש להתקין מחדש את חבילת ה-deb ולהפעיל מחדש את המחשב.</value>
+  </data>
+  <data name="Status_LinuxExtension" xml:space="preserve">
+    <value>הרחבת Lapsus ל-GNOME אינה פועלת. יש להתנתק ולהתחבר מחדש פעם אחת, ואז לאשר אותה בהגדרות Lapsus. שולחנות עבודה אחרים אינם נתמכים.</value>
+  </data>
 </root>

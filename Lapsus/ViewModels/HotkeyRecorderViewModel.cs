@@ -26,13 +26,17 @@ public sealed partial class HotkeyRecorderViewModel : ViewModelBase
 
     [ObservableProperty] private bool _isRejected;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PromptText))]
+    private string? _failure;
+
     public string RecordLabel => Localizer.Instance["HotkeyRecord_Button"];
 
     public string CancelLabel => Localizer.Instance["HotkeyRecord_Cancel"];
 
     public string HintText => Localizer.Instance["HotkeyRecord_Hint"];
 
-    public string PromptText => Localizer.Instance[IsRejected ? "HotkeyRecord_NeedModifier" : "HotkeyRecord_Prompt"];
+    public string PromptText => Failure ?? Localizer.Instance[IsRejected ? "HotkeyRecord_NeedModifier" : "HotkeyRecord_Prompt"];
 
     partial void OnIsRejectedChanged(bool value)
     {
@@ -46,15 +50,17 @@ public sealed partial class HotkeyRecorderViewModel : ViewModelBase
             return;
 
         IsRecording = true;
-        var started = await _capture.BeginAsync(OnCapture, Stop).ConfigureAwait(true);
-        if (started && IsRecording)
-            return;
-
-        // cancelled while the backend was still starting
-        if (started)
+        var failure = await _capture.BeginAsync(OnCapture, Stop).ConfigureAwait(true);
+        if (IsRecording)
+        {
+            Failure = failure;
+            IsRejected = failure is not null;
+        }
+        else if (failure is null)
+        {
+            // cancelled while the backend was still starting
             _capture.End();
-
-        IsRecording = false;
+        }
     }
 
     [RelayCommand]
@@ -70,6 +76,7 @@ public sealed partial class HotkeyRecorderViewModel : ViewModelBase
 
         IsRecording = false;
         IsRejected = false;
+        Failure = null;
         HeldKeys.Clear();
         _capture.End();
     }

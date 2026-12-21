@@ -119,12 +119,16 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
         BackspaceTypingBuffer(withModifier);
     }
 
-    public override bool IsRunning => true;
+    public string? StartFailure { get; init; }
+
+    public override bool IsRunning => StartFailure is null;
 
     public override bool SkipPasswordFields { get; set; }
 
     public override void Start()
     {
+        if (StartFailure is not null)
+            throw new InvalidOperationException(StartFailure);
     }
 
     public override void Stop()
