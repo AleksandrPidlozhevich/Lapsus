@@ -84,6 +84,8 @@ foreach ($arch in $architectures) {
         -p:PublishSingleFile=false -o $layout
     if ($LASTEXITCODE -ne 0) { Write-Error "dotnet publish failed ($LASTEXITCODE)" }
 
+    & (Join-Path $PSScriptRoot 'add-vc-runtime.ps1') -Rid $rid -Destination $layout
+
     Write-Host "==> Layout ($arch)"
     Copy-Item (Join-Path $storeDir 'Assets') $layout -Recurse
     $manifest = $template -replace '\{\{Version\}\}', $packageVersion -replace '\{\{Architecture\}\}', $arch

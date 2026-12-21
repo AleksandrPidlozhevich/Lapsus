@@ -17,6 +17,7 @@ a dependency is added or dropped in `Lapsus.csproj`, both are part of the same e
 | [Svg.Controls.Skia.Avalonia](https://github.com/wieslawsoltes/Svg.Skia) 12.0.0.17 | MIT | Copyright (c) 2020 Wiesław Šoltés |
 | [Velopack](https://github.com/velopack/velopack) 1.2.0 | MIT | Copyright (c) 2021 Caelan Sayler; Copyright (c) 2024 Velopack Ltd. |
 | [ONNX Runtime GenAI](https://github.com/microsoft/onnxruntime-genai) | MIT | Copyright (c) Microsoft Corporation |
+| [Microsoft Visual C++ Runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (Windows builds only) | Microsoft Software License Terms (Visual Studio Distributable Code) | © Microsoft Corporation. All rights reserved. |
 | [SymSpell](https://github.com/wolfgarbe/symspell) 6.7.3 | MIT | Copyright (c) 2018 Wolf Garbe |
 | [WeCantSpell.Hunspell](https://github.com/aarondandy/WeCantSpell.Hunspell) 7.0.1 | MPL 1.1 (of its MPL 1.1 / GPL 2.0 / LGPL 2.1 tri-licence) | Copyright (C) 2002-2005 Kevin Hendricks (MySpell) and Németh László (Hunspell); .NET port by Aaron Dandy and contributors |
 | [Whisper.net](https://github.com/sandrohanea/whisper.net) 1.9.1 | MIT | Copyright (c) 2024 sandrohanea |

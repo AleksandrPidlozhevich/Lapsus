@@ -4,6 +4,7 @@ using LLama.Native;
 using LLama.Sampling;
 using Lapsus.Core.Text;
 using System;
+using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -17,6 +18,13 @@ public sealed class LlamaTranslator(
     private const int ContextSize = 4096;
 
     private const int PieceLength = 1000;
+
+    // On top of the weights Hy-MT3 1.8B commits 1.1 GB beside a GPU and 0.6 GB on a CPU; the rest is an estimate for the 7B's larger context.
+    private const long GpuWorkingMemory = 1500L << 20;
+    private const long CpuWorkingMemory = 1000L << 20;
+
+    // The first decode on a GPU commits another 235 MB.
+    private const long DecodingMemory = 256L << 20;
 
     private static readonly TimeSpan DefaultUnload = TimeSpan.FromMinutes(15);
 
@@ -148,6 +156,7 @@ public sealed class LlamaTranslator(
 
     private async Task<string> RunAsync(string prompt, CancellationToken cancellationToken)
     {
+        NativeMemory.Require(DecodingMemory);
         var context = _context!;
         var template = new LLamaTemplate(_weights!) { AddAssistant = true };
         template.Add("user", prompt);
@@ -197,6 +206,7 @@ public sealed class LlamaTranslator(
             NativeLibraryConfig.All.WithLogCallback((_, _) => { });
 
         Free();
+        NativeMemory.Require(new FileInfo(path).Length + (gpu ? GpuWorkingMemory : CpuWorkingMemory));
         // GpuLayerCount 0 alone still leaves llama.cpp's compute buffers on Vulkan.
         var parameters = gpu
             ? new ModelParams(path) { ContextSize = ContextSize, GpuLayerCount = 99 }

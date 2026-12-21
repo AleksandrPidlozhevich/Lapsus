@@ -576,7 +576,7 @@ public partial class App : Application
 
     private void ToggleWindow()
     {
-        if (_window is { IsVisible: true })
+        if (_window is { IsVisible: true, WindowState: not WindowState.Minimized })
             _window.Hide();
         else
             ShowWindow();
@@ -584,12 +584,6 @@ public partial class App : Application
 
     private void ShowWindow()
     {
-        if (_window is { IsVisible: true })
-        {
-            _window.Activate();
-            return;
-        }
-
         if (_creatingWindow)
             return;
 
@@ -615,6 +609,8 @@ public partial class App : Application
         }
 
         _window.Show();
+        if (_window.WindowState == WindowState.Minimized)
+            _window.WindowState = WindowState.Normal;
         _window.Activate();
     }
 

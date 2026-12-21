@@ -1,4 +1,5 @@
 using Lapsus.Core.Speech;
+using Lapsus.Neural;
 using Whisper.net;
 using Whisper.net.LibraryLoader;
 using Whisper.net.Logger;
@@ -62,6 +63,7 @@ public sealed partial class WhisperRecognizer : ISpeechRecognizer
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         Unload();
+        NativeMemory.Require(new FileInfo(modelPath).Length + DecodingMemory);
         ChooseRuntime();
 
         var log = new List<string>();
@@ -207,6 +209,7 @@ public sealed partial class WhisperRecognizer : ISpeechRecognizer
         if (vad is not null && pcm.Length > SampleRate && seconds < MinSpeech.TotalSeconds)
             return SpeechResult.Silence(language);
         ct.ThrowIfCancellationRequested();
+        NativeMemory.Require(DecodingMemory);
 
         var builder = factory.CreateBuilder()
             .WithLanguage(language)
@@ -332,6 +335,9 @@ public sealed partial class WhisperRecognizer : ISpeechRecognizer
 
     [System.Text.RegularExpressions.GeneratedRegex(@"^MTL\d+$")]
     private static partial System.Text.RegularExpressions.Regex MetalDeviceId();
+
+    // What large-v3-turbo commits on top of its weights: 1.0 GB on a CPU, 1.2 GB beside a GPU.
+    private const long DecodingMemory = 1200L << 20;
 
     private static void ChooseRuntime()
     {

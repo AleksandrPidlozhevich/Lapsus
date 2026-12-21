@@ -2,6 +2,7 @@ using Lapsus.Core.Models;
 using Microsoft.ML.OnnxRuntimeGenAI;
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace Lapsus.Neural;
 
@@ -14,6 +15,9 @@ public static class OnnxModelLoader
 {
     public static LoadedSession Load(string modelDirectory, IReadOnlyList<ExecutionAttempt> plan)
     {
+        // Without the native library a Config that failed to construct still throws from its finalizer, which ends the process.
+        NativeLibrary.Load("onnxruntime-genai", typeof(Config).Assembly, null);
+
         Exception? lastError = null;
 
         foreach (var attempt in plan)

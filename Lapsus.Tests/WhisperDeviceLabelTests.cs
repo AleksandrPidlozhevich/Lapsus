@@ -1,3 +1,4 @@
+using Lapsus.Neural;
 using Lapsus.Speech;
 
 namespace Lapsus.Tests;
@@ -46,5 +47,15 @@ public class WhisperDeviceLabelTests
         Assert.Equal("CPU", Label(
             "ggml_metal_device_init: GPU name:   MTL0 (Apple M2 Pro)",
             "whisper_model_load:      CPU total size =  1623.92 MB"));
+    }
+
+    [Fact]
+    public void Too_little_memory_for_a_model_is_an_exception_not_an_abort()
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        NativeMemory.Require(1 << 20);
+        Assert.Throws<OutOfMemoryException>(() => NativeMemory.Require(1L << 46));
     }
 }
