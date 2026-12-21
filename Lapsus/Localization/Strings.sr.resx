@@ -41,19 +41,19 @@
     <value>Radi i bez automatske ispravke rasporeda: tada se ispravljaju samo greške u kucanju. Prečica uvek ispravlja oboje.</value>
   </data>
   <data name="LearnWordPairs" xml:space="preserve">
-    <value>Памти које речи пишем заједно</value>
+    <value>Pamti koje reči pišem zajedno</value>
   </data>
   <data name="LearnWordPairs_Hint" xml:space="preserve">
-    <value>Памти на овом рачунару речи које пишете и коју реч куцате после које, па грешка после размака постаје реч коју обично мислите, а ваше сопствене речи се не пребацују на други распоред. Никада се не шаље; лозинке и апликације „само пречица“ се не памте.</value>
+    <value>Pamti na ovom računaru reči koje pišete i koju reč kucate posle koje, pa greška posle razmaka postaje reč koju obično mislite, a vaše sopstvene reči se ne prebacuju na drugi raspored. Nikada se ne šalje; lozinke i aplikacije „samo prečica“ se ne pamte.</value>
   </data>
   <data name="LearnWordPairs_Forget" xml:space="preserve">
-    <value>Заборави научено</value>
+    <value>Zaboravi naučeno</value>
   </data>
   <data name="WordHints" xml:space="preserve">
-    <value>Предлажи реч док куцам</value>
+    <value>Predlaži reč dok kucam</value>
   </data>
   <data name="WordHints_Hint" xml:space="preserve">
-    <value>Приказује најверованију реч поред курсора; Tab је допуњује. Када ништа није приказано, Tab ради као и обично.</value>
+    <value>Prikazuje najverovaniju reč pored kursora; Tab je dopunjuje. Kada ništa nije prikazano, Tab radi kao i obično.</value>
   </data>
   <data name="AutoCorrect_Blocked_Plain" xml:space="preserve">
     <value>Automatska ispravka nije dostupna u režimu „samo promena rasporeda“: bez rečnika nema sa čim da se provere reči.</value>
@@ -134,10 +134,10 @@
     <value>Vraća u pravi smer hebrejski ili arapski red koji je stigao obrnuto.</value>
   </data>
   <data name="SelectionGlossary_Label" xml:space="preserve">
-    <value>Додај у речник диктирања</value>
+    <value>Dodaj u rečnik diktiranja</value>
   </data>
   <data name="SelectionGlossary_Hint" xml:space="preserve">
-    <value>Означите име или термин и притисните тастер — гласовни унос ће га писати овако.</value>
+    <value>Označite ime ili termin i pritisnite taster — glasovni unos će ga pisati ovako.</value>
   </data>
   <data name="Pref_Label" xml:space="preserve">
     <value>Željeni jezik pri izjednačenju</value>
@@ -233,7 +233,7 @@
     <value>Podešavanja</value>
   </data>
   <data name="Tray_DictationHistory" xml:space="preserve">
-    <value>Недавни диктати</value>
+    <value>Nedavni diktati</value>
   </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>Izlaz</value>
@@ -284,10 +284,10 @@
     <value>{0} radi kao administrator, pa Windows ne dozvoljava da Lapsus pritiska tastere u njemu.</value>
   </data>
   <data name="Diag_GlossaryAdded" xml:space="preserve">
-    <value>Додато у речник: {0}</value>
+    <value>Dodato u rečnik: {0}</value>
   </data>
   <data name="Diag_GlossaryTooLong" xml:space="preserve">
-    <value>Речник: означите један термин, не реченицу.</value>
+    <value>Rečnik: označite jedan termin, ne rečenicu.</value>
   </data>
   <data name="Diag_ClipboardFailed" xml:space="preserve">
     <value>Izbor: ostava nije mogla da se upotrebi ({0}).</value>
@@ -296,7 +296,7 @@
     <value>Praćenje tastature je nakratko zastalo i ponovo je pokrenuto. Ako se to ponavlja, zatvorite aplikaciju koja opterećuje Pristupačnost.</value>
   </data>
   <data name="Diag_CaptureRestored" xml:space="preserve">
-    <value>Снимање тастатуре поново ради.</value>
+    <value>Snimanje tastature ponovo radi.</value>
   </data>
   <data name="Diag_NoDictionaries" xml:space="preserve">
     <value>Pre ispravljanja rasporeda preuzmite u podešavanjima bar jedan pravopisni rečnik.</value>
@@ -512,97 +512,97 @@
     <value>Pretraga nije uspela: {0}</value>
   </data>
   <data name="Tab_License" xml:space="preserve">
-    <value>Лиценца</value>
+    <value>Licenca</value>
   </data>
   <data name="Lic_Free_Title" xml:space="preserve">
-    <value>Бесплатно — лична употреба</value>
+    <value>Besplatno — lična upotreba</value>
   </data>
   <data name="Lic_Free_Hint" xml:space="preserve">
-    <value>Бесплатно за приватна лица, укључујући фрилансере. Ништа није закључано — лиценца покрива употребу у фирми.</value>
+    <value>Besplatno za privatna lica, uključujući frilansere. Ništa nije zaključano — licenca pokriva upotrebu u firmi.</value>
   </data>
   <data name="Lic_Status_Pro" xml:space="preserve">
     <value>Pro · {0}</value>
   </data>
   <data name="Lic_Status_Business" xml:space="preserve">
-    <value>Business · {0} · радних места: {1}</value>
+    <value>Business · {0} · radnih mesta: {1}</value>
   </data>
   <data name="Lic_Expires" xml:space="preserve">
-    <value>Важи до {0}</value>
+    <value>Važi do {0}</value>
   </data>
   <data name="Lic_NoExpiry" xml:space="preserve">
-    <value>Без датума истека</value>
+    <value>Bez datuma isteka</value>
   </data>
   <data name="Lic_Key_Label" xml:space="preserve">
-    <value>Лиценцни кључ</value>
+    <value>Licencni ključ</value>
   </data>
   <data name="Lic_Key_Watermark" xml:space="preserve">
-    <value>Налепите кључ из имејла о куповини</value>
+    <value>Nalepite ključ iz imejla o kupovini</value>
   </data>
   <data name="Lic_Apply" xml:space="preserve">
-    <value>Активирај</value>
+    <value>Aktiviraj</value>
   </data>
   <data name="Lic_Remove" xml:space="preserve">
-    <value>Уклони</value>
+    <value>Ukloni</value>
   </data>
   <data name="Lic_Buy_Hint" xml:space="preserve">
-    <value>Pro је једно приватно лице. Business се лиценцира по радном месту у фирми.</value>
+    <value>Pro je jedno privatno lice. Business se licencira po radnom mestu u firmi.</value>
   </data>
   <data name="Lic_BuyPro" xml:space="preserve">
-    <value>Купи Pro</value>
+    <value>Kupi Pro</value>
   </data>
   <data name="Lic_BuyBusiness" xml:space="preserve">
-    <value>Комерцијална лиценца</value>
+    <value>Komercijalna licenca</value>
   </data>
   <data name="Lic_Err_Malformed" xml:space="preserve">
-    <value>Ово не личи на Lapsus кључ. Проверите да ли је копиран цео ред.</value>
+    <value>Ovo ne liči na Lapsus ključ. Proverite da li je kopiran ceo red.</value>
   </data>
   <data name="Lic_Err_Signature" xml:space="preserve">
-    <value>Овај кључ није издат за ову верзију.</value>
+    <value>Ovaj ključ nije izdat za ovu verziju.</value>
   </data>
   <data name="Lic_Err_Expired" xml:space="preserve">
-    <value>Овај кључ је истекао {0}.</value>
+    <value>Ovaj ključ je istekao {0}.</value>
   </data>
   <data name="Lic_Err_NotConfigured" xml:space="preserve">
-    <value>Ова верзија не уме да провери лиценцне кључеве.</value>
+    <value>Ova verzija ne ume da proveri licencne ključeve.</value>
   </data>
   <data name="Lic_Ask_Terms" xml:space="preserve">
-    <value>Ко мора да плати?</value>
+    <value>Ko mora da plati?</value>
   </data>
   <data name="Lic_Free_Managed" xml:space="preserve">
-    <value>Овим рачунаром управља организација — потребна је лиценца.</value>
+    <value>Ovim računarom upravlja organizacija — potrebna je licenca.</value>
   </data>
   <data name="LicRem_Title" xml:space="preserve">
-    <value>Lapsus лиценца</value>
+    <value>Lapsus licenca</value>
   </data>
   <data name="LicRem_TrialHeadline" xml:space="preserve">
-    <value>У фирми се Lapsus лиценцира по радном месту. Остало је {0} дана за пробу.</value>
+    <value>U firmi se Lapsus licencira po radnom mestu. Ostalo je {0} dana za probu.</value>
   </data>
   <data name="LicRem_DueHeadline" xml:space="preserve">
-    <value>На овом рачунару Lapsus захтева лиценцу.</value>
+    <value>Na ovom računaru Lapsus zahteva licencu.</value>
   </data>
   <data name="LicRem_Body" xml:space="preserve">
-    <value>Овим рачунаром управља организација (домен, Entra ID или MDM сервер). За приватна лица, укључујући фрилансере, Lapsus је бесплатан; употреба у фирми се плаћа, по радном месту.</value>
+    <value>Ovim računarom upravlja organizacija (domen, Entra ID ili MDM server). Za privatna lica, uključujući frilansere, Lapsus je besplatan; upotreba u firmi se plaća, po radnom mestu.</value>
   </data>
   <data name="LicRem_Why" xml:space="preserve">
-    <value>Ништа се не искључује и ништа се не шаље — провера се обавља само на овом рачунару.</value>
+    <value>Ništa se ne isključuje i ništa se ne šalje — provera se obavlja samo na ovom računaru.</value>
   </data>
   <data name="LicRem_HaveKey" xml:space="preserve">
-    <value>Имам кључ</value>
+    <value>Imam ključ</value>
   </data>
   <data name="LicRem_Later" xml:space="preserve">
-    <value>Касније</value>
+    <value>Kasnije</value>
   </data>
   <data name="Lic_Err_Seats" xml:space="preserve">
-    <value>Сва радна места по овој лиценци су заузета. Пишите на {0} да преместите радно место на овај рачунар или купите још.</value>
+    <value>Sva radna mesta po ovoj licenci su zauzeta. Pišite na {0} da premestite radno mesto na ovaj računar ili kupite još.</value>
   </data>
   <data name="Lic_Err_Offline" xml:space="preserve">
-    <value>Сервер лиценци није био доступан. Кључ је сачуван — активација ће бити поновљена.</value>
+    <value>Server licenci nije bio dostupan. Ključ je sačuvan — aktivacija će biti ponovljena.</value>
   </data>
   <data name="Lic_Err_NoMachine" xml:space="preserve">
-    <value>Овај рачунар није могао да буде идентификован, па лиценца нема за шта да се веже.</value>
+    <value>Ovaj računar nije mogao da bude identifikovan, pa licenca nema za šta da se veže.</value>
   </data>
   <data name="Lic_Activating" xml:space="preserve">
-    <value>Активација…</value>
+    <value>Aktivacija…</value>
   </data>
   <data name="About_Title" xml:space="preserve">
     <value>O Lapsusu</value>
@@ -752,10 +752,10 @@
     <value>Nikad (učitavanje pri pokretanju)</value>
   </data>
   <data name="Voice_DeviceAuto" xml:space="preserve">
-    <value>Аутоматски (графичка картица, ако постоји)</value>
+    <value>Automatski (grafička kartica, ako postoji)</value>
   </data>
   <data name="Voice_DeviceNow" xml:space="preserve">
-    <value>Тренутно ради на: {0}</value>
+    <value>Trenutno radi na: {0}</value>
   </data>
   <data name="Voice_KeepLatin" xml:space="preserve">
     <value>Engleski termini latinicom</value>
@@ -764,10 +764,10 @@
     <value>Termini poput pull request ili GitHub pišu se kao na engleskom, a ne vašim pismom. Reči odomaćene u jeziku ostaju kakve jesu. Kada je AI model uključen, odmerava i termine koje je prepoznavač čuo netačno.</value>
   </data>
   <data name="Voice_SpokenPunctuation" xml:space="preserve">
-    <value>Интерпункција гласом</value>
+    <value>Interpunkcija glasom</value>
   </data>
   <data name="Voice_SpokenPunctuationHint" xml:space="preserve">
-    <value>Реците „comma“, „period“ или „question mark“ и знак се пише. Ради на енглеском, руском, украјинском и белоруском.</value>
+    <value>Recite „comma“, „period“ ili „question mark“ i znak se piše. Radi na engleskom, ruskom, ukrajinskom i beloruskom.</value>
   </data>
   <data name="Voice_GlossaryLabel" xml:space="preserve">
     <value>Rečnik</value>
@@ -1004,22 +1004,22 @@
     <value>Otvori Sistemska podešavanja</value>
   </data>
   <data name="Voice_RemoveFillersHint" xml:space="preserve">
-    <value>Уклања оклевања попут «е», «ем», «uh», «um» из препознатог текста.</value>
+    <value>Uklanja oklevanja poput «e», «em», «uh», «um» iz prepoznatog teksta.</value>
   </data>
   <data name="Voice_GlossaryAdd" xml:space="preserve">
-    <value>+ Додај</value>
+    <value>+ Dodaj</value>
   </data>
   <data name="Voice_GlossaryTermPlaceholder" xml:space="preserve">
-    <value>Реч или фраза</value>
+    <value>Reč ili fraza</value>
   </data>
   <data name="Voice_RemoveFillers" xml:space="preserve">
-    <value>Уклони речи-паразите</value>
+    <value>Ukloni reči-parazite</value>
   </data>
   <data name="Voice_GlossaryRemove" xml:space="preserve">
-    <value>Уклони из речника</value>
+    <value>Ukloni iz rečnika</value>
   </data>
   <data name="Voice_GlossaryHeardPlaceholder" xml:space="preserve">
-    <value>Чује се као (опционално)</value>
+    <value>Čuje se kao (opcionalno)</value>
   </data>
   <data name="Tab_Appearance" xml:space="preserve">
     <value>Izgled</value>
@@ -1250,7 +1250,7 @@
     <value>Vrati ovu stranicu na podrazumevano</value>
   </data>
   <data name="LearnWordPairs_ForgetCount" xml:space="preserve">
-    <value>Заборави научено ({0})</value>
+    <value>Zaboravi naučeno ({0})</value>
   </data>
   <data name="Perm_LinuxExtension" xml:space="preserve">
     <value>GNOME proširenje</value>

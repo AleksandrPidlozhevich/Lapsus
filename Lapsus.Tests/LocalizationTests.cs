@@ -88,6 +88,19 @@ public class LocalizationTests
         Assert.True(wrong.Count == 0, $"{code}: {string.Join("; ", wrong.Order())}");
     }
 
+    [Fact]
+    public void Serbian_is_written_in_Latin_only()
+    {
+        var culture = CultureInfo.GetCultureInfo("sr");
+        // Pref_Hint quotes a Russian/Ukrainian word as its example.
+        var cyrillic = NeutralKeys
+            .Where(key => key != "Pref_Hint" && Resources.GetString(key, culture)!.Any(c => c is >= '\u0400' and <= '\u04FF'))
+            .Order()
+            .ToArray();
+
+        Assert.True(cyrillic.Length == 0, $"sr is Cyrillic for: {string.Join(", ", cyrillic)}");
+    }
+
     [Theory]
     [InlineData("he")]
     [InlineData("ar")]

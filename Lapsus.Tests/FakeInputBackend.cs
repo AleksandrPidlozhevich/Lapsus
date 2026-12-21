@@ -14,6 +14,8 @@ internal readonly record struct FakeFocus(int Container, int Element) : ITypingF
 internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions? excludedApps = null)
     : InputBackendBase<FakeFocus>(corrector, excludedApps)
 {
+    private readonly bool _onUiThread = UiThread.BindToThisThread();
+
     public static readonly InstalledLayout En = new(
         "en-US", 1, Script.Latin, "en", KeyboardLayout.En, BundledKeyboardMaps.En);
 

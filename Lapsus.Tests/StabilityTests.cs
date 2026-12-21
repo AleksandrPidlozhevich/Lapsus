@@ -10,6 +10,7 @@ public sealed class StabilityTests : IDisposable
 
     public StabilityTests()
     {
+        UiThread.BindToThisThread();
         Directory.CreateDirectory(_dir);
         CrashLog.LogPath = Path.Combine(_dir, "crash.log");
     }

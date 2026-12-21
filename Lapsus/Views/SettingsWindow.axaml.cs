@@ -38,6 +38,8 @@ public partial class SettingsWindow : Window
         Tabs.TemplateApplied += (_, e) =>
         {
             _indicator = e.NameScope.Find<Border>("PART_Indicator");
+            if (e.NameScope.Find<ScrollViewer>("PART_SectionsScroll") is { } sections)
+                FadeWhileMoreBelow(sections);
             if (e.NameScope.Find<TextBox>("PART_Search") is { } search)
                 search.TextChanged += (_, _) => FilterSections(search);
         };
