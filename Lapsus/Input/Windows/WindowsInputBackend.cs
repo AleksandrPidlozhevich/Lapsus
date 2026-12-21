@@ -294,7 +294,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
     protected override async Task<bool> ReplaceTypedAsync(int backspaces, string text)
     {
         // consoles keep up with typed bursts, and Ctrl+V there may be a command (vim's block select)
-        if (InTerminal())
+        if (InTerminal() || InWindowsSearch())
             return TryInject(backspaces, text);
 
         if (backspaces + text.Length < PasteFromChars && WindowsUiAutomation.IsBrowserEngineWindow(_focus.Read().Focus))
@@ -425,6 +425,10 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
     private static bool InTerminal() => WindowsFocusProbe.ForegroundWindowName()
         is "CASCADIA_HOSTING_WINDOW_CLASS" or "ConsoleWindowClass" or "mintty" or "VirtualConsoleClass";
 
+    // its clipboard reads come from a system service, so a promised paste never reaches the field
+    private bool InWindowsSearch() =>
+        string.Equals(ForegroundProcessName(), "SearchHost", StringComparison.OrdinalIgnoreCase);
+
     protected override async Task<bool> SelectionIsReadOnlyAsync()
     {
         if (InTerminal())
@@ -477,6 +481,9 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     protected override async Task<bool> PasteTextAsync(string text)
     {
+        if (InWindowsSearch())
+            return TryInject(0, text);
+
         if (WindowsClipboard.Promise.Offer(text, ForegroundProcessId()) is not { } read)
         {
             RaiseDiagnosticFormat("Diag_ClipboardFailed", Marshal.GetLastWin32Error().ToString());
