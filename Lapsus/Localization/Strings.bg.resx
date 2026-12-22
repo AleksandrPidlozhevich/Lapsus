@@ -446,13 +446,22 @@
     <value>След колко пъти</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>дума</value>
+    <value>търсене или добавяне на думи</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Още няма изключения.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Премахване от списъка</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Премахване на всички думи</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Връщане на премахнатите ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>добавена автоматично</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Приложения за пропускане</value>

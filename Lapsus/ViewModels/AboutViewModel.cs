@@ -31,6 +31,8 @@ public sealed partial class AboutViewModel : ObservableObject
     public FlowDirection FlowDirection =>
         Localizer.Instance.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
+    public string OpenArrow => Localizer.Instance.IsRightToLeft ? "↖" : "↗";
+
     public string AppVersion { get; }
 
     public bool ShowDonate => !_license.HasLicense && !_license.ShowLicenseNotice;

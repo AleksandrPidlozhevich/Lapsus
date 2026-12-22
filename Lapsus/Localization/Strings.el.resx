@@ -446,13 +446,22 @@
     <value>Μετά από πόσες φορές</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>λέξη</value>
+    <value>εύρεση ή προσθήκη λέξεων</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Καμία εξαίρεση ακόμη.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Αφαίρεση από τη λίστα</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Αφαίρεση όλων των λέξεων</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Επαναφορά όσων αφαιρέθηκαν ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>προστέθηκε αυτόματα</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Εφαρμογές που παραλείπονται</value>

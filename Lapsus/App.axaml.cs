@@ -91,11 +91,12 @@ public partial class App : Application
             var firstRun = !store.Exists;
             var settings = store.Load();
 
-            _exceptions = new WordExceptions(settings.ExcludedWords);
+            _exceptions = new WordExceptions(settings.ExcludedWords, settings.AutoExcludedWords);
             _exceptions.SetGlossary(settings.DictationGlossary);
             _exceptions.Changed += (_, _) =>
             {
                 settings.ExcludedWords = [.. _exceptions.Snapshot()];
+                settings.AutoExcludedWords = [.. _exceptions.AutoAdded()];
                 store.Save(settings);
             };
 

@@ -446,13 +446,22 @@
     <value>Пасля колькіх разоў</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>слова</value>
+    <value>знайсці або дадаць словы</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Спіс пусты.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Прыбраць са спісу</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Прыбраць усе словы</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Вярнуць прыбранае ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>дададзена аўтаматычна</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Праграмы-выключэнні</value>

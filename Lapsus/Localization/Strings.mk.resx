@@ -446,13 +446,22 @@
     <value>По колку пати</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>збор</value>
+    <value>најди или додај зборови</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Сè уште нема исклучоци.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Отстрани од списокот</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Отстрани ги сите зборови</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Врати ги отстранетите ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>додадено автоматски</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Апликации што се прескокнуваат</value>

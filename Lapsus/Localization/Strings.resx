@@ -446,13 +446,22 @@
     <value>After how many times</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>word</value>
+    <value>find or add words</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Nothing excluded yet.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Remove from the list</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Remove all words</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Restore removed ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>added automatically</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Applications to skip</value>

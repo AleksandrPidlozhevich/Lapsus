@@ -446,13 +446,22 @@
     <value>Kaç kez sonra</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>kelime</value>
+    <value>kelime bul veya ekle</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Henüz istisna yok.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Listeden kaldır</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Tüm kelimeleri kaldır</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Kaldırılanları geri yükle ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>otomatik eklendi</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Atlanacak uygulamalar</value>

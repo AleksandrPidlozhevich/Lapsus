@@ -446,13 +446,22 @@
     <value>Po kolikokrat</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>beseda</value>
+    <value>poišči ali dodaj besede</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Izjem še ni.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Odstrani s seznama</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Odstrani vse besede</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Obnovi odstranjene ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>dodano samodejno</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Aplikacije, ki se preskočijo</value>

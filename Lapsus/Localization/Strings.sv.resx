@@ -446,13 +446,22 @@
     <value>Efter hur många gånger</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>ord</value>
+    <value>sök eller lägg till ord</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Inga undantag än.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Ta bort från listan</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Ta bort alla ord</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Återställ borttagna ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>tillagt automatiskt</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Program att hoppa över</value>

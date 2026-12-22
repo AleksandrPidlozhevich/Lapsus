@@ -80,7 +80,7 @@
                     <Button Command="{Binding DonateCommand}"
                             HorizontalAlignment="Left" Margin="0,4,0,0">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Svg Path="/Assets/ko-fi.svg" Width="18" Height="18"
+                            <Svg Path="/Assets/ko-fi.svg" FlowDirection="LeftToRight" Width="18" Height="18"
                                  VerticalAlignment="Center" />
                             <TextBlock Text="{Binding L[About_Donate_Button]}" FontWeight="SemiBold"
                                        VerticalAlignment="Center" />
@@ -107,7 +107,9 @@
                                                         <TextBlock Text="{Binding Name}" FontSize="12" TextWrapping="Wrap" />
                                                         <TextBlock Classes="hint" Text="{Binding License}" />
                                                     </StackPanel>
-                                                    <Button Grid.Column="1" Classes="link" Content="↗"
+                                                    <Button Grid.Column="1" Classes="link"
+                                                            Content="{Binding ((vm:AboutViewModel)DataContext).OpenArrow,
+                                                                      RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                             VerticalAlignment="Center"
                                                             ToolTip.Tip="{Binding Url}"
                                                             Command="{Binding ((vm:AboutViewModel)DataContext).OpenComponentCommand,

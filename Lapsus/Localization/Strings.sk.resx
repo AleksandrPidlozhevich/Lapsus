@@ -446,13 +446,22 @@
     <value>Po koľkých odmietnutiach</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>slovo</value>
+    <value>nájsť alebo pridať slová</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Zatiaľ žiadne výnimky.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Odstrániť zo zoznamu</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Odstrániť všetky slová</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Vrátiť odstránené ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>pridané automaticky</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Aplikácie na preskočenie</value>

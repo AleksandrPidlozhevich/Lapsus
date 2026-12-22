@@ -120,6 +120,53 @@ public sealed class WordExceptionsTests
     }
 
     [Fact]
+    public void Clearing_empties_the_list_in_one_change_and_keeps_the_glossary()
+    {
+        var exceptions = new WordExceptions(["сфк", "сфе"]);
+        exceptions.SetGlossary(["helm"]);
+        var changes = 0;
+        exceptions.Changed += (_, _) => changes++;
+
+        exceptions.Clear();
+        exceptions.Clear();
+
+        Assert.Empty(exceptions.Snapshot());
+        Assert.False(exceptions.Contains("сфк"));
+        Assert.True(exceptions.Contains("helm"));
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
+    public void A_word_added_by_itself_is_marked_until_the_user_adds_or_removes_it()
+    {
+        var exceptions = new WordExceptions(["сфк", "hello"], ["сфк", "gone"]);
+        Assert.Equal(["сфк"], exceptions.AutoAdded());
+
+        exceptions.Add("hello", auto: true);
+        exceptions.Add("helm", auto: true);
+        Assert.Equal(["helm", "сфк"], exceptions.AutoAdded());
+
+        exceptions.Add("helm");
+        exceptions.Remove("сфк");
+        Assert.Empty(exceptions.AutoAdded());
+        Assert.Equal(["hello", "helm"], exceptions.Snapshot());
+    }
+
+    [Fact]
+    public void Several_words_are_added_in_one_change()
+    {
+        var exceptions = new WordExceptions(["helm"]);
+        var changes = 0;
+        exceptions.Changed += (_, _) => changes++;
+
+        Assert.True(exceptions.AddAll(["kubectl", "123", "Helm", "terra"]));
+        Assert.False(exceptions.AddAll(["terra"]));
+
+        Assert.Equal(["helm", "kubectl", "terra"], exceptions.Snapshot());
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
     public void A_word_with_no_letters_is_not_remembered()
     {
         var exceptions = new WordExceptions();

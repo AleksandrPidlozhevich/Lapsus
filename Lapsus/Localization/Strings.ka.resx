@@ -446,13 +446,22 @@
     <value>რამდენი ჯერის შემდეგ</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>სიტყვა</value>
+    <value>სიტყვების ძებნა ან დამატება</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>გამონაკლისები ჯერ არ არის.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>სიიდან წაშლა</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>ყველა სიტყვის წაშლა</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>წაშლილის აღდგენა ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>დაემატა ავტომატურად</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>გამოსატოვებელი აპლიკაციები</value>

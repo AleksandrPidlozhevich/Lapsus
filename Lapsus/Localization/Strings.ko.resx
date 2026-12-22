@@ -446,13 +446,22 @@
     <value>추가되기까지 횟수</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>단어</value>
+    <value>단어 찾기 또는 추가</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>아직 제외된 것이 없습니다.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>목록에서 제거</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>모든 단어 제거</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>제거한 단어 복원 ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>자동으로 추가됨</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>건너뛸 앱</value>

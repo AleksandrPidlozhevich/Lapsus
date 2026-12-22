@@ -352,6 +352,10 @@
             <Setter Property="Opacity" Value="1" />
         </Style>
 
+        <!-- Pictures of objects are not mirrored in Hebrew and Arabic; only directional marks are. -->
+        <Style Selector="PathIcon.tabIcon, Svg">
+            <Setter Property="FlowDirection" Value="LeftToRight" />
+        </Style>
         <Style Selector="TabControl.settings > TabItem:selected PathIcon.tabIcon">
             <Setter Property="Foreground" Value="{DynamicResource LapsusSelectionBrush}" />
         </Style>
@@ -584,7 +588,7 @@
         <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="20,14,20,0">
             <Viewbox Grid.Column="0" Stretch="Uniform" MaxHeight="52"
                      HorizontalAlignment="Left" VerticalAlignment="Center">
-                <Svg x:Name="AppLogo" FlowDirection="LeftToRight" Width="320" Height="124" Path="/Assets/theme-dark.svg" />
+                <Svg x:Name="AppLogo" Width="320" Height="124" Path="/Assets/theme-dark.svg" />
             </Viewbox>
 
             <TextBlock Grid.Column="1" Classes="hint" Text="{Binding L[Subtitle]}"
@@ -1176,9 +1180,15 @@
                                 <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                                     <TextBox Grid.Column="0" Text="{Binding Exclusions.NewExcludedWord, Mode=TwoWay}"
                                              PlaceholderText="{Binding L[Excluded_Placeholder]}"
-                                             HorizontalAlignment="Stretch" />
+                                             AcceptsReturn="True" TextWrapping="Wrap" MaxLines="4"
+                                             HorizontalAlignment="Stretch">
+                                        <TextBox.KeyBindings>
+                                            <KeyBinding Gesture="Enter" Command="{Binding Exclusions.AddExcludedWordCommand}" />
+                                        </TextBox.KeyBindings>
+                                    </TextBox>
                                     <Button Grid.Column="1" Content="{Binding L[Add_Label]}"
-                                            Margin="8,0,0,0" Command="{Binding Exclusions.AddExcludedWordCommand}" />
+                                            Margin="8,0,0,0" IsEnabled="{Binding Exclusions.CanAddExcludedWord}"
+                                            Command="{Binding Exclusions.AddExcludedWordCommand}" />
                                 </Grid>
 
                                 <TextBlock Classes="hint" Text="{Binding L[Excluded_Empty]}"
@@ -1189,14 +1199,18 @@
                                               VerticalScrollBarVisibility="Auto">
                                     <ItemsControl ItemsSource="{Binding Exclusions.ExcludedWords}">
                                         <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="x:String">
+                                            <DataTemplate x:DataType="vm:ExcludedWord">
                                                 <Border Classes="row" Margin="0,2">
-                                                    <Grid ColumnDefinitions="*,Auto">
-                                                        <TextBlock Grid.Column="0" Text="{Binding}"
+                                                    <Grid ColumnDefinitions="*,Auto,Auto">
+                                                        <TextBlock Grid.Column="0" Text="{Binding Word}"
                                                                    VerticalAlignment="Center"
                                                                    TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Grid.Column="1" Classes="hint" Margin="8,0" VerticalAlignment="Center"
+                                                                   IsVisible="{Binding Auto}"
+                                                                   Text="{Binding ((vm:SettingsViewModel)DataContext).L[Excluded_AutoMark],
+                                                                          RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
                                                         <Button AutomationProperties.Name="{Binding ((vm:SettingsViewModel)DataContext).L[Excluded_RemoveTooltip],
-                                                                             RelativeSource={RelativeSource AncestorType=ItemsControl}}" Grid.Column="1" Classes="icon"
+                                                                             RelativeSource={RelativeSource AncestorType=ItemsControl}}" Grid.Column="2" Classes="icon"
                                                                 ToolTip.Tip="{Binding ((vm:SettingsViewModel)DataContext).L[Excluded_RemoveTooltip],
                                                                              RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                                 Command="{Binding ((vm:SettingsViewModel)DataContext).Exclusions.RemoveExcludedWordCommand,
@@ -1213,6 +1227,14 @@
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
                                 </ScrollViewer>
+                                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                                    <Button Classes="small" Content="{Binding L[Excluded_Clear]}"
+                                            Command="{Binding Exclusions.ClearExcludedWordsCommand}"
+                                            IsVisible="{Binding Exclusions.CanClearExcludedWords}" />
+                                    <Button Classes="small" Content="{Binding Exclusions.RestoreWordsLabel}"
+                                            Command="{Binding Exclusions.RestoreWordsCommand}"
+                                            IsVisible="{Binding Exclusions.CanRestoreWords}" />
+                                </WrapPanel>
                             </StackPanel>
                         </Border>
 

@@ -32,7 +32,7 @@
     <value>תיקון אוטומטי אחרי רווח</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>לא למה שהתכוונתם? Backspace או Ctrl+Z ‏(⌘Z) מיד אחר כך מחזירים את המילה שלכם.</value>
+    <value>לא למה שהתכוונתם? Backspace או Ctrl+Z ‏(‎⌘Z) מיד אחר כך מחזירים את המילה שלכם.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>לתקן שגיאות הקלדה אחרי רווח</value>
@@ -200,13 +200,13 @@
     <value>לא הצלחנו לעדכן את ההפעלה עם הכניסה: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>לא ניתן היה להפעיל את לכידת המקלדת. הפעילו את Lapsus בהגדרות המערכת → פרטיות ואבטחה → נגישות; הלכידה תתחיל מעצמה.</value>
+    <value>לא ניתן היה להפעיל את לכידת המקלדת. הפעילו את Lapsus בהגדרות המערכת ← פרטיות ואבטחה ← נגישות; הלכידה תתחיל מעצמה.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
     <value>Lapsus צריך את ההרשאות האלה. כל כפתור מציג את חלון macOS או פותח את הרשימה הנכונה בהגדרות המערכת ← פרטיות ואבטחה, שם מפעילים את Lapsus. המצב כאן מתעדכן מעצמו.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
-    <value>תוקן: {0} ← {1}</value>
+    <value>תוקן: {0} ‏←‏ {1}</value>
   </data>
   <data name="Dict_Downloading" xml:space="preserve">
     <value>מוריד ״{0}״…</value>
@@ -308,10 +308,10 @@
     <value>החלפת פריסה: המערכת לא החזירה רשימת פריסות.</value>
   </data>
   <data name="Diag_LayoutNotInstalled" xml:space="preserve">
-    <value>הפריסה {0} לא מותקנת ב‑Windows (זמינות: {1}). הוסיפו אותה ב‑Settings ← Time &amp; language ← Language &amp; region.</value>
+    <value>הפריסה {0} לא מותקנת ב‑Windows (זמינות: {1}). הוסיפו אותה ב‑Settings ‏←‏ Time &amp; language ‏←‏ Language &amp; region.</value>
   </data>
   <data name="Diag_LayoutNotInstalled_Mac" xml:space="preserve">
-    <value>הפריסה {0} לא מותקנת ב‑Mac הזה (זמינות: {1}). הוסיפו אותה ב‑System Settings ← Keyboard ← Input Sources.</value>
+    <value>הפריסה {0} לא מותקנת ב‑Mac הזה (זמינות: {1}). הוסיפו אותה ב‑System Settings ‏←‏ Keyboard ‏←‏ Input Sources.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
     <value>לא ניתן היה לשלוח הקשות לאפליקציה הפעילה ({0}). בדקו את הרשאת הנגישות של Lapsus.</value>
@@ -446,13 +446,22 @@
     <value>אחרי כמה פעמים</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>מילה</value>
+    <value>חיפוש או הוספה של מילים</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>עדיין אין חריגים.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>הסרה מהרשימה</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>הסרת כל המילים</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>שחזור מה שהוסר ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>נוספה אוטומטית</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>יישומים לדלג עליהם</value>

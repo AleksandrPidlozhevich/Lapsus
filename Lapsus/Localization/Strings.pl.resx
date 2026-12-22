@@ -446,13 +446,22 @@
     <value>Po ilu razach</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>słowo</value>
+    <value>znajdź lub dodaj słowa</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Lista jest pusta.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Usuń z listy</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Usuń wszystkie słowa</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Przywróć usunięte ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>dodano automatycznie</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Aplikacje do pominięcia</value>

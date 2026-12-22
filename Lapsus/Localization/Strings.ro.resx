@@ -446,13 +446,22 @@
     <value>După câte ori</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>cuvânt</value>
+    <value>caută sau adaugă cuvinte</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Încă nicio excepție.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Elimină din listă</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Elimină toate cuvintele</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Restabilește cele eliminate ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>adăugat automat</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Aplicații de ignorat</value>

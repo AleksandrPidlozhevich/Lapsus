@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Lapsus.Core.Correction;
 using Lapsus.Input;
+using Lapsus.Localization;
 using Lapsus.Settings;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,8 @@ public sealed partial class AppRule(string name, bool hotkeyOnly, Action<string,
 
     partial void OnHotkeyOnlyChanged(bool value) => changed(Name, value);
 }
+
+public sealed record ExcludedWord(string Word, bool Auto);
 
 public sealed partial class ExclusionsViewModel : ObservableObject
 {
@@ -37,6 +40,7 @@ public sealed partial class ExclusionsViewModel : ObservableObject
         _excludeRejected = settings.ExcludeRejectedWords;
         _rejectionsToExclude = settings.RejectionsToExclude;
 
+        _undoExpiry.Tick += (_, _) => ForgetRemoved();
         RefreshExcludedWords();
         _exceptions.Changed += (_, _) => Dispatcher.UIThread.Post(RefreshExcludedWords);
 
@@ -61,40 +65,105 @@ public sealed partial class ExclusionsViewModel : ObservableObject
         _store.Save(_settings);
     }
 
-    public ObservableCollection<string> ExcludedWords { get; } = [];
+    public ObservableCollection<ExcludedWord> ExcludedWords { get; } = [];
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(AddExcludedWordCommand))]
+    [NotifyPropertyChangedFor(nameof(CanAddExcludedWord))]
     private string _newExcludedWord = string.Empty;
 
-    public bool HasExcludedWords => ExcludedWords.Count > 0;
+    partial void OnNewExcludedWordChanged(string value) => RefreshExcludedWords();
 
-    private bool CanAddExcludedWord()
-    {
-        return !string.IsNullOrWhiteSpace(NewExcludedWord);
-    }
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanClearExcludedWords))]
+    private bool _hasExcludedWords;
 
-    [RelayCommand(CanExecute = nameof(CanAddExcludedWord))]
+    // Not while the list is filtered: "all" would take more than is on show.
+    public bool CanClearExcludedWords => HasExcludedWords && TypedWords().Length == 0;
+
+    // A listed word is matched between spaces, so an entry never holds one.
+    private string[] TypedWords() =>
+        NewExcludedWord.Split([' ', '\t', '\r', '\n', '\u00a0', ',', ';', '،', '、'],
+            StringSplitOptions.RemoveEmptyEntries);
+
+    public bool CanAddExcludedWord => TypedWords().Length > 0;
+
+    // Always executable: a refused Enter would put a line break into the field.
+    [RelayCommand]
     private void AddExcludedWord()
     {
-        _exceptions.Add(NewExcludedWord);
+        _exceptions.AddAll(TypedWords());
         NewExcludedWord = string.Empty;
     }
 
     [RelayCommand]
-    private void RemoveExcludedWord(string? word)
+    private void RemoveExcludedWord(ExcludedWord? word)
     {
-        if (word is not null)
-            _exceptions.Remove(word);
+        if (word is not null && _exceptions.Remove(word.Word))
+            Removed([word]);
+    }
+
+    [RelayCommand]
+    private void ClearExcludedWords()
+    {
+        var all = AllExcludedWords();
+        _exceptions.Clear();
+        Removed(all);
+    }
+
+    private readonly List<ExcludedWord> _removed = [];
+    private readonly DispatcherTimer _undoExpiry = new() { Interval = TimeSpan.FromSeconds(10) };
+
+    public bool CanRestoreWords => _removed.Count > 0;
+
+    public string RestoreWordsLabel => Localizer.Instance.Format("Excluded_Restore", _removed.Count);
+
+    private void Removed(IEnumerable<ExcludedWord> words)
+    {
+        _removed.AddRange(words);
+        _undoExpiry.Stop();
+        _undoExpiry.Start();
+        NotifyRemoved();
+    }
+
+    [RelayCommand]
+    private void RestoreWords()
+    {
+        _exceptions.AddAll(_removed.Where(w => w.Auto).Select(w => w.Word), auto: true);
+        _exceptions.AddAll(_removed.Where(w => !w.Auto).Select(w => w.Word));
+        ForgetRemoved();
+    }
+
+    private void ForgetRemoved()
+    {
+        _undoExpiry.Stop();
+        _removed.Clear();
+        NotifyRemoved();
+    }
+
+    private void NotifyRemoved()
+    {
+        OnPropertyChanged(nameof(CanRestoreWords));
+        OnPropertyChanged(nameof(RestoreWordsLabel));
+    }
+
+    private List<ExcludedWord> AllExcludedWords()
+    {
+        var auto = _exceptions.AutoAdded().ToHashSet();
+        return [.. _exceptions.Snapshot().Select(w => new ExcludedWord(w, auto.Contains(w)))];
     }
 
     private void RefreshExcludedWords()
     {
-        ExcludedWords.Clear();
-        foreach (var word in _exceptions.Snapshot())
-            ExcludedWords.Add(word);
+        var all = AllExcludedWords();
+        var typed = TypedWords();
 
-        OnPropertyChanged(nameof(HasExcludedWords));
+        ExcludedWords.Clear();
+        foreach (var word in all)
+            if (typed.Length == 0 || typed.Any(t => word.Word.Contains(t, StringComparison.OrdinalIgnoreCase)))
+                ExcludedWords.Add(word);
+
+        HasExcludedWords = all.Count > 0;
+        OnPropertyChanged(nameof(CanClearExcludedWords));
     }
 
     public ObservableCollection<AppRule> ExcludedApps { get; } = [];

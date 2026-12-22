@@ -28,7 +28,7 @@ internal sealed class AutoFixRejections(AppSettings settings, SettingsStore stor
         {
             counts.Remove(word);
             settings.ChosenReadings.Remove(word);
-            exceptions.Add(word);
+            exceptions.Add(word, auto: true);
         }
         else
         {

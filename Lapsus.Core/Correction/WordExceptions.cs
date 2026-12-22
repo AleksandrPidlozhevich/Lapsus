@@ -7,6 +7,8 @@ public sealed class WordExceptions
     private readonly Lock _gate = new();
     private readonly HashSet<string> _words = new(StringComparer.Ordinal);
 
+    private readonly HashSet<string> _auto = new(StringComparer.Ordinal);
+
     private HashSet<string> _glossary = new(StringComparer.Ordinal);
 
     public event EventHandler? Changed;
@@ -15,11 +17,15 @@ public sealed class WordExceptions
     {
     }
 
-    public WordExceptions(IEnumerable<string> words)
+    public WordExceptions(IEnumerable<string> words, IEnumerable<string>? auto = null)
     {
         foreach (var word in words)
             if (Normalize(word) is { } normalized)
                 _words.Add(normalized);
+
+        foreach (var word in auto ?? [])
+            if (Normalize(word) is { } normalized && _words.Contains(normalized))
+                _auto.Add(normalized);
     }
 
     public bool Contains(string word)
@@ -47,19 +53,33 @@ public sealed class WordExceptions
         }
     }
 
-    public bool Add(string word)
+    public bool Add(string word, bool auto = false) => AddAll([word], auto);
+
+    public bool AddAll(IEnumerable<string> words, bool auto = false)
     {
-        if (Normalize(word) is not { } normalized)
-            return false;
+        var added = false;
+        var changed = false;
 
         lock (_gate)
         {
-            if (!_words.Add(normalized))
-                return false;
+            foreach (var word in words)
+            {
+                if (Normalize(word) is not { } normalized)
+                    continue;
+
+                var isNew = _words.Add(normalized);
+                added |= isNew;
+                changed |= isNew;
+                if (!auto)
+                    changed |= _auto.Remove(normalized);
+                else if (isNew)
+                    _auto.Add(normalized);
+            }
         }
 
-        Changed?.Invoke(this, EventArgs.Empty);
-        return true;
+        if (changed)
+            Changed?.Invoke(this, EventArgs.Empty);
+        return added;
     }
 
     public bool Remove(string word)
@@ -71,10 +91,24 @@ public sealed class WordExceptions
         {
             if (!_words.Remove(normalized))
                 return false;
+            _auto.Remove(normalized);
         }
 
         Changed?.Invoke(this, EventArgs.Empty);
         return true;
+    }
+
+    public void Clear()
+    {
+        lock (_gate)
+        {
+            if (_words.Count == 0)
+                return;
+            _words.Clear();
+            _auto.Clear();
+        }
+
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 
     public bool IsEmpty
@@ -119,11 +153,15 @@ public sealed class WordExceptions
         return spans;
     }
 
-    public IReadOnlyList<string> Snapshot()
+    public IReadOnlyList<string> Snapshot() => Sorted(_words);
+
+    public IReadOnlyList<string> AutoAdded() => Sorted(_auto);
+
+    private List<string> Sorted(HashSet<string> words)
     {
         lock (_gate)
         {
-            var all = new List<string>(_words);
+            var all = new List<string>(words);
             all.Sort(StringComparer.Ordinal);
             return all;
         }

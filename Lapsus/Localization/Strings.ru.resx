@@ -446,13 +446,22 @@
     <value>После скольких раз</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>слово</value>
+    <value>найти или добавить слова</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Список пуст.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Убрать из списка</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Убрать все слова</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Вернуть убранное ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>добавлено автоматически</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Приложения-исключения</value>

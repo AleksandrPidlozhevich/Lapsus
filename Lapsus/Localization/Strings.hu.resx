@@ -446,13 +446,22 @@
     <value>Hány alkalom után</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>szó</value>
+    <value>szavak keresése vagy hozzáadása</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Még nincs kivétel.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Eltávolítás a listáról</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Minden szó eltávolítása</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Eltávolítottak visszaállítása ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>automatikusan hozzáadva</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Kihagyandó alkalmazások</value>

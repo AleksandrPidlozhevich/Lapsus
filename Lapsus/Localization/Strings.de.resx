@@ -446,13 +446,22 @@
     <value>Nach wie vielen Malen</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>Wort</value>
+    <value>Wörter suchen oder hinzufügen</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Noch nichts ausgenommen.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Aus der Liste entfernen</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Alle Wörter entfernen</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Entfernte wiederherstellen ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>automatisch hinzugefügt</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Zu überspringende Programme</value>

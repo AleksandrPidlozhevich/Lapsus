@@ -144,6 +144,8 @@ public sealed class AppSettings
 
     public string[] ExcludedWords { get; set; } = [];
 
+    public string[] AutoExcludedWords { get; set; } = [];
+
     public string[] ExcludedApps { get; set; } = [];
 
     public string[] AutoFixOffApps { get; set; } = [];

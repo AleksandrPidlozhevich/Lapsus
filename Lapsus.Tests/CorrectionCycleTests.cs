@@ -954,6 +954,7 @@ public sealed class CorrectionCycleTests : IDisposable
 
         memory.Rejected("ghbdtn");
         Assert.True(exceptions.Contains("ghbdtn"));
+        Assert.Equal(["ghbdtn"], exceptions.AutoAdded());
     }
 
     [Fact]

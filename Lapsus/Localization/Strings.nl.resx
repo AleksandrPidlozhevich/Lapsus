@@ -446,13 +446,22 @@
     <value>Na hoeveel keer</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>woord</value>
+    <value>woorden zoeken of toevoegen</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Nog niets uitgezonderd.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Uit de lijst verwijderen</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Alle woorden verwijderen</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Verwijderde terugzetten ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>automatisch toegevoegd</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Programma's om over te slaan</value>

@@ -446,13 +446,22 @@
     <value>Після скількох разів</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>слово</value>
+    <value>знайти або додати слова</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Список порожній.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Прибрати зі списку</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Прибрати всі слова</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Повернути прибране ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>додано автоматично</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Застосунки-винятки</value>

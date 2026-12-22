@@ -32,7 +32,7 @@
     <value>تصحيح تلقائي بعد المسافة</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>ليس ما قصدته؟ يعيد Backspace أو Ctrl+Z ‏(⌘Z) بعدها مباشرة كلمتك.</value>
+    <value>ليس ما قصدته؟ يعيد Backspace أو Ctrl+Z ‏(‎⌘Z) بعدها مباشرة كلمتك.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>تصحيح الأخطاء المطبعية بعد المسافة</value>
@@ -206,7 +206,7 @@
     <value>يحتاج Lapsus إلى هذه الأذونات. كل زر يعرض نافذة macOS أو يفتح القائمة الصحيحة في إعدادات النظام ← الخصوصية والأمن، حيث تشغّل Lapsus. تتحدث الحالة هنا تلقائيًا.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
-    <value>تم التصحيح: {0} ← {1}</value>
+    <value>تم التصحيح: {0} ‏←‏ {1}</value>
   </data>
   <data name="Dict_Downloading" xml:space="preserve">
     <value>جارٍ تنزيل «{0}»…</value>
@@ -308,10 +308,10 @@
     <value>تبديل التخطيط: لم يُعِد النظام أي قائمة تخطيطات.</value>
   </data>
   <data name="Diag_LayoutNotInstalled" xml:space="preserve">
-    <value>التخطيط {0} غير مثبّت في Windows (المتاح: {1}). أضفه من Settings ← Time &amp; language ← Language &amp; region.</value>
+    <value>التخطيط {0} غير مثبّت في Windows (المتاح: {1}). أضفه من Settings ‏←‏ Time &amp; language ‏←‏ Language &amp; region.</value>
   </data>
   <data name="Diag_LayoutNotInstalled_Mac" xml:space="preserve">
-    <value>التخطيط {0} غير مثبّت على هذا الـ Mac (المتاح: {1}). أضفه من System Settings ← Keyboard ← Input Sources.</value>
+    <value>التخطيط {0} غير مثبّت على هذا الـ Mac (المتاح: {1}). أضفه من System Settings ‏←‏ Keyboard ‏←‏ Input Sources.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
     <value>تعذّر إرسال ضغطات المفاتيح إلى التطبيق النشط ({0}). تحقق من إذن تسهيلات الاستخدام لـ Lapsus.</value>
@@ -446,13 +446,22 @@
     <value>بعد كم مرة</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>كلمة</value>
+    <value>ابحث عن كلمات أو أضِفها</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>لا استثناءات بعد.</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>إزالة من القائمة</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>إزالة كل الكلمات</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>استعادة المحذوف ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>أُضيفت تلقائيًا</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>تطبيقات يجري تخطّيها</value>

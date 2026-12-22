@@ -446,13 +446,22 @@
     <value>Քանի անգամից հետո</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
-    <value>բառ</value>
+    <value>գտնել կամ ավելացնել բառեր</value>
   </data>
   <data name="Excluded_Empty" xml:space="preserve">
     <value>Դեռ ոչինչ բացառված չէ։</value>
   </data>
   <data name="Excluded_RemoveTooltip" xml:space="preserve">
     <value>Հեռացնել ցանկից</value>
+  </data>
+  <data name="Excluded_Clear" xml:space="preserve">
+    <value>Հեռացնել բոլոր բառերը</value>
+  </data>
+  <data name="Excluded_Restore" xml:space="preserve">
+    <value>Վերականգնել հեռացվածը ({0})</value>
+  </data>
+  <data name="Excluded_AutoMark" xml:space="preserve">
+    <value>ավելացվել է ինքնաշխատ</value>
   </data>
   <data name="ExcludedApps_Label" xml:space="preserve">
     <value>Բաց թողնելի հավելվածներ</value>
