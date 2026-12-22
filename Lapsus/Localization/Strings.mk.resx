@@ -32,7 +32,7 @@
     <value>Автоматска поправка по празно место</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Не е тоа што сакавте? Backspace или Ctrl+Z (⌘Z) веднаш потоа го враќа вашиот збор. Потоа Lapsus само ја предлага таа поправка (Tab ја прифаќа), а по три одбивања престанува.</value>
+    <value>Не е тоа што сакавте? Backspace или Ctrl+Z (⌘Z) веднаш потоа го враќа вашиот збор.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Поправај печатни грешки по празно место</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Имиња, кориснички имиња и брендови што никогаш не се менуваат.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Додавај зборови што ги враќам</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Кога неколкупати ќе одбиете поправка на ист збор, тој влегува во овој список. Ако е исклучено, Lapsus само ја предлага таквата поправка и сам не додава зборови.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>По колку пати</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>збор</value>
@@ -932,7 +941,7 @@
     <value>Што да се случува само</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Копчето работи секогаш. Овие прекинувачи го поправаат зборот штом притиснете празно место; Backspace веднаш потоа го враќа напишаното. Lapsus го памети тоа: следниот пат само ја предлага поправката (Tab ја прифаќа), а по три одбивања повеќе не го допира зборот.</value>
+    <value>Копчето работи секогаш. Овие прекинувачи го поправаат зборот штом притиснете празно место; Backspace веднаш потоа го враќа напишаното. Lapsus го памети тоа: по три одбивања повеќе не го допира зборот.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Во поставките има повеќе: копчиња за избран текст (големи и мали букви, транслитерација), пишување со глас, локален модел со ВИ. Ги отвора иконата во системската лента.</value>

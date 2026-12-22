@@ -32,7 +32,7 @@
     <value>Automatska ispravka posle razmaka</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Nije ono što ste mislili? Backspace ili Ctrl+Z (⌘Z) odmah posle toga vraća vašu reč. Zatim Lapsus samo predlaže tu ispravku (Tab je prihvata), a posle tri odbijanja prestaje.</value>
+    <value>Nije ono što ste mislili? Backspace ili Ctrl+Z (⌘Z) odmah posle toga vraća vašu reč.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Ispravljaj greške u kucanju posle razmaka</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Imena, korisnička imena i brendovi koji se nikada ne menjaju.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Dodaj reči koje vraćam</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Kada nekoliko puta odbijete ispravku iste reči, ona ulazi na ovaj spisak. Ako je isključeno, Lapsus samo predlaže takvu ispravku i sam ne dodaje reči.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Posle koliko puta</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>reč</value>
@@ -932,7 +941,7 @@
     <value>Šta treba da se dešava samo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Prečica radi uvek. Ovi prekidači ispravljaju reč čim pritisnete razmak; Backspace odmah posle toga vraća otkucano. Lapsus to pamti: sledeći put samo predlaže ispravku (Tab je prihvata), a posle tri odbijanja više ne dira reč.</value>
+    <value>Prečica radi uvek. Ovi prekidači ispravljaju reč čim pritisnete razmak; Backspace odmah posle toga vraća otkucano. Lapsus to pamti: posle tri odbijanja više ne dira reč.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>U podešavanjima ima još: tasteri za izabrani tekst (velika i mala slova, transliteracija), kucanje glasom, lokalni AI model. Otvara ih ikona u sistemskoj traci.</value>

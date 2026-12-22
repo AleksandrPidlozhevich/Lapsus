@@ -1,5 +1,10 @@
 using Avalonia.Threading;
+using Lapsus.Input;
+using Lapsus.Licensing;
 using Lapsus.Settings;
+using System.Net;
+using System.Runtime.Versioning;
+using System.Text;
 
 namespace Lapsus.Tests;
 
@@ -78,6 +83,74 @@ public sealed class StabilityTests : IDisposable
 
         Assert.True(new FileInfo(CrashLog.LogPath).Length < 10_000);
         Assert.True(File.Exists(CrashLog.LogPath + ".1"));
+    }
+
+    [Fact]
+    public void Settings_that_could_not_be_read_are_not_overwritten_with_defaults()
+    {
+        var path = Path.Combine(_dir, "settings.json");
+        new SettingsStore(path).Save(new AppSettings { TranslationTarget = "uk" });
+        var store = new SettingsStore(path);
+
+        AppSettings loaded;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+            loaded = store.Load();
+        store.Save(loaded);
+
+        Assert.Equal("uk", new SettingsStore(path).Load().TranslationTarget);
+        Assert.Contains("settings.json", Log);
+    }
+
+    [Fact]
+    public async Task Settings_held_only_for_a_moment_are_read_and_saved_as_usual()
+    {
+        var path = Path.Combine(_dir, "settings.json");
+        new SettingsStore(path).Save(new AppSettings { TranslationTarget = "uk" });
+        var store = new SettingsStore(path);
+
+        var held = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+        var loading = Task.Run(store.Load);
+        await Task.Delay(150);
+        held.Dispose();
+        var loaded = await loading;
+        Assert.Equal("uk", loaded.TranslationTarget);
+
+        loaded.TranslationTarget = "de";
+        store.Save(loaded);
+        Assert.Equal("de", new SettingsStore(path).Load().TranslationTarget);
+    }
+
+    [Theory]
+    [InlineData(200)]
+    [InlineData(403)]
+    public async Task A_web_page_in_place_of_the_licence_server_reads_as_unreachable(int status)
+    {
+        var client = new ActivationClient("https://example.invalid/", new HttpClient(new WebPage(status)));
+
+        var result = await client.ActivateAsync("key", "machine");
+
+        Assert.Equal(ActivationError.Unreachable, result.Error);
+    }
+
+    private sealed class WebPage(int status) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage((HttpStatusCode)status)
+            {
+                Content = new StringContent("<html>sign in</html>", Encoding.UTF8, "text/html")
+            });
+    }
+
+    [Theory]
+    [InlineData("org.wezfurlong.wezterm", "wezterm-gui", true)]
+    [InlineData("PuTTY", "PUTTY", true)]
+    [InlineData("ConsoleWindowClass", null, true)]
+    [InlineData("Notepad", "notepad", false)]
+    [InlineData("Notepad", null, false)]
+    [SupportedOSPlatform("windows")]
+    public void Terminals_are_known_by_window_or_program(string windowClass, string? process, bool terminal)
+    {
+        Assert.Equal(terminal, WindowsInputBackend.IsTerminal(windowClass, process));
     }
 
     [Fact]

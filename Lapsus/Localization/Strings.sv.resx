@@ -32,7 +32,7 @@
     <value>Rätta automatiskt efter mellanslag</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Inte det du menade? Backsteg eller Ctrl+Z (⌘Z) direkt efteråt ger tillbaka ditt ord. Sedan föreslår Lapsus bara rättelsen (Tab tar den), och efter tre nej slutar den.</value>
+    <value>Inte det du menade? Backsteg eller Ctrl+Z (⌘Z) direkt efteråt ger tillbaka ditt ord.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Rätta stavfel efter mellanslag</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Namn, inloggningar och varumärken som aldrig ska ändras.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Lägg till ord som jag återställer</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>När du avvisar rättelsen av samma ord flera gånger hamnar det i den här listan. När det är av föreslår Lapsus bara rättelsen och lägger inte till ord på egen hand.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Efter hur många gånger</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>ord</value>
@@ -932,7 +941,7 @@
     <value>Vad som ska hända av sig självt</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Snabbtangenten fungerar alltid. De här reglagen rättar ett ord så fort du trycker på mellanslag; Backsteg direkt efteråt ger tillbaka det du skrev. Lapsus minns det: nästa gång föreslår den bara rättelsen (Tab tar den), och efter tre nej låter den ordet vara.</value>
+    <value>Snabbtangenten fungerar alltid. De här reglagen rättar ett ord så fort du trycker på mellanslag; Backsteg direkt efteråt ger tillbaka det du skrev. Lapsus minns det: efter tre nej låter den ordet vara.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Det finns mer i Inställningar: tangenter för markerad text (versaler och gemener, translitterering), diktering, en lokal AI-modell. Ikonen i meddelandefältet öppnar dem.</value>

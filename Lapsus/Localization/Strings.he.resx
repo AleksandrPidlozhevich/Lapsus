@@ -32,7 +32,7 @@
     <value>תיקון אוטומטי אחרי רווח</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>לא למה שהתכוונתם? Backspace או Ctrl+Z ‏(⌘Z) מיד אחר כך מחזירים את המילה שלכם. מאז Lapsus רק מציע את התיקון הזה (Tab מקבל אותו), ואחרי שלוש דחיות מפסיק.</value>
+    <value>לא למה שהתכוונתם? Backspace או Ctrl+Z ‏(⌘Z) מיד אחר כך מחזירים את המילה שלכם.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>לתקן שגיאות הקלדה אחרי רווח</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>שמות, שמות משתמש ומותגים שלא לגעת בהם.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>להוסיף מילים שאני מחזיר</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>כשדוחים כמה פעמים את התיקון של אותה מילה, היא נכנסת לרשימה הזו. כשהאפשרות כבויה, Lapsus רק מציע את התיקון ולא מוסיף מילים בעצמו.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>אחרי כמה פעמים</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>מילה</value>
@@ -932,7 +941,7 @@
     <value>מה יקרה מעצמו</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>מקש הקיצור פועל תמיד. המתגים האלה מתקנים מילה ברגע שלוחצים על רווח; Backspace מיד אחר כך מחזיר את מה שהקלדתם. Lapsus זוכר את זה: בפעם הבאה הוא רק מציע את התיקון (Tab מקבל אותו), ואחרי שלוש דחיות הוא מניח למילה.</value>
+    <value>מקש הקיצור פועל תמיד. המתגים האלה מתקנים מילה ברגע שלוחצים על רווח; Backspace מיד אחר כך מחזיר את מה שהקלדתם. Lapsus זוכר את זה: אחרי שלוש דחיות הוא מניח למילה.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>בהגדרות יש עוד: מקשים לטקסט מסומן (אותיות גדולות וקטנות, תעתיק), הקלדה בקול, מודל בינה מלאכותית מקומי. הסמל שבמגש המערכת פותח אותן.</value>

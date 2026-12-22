@@ -32,7 +32,7 @@
     <value>Corrigir automaticamente após o espaço</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Não era o que queria? Retrocesso ou Ctrl+Z (⌘Z) logo a seguir repõe a sua palavra. Depois o Lapsus apenas sugere essa correção (Tab aceita-a) e, após três recusas, deixa de a fazer.</value>
+    <value>Não era o que queria? Retrocesso ou Ctrl+Z (⌘Z) logo a seguir repõe a sua palavra.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Corrigir erros de digitação após o espaço</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Nomes, contas e marcas que nunca devem ser alterados.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Adicionar palavras que reponho</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Quando recusa várias vezes a correção da mesma palavra, ela passa para esta lista. Se estiver desligado, o Lapsus apenas sugere essa correção e não adiciona palavras por si.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Após quantas vezes</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>palavra</value>
@@ -932,7 +941,7 @@
     <value>O que deve acontecer sozinho</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>O atalho funciona sempre. Estes interruptores corrigem uma palavra assim que prime Espaço; Retrocesso logo a seguir repõe o que escreveu. O Lapsus memoriza isso: da próxima vez apenas sugere a correção (Tab aceita-a) e, após três recusas, deixa a palavra em paz.</value>
+    <value>O atalho funciona sempre. Estes interruptores corrigem uma palavra assim que prime Espaço; Retrocesso logo a seguir repõe o que escreveu. O Lapsus memoriza isso: após três recusas, deixa a palavra em paz.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Há mais nas Definições: teclas para uma seleção (maiúsculas, transliteração), ditado por voz, um modelo de IA local. O ícone na área de notificação abre-as.</value>

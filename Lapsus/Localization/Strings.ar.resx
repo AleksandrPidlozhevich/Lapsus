@@ -32,7 +32,7 @@
     <value>تصحيح تلقائي بعد المسافة</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>ليس ما قصدته؟ يعيد Backspace أو Ctrl+Z ‏(⌘Z) بعدها مباشرة كلمتك. بعد ذلك يكتفي Lapsus باقتراح هذا التصحيح (يقبله Tab)، وبعد ثلاث مرات رفض يتوقف.</value>
+    <value>ليس ما قصدته؟ يعيد Backspace أو Ctrl+Z ‏(⌘Z) بعدها مباشرة كلمتك.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>تصحيح الأخطاء المطبعية بعد المسافة</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>أسماء وحسابات وعلامات تجارية لا تُمَس أبدًا.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>إضافة الكلمات التي أعيدها</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>عندما ترفض تصحيح الكلمة نفسها عدة مرات، تُضاف إلى هذه القائمة. عند الإيقاف، يكتفي Lapsus باقتراح التصحيح ولا يضيف كلمات من تلقاء نفسه.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>بعد كم مرة</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>كلمة</value>
@@ -932,7 +941,7 @@
     <value>ما الذي يحدث تلقائيًا</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>مفتاح الاختصار يعمل دائمًا. هذه المفاتيح تصحّح الكلمة فور ضغط المسافة؛ والضغط على Backspace بعدها مباشرة يعيد ما كتبته. يتذكّر Lapsus ذلك: في المرة التالية يكتفي باقتراح التصحيح (يقبله Tab)، وبعد ثلاث مرات رفض يترك الكلمة كما هي.</value>
+    <value>مفتاح الاختصار يعمل دائمًا. هذه المفاتيح تصحّح الكلمة فور ضغط المسافة؛ والضغط على Backspace بعدها مباشرة يعيد ما كتبته. يتذكّر Lapsus ذلك: بعد ثلاث مرات رفض يترك الكلمة كما هي.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>في الإعدادات المزيد: مفاتيح للنص المحدد (حالة الأحرف، النقل الحرفي)، الكتابة بالصوت، نموذج ذكاء اصطناعي محلي. تفتحها الأيقونة في علبة النظام.</value>

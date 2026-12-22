@@ -99,6 +99,20 @@ public class WordPairsLearningTests
         Assert.Equal(0, backend.Pairs.KeptCount("teh"));
     }
 
+    [Theory]
+    [InlineData("hunterpass\r", 0)]
+    [InlineData("my hunterpass\r", 1)]
+    public void Where_a_password_goes_unseen_a_line_of_one_word_is_not_learned(string line, int learned)
+    {
+        var backend = new FakeInputBackend(new TypoCorrector()) { HidesPasswords = true }.Listening().Focused();
+        backend.Pairs = new WordPairs();
+
+        backend.Type(line);
+        backend.LearningKeptWords.GetAwaiter().GetResult();
+
+        Assert.Equal(learned, backend.Pairs.KeptCount("hunterpass"));
+    }
+
     [Fact]
     public void Nothing_is_learned_at_a_line_end_unless_learning_is_on()
     {

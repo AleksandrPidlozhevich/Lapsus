@@ -32,7 +32,7 @@
     <value>Αυτόματη διόρθωση μετά το κενό</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Δεν ήταν αυτό που εννοούσατε; Το Backspace ή το Ctrl+Z (⌘Z) αμέσως μετά επαναφέρει τη λέξη σας. Έπειτα το Lapsus μόνο προτείνει αυτή τη διόρθωση (το Tab τη δέχεται) και μετά από τρεις αρνήσεις σταματά.</value>
+    <value>Δεν ήταν αυτό που εννοούσατε; Το Backspace ή το Ctrl+Z (⌘Z) αμέσως μετά επαναφέρει τη λέξη σας.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Διόρθωση τυπογραφικών λαθών μετά το κενό</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Ονόματα, λογαριασμοί και μάρκες που δεν αλλάζουν ποτέ.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Προσθήκη λέξεων που επαναφέρω</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Όταν απορρίπτετε αρκετές φορές τη διόρθωση της ίδιας λέξης, αυτή μπαίνει στη λίστα. Αν είναι ανενεργό, το Lapsus μόνο προτείνει τη διόρθωση και δεν προσθέτει λέξεις από μόνο του.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Μετά από πόσες φορές</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>λέξη</value>
@@ -932,7 +941,7 @@
     <value>Τι να γίνεται από μόνο του</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Η συντόμευση λειτουργεί πάντα. Αυτοί οι διακόπτες διορθώνουν μια λέξη μόλις πατήσετε το πλήκτρο διαστήματος· το Backspace αμέσως μετά επαναφέρει ό,τι γράψατε. Το Lapsus το θυμάται: την επόμενη φορά μόνο προτείνει τη διόρθωση (το Tab τη δέχεται) και μετά από τρεις αρνήσεις αφήνει τη λέξη ήσυχη.</value>
+    <value>Η συντόμευση λειτουργεί πάντα. Αυτοί οι διακόπτες διορθώνουν μια λέξη μόλις πατήσετε το πλήκτρο διαστήματος· το Backspace αμέσως μετά επαναφέρει ό,τι γράψατε. Το Lapsus το θυμάται: μετά από τρεις αρνήσεις αφήνει τη λέξη ήσυχη.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Στις Ρυθμίσεις υπάρχουν περισσότερα: πλήκτρα για επιλεγμένο κείμενο (πεζά-κεφαλαία, μεταγραφή), υπαγόρευση, τοπικό μοντέλο ΤΝ. Τις ανοίγει το εικονίδιο στην περιοχή ειδοποιήσεων.</value>

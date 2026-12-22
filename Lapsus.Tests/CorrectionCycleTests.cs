@@ -882,55 +882,85 @@ public sealed class CorrectionCycleTests : IDisposable
         Assert.Equal(injections, backend.Injected.Count);
     }
 
-    [Fact]
-    public void A_fix_taken_back_once_is_offered_and_after_three_noes_the_word_is_left_alone()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_fix_is_made_until_taken_back_three_times_then_the_word_is_excluded_or_the_fix_only_offered(bool exclude)
     {
         var (settings, exceptions, memory) = Memory();
+        settings.ExcludeRejectedWords = exclude;
         var backend = new FakeInputBackend(RealBrain(exceptions)).Listening().Focused();
         backend.AutoMode = true;
         backend.Memory = memory;
         var offers = new List<string?>();
         backend.WordHintChanged += (_, hint) => offers.Add(hint);
 
-        backend.Type("ghbdtn ");
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-        backend.Backspace();
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-        Assert.Equal(1, settings.RejectedAutoFixes["ghbdtn"]);
+        for (var time = 0; time < 3; time++)
+        {
+            Assert.False(exceptions.Contains("ghbdtn"));
+            backend.DiscardLine();
+            backend.Type("ghbdtn ");
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.Equal("привет ", backend.Injected[^1].Text);
+            backend.Backspace();
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        }
 
         var injected = backend.Injected.Count;
         backend.DiscardLine();
         backend.Type("ghbdtn ");
         Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-        Assert.Equal(injected, backend.Injected.Count);
-        Assert.Equal("→ привет", offers[^1]);
-        Assert.True(backend.TabTaken);
 
+        Assert.Equal(injected, backend.Injected.Count);
+        Assert.Equal(exclude, exceptions.Contains("ghbdtn"));
+        Assert.Equal(!exclude, backend.TabTaken);
+        if (exclude)
+            return;
+
+        Assert.Equal("→ привет", offers[^1]);
         backend.Type("hello ");
         Avalonia.Threading.Dispatcher.UIThread.RunJobs();
         Assert.Null(offers[^1]);
-        Assert.Equal(2, settings.RejectedAutoFixes["ghbdtn"]);
+        Assert.Equal(3, settings.RejectedAutoFixes["ghbdtn"]);
+    }
 
-        backend.DiscardLine();
-        backend.Type("ghbdtn ");
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-        backend.Type("\r");
+    [Fact]
+    public void With_adding_off_a_rejected_word_is_never_excluded_and_one_yes_is_not_drowned()
+    {
+        var (settings, exceptions, memory) = Memory();
+        settings.ExcludeRejectedWords = false;
 
+        for (var time = 0; time < 10; time++)
+            memory.Rejected("ghbdtn");
+
+        Assert.False(exceptions.Contains("ghbdtn"));
+        Assert.True(memory.Doubts("ghbdtn"));
+
+        memory.Accepted("ghbdtn");
+        Assert.False(memory.Doubts("ghbdtn"));
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(5)]
+    public void A_word_is_excluded_after_as_many_noes_as_the_user_set(int times)
+    {
+        var (settings, exceptions, memory) = Memory();
+        settings.RejectionsToExclude = times;
+
+        for (var time = 1; time < times; time++)
+            memory.Rejected("ghbdtn");
+        Assert.False(exceptions.Contains("ghbdtn"));
+
+        memory.Rejected("ghbdtn");
         Assert.True(exceptions.Contains("ghbdtn"));
-        Assert.Empty(settings.RejectedAutoFixes);
-
-        injected = backend.Injected.Count;
-        backend.DiscardLine();
-        backend.Type("ghbdtn ");
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-        Assert.Equal(injected, backend.Injected.Count);
     }
 
     [Fact]
     public void Tab_takes_an_offered_fix_and_lifts_the_doubt()
     {
         var (settings, _, memory) = Memory();
-        settings.RejectedAutoFixes["ghbdtn"] = 1;
+        settings.RejectedAutoFixes["ghbdtn"] = 3;
         var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening().Focused();
         backend.AutoMode = true;
         backend.Memory = memory;
@@ -942,7 +972,7 @@ public sealed class CorrectionCycleTests : IDisposable
         backend.Tab();
 
         Assert.Equal((7, "привет "), Assert.Single(backend.Injected));
-        Assert.Empty(settings.RejectedAutoFixes);
+        Assert.False(memory.Doubts("ghbdtn"));
     }
 
     [Fact]
@@ -1043,6 +1073,8 @@ public sealed class CorrectionCycleTests : IDisposable
             var backend = new FakeInputBackend(brain).Listening().Focused();
             backend.InstalledLayouts = [FakeInputBackend.En, FakeInputBackend.Ru];
             backend.AutoMode = true;
+            var (settings, _, memory) = Memory();
+            backend.Memory = memory;
             var offers = new List<string?>();
             backend.WordHintChanged += (_, hint) => offers.Add(hint);
 
@@ -1056,6 +1088,11 @@ public sealed class CorrectionCycleTests : IDisposable
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
             Assert.Equal(injected, backend.Injected.Count);
             Assert.Equal("→ текст", offers[^1]);
+
+            backend.Type("hello ");
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.Null(offers[^1]);
+            Assert.Empty(settings.RejectedAutoFixes);
         }
         finally
         {

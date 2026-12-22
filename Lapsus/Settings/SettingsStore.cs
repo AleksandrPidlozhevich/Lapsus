@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading;
 
 namespace Lapsus.Settings;
 
@@ -32,7 +33,7 @@ public sealed class SettingsStore
         {
             if (File.Exists(_path))
             {
-                var json = File.ReadAllText(_path);
+                var json = ReadPatiently(_path);
                 return JsonSerializer.Deserialize(json, SettingsJsonContext.Default.AppSettings)
                        ?? new AppSettings();
             }
@@ -48,16 +49,37 @@ public sealed class SettingsStore
             {
             }
         }
-        catch
+        catch (Exception ex)
         {
-
+            _keepFile = true;
+            CrashLog.Log(ex, "reading settings.json; defaults used for this run, the file is left as it is");
         }
 
         return new AppSettings();
     }
 
-    // after an import this copy is stale; saving it would overwrite the imported file
-    private bool _imported;
+    private const int ReadAttempts = 10;
+
+    private const int ReadRetryMs = 100;
+
+    // an antivirus or a backup may hold the file for a moment at login
+    private static string ReadPatiently(string path)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                return File.ReadAllText(path);
+            }
+            catch (Exception ex) when (attempt < ReadAttempts && ex is IOException or UnauthorizedAccessException)
+            {
+                Thread.Sleep(ReadRetryMs);
+            }
+        }
+    }
+
+    // the file holds what this copy lacks: settings that could not be read, or a fresh import
+    private bool _keepFile;
 
     public bool Export(AppSettings settings, string path)
     {
@@ -109,7 +131,7 @@ public sealed class SettingsStore
         incoming.DictationServer.Key = current.DictationServer.Key;
 
         Save(incoming);
-        _imported = true;
+        _keepFile = true;
         return true;
     }
 
@@ -164,7 +186,7 @@ public sealed class SettingsStore
 
     public void Save(AppSettings settings)
     {
-        if (_imported)
+        if (_keepFile)
             return;
 
         try

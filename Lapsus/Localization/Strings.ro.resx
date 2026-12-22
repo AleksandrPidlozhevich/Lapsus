@@ -32,7 +32,7 @@
     <value>Corectare automată după spațiu</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Nu asta ați vrut? Backspace sau Ctrl+Z (⌘Z) imediat după aceea readuce cuvântul dvs. Apoi Lapsus doar propune corectura (Tab o acceptă), iar după trei refuzuri se oprește.</value>
+    <value>Nu asta ați vrut? Backspace sau Ctrl+Z (⌘Z) imediat după aceea readuce cuvântul dvs.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Corectează greșelile de tastare după spațiu</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Nume, conturi și mărci care nu se ating niciodată.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Adaugă cuvintele pe care le readuc</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Când refuzați de mai multe ori corectura aceluiași cuvânt, acesta ajunge în listă. Dacă este dezactivat, Lapsus doar propune corectura și nu adaugă singur cuvinte.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>După câte ori</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>cuvânt</value>
@@ -932,7 +941,7 @@
     <value>Ce să se întâmple de la sine</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Scurtătura funcționează întotdeauna. Aceste comutatoare corectează un cuvânt imediat ce apăsați Spațiu; Backspace imediat după aceea readuce ce ați tastat. Lapsus ține minte: data viitoare doar propune corectura (Tab o acceptă), iar după trei refuzuri lasă cuvântul în pace.</value>
+    <value>Scurtătura funcționează întotdeauna. Aceste comutatoare corectează un cuvânt imediat ce apăsați Spațiu; Backspace imediat după aceea readuce ce ați tastat. Lapsus ține minte: după trei refuzuri lasă cuvântul în pace.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>În Setări găsiți mai mult: taste pentru o selecție (majuscule, transliterare), dictare vocală, un model AI local. Pictograma din zona de notificare le deschide.</value>

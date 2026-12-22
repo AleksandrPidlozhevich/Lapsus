@@ -16,7 +16,7 @@ internal static class WindowsClipboard
 
     private const int OpenRetryDelayMs = 15;
 
-    private const int MaxSnapshotBytes = 64 * 1024 * 1024;
+    private const int MaxSnapshotBytes = 256 * 1024 * 1024;
 
     private const uint CfBitmap = 2;
     private const uint CfMetafilePict = 3;
@@ -55,7 +55,7 @@ internal static class WindowsClipboard
         try
         {
             var snapshot = new Snapshot();
-            var total = 0;
+            var total = 0L;
             for (var format = EnumClipboardFormats(0); format != 0; format = EnumClipboardFormats(format))
             {
                 if (IsSyntheticFormat(format) || !IsMemoryFormat(format))
@@ -367,8 +367,10 @@ internal static class WindowsClipboard
                 {
                     case WmRenderFormat when (uint)wParam == CF_UNICODETEXT && _text is { } text:
                         LastRequestAt = Environment.TickCount64;
-                        var decision = Decide(ReaderProcess(), (uint)Environment.ProcessId, _target);
-                        if (decision != RenderFor.Nobody && Place(text) && decision == RenderFor.Target)
+                        var self = (uint)Environment.ProcessId;
+                        var decision = Decide(ReaderProcess(), self, _target);
+                        if (decision != RenderFor.Nobody && Place(text)
+                            && (decision == RenderFor.Target || _target == self))
                             _outcome?.TrySetResult(PasteOutcome.Read);
                         return IntPtr.Zero;
 

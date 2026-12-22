@@ -15,7 +15,7 @@ internal static class MacClipboard
     private const string ClipboardName = "com.apple.pasteboard.clipboard";
     private const string PlainTextFlavor = "public.utf8-plain-text";
 
-    private const int MaxSnapshotBytes = 64 * 1024 * 1024;
+    private const int MaxSnapshotBytes = 256 * 1024 * 1024;
 
     private static IntPtr _pasteboard;
 
@@ -50,7 +50,7 @@ internal static class MacClipboard
             return Snapshot.Unreadable;
 
         var snapshot = new Snapshot();
-        var total = 0;
+        var total = 0L;
 
         for (uint i = 1; i <= count; i++)
         {

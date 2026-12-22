@@ -3,7 +3,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Lapsus.Core.Correction;
 using Lapsus.Input;
+using Lapsus.Settings;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -22,16 +24,41 @@ public sealed partial class ExclusionsViewModel : ObservableObject
 {
     private readonly WordExceptions _exceptions;
     private readonly AppExclusions _excludedApps;
+    private readonly AppSettings _settings;
+    private readonly SettingsStore _store;
 
-    public ExclusionsViewModel(WordExceptions exceptions, AppExclusions excludedApps)
+    public ExclusionsViewModel(
+        WordExceptions exceptions, AppExclusions excludedApps, AppSettings settings, SettingsStore store)
     {
         _exceptions = exceptions;
         _excludedApps = excludedApps;
+        _settings = settings;
+        _store = store;
+        _excludeRejected = settings.ExcludeRejectedWords;
+        _rejectionsToExclude = settings.RejectionsToExclude;
 
         RefreshExcludedWords();
         _exceptions.Changed += (_, _) => Dispatcher.UIThread.Post(RefreshExcludedWords);
 
         RefreshExcludedApps();
+    }
+
+    [ObservableProperty] private bool _excludeRejected;
+
+    partial void OnExcludeRejectedChanged(bool value)
+    {
+        _settings.ExcludeRejectedWords = value;
+        _store.Save(_settings);
+    }
+
+    public IReadOnlyList<int> RejectionCounts { get; } = [2, 3, 5, 10];
+
+    [ObservableProperty] private int _rejectionsToExclude;
+
+    partial void OnRejectionsToExcludeChanged(int value)
+    {
+        _settings.RejectionsToExclude = value;
+        _store.Save(_settings);
     }
 
     public ObservableCollection<string> ExcludedWords { get; } = [];

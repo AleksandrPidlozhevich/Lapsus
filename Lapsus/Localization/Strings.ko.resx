@@ -32,7 +32,7 @@
     <value>Space 후 자동 교정</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>원하던 결과가 아닌가요? 바로 Backspace나 Ctrl+Z(⌘Z)를 누르면 입력한 단어가 돌아옵니다. 그 뒤로 Lapsus는 그 교정을 제안만 하고(Tab으로 적용), 세 번 거절하면 멈춥니다.</value>
+    <value>원하던 결과가 아닌가요? 바로 Backspace나 Ctrl+Z(⌘Z)를 누르면 입력한 단어가 돌아옵니다.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>스페이스 후 오타 자동 수정</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>절대 건드리지 않을 이름, 로그인, 브랜드.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>되돌린 단어 자동 추가</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>같은 단어의 교정을 여러 번 거절하면 그 단어가 이 목록에 추가됩니다. 끄면 Lapsus는 그 교정을 제안만 하고 단어를 스스로 추가하지 않습니다.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>추가되기까지 횟수</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>단어</value>
@@ -932,7 +941,7 @@
     <value>얼마나 자동으로 할지</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>단축키는 항상 동작합니다. 아래는 Space를 누르는 순간 단어를 고칩니다. 바로 Backspace를 누르면 입력한 내용이 돌아옵니다. Lapsus는 이를 기억합니다. 다음에는 교정을 제안만 하고(Tab으로 적용), 세 번 거절하면 그 단어는 더 이상 고치지 않습니다.</value>
+    <value>단축키는 항상 동작합니다. 아래는 Space를 누르는 순간 단어를 고칩니다. 바로 Backspace를 누르면 입력한 내용이 돌아옵니다. Lapsus는 이를 기억합니다. 세 번 거절하면 그 단어는 더 이상 고치지 않습니다.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>설정에 더 있습니다. 선택 영역용 키(대소문자, 음역), 음성 입력, 로컬 AI 모델. 트레이 아이콘으로 엽니다.</value>

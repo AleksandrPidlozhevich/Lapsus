@@ -32,7 +32,7 @@
     <value>Autopoprawa po spacji</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Nie o to chodziło? Backspace lub Ctrl+Z (⌘Z) zaraz potem przywraca Twoje słowo. Potem Lapsus tylko proponuje tę poprawkę (Tab ją przyjmuje), a po trzech odmowach przestaje.</value>
+    <value>Nie o to chodziło? Backspace lub Ctrl+Z (⌘Z) zaraz potem przywraca Twoje słowo.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Poprawiaj literówki po spacji</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Nazwy, loginy i marki, których nie wolno poprawiać.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Dodawaj słowa, które przywracam</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Gdy kilka razy odrzucisz poprawkę tego samego słowa, trafia ono na tę listę. Po wyłączeniu Lapsus tylko proponuje taką poprawkę i sam nie dodaje słów.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Po ilu razach</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>słowo</value>
@@ -932,7 +941,7 @@
     <value>Co ma się dziać samo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Skrót działa zawsze. Te przełączniki poprawiają słowo, gdy tylko naciśniesz spację; Backspace zaraz potem przywraca to, co wpisano. Lapsus to zapamiętuje: następnym razem tylko proponuje poprawkę (Tab ją przyjmuje), a po trzech odmowach zostawia słowo w spokoju.</value>
+    <value>Skrót działa zawsze. Te przełączniki poprawiają słowo, gdy tylko naciśniesz spację; Backspace zaraz potem przywraca to, co wpisano. Lapsus to zapamiętuje: po trzech odmowach zostawia słowo w spokoju.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>W ustawieniach jest więcej: klawisze dla zaznaczonego tekstu (wielkość liter, transliteracja), pisanie głosem, lokalny model AI. Otwiera je ikona w zasobniku.</value>

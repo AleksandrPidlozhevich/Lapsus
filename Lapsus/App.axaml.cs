@@ -158,7 +158,7 @@ public partial class App : Application
 
             _updateNotice = new UpdateNotice(settings, store);
             _updater.UpdateReadyToInstall += (_, _) => Dispatcher.UIThread.Post(ShowUpdateAvailable);
-            _ = CheckForUpdateLaterAsync();
+            _ = CheckForUpdatesAsync();
 
             _ = _licenseReminder.CheckAsync();
 
@@ -432,12 +432,23 @@ public partial class App : Application
         });
     }
 
-    private async Task CheckForUpdateLaterAsync()
+    private async Task CheckForUpdatesAsync()
     {
-        do
-            await Task.Delay(TimeSpan.FromMinutes(3)).ConfigureAwait(true);
-        while (GameDetector.GameInFront());
-        await _updater.CheckSilentlyAsync().ConfigureAwait(true);
+        var soon = TimeSpan.FromMinutes(3);
+        var wait = soon;
+        while (AppUpdater.CanSelfUpdate)
+        {
+            await Task.Delay(wait).ConfigureAwait(true);
+            if (_exiting)
+                return;
+
+            if (GameDetector.GameInFront())
+                wait = soon;
+            else if (await _updater.CheckSilentlyAsync().ConfigureAwait(true))
+                wait = TimeSpan.FromDays(1);
+            else
+                wait = TimeSpan.FromHours(1);
+        }
     }
 
     private void SetupTrayIcon(IClassicDesktopStyleApplicationLifetime desktop)

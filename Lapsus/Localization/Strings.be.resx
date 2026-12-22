@@ -32,7 +32,7 @@
     <value>Аўтавыпраўленне пасля прабелу</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Не тое, што вы мелі на ўвазе? Backspace або Ctrl+Z (⌘Z) адразу пасля гэтага вяртае ваша слова. Далей Lapsus толькі прапануе гэта выпраўленне (Tab — прыняць), а пасля трох адмоў перастае.</value>
+    <value>Не тое, што вы мелі на ўвазе? Backspace або Ctrl+Z (⌘Z) адразу пасля гэтага вяртае ваша слова.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Выпраўляць абдрукоўкі пасля прабелу</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Імёны, лагіны і брэнды, якія нельга выпраўляць.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Дадаваць словы, якія я вяртаю</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Калі вы некалькі разоў адхіляеце выпраўленне аднаго і таго ж слова, яно трапляе ў гэты спіс. Калі выключана, Lapsus толькі прапануе такое выпраўленне і сам словы не дадае.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Пасля колькіх разоў</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>слова</value>
@@ -932,7 +941,7 @@
     <value>Што павінна адбывацца само</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Гарачая клавіша працуе заўсёды. Гэтыя пераключальнікі выпраўляюць слова, як толькі вы націснеце прабел; Backspace адразу пасля гэтага вяртае набранае. Lapsus гэта запамінае: наступным разам толькі прапануе выпраўленне (Tab — прыняць), а пасля трох адмоў больш не чапае слова.</value>
+    <value>Гарачая клавіша працуе заўсёды. Гэтыя пераключальнікі выпраўляюць слова, як толькі вы націснеце прабел; Backspace адразу пасля гэтага вяртае набранае. Lapsus гэта запамінае: пасля трох адмоў больш не чапае слова.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>У наладах ёсць больш: клавішы для вылучанага тэксту (рэгістр, транслітарацыя), набор голасам, лакальная мадэль ШІ. Іх адкрывае значок у трэі.</value>

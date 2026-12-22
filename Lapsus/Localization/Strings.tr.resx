@@ -32,7 +32,7 @@
     <value>Boşluktan sonra otomatik düzelt</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Kastettiğiniz bu değil mi? Hemen ardından Backspace veya Ctrl+Z (⌘Z) sözcüğünüzü geri getirir. Ardından Lapsus bu düzeltmeyi yalnızca önerir (Tab kabul eder) ve üç reddedişten sonra bırakır.</value>
+    <value>Kastettiğiniz bu değil mi? Hemen ardından Backspace veya Ctrl+Z (⌘Z) sözcüğünüzü geri getirir.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Yazım hatalarını boşluktan sonra düzelt</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Asla değiştirilmeyecek adlar, kullanıcı adları ve markalar.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Geri getirdiğim sözcükleri ekle</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Aynı sözcüğün düzeltilmesini birkaç kez reddettiğinizde sözcük bu listeye girer. Kapalıyken Lapsus böyle bir düzeltmeyi yalnızca önerir ve kendiliğinden sözcük eklemez.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Kaç kez sonra</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>kelime</value>
@@ -932,7 +941,7 @@
     <value>Neler kendiliğinden olsun</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Kısayol her zaman çalışır. Bu anahtarlar, Boşluk tuşuna bastığınız anda sözcüğü düzeltir; hemen ardından Geri Al tuşu yazdığınızı geri getirir. Lapsus bunu hatırlar: bir dahaki sefer düzeltmeyi yalnızca önerir (Tab kabul eder) ve üç reddedişten sonra sözcüğe dokunmaz.</value>
+    <value>Kısayol her zaman çalışır. Bu anahtarlar, Boşluk tuşuna bastığınız anda sözcüğü düzeltir; hemen ardından Geri Al tuşu yazdığınızı geri getirir. Lapsus bunu hatırlar: üç reddedişten sonra sözcüğe dokunmaz.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Ayarlar’da daha fazlası var: seçili metin için tuşlar (büyük/küçük harf, harf çevirisi), sesle yazma, yerel bir yapay zekâ modeli. Bildirim alanındaki simge bunları açar.</value>

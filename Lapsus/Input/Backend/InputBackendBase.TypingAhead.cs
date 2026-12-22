@@ -26,7 +26,7 @@ internal abstract partial class InputBackendBase<TFocus>
             .Select(TrimToLetters)
             .Where(word => word.Length > 0)
             .ToArray();
-        if (words.Length == 0)
+        if (words.Length == 0 || (PasswordMayGoUnseen && !line.Trim().Contains(' ')))
             return;
 
         // Off the UI thread, as the fix after Space asks ahead: a line's words must not hold up the next keys.
@@ -46,6 +46,9 @@ internal abstract partial class InputBackendBase<TFocus>
             }
         });
     }
+
+    // the field in focus cannot be asked whether it is a password; a line of one word there may be one
+    protected virtual bool PasswordMayGoUnseen => false;
 
     internal Task LearningKeptWords { get; private set; } = Task.CompletedTask;
 

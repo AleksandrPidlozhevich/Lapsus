@@ -1,6 +1,7 @@
 using System;
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
@@ -77,7 +78,8 @@ public sealed class ActivationClient
                 _ => ActivationError.Unreachable
             });
         }
-        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or OperationCanceledException)
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or OperationCanceledException
+                                      or JsonException)
         {
             return new ActivationResult(null, ActivationError.Unreachable);
         }

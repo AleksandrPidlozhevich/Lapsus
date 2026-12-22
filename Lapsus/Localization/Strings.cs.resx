@@ -32,7 +32,7 @@
     <value>Automatická oprava po mezerníku</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Nemysleli jste to tak? Backspace nebo Ctrl+Z (⌘Z) hned poté vrátí vaše slovo. Lapsus pak tuto opravu jen nabízí (Tab ji přijme) a po třech odmítnutích přestane.</value>
+    <value>Nemysleli jste to tak? Backspace nebo Ctrl+Z (⌘Z) hned poté vrátí vaše slovo.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Opravovat překlepy po mezerníku</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Jména, přihlašovací jména a značky, kterých se nikdy nedotýkat.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Přidávat slova, která vracím</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Když několikrát odmítnete opravu stejného slova, přidá se do tohoto seznamu. Je-li vypnuto, Lapsus takovou opravu jen nabízí a sám slova nepřidává.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Po kolika odmítnutích</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>slovo</value>
@@ -932,7 +941,7 @@
     <value>Co se má dít samo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Klávesová zkratka funguje vždy. Tyto přepínače opraví slovo hned, jak stisknete mezerník; Backspace hned poté vrátí napsané. Lapsus si to pamatuje: příště opravu jen nabídne (Tab ji přijme) a po třech odmítnutích slovo nechá být.</value>
+    <value>Klávesová zkratka funguje vždy. Tyto přepínače opraví slovo hned, jak stisknete mezerník; Backspace hned poté vrátí napsané. Lapsus si to pamatuje: po třech odmítnutích slovo nechá být.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>V nastavení je toho víc: klávesy pro vybraný text (velikost písmen, přepis), psaní hlasem, místní model AI. Otevírá je ikona v oznamovací oblasti.</value>
