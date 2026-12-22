@@ -225,6 +225,10 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
         return held.Task;
     }
 
+    public bool HidesPasswords { get; set; }
+
+    protected override bool PasswordMayGoUnseen => HidesPasswords;
+
     public bool PasteIgnored { get; set; }
 
     protected override Task<bool> PasteLandedAsync() => Task.FromResult(!PasteIgnored);

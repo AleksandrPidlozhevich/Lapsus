@@ -32,7 +32,7 @@
     <value>Automatisch nach Leertaste korrigieren</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Nicht gemeint? Die Rücktaste oder Strg+Z (⌘Z) gleich danach stellt Ihr Wort wieder her. Danach schlägt Lapsus diese Korrektur nur noch vor (Tab übernimmt sie), und nach drei Ablehnungen hört es auf.</value>
+    <value>Nicht gemeint? Die Rücktaste oder Strg+Z (⌘Z) gleich danach stellt Ihr Wort wieder her.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Tippfehler nach der Leertaste korrigieren</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Namen, Logins und Marken, die nie angefasst werden.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Wörter aufnehmen, die ich zurücksetze</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Wenn Sie die Korrektur desselben Wortes mehrmals ablehnen, kommt es auf diese Liste. Ist dies aus, schlägt Lapsus eine solche Korrektur nur vor und fügt selbst keine Wörter hinzu.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Nach wie vielen Malen</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>Wort</value>
@@ -932,7 +941,7 @@
     <value>Was von selbst geschehen soll</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Die Taste funktioniert immer. Diese Schalter korrigieren ein Wort, sobald Sie die Leertaste drücken; die Rücktaste gleich danach stellt das Getippte wieder her. Lapsus merkt sich das: Beim nächsten Mal wird die Korrektur nur vorgeschlagen (Tab übernimmt sie), und nach drei Ablehnungen bleibt das Wort unangetastet.</value>
+    <value>Die Taste funktioniert immer. Diese Schalter korrigieren ein Wort, sobald Sie die Leertaste drücken; die Rücktaste gleich danach stellt das Getippte wieder her. Lapsus merkt sich das: Nach drei Ablehnungen bleibt das Wort unangetastet.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>In den Einstellungen gibt es mehr: Tasten für markierten Text (Groß-/Kleinschreibung, Transliteration), Diktieren, ein lokales KI-Modell. Das Symbol im Infobereich öffnet sie.</value>

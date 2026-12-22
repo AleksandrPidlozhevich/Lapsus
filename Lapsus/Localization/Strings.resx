@@ -32,7 +32,7 @@
     <value>Auto-correct after Space</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Not what you meant? Backspace or Ctrl+Z (⌘Z) right after puts your word back. Then Lapsus only suggests that fix (Tab takes it), and after three noes it stops.</value>
+    <value>Not what you meant? Backspace or Ctrl+Z (⌘Z) right after puts your word back.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Fix typos automatically after space</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Names, logins and brands never to touch.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Add words I keep putting back</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>When you turn down a fix of the same word several times, the word goes on this list. When off, Lapsus only suggests such a fix and never adds words by itself.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>After how many times</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>word</value>
@@ -932,7 +941,7 @@
     <value>How much should happen by itself</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>The hotkey always works. These fix a word the moment you press Space; Backspace right after puts back what you typed. Lapsus remembers that: next time it only suggests the fix (Tab takes it), and after three noes it leaves the word alone.</value>
+    <value>The hotkey always works. These fix a word the moment you press Space; Backspace right after puts back what you typed. Lapsus remembers that: after three noes it leaves the word alone.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>There is more in Settings: keys for a selection (case, transliteration), typing by voice, a local AI model. The tray icon opens it.</value>

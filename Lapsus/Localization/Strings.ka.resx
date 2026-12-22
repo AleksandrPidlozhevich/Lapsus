@@ -32,7 +32,7 @@
     <value>ავტოგასწორება ჰარის შემდეგ</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>ეს არ გინდოდათ? Backspace ან Ctrl+Z (⌘Z) მაშინვე აბრუნებს თქვენს სიტყვას. შემდეგ Lapsus ამ გასწორებას მხოლოდ გთავაზობთ (Tab იღებს), სამი უარის შემდეგ კი წყვეტს.</value>
+    <value>ეს არ გინდოდათ? Backspace ან Ctrl+Z (⌘Z) მაშინვე აბრუნებს თქვენს სიტყვას.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>ბეჭდვითი შეცდომების გასწორება ჰარის შემდეგ</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>სახელები, ლოგინები და ბრენდები, რომლებსაც არასოდეს ვეხებით.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>დაემატოს სიტყვები, რომლებსაც ვაბრუნებ</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>როცა ერთი და იმავე სიტყვის გასწორებას რამდენჯერმე უარყოფთ, ის ამ სიაში ხვდება. თუ გამორთულია, Lapsus ასეთ გასწორებას მხოლოდ გთავაზობთ და სიტყვებს თავად არ ამატებს.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>რამდენი ჯერის შემდეგ</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>სიტყვა</value>
@@ -932,7 +941,7 @@
     <value>რა უნდა ხდებოდეს თავისით</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>ცხელი ღილაკი ყოველთვის მუშაობს. ეს გადამრთველები სიტყვას ასწორებს, როგორც კი ჰარს დააჭერთ; Backspace მაშინვე აბრუნებს აკრეფილს. Lapsus ამას იმახსოვრებს: შემდეგ ჯერზე გასწორებას მხოლოდ შემოგთავაზებთ (Tab იღებს), სამი უარის შემდეგ კი სიტყვას აღარ ეხება.</value>
+    <value>ცხელი ღილაკი ყოველთვის მუშაობს. ეს გადამრთველები სიტყვას ასწორებს, როგორც კი ჰარს დააჭერთ; Backspace მაშინვე აბრუნებს აკრეფილს. Lapsus ამას იმახსოვრებს: სამი უარის შემდეგ სიტყვას აღარ ეხება.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>პარამეტრებში მეტია: ღილაკები მონიშნული ტექსტისთვის (რეგისტრი, ტრანსლიტერაცია), ხმით აკრეფა, ლოკალური AI მოდელი. მათ სისტემური პანელის ხატულა ხსნის.</value>

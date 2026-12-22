@@ -1,5 +1,6 @@
 using Lapsus.Core.Correction;
 using Lapsus.Settings;
+using System;
 using System.Collections.Generic;
 
 namespace Lapsus.Input;
@@ -7,23 +8,23 @@ namespace Lapsus.Input;
 internal sealed class AutoFixRejections(AppSettings settings, SettingsStore store, WordExceptions exceptions)
     : ICorrectionMemory
 {
-    public const int Limit = 3;
-
     public const int ChoicesToHabit = 2;
 
     // shortcut: the counts are dropped wholesale at this size, evict the oldest instead if it ever matters.
     private const int MaxTracked = 200;
 
+    private int Limit => Math.Max(1, settings.RejectionsToExclude);
+
     public bool Doubts(string word)
     {
-        return settings.RejectedAutoFixes.GetValueOrDefault(word) > 0;
+        return settings.RejectedAutoFixes.GetValueOrDefault(word) >= Limit;
     }
 
     public void Rejected(string word)
     {
         var counts = settings.RejectedAutoFixes;
         var count = counts.GetValueOrDefault(word) + 1;
-        if (count >= Limit)
+        if (count >= Limit && settings.ExcludeRejectedWords)
         {
             counts.Remove(word);
             settings.ChosenReadings.Remove(word);
@@ -33,7 +34,7 @@ internal sealed class AutoFixRejections(AppSettings settings, SettingsStore stor
         {
             if (counts.Count >= MaxTracked)
                 counts.Clear();
-            counts[word] = count;
+            counts[word] = Math.Min(count, Limit);
         }
 
         store.Save(settings);

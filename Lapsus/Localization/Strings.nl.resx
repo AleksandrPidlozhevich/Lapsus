@@ -32,7 +32,7 @@
     <value>Automatisch corrigeren na spatie</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Niet wat je bedoelde? Backspace of Ctrl+Z (⌘Z) direct daarna zet je woord terug. Daarna stelt Lapsus die verbetering alleen voor (Tab neemt die over), en na drie keer nee stopt het.</value>
+    <value>Niet wat je bedoelde? Backspace of Ctrl+Z (⌘Z) direct daarna zet je woord terug.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Typefouten na de spatie corrigeren</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Namen, inlognamen en merken die nooit gewijzigd mogen worden.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Woorden toevoegen die ik terugzet</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Als je de verbetering van hetzelfde woord meerdere keren afwijst, komt het op deze lijst. Als dit uit staat, stelt Lapsus zo'n verbetering alleen voor en voegt het zelf geen woorden toe.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Na hoeveel keer</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>woord</value>
@@ -932,7 +941,7 @@
     <value>Wat er vanzelf moet gebeuren</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>De sneltoets werkt altijd. Deze schakelaars verbeteren een woord zodra je op de spatiebalk drukt; Backspace direct daarna zet terug wat je typte. Lapsus onthoudt dat: de volgende keer stelt het de verbetering alleen voor (Tab neemt die over), en na drie keer nee laat het het woord met rust.</value>
+    <value>De sneltoets werkt altijd. Deze schakelaars verbeteren een woord zodra je op de spatiebalk drukt; Backspace direct daarna zet terug wat je typte. Lapsus onthoudt dat: na drie keer nee laat het het woord met rust.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>In Instellingen staat meer: toetsen voor geselecteerde tekst (hoofdletters, transliteratie), typen met je stem, een lokaal AI-model. Het pictogram in het systeemvak opent ze.</value>

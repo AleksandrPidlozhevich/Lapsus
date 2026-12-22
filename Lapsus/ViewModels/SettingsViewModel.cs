@@ -127,7 +127,7 @@ public partial class SettingsViewModel : ViewModelBase
 
         Localizer.Instance.LanguageChanged += OnLanguageChanged;
 
-        Exclusions = new ExclusionsViewModel(exceptions, excludedApps);
+        Exclusions = new ExclusionsViewModel(exceptions, excludedApps, settings, store);
 
         Dictionaries = new DictionariesViewModel(dictionaryStore, _rebuildBrain, LayoutLanguages);
         Dictionaries.Installed.CollectionChanged += (_, _) =>

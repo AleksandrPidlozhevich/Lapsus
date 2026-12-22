@@ -39,6 +39,17 @@ public class StaleLineStateTests
         Assert.Equal("car x", ScreenAfter(backend, "cfk x"));
     }
 
+    private static void DrainFixes(FakeInputBackend backend)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(5);
+        Dispatcher.UIThread.RunJobs();
+        while (!backend.AutoFixQueue.IsCompleted && DateTime.UtcNow < deadline)
+        {
+            Thread.Sleep(1);
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
+
     private static string ScreenAfter(FakeInputBackend backend, string typed)
     {
         var screen = new System.Text.StringBuilder(typed);
@@ -133,16 +144,31 @@ public class StaleLineStateTests
         var backend = AutoCorrecting(new ScriptedCorrector("cfk", "car") { Async = true });
 
         backend.Type("cfk cfk ");
-        var deadline = DateTime.UtcNow.AddSeconds(5);
-        Dispatcher.UIThread.RunJobs();
-        while (!backend.AutoFixQueue.IsCompleted && DateTime.UtcNow < deadline)
-        {
-            Thread.Sleep(1);
-            Dispatcher.UIThread.RunJobs();
-        }
+        DrainFixes(backend);
 
         Assert.True(backend.AutoFixQueue.IsCompleted);
         Assert.Equal([(8, "car cfk "), (4, "car ")], backend.Injected);
+    }
+
+    [Fact]
+    public void A_fix_that_fails_does_not_stop_the_ones_queued_behind_it()
+    {
+        var backend = AutoCorrecting(new ScriptedCorrector("cfk", "car") { Async = true });
+        var failed = false;
+        backend.Corrected += (_, _) =>
+        {
+            if (failed)
+                return;
+            failed = true;
+            throw new InvalidOperationException("broken listener");
+        };
+
+        backend.Type("cfk cfk ");
+        DrainFixes(backend);
+
+        Assert.True(failed);
+        Assert.True(backend.AutoFixQueue.IsCompletedSuccessfully);
+        Assert.Equal(2, backend.Injected.Count);
     }
 
     [Fact]

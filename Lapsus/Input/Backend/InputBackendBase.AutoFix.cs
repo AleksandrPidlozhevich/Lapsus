@@ -56,8 +56,17 @@ internal abstract partial class InputBackendBase<TFocus>
         async Task AfterPrevious(Task previous, PendingAutoFix next)
         {
             await previous.ConfigureAwait(true);
-            AutoCorrect(next, await AskAheadAsync(next).ConfigureAwait(true));
-            UpdateWordHint();
+            try
+            {
+                AutoCorrect(next, await AskAheadAsync(next).ConfigureAwait(true));
+                UpdateWordHint();
+            }
+            catch (Exception ex)
+            {
+                // a faulted task would fail every fix queued behind it
+                _pendingAutoFixes.Remove(next);
+                CrashLog.Log(ex, "fix after Space");
+            }
         }
     }
 
@@ -269,12 +278,10 @@ internal abstract partial class InputBackendBase<TFocus>
 
     public ICorrectionMemory? Memory { get; set; }
 
-    // undone: a fix that was made, taken back; an offer declined was never made, and the stats count only the former.
-    private void RejectFix(string word, bool undone = true)
+    private void RejectFix(string word)
     {
         Memory?.Rejected(word);
-        if (undone)
-            AutoFixRejected?.Invoke(this, word);
+        AutoFixRejected?.Invoke(this, word);
     }
 
     // The last fix made after Space, until it is erased: then the word typed again in its place is compared.
@@ -315,7 +322,7 @@ internal abstract partial class InputBackendBase<TFocus>
             recent.FixedLeft--;
     }
 
-    // A fix offered, not made: Tab takes it while the next word is being typed; that word's end declines it.
+    // A fix offered, not made: Tab takes it while the next word is being typed; that word's end drops it.
     private OfferedFix? _offer;
 
     private sealed class OfferedFix(string word, PhraseCorrection phrase, InstalledLayout? source, TFocus owner)
@@ -333,30 +340,29 @@ internal abstract partial class InputBackendBase<TFocus>
 
     private void Offer(OfferedFix offer)
     {
-        DropOffer(declined: _offer is not null);
+        DropOffer();
         _offer = offer;
         UpdateWordHint();
     }
 
-    private void DropOffer(bool declined)
+    // passed over is not a no: the hint may simply go unseen
+    private void DropOffer()
     {
-        if (_offer is not { } offer)
+        if (_offer is null)
             return;
 
         _offer = null;
         UpdateWordHint();
-        if (declined)
-            RejectFix(offer.Word, undone: false);
     }
 
-    // A key typed while a fix is offered: a space that ends a further word, or Enter, declines it.
+    // A key typed while a fix is offered: a space that ends a further word, or Enter, drops it.
     private void NoteKeyForOffer(char ch)
     {
         if (_offer is not { } offer)
             return;
 
         if (char.IsControl(ch) || (ch == ' ' && offer.Tail.Trim().Length > 0))
-            DropOffer(declined: true);
+            DropOffer();
         else
             offer.Tail += ch;
     }
@@ -369,12 +375,12 @@ internal abstract partial class InputBackendBase<TFocus>
         if (offer.Tail.Length > 0)
             offer.Tail = offer.Tail[..^1];
         else
-            DropOffer(declined: false);
+            DropOffer();
     }
 
     private void AcceptOffer(OfferedFix offer)
     {
-        DropOffer(declined: false);
+        DropOffer();
         var typed = offer.Word + " " + offer.Tail;
         if (!IsStillFocused(offer.Owner) || InputBlockedReason() is not null ||
             !_buffer.Segment.EndsWith(typed, StringComparison.Ordinal))

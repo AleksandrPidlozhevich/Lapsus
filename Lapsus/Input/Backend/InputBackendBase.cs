@@ -273,7 +273,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         _pendingAutoFixes.Clear();
         _lastAutoFix = null;
         _recentFix = null;
-        DropOffer(declined: false);
+        DropOffer();
         SettleCycle();
         _cycle = null;
         _committedLength = 0;
@@ -479,7 +479,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
             return;
         }
 
-        DropOffer(declined: false);
+        DropOffer();
 
         _lastAutoFix = null;
         _lineDirection = null;

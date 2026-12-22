@@ -46,16 +46,18 @@ public sealed class AppUpdater
 
     public string? PendingVersion => _pending?.TargetFullRelease.Version.ToString();
 
-    public async Task CheckSilentlyAsync()
+    public async Task<bool> CheckSilentlyAsync()
     {
         try
         {
             await CheckNowAsync().ConfigureAwait(true);
+            return true;
         }
         catch (Exception ex)
         {
 
             CrashLog.Log(ex, "update check");
+            return false;
         }
     }
 

@@ -32,7 +32,7 @@
     <value>Ինքնուղղում բացատից հետո</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Դա չէի՞ք ուզում։ Անմիջապես Backspace-ը կամ Ctrl+Z-ը (⌘Z) վերադարձնում է ձեր բառը։ Այնուհետև Lapsus-ը միայն առաջարկում է այդ ուղղումը (Tab-ն ընդունում է), իսկ երեք մերժումից հետո դադարում է։</value>
+    <value>Դա չէի՞ք ուզում։ Անմիջապես Backspace-ը կամ Ctrl+Z-ը (⌘Z) վերադարձնում է ձեր բառը։</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Ուղղել տպագրական սխալները բացատից հետո</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Անուններ, մուտքանուններ և ապրանքանիշներ, որոնց երբեք չպետք է դիպչել։</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Ավելացնել բառերը, որոնք վերադարձնում եմ</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Երբ մի քանի անգամ մերժում եք նույն բառի ուղղումը, այն հայտնվում է այս ցանկում։ Եթե անջատված է, Lapsus-ը միայն առաջարկում է այդ ուղղումը և ինքը բառեր չի ավելացնում։</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Քանի անգամից հետո</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>բառ</value>
@@ -932,7 +941,7 @@
     <value>Որքան պետք է լինի ինքնաբերաբար</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Թեժ ստեղնը միշտ աշխատում է։ Սրանք ուղղում են բառը բացատ սեղմելուն պես. անմիջապես Backspace-ը վերադարձնում է մուտքագրվածը։ Lapsus-ը դա հիշում է. հաջորդ անգամ միայն առաջարկում է ուղղումը (Tab-ն ընդունում է), իսկ երեք մերժումից հետո այլևս չի դիպչում բառին։</value>
+    <value>Թեժ ստեղնը միշտ աշխատում է։ Սրանք ուղղում են բառը բացատ սեղմելուն պես. անմիջապես Backspace-ը վերադարձնում է մուտքագրվածը։ Lapsus-ը դա հիշում է. երեք մերժումից հետո այլևս չի դիպչում բառին։</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Կարգավորումներում ավելին կա. ստեղներ ընտրվածի համար (տառաչափ, տրանսլիտերացիա), ձայնային մուտքագրում, տեղական AI մոդել։ Սկուտեղի պատկերակը բացում է այն։</value>

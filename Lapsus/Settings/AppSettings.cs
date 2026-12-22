@@ -150,6 +150,10 @@ public sealed class AppSettings
 
     public Dictionary<string, int> RejectedAutoFixes { get; set; } = [];
 
+    public bool ExcludeRejectedWords { get; set; } = true;
+
+    public int RejectionsToExclude { get; set; } = 3;
+
     // The reading the user picked in the hotkey's circle instead of the first one offered, per word.
     public Dictionary<string, ChosenReadingSetting> ChosenReadings { get; set; } = [];
 

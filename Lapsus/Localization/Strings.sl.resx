@@ -32,7 +32,7 @@
     <value>Samodejni popravek po preslednici</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Niste mislili tega? Backspace ali Ctrl+Z (⌘Z) takoj zatem vrne vašo besedo. Nato Lapsus ta popravek le predlaga (Tab ga sprejme), po treh zavrnitvah pa preneha.</value>
+    <value>Niste mislili tega? Backspace ali Ctrl+Z (⌘Z) takoj zatem vrne vašo besedo.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Popravljaj tipkarske napake po presledku</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Imena, uporabniška imena in znamke, ki se jih nikoli ne spreminja.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Dodaj besede, ki jih vračam</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Ko večkrat zavrnete popravek iste besede, se ta doda na seznam. Če je izklopljeno, Lapsus tak popravek le predlaga in sam ne dodaja besed.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Po kolikokrat</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>beseda</value>
@@ -932,7 +941,7 @@
     <value>Kaj naj se zgodi samo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Bližnjica deluje vedno. Ta stikala popravijo besedo takoj, ko pritisnete presledek; Backspace takoj zatem vrne vtipkano. Lapsus si to zapomni: naslednjič popravek le predlaga (Tab ga sprejme), po treh zavrnitvah pa besede ne spreminja več.</value>
+    <value>Bližnjica deluje vedno. Ta stikala popravijo besedo takoj, ko pritisnete presledek; Backspace takoj zatem vrne vtipkano. Lapsus si to zapomni: po treh zavrnitvah besede ne spreminja več.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>V nastavitvah je še več: tipke za izbrano besedilo (velike in male črke, prečrkovanje), narekovanje, lokalni model UI. Odpre jih ikona v opravilni vrstici.</value>

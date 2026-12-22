@@ -277,6 +277,11 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
                             && TryPasteIntoBrowser(text))
             return true;
 
+        return TypeOrReport(backspaces, text);
+    }
+
+    private bool TypeOrReport(int backspaces, string text)
+    {
         if (WindowsTextInjection.ReplaceTrailing(backspaces, text))
             return true;
 
@@ -300,6 +305,7 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         if (backspaces + text.Length < PasteFromChars && WindowsUiAutomation.IsBrowserEngineWindow(_focus.Read().Focus))
             return TryInject(backspaces, text);
 
+        var window = _focus.Read().Active;
         var saved = text.Length == 0 ? null : await Task.Run(WindowsClipboard.CaptureSnapshot).ConfigureAwait(true);
         if (saved is { Complete: false })
             return TryInject(backspaces, text);
@@ -317,11 +323,40 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         _savedClipboard = saved;
         _clipboardDirty = false;
         _pasteRead = null;
-        // the line is already gone: if the paste can't start, type the text rather than lose it
-        var pasted = await PasteTextAsync(text).ConfigureAwait(true)
-                     || WindowsTextInjection.ReplaceTrailing(0, text);
+        // the line is already gone: if the paste can't start or never lands, type the text rather than lose it
+        bool written;
+        if (!await PasteTextAsync(text).ConfigureAwait(true))
+            written = TypeOrReport(0, text);
+        else
+            written = await PasteLandedAsync().ConfigureAwait(true)
+                      || await TypeInsteadOfPasteAsync(text, window).ConfigureAwait(true);
         await RestoreClipboardAsync().ConfigureAwait(true);
-        return pasted;
+        return written;
+    }
+
+    private async Task<bool> TypeInsteadOfPasteAsync(string text, IntPtr window)
+    {
+        if (WindowsClipboard.Promise.IsOwner)
+        {
+            // taken back first, or a paste that is only late would put the text in twice
+            WindowsClipboard.Clear();
+            var read = _pasteRead;
+            _pasteRead = null;
+            if (read is { IsCompletedSuccessfully: true, Result: WindowsClipboard.PasteOutcome.Read })
+                return true;
+        }
+
+        if (_focus.Read().Active == window)
+            return TypeOrReport(0, text);
+
+        if (await SetClipboardTextAsync(text).ConfigureAwait(true))
+        {
+            _clipboardDirty = false;
+            _pasteRead = null;
+            RaiseDiagnosticFormat("Diag_DictationFocusChanged", ForegroundAppName());
+        }
+
+        return false;
     }
 
     // browsers drop characters when hundreds of keys arrive at once; one paste is one edit
@@ -422,8 +457,13 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
     private Task<WindowsClipboard.PasteOutcome>? _pasteRead;
 
     // Ctrl+C with nothing selected stops the running program there, and Ctrl+V types into the prompt
-    private static bool InTerminal() => WindowsFocusProbe.ForegroundWindowName()
-        is "CASCADIA_HOSTING_WINDOW_CLASS" or "ConsoleWindowClass" or "mintty" or "VirtualConsoleClass";
+    private bool InTerminal() => IsTerminal(WindowsFocusProbe.ForegroundWindowName(), ForegroundProcessName());
+
+    internal static bool IsTerminal(string windowClass, string? process) =>
+        windowClass is "CASCADIA_HOSTING_WINDOW_CLASS" or "ConsoleWindowClass" or "mintty" or "VirtualConsoleClass"
+        || process?.ToLowerInvariant() is "wezterm-gui" or "alacritty" or "putty" or "kitty" or "mobaxterm" or "rio";
+
+    protected override bool PasswordMayGoUnseen => WindowsUiAutomation.IsBrowserEngineWindow(BufferOwner.Focus);
 
     // its clipboard reads come from a system service, so a promised paste never reaches the field
     private bool InWindowsSearch() =>

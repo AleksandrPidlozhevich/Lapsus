@@ -32,7 +32,7 @@
     <value>Autocorrección tras el espacio</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>¿No era lo que querías? Retroceso o Ctrl+Z (⌘Z) justo después devuelve tu palabra. Después, Lapsus solo sugiere esa corrección (Tab la acepta) y, tras tres negativas, deja de hacerla.</value>
+    <value>¿No era lo que querías? Retroceso o Ctrl+Z (⌘Z) justo después devuelve tu palabra.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Corregir erratas después del espacio</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Nombres, logins y marcas que no se deben corregir.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Añadir las palabras que restauro</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Cuando rechazas varias veces la corrección de una misma palabra, pasa a esta lista. Si está desactivado, Lapsus solo sugiere esa corrección y no añade palabras por su cuenta.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Después de cuántas veces</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>palabra</value>
@@ -932,7 +941,7 @@
     <value>Qué debe ocurrir por sí solo</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>El atajo funciona siempre. Estos interruptores corrigen una palabra en cuanto pulsas Espacio; Retroceso justo después devuelve lo que escribiste. Lapsus lo recuerda: la próxima vez solo sugiere la corrección (Tab la acepta) y, tras tres negativas, deja la palabra en paz.</value>
+    <value>El atajo funciona siempre. Estos interruptores corrigen una palabra en cuanto pulsas Espacio; Retroceso justo después devuelve lo que escribiste. Lapsus lo recuerda: tras tres negativas, deja la palabra en paz.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>En Ajustes hay más: teclas para una selección (mayúsculas, transliteración), dictado por voz, un modelo de IA local. El icono de la bandeja los abre.</value>

@@ -1156,6 +1156,23 @@
                                 <TextBlock Classes="sectionTitle" Text="{Binding L[Excluded_Label]}" />
                                 <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding L[Excluded_Hint]}" />
 
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding L[Excluded_Auto]}"
+                                                   VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        <TextBlock Classes="hint" Text="{Binding L[Excluded_Auto_Hint]}" />
+                                    </StackPanel>
+                                    <ToggleSwitch AutomationProperties.Name="{Binding L[Excluded_Auto]}" Grid.Column="1" Classes="bare"
+                                                  IsChecked="{Binding Exclusions.ExcludeRejected}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding Exclusions.ExcludeRejected}">
+                                    <TextBlock Grid.Column="0" Text="{Binding L[Excluded_AutoAfter]}" Margin="0,0,12,0"
+                                               VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    <ComboBox AutomationProperties.Name="{Binding L[Excluded_AutoAfter]}" Grid.Column="1" MinWidth="80"
+                                              ItemsSource="{Binding Exclusions.RejectionCounts}"
+                                              SelectedItem="{Binding Exclusions.RejectionsToExclude}" />
+                                </Grid>
+
                                 <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                                     <TextBox Grid.Column="0" Text="{Binding Exclusions.NewExcludedWord, Mode=TwoWay}"
                                              PlaceholderText="{Binding L[Excluded_Placeholder]}"

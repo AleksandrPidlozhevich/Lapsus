@@ -32,7 +32,7 @@
     <value>Correction automatique après l'espace</value>
   </data>
   <data name="AutoCorrect_Hint" xml:space="preserve">
-    <value>Ce n’est pas ce que vous vouliez ? Retour arrière ou Ctrl+Z (⌘Z) juste après rétablit votre mot. Lapsus ne fait ensuite que proposer cette correction (Tab l’accepte), et après trois refus il arrête.</value>
+    <value>Ce n’est pas ce que vous vouliez ? Retour arrière ou Ctrl+Z (⌘Z) juste après rétablit votre mot.</value>
   </data>
   <data name="AutoFixTypos" xml:space="preserve">
     <value>Corriger les fautes de frappe après l’espace</value>
@@ -435,6 +435,15 @@
   </data>
   <data name="Excluded_Hint" xml:space="preserve">
     <value>Noms, identifiants et marques à ne jamais modifier.</value>
+  </data>
+  <data name="Excluded_Auto" xml:space="preserve">
+    <value>Ajouter les mots que je rétablis</value>
+  </data>
+  <data name="Excluded_Auto_Hint" xml:space="preserve">
+    <value>Quand vous refusez plusieurs fois la correction d’un même mot, il rejoint cette liste. Si l’option est désactivée, Lapsus ne fait que proposer cette correction et n’ajoute aucun mot de lui-même.</value>
+  </data>
+  <data name="Excluded_AutoAfter" xml:space="preserve">
+    <value>Après combien de fois</value>
   </data>
   <data name="Excluded_Placeholder" xml:space="preserve">
     <value>mot</value>
@@ -932,7 +941,7 @@
     <value>Ce qui doit se faire tout seul</value>
   </data>
   <data name="Onb_Options_Body" xml:space="preserve">
-    <value>Le raccourci fonctionne toujours. Ces options corrigent un mot dès que vous appuyez sur Espace ; Retour arrière juste après rétablit ce que vous aviez tapé. Lapsus s’en souvient : la fois suivante, il ne fait que proposer la correction (Tab l’accepte), et après trois refus il laisse le mot tranquille.</value>
+    <value>Le raccourci fonctionne toujours. Ces options corrigent un mot dès que vous appuyez sur Espace ; Retour arrière juste après rétablit ce que vous aviez tapé. Lapsus s’en souvient : après trois refus, il laisse le mot tranquille.</value>
   </data>
   <data name="Onb_More" xml:space="preserve">
     <value>Les réglages offrent davantage : des touches pour une sélection (casse, translittération), la dictée vocale, un modèle d’IA local. L’icône de la zone de notification les ouvre.</value>
