@@ -89,7 +89,8 @@ internal sealed class Machine
         string text, bool phraseContext, LayoutSource? active = null, CorrectionHints hints = default)
     {
         var brain = phraseContext ? _with : _without;
-        return brain.CorrectPhrase(text, active ?? En, Installed, Candidates, null, hints);
+        return brain.CorrectPhrase(text, active ?? En, Installed, Candidates, null,
+            hints == default ? new CorrectionHints(Pressed: true) : hints);
     }
 
     public bool Knows(string word)

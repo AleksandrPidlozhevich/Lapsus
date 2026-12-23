@@ -55,6 +55,9 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
 
     private readonly List<string> _skippedRun = [];
 
+    // Words of this line the user turned back to what was typed: no evidence of a forgotten layout.
+    private readonly HashSet<string> _restored = new(StringComparer.Ordinal);
+
     protected InputBackendBase(IPhraseCorrector corrector, AppExclusions? excludedApps = null)
     {
         Corrector = corrector;
@@ -279,6 +282,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         _committedLength = 0;
         _lineDirection = null;
         _skippedRun.Clear();
+        _restored.Clear();
         _atWordStart = true;
         _layoutChangedMidWord = false;
         UpdateWordHint();
@@ -552,7 +556,7 @@ internal abstract partial class InputBackendBase<TFocus> : IInputBackend, IDicta
         var bufferAtStart = _bufferGeneration;
         var ownerAtStart = BufferOwner;
         var request = BeginModelRequest();
-        var hints = new CorrectionHints(Cancellation: request.Token);
+        var hints = new CorrectionHints(Cancellation: request.Token, Pressed: true);
         _neuralRewriteInFlight++;
         (PhraseCorrection Phrase, InstalledLayout? Source) result;
         try

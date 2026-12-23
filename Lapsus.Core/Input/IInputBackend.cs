@@ -59,4 +59,7 @@ public interface IInputBackend : IDisposable
     event EventHandler? AutoFixApplied;
 
     event EventHandler<string>? AutoFixRejected;
+
+    // How a fix after Space ended, with its kind and odds: "taken typo 1.5"; never the words.
+    event EventHandler<string>? FixCounted;
 }

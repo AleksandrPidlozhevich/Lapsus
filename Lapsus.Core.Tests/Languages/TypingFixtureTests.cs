@@ -94,7 +94,7 @@ public sealed class TypingFixtureTests
         var installed = new[] { english, language.Source };
         var candidates = new[] { English, language.Candidate };
 
-        var got = corrector.CorrectPhrase(typed, active, installed, candidates).Corrected;
+        var got = corrector.CorrectPhrase(typed, active, installed, candidates, null, new CorrectionHints(Pressed: true)).Corrected;
 
         switch (status)
         {

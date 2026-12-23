@@ -1,5 +1,6 @@
 using Lapsus.Core.Layout;
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using WeCantSpell.Hunspell;
 
 namespace Lapsus.Core.Spelling;
@@ -17,23 +18,32 @@ public sealed partial class SpellChecker
             ? _lexiconsByScript.GetValueOrDefault(script) ?? []
             : _lexiconByLanguage.TryGetValue(languageCode, out var own) ? [own] : [];
         var lower = word.ToLowerInvariant();
-        string? best = null;
-        var bestCost = double.MaxValue;
-        foreach (var lexicon in lexicons)
-            foreach (var term in OneEditAway(lower, TryLetters(lexicon) is { Length: > 0 } tried ? tried : KeyLetters(map)))
-            {
-                if (!lexicon.Check(term))
-                    continue;
+        if (_lexiconFixes.Count >= MaxLexiconFixes)
+            _lexiconFixes.Clear();
+        return _lexiconFixes.GetOrAdd((lower, script, languageCode, map), _ => NearestForm(lower, lexicons, map));
+    }
 
-                var cost = map is null ? 0.0 : Correction.TypoCost.Between(lower, term, map);
-                if (cost < bestCost)
-                {
-                    best = term;
-                    bestCost = cost;
-                }
-            }
+    private const int MaxLexiconFixes = 256;
 
-        return best;
+    private readonly ConcurrentDictionary<(string Word, Script Script, string? Language, KeyboardMap? Map), string?> _lexiconFixes = new();
+
+    // What is left of one correction's time for word forms: Hunspell can take seconds over a long name.
+    [ThreadStatic]
+    internal static TimeSpan? FormTimeLeft;
+
+    private string? NearestForm(string lower, IReadOnlyList<WordList> lexicons, KeyboardMap? map)
+    {
+        var started = Stopwatch.GetTimestamp();
+        var limit = FormTimeLeft;
+        var found = lexicons
+            .SelectMany(lexicon => OneEditAway(lower, TryLetters(lexicon) is { Length: > 0 } tried ? tried : KeyLetters(map))
+                .Select(term => (Lexicon: lexicon, Term: term)))
+            .OrderBy(c => map is null ? 0.0 : Correction.TypoCost.Between(lower, c.Term, map))
+            .FirstOrDefault(c => InTime() && c.Lexicon.Check(c.Term)).Term;
+        FormTimeLeft = limit - Stopwatch.GetElapsedTime(started);
+        return found;
+
+        bool InTime() => Stopwatch.GetElapsedTime(started) >= limit ? throw new TimeoutException() : true;
     }
 
     private readonly ConcurrentDictionary<WordList, string> _tryLetters =

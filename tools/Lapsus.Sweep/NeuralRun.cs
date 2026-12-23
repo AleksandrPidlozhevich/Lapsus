@@ -205,11 +205,11 @@ internal static class NeuralRun
             {
                 var (typed, expected, active, slip) = next();
 
-                var alone = machine.Brain.CorrectPhrase(typed, active, machine.Installed, machine.Candidates).Corrected;
+                var alone = machine.Brain.CorrectPhrase(typed, active, machine.Installed, machine.Candidates, null, new CorrectionHints(Pressed: true)).Corrected;
 
                 recorder.Scored = false;
                 var clock = Stopwatch.StartNew();
-                var got = brain.CorrectPhrase(typed, active, machine.Installed, machine.Candidates).Corrected;
+                var got = brain.CorrectPhrase(typed, active, machine.Installed, machine.Candidates, null, new CorrectionHints(Pressed: true)).Corrected;
                 if (recorder.Scored)
                     recorder.Elapsed.Add(clock.Elapsed.TotalMilliseconds);
 

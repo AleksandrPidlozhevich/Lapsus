@@ -7,7 +7,7 @@ public sealed class WordPairs
 {
     internal const int MaxPairs = 50_000;
 
-    internal const int MinEvidence = 2;
+    public const int MinEvidence = 2;
 
     private const int MaxWordLength = 30;
 
@@ -84,6 +84,15 @@ public sealed class WordPairs
 
         lock (_gate)
             return _after.TryGetValue(before, out var followers) ? followers.GetValueOrDefault(next) : 0;
+    }
+
+    public int After(string previous)
+    {
+        if (Normalize(previous) is not { } before)
+            return 0;
+
+        lock (_gate)
+            return _after.TryGetValue(before, out var followers) ? followers.Values.Sum() : 0;
     }
 
     public bool HasFollowers(string previous)

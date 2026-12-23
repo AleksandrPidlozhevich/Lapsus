@@ -114,7 +114,7 @@ internal abstract partial class InputBackendBase<TFocus>
                 var layouts = ReadLayouts();
                 var generation = _asyncCorrectionGeneration;
                 var request = BeginModelRequest();
-                var hints = new CorrectionHints(Cancellation: request.Token);
+                var hints = new CorrectionHints(Cancellation: request.Token, Pressed: true);
                 (PhraseCorrection Phrase, InstalledLayout? Source) result;
                 try
                 {

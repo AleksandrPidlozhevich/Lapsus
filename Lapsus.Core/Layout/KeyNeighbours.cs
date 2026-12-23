@@ -11,8 +11,12 @@ public static class KeyNeighbours
 
     public static bool AreNeighbours(char a, char b, KeyboardMap map)
     {
-        return Position(a, map) is { } pa && Position(b, map) is { } pb &&
-               pa != pb && Math.Abs(pa.Row - pb.Row) <= 1 && Math.Abs(pa.X - pb.X) <= 1.0;
+        return AreNeighbours(Position(a, map), Position(b, map));
+    }
+
+    internal static bool AreNeighbours((int Row, double X)? a, (int Row, double X)? b)
+    {
+        return a is { } pa && b is { } pb && pa != pb && Math.Abs(pa.Row - pb.Row) <= 1 && Math.Abs(pa.X - pb.X) <= 1.0;
     }
 
     public static IReadOnlyList<char> Of(char ch, KeyboardMap map)
@@ -38,7 +42,7 @@ public static class KeyNeighbours
         return found;
     }
 
-    private static (int Row, double X)? Position(char ch, KeyboardMap map)
+    internal static (int Row, double X)? Position(char ch, KeyboardMap map)
     {
         if (!map.TryGetSlot(char.ToLowerInvariant(ch), out var slot))
             return null;

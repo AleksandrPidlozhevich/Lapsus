@@ -27,6 +27,8 @@ public sealed class UsageCounts
     public Dictionary<string, int> Translations { get; set; } = [];
 
     public int TotalTranslations { get; set; }
+
+    public SortedDictionary<string, int> FixOutcomes { get; set; } = [];
 }
 
 public readonly record struct DayCount(
@@ -66,6 +68,13 @@ public sealed class UsageStats
         var counts = Counts;
         Bump(counts.Translations, 1);
         counts.TotalTranslations++;
+        Save(counts);
+    }
+
+    public void NoteFixOutcome(string outcome)
+    {
+        var counts = Counts;
+        counts.FixOutcomes[outcome] = counts.FixOutcomes.GetValueOrDefault(outcome) + 1;
         Save(counts);
     }
 

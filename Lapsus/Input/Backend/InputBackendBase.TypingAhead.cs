@@ -36,9 +36,13 @@ internal abstract partial class InputBackendBase<TFocus>
             try
             {
                 // The model is left out: a dictionary's word on whether the word stands is enough.
-                foreach (var word in words)
-                    if (!CorrectWith(word, active, all, new CorrectionHints(Budget: TimeSpan.Zero)).Changed)
-                        pairs.NoteKept(word);
+                for (var i = 0; i < words.Length; i++)
+                {
+                    var before = string.Concat(words[Math.Max(0, i - MaxWordsBefore)..i].Select(w => w + " "));
+                    var hints = new CorrectionHints(Budget: TimeSpan.Zero, Before: before);
+                    if (CorrectWith(words[i], active, all, hints) is { Changed: false } or { Doubtful: true })
+                        pairs.NoteKept(words[i]);
+                }
             }
             catch (Exception ex)
             {

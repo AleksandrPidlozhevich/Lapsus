@@ -28,6 +28,16 @@ public sealed class UsageStatsTests : IDisposable
     }
 
     [Fact]
+    public void Fix_outcomes_survive_a_restart()
+    {
+        var stats = Stats();
+        stats.NoteFixOutcome("taken typo 1.5");
+        Stats().NoteFixOutcome("taken typo 1.5");
+
+        Assert.Contains("\"taken typo 1.5\": 2", File.ReadAllText(_path));
+    }
+
+    [Fact]
     public void A_week_is_the_last_seven_days_and_the_total_goes_on()
     {
         var stats = Stats();

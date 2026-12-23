@@ -52,6 +52,9 @@ public sealed partial class SpellChecker
         if (indexes.Length > 0)
             ThreadPool.QueueUserWorkItem(_ => Parallel.ForEach(indexes, index => _ = index.Value));
 
+        var marked = read.Where(r => r.Ok && !r.Source.LookupOnly).Select(r => r.Loaded.Marked).OfType<Lazy<Dictionary<string, string>>>().ToArray();
+        ThreadPool.QueueUserWorkItem(_ => Array.ForEach(marked, words => _ = words.Value));
+
         foreach (var (source, ok, loaded, words, builtIn) in read)
         {
             if (!ok)
@@ -165,6 +168,33 @@ public sealed partial class SpellChecker
                 best = Math.Log(1 + count);
 
         return best;
+    }
+
+    public bool HasFullListOf(string languageCode)
+    {
+        return _byLanguage.TryGetValue(languageCode, out var loaded) && !loaded.LookupOnly;
+    }
+
+    // ln of how often the language uses the word; null for one no list of it holds. Not counted: only the word
+    // forms or a stem under a prefix know it.
+    public double? LogProbability(string word, string languageCode, out bool counted)
+    {
+        counted = false;
+        if (word.Length == 0 || !_byLanguage.TryGetValue(languageCode, out var loaded))
+            return null;
+
+        const double uncounted = 0.5;
+        if (loaded.CountOf(word) is { } count)
+        {
+            counted = true;
+            return Math.Log(count + uncounted) - loaded.LogTotal;
+        }
+
+        counted = _byScript[loaded.Script].Exists(l => l.LookupOnly && l.CountOf(word) is not null);
+        return counted || IsLexiconWord(word, loaded.Script, languageCode, typedInScript: true) ||
+               IsKnownStem(word, loaded.Script, languageCode, out _)
+            ? Math.Log(uncounted) - loaded.LogTotal
+            : null;
     }
 
     public bool IsKnownInLanguage(string word, string languageCode)
@@ -381,6 +411,29 @@ public sealed partial class SpellChecker
             .Take(max)
             .Select(f => (LookupKeys.RestoreLeadingCase(word, f.Term), f.Distance))
             .ToList();
+    }
+
+    // The word meant by one typed without its accents.
+    public string? WithMarks(string word, string languageCode)
+    {
+        return _byLanguage.TryGetValue(languageCode, out var loaded) && !loaded.LookupOnly &&
+               loaded.Marked?.Value.GetValueOrDefault(loaded.Key(word)) is { } marked
+            ? LookupKeys.RestoreLeadingCase(word, marked)
+            : null;
+    }
+
+    // One language's nearest words, without Hunspell's own search, which takes up to half a second.
+    public IReadOnlyList<string> QuickFixes(string word, string languageCode, KeyboardMap map, int max)
+    {
+        if (word.Length < 2 || !_byLanguage.TryGetValue(languageCode, out var loaded) || loaded.LookupOnly)
+            return [];
+
+        var hits = loaded.Engine.Lookup(loaded.Key(word), SymSpellEngine.Verbosity.Closest, MaxEditDistance);
+        // A form only Hunspell knows, one slip away, is nearer than any listed word two slips away.
+        var fixes = hits is not [{ distance: <= 1 }, ..] && LexiconFix(word, loaded.Script, languageCode, map) is { } form
+            ? [form]
+            : hits.Take(max).Select(hit => hit.term);
+        return fixes.Select(fix => LookupKeys.RestoreLeadingCase(word, fix)).ToList();
     }
 
     private static int Distance(string a, string b)

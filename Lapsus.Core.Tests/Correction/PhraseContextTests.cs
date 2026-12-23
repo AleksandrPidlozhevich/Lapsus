@@ -31,18 +31,18 @@ public sealed class PhraseContextTests
     {
         _enPath = TestDictionaries.List("en",
             "her 90000", "world 5000", "hello 900", "text 900", "milk 700", "car 600", "cat 500",
-            "let 900000", "vjkjj 900000", "z 40", "d 40", "b 30");
+            "let 900000", "vjkjj 900000", "legs 800000", "tot 30", "z 40", "d 40", "b 30");
 
         _ruPath = TestDictionaries.List("ru",
             "в 9000", "и 8000", "я 5000", "привет 4000", "мир 3500", "хочу 3000", "уже 2500", "текст 2000",
-            "ж 1500", "кофе 1000", "молоко 800", "дуже 800", "тень 500", "рука 400", "рук 300");
+            "ж 1500", "кофе 1000", "молоко 800", "дуже 800", "тень 500", "рука 400", "рук 300", "еще 8500", "дупы 3");
 
         var spell = new SpellChecker(
         [
             new DictionarySource("en", _enPath, Script.Latin),
             new DictionarySource("ru", _ruPath, Script.Cyrillic)
         ]);
-        _corrector = new LayoutCorrector(spell);
+        _corrector = new LayoutCorrector(spell) { Weights = null };
     }
 
     private PhraseCorrection Correct(string text, LayoutSource? active = null,
@@ -300,5 +300,28 @@ public sealed class PhraseContextTests
         Assert.True(result.Changed);
         Assert.Equal("hello текст кофе", result.Corrected);
         Assert.Equal(KeyboardLayout.Ru, result.TargetLayout);
+    }
+
+    [Theory]
+    [InlineData("привет мир ", "tot", "еще", false)]
+    [InlineData("привет мир github ", "tot", "еще", false)]
+    [InlineData("привет мир ", "her", "рук", true)]
+    [InlineData("привет мир ", "npm", "тень", true)]
+    [InlineData("привет мир ", "legs", "legs", false)]
+    [InlineData("привет мир ", "Tot", "Tot", false)]
+    [InlineData("привет мир ", "github", "github", false)]
+    [InlineData("hello world ", "tot", "tot", false)]
+    [InlineData("привет мир hello ", "tot", "tot", false)]
+    [InlineData("", "tot", "tot", false)]
+    [InlineData("hello ", "npm", "тень", true)]
+    [InlineData("hello ", "wrld", "world", false)]
+    [InlineData("привет мир ", "ntrcn", "текст", false)]
+    public void The_words_before_decide_what_a_word_typed_after_them_is(
+        string before, string word, string expected, bool doubtful)
+    {
+        var result = Correct(word, hints: new CorrectionHints(Before: before));
+
+        Assert.Equal(expected, result.Corrected);
+        Assert.Equal(doubtful, result.Doubtful);
     }
 }

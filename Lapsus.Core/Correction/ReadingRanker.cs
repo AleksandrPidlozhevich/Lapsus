@@ -14,11 +14,31 @@ internal sealed class ReadingRanker(
 
     private static readonly char[] SentenceEnds = ['.', '!', '?', '…'];
 
+    // Weighed while the next word is being typed: each one costs tens of milliseconds on a processor.
+    private const int MaxWeighed = 6;
+
     private const int MinLettersToSettle = 4;
 
     private readonly WordReadingsBuilder _readings = new(adviser, spellingLanguages);
 
     public readonly record struct Ranked(string Text, bool AskedModel);
+
+    // One word just typed after others, each of its readings weighed as the line's next word.
+    public IReadOnlyList<Reading>? Weigh(
+        string word, string before, string advised, bool respell, LayoutSource active, IReadOnlyList<LayoutSource> installed,
+        IReadOnlyList<LayoutCandidate> candidates, CancellationToken cancellationToken)
+    {
+        var readings = respell
+            ? _readings.Build(word, advised, active, installed, candidates, lineSwitched: true).All
+                .Where(r => r.Text == word || r.Text == advised || _readings.Knows(r.Text))
+                .OrderByDescending(r => r.Text == word || r.Text == advised).ThenByDescending(r => r.Prior)
+                .Take(MaxWeighed).ToList()
+            : [new Reading(word, 0.0), new Reading(advised, 0.0)];
+
+        return Scores(readings.Select(r => before + r.Text).ToList(), ends: false, cancellationToken) is { } scores
+            ? readings.Select((r, i) => r with { Prior = r.Prior + scores[i] }).ToList()
+            : null;
+    }
 
     public Ranked? Rank(
         string text,

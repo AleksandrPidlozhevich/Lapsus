@@ -15,6 +15,12 @@ public sealed class LayoutCorrector : IPhraseCorrector
     private readonly WordExceptions _exceptions;
     private readonly WordReader _reader;
     private readonly bool _phraseContext;
+    private readonly SpellChecker? _spell;
+
+    // Null leaves the word after Space to the rules alone.
+    internal LineWeights? Weights { get; init; } = LineWeights.Fitted;
+
+    internal TimeSpan FormTime { get; init; } = TimeSpan.FromMilliseconds(300);
 
     public LayoutCorrector(
         SpellChecker? spellChecker, double switchThreshold = 0.15, WordExceptions? exceptions = null,
@@ -24,6 +30,7 @@ public sealed class LayoutCorrector : IPhraseCorrector
         _exceptions = exceptions ?? new WordExceptions();
         _reader = new WordReader(_scorer, _exceptions, switchThreshold, punctuationHeadStart);
         _phraseContext = phraseContext;
+        _spell = spellChecker;
     }
 
     public bool IsReady => _scorer.HasDictionaries;
@@ -33,6 +40,8 @@ public sealed class LayoutCorrector : IPhraseCorrector
     public bool PreferAsync => false;
 
     public bool SupportsAutoMode => true;
+
+    public bool ReadsShortWordsByLine => true;
 
     public bool Knows(Script script)
     {
@@ -89,15 +98,75 @@ public sealed class LayoutCorrector : IPhraseCorrector
         KeyboardLayout? preferred,
         CorrectionHints hints)
     {
+        return hints.Before is null
+            ? Read(text, active, installed, candidates, preferred, hints)
+            : WithinFormTime(() => Read(text, active, installed, candidates, preferred, hints),
+                new PhraseCorrection(text, text, false, null));
+    }
+
+    private PhraseCorrection WithinFormTime(Func<PhraseCorrection> read, PhraseCorrection otherwise)
+    {
+        SpellChecker.FormTimeLeft = FormTime;
+        try
+        {
+            return read();
+        }
+        catch (TimeoutException)
+        {
+            return otherwise;
+        }
+        finally
+        {
+            SpellChecker.FormTimeLeft = null;
+        }
+    }
+
+    private PhraseCorrection Read(
+        string text,
+        LayoutSource active,
+        IReadOnlyList<LayoutSource> installed,
+        IReadOnlyList<LayoutCandidate> candidates,
+        KeyboardLayout? preferred,
+        CorrectionHints hints)
+    {
         if (string.IsNullOrEmpty(text) || candidates.Count == 0)
             return new PhraseCorrection(text, text, false, null);
 
-        return CorrectTokens(text, preferred, null, ch =>
+        if (_spell is not null && Weights is { } weights && !_exceptions.Contains(text) &&
+            new LineDecoder(_spell, weights).Decode(text, active, installed, candidates, hints, ByRules) is { } decoded)
+            return AskAboutATerm(decoded, hints);
+
+        if (hints.Pressed && _spell is not null && Weights is { } fitted)
+        {
+            var ruled = ByRules();
+            return WithinFormTime(() => new LineDecoder(_spell, fitted)
+                .DecodeLine(text, active, installed, candidates, ruled, _exceptions.Contains), ruled);
+        }
+
+        return hints.OnlyByLine ? new PhraseCorrection(text, text, false, null) : AskAboutATerm(ByRules(), hints);
+
+        // The hotkey may read a layout that is not installed; a fix nobody asked for may not.
+        PhraseCorrection ByRules() => Rules() is var ruled && ruled.Changed && hints.Before is not null &&
+                                      !installed.Any(l => l.Script is null || l.Script == Scripts.Dominant(ruled.Corrected))
+            ? new PhraseCorrection(text, text, false, null)
+            : ruled;
+
+        PhraseCorrection Rules() => CorrectTokens(text, preferred, null, ch =>
         {
             var script = Scripts.Of(ch) ?? active.Script ?? Script.Latin;
             var (map, languageCode) = ResolveSource(script, active, installed, preferred);
             return new WordSource(script, map, candidates, languageCode);
         }, installed, hints);
+    }
+
+    // "csv" typed on purpose has the very keys of "сім".
+    private static PhraseCorrection AskAboutATerm(PhraseCorrection read, in CorrectionHints hints)
+    {
+        return read.Changed && hints.Before is not null && hints.LineDirection is null &&
+               Scripts.Dominant(read.Corrected) != Script.Latin &&
+               EnglishTerms.All.Contains(WordScanner.TrimToLetters(read.Original, Script.Latin).ToLowerInvariant())
+            ? read with { Doubtful = true }
+            : read;
     }
 
     public PhraseCorrection CorrectPhrase(
@@ -143,6 +212,8 @@ public sealed class LayoutCorrector : IPhraseCorrector
         IReadOnlyList<LayoutSource>? installed,
         CorrectionHints hints)
     {
+        // A known direction already says more than the words before.
+        var before = _phraseContext && hints.LineDirection is null ? hints.Before : null;
         var context = new PhraseContext(
             _scorer,
             (token, source, script) => _reader.ReadAsOneWord(token, source, preferred, script),
@@ -155,15 +226,38 @@ public sealed class LayoutCorrector : IPhraseCorrector
 
         IReadOnlyList<TokenReading> readings = ReadTokens(
             text, preferred, phraseSourceLanguageCode, sourceFor, installed, excluded, hints.KeysOnly, hints.TypoOnly);
+        var lead = 0;
+        var doubtful = false;
         if (_phraseContext)
         {
+            if (!string.IsNullOrWhiteSpace(before))
+                foreach (var reading in ReadTokens(before, preferred, phraseSourceLanguageCode, sourceFor, installed,
+                             [new TextSpan(0, before.Length)], hints.KeysOnly, hints.TypoOnly))
+                {
+                    context.Add(reading);
+                    lead++;
+                }
+
             foreach (var reading in readings)
                 context.Add(reading);
 
+            context.TypedAfter = lead > 0 ? lead : null;
             readings = context.Revise();
+            if (lead > 0)
+            {
+                doubtful = context.WeighTwin(lead);
+                readings = readings.Skip(lead).ToList();
+            }
         }
 
-        return PhraseEmitter.Emit(_scorer, text, readings, preferred, excluded);
+        var phrase = PhraseEmitter.Emit(_scorer, text, readings, preferred, excluded) with { Doubtful = doubtful };
+        if (lead == 0 || phrase.Changed)
+            return phrase;
+
+        // The line overruled what the word alone reads as: a term, or a slip worth asking about.
+        var alone = CorrectTokensAsTyped(
+            text, preferred, phraseSourceLanguageCode, sourceFor, installed, hints with { Before = null });
+        return alone.Changed ? alone with { Doubtful = true } : phrase;
     }
 
     private List<TokenReading> ReadTokens(

@@ -41,6 +41,18 @@ public sealed class SplitCorrectionTests
         Assert.Equal("audioкава", result.Corrected);
     }
 
+    [Fact]
+    public void An_unlisted_name_does_not_end_in_another_script()
+    {
+        var corrector = new LayoutCorrector(new SpellChecker(
+        [
+            new DictionarySource("en", TestDictionaries.List("en-spot", "spot 900"), Script.Latin),
+            new DictionarySource("ru", TestDictionaries.List("ru-spot", "шан 100"), Script.Cyrillic)
+        ]));
+
+        Assert.Equal("spotify", corrector.CorrectPhrase("spotify").Corrected);
+    }
+
     [Theory]
     [InlineData("something")]
     [InlineData("rfdfething")]

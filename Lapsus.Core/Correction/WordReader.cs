@@ -30,6 +30,9 @@ internal sealed class WordReader
 
     private const int MinLettersToFollowTheLine = 4;
 
+    // Three letters at the end of an unlisted word too often spell something elsewhere: "spotify" became "spotшан".
+    private const int MinHalfOfTwoScripts = 4;
+
     private bool LooksLikeAWordOf(string word, LayoutCandidate candidate)
     {
         if (candidate.ScoringScript == Script.Hangul)
@@ -463,7 +466,7 @@ internal sealed class WordReader
         return read - typed;
     }
 
-    private static bool DifferOnlyByMarks(string a, string b, Script script)
+    internal static bool DifferOnlyByMarks(string a, string b, Script script)
     {
         return !string.Equals(a, b, StringComparison.Ordinal) &&
                string.Equals(WithoutMarks(a, script), WithoutMarks(b, script), StringComparison.OrdinalIgnoreCase);
@@ -507,6 +510,10 @@ internal sealed class WordReader
             var right = BestWord(word[i..], source, preferred, keysOnly);
 
             if ((!SwitchesLayout(left) && !SwitchesLayout(right)) || !IsExactWord(left) || !IsExactWord(right))
+                continue;
+
+            if (Math.Min(i, word.Length - i) < MinHalfOfTwoScripts &&
+                Scripts.Dominant(left.Text) != Scripts.Dominant(right.Text))
                 continue;
 
             var score = (left.Score + right.Score) / 2.0;

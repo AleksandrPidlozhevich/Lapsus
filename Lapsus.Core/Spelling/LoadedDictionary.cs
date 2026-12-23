@@ -10,6 +10,11 @@ internal readonly record struct LoadedDictionary(
     // A short list: its words are known, but nothing is respelled from it.
     public bool LookupOnly { get; init; }
 
+    public double LogTotal { get; init; }
+
+    // The commonest word with accents for each spelling without them; no search by edits finds "zaczac" → "zacząć".
+    public Lazy<Dictionary<string, string>>? Marked { get; init; }
+
     public SymSpellEngine Engine => Index.Value;
 
     public string Key(string word)

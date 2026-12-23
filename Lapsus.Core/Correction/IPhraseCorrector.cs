@@ -15,6 +15,11 @@ public interface IPhraseCorrector
         get { return false; }
     }
 
+    bool ReadsShortWordsByLine
+    {
+        get { return false; }
+    }
+
     bool Knows(Script script)
     {
         return false;

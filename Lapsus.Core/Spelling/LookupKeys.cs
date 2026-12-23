@@ -23,6 +23,19 @@ internal static class LookupKeys
         return word.Replace("և", "եւ");
     }
 
+    public static string Unmarked(string word)
+    {
+        var bare = new System.Text.StringBuilder(word.Length);
+        foreach (var ch in word.Normalize(System.Text.NormalizationForm.FormD))
+            if (char.GetUnicodeCategory(ch) != System.Globalization.UnicodeCategory.NonSpacingMark)
+                bare.Append(ch switch
+                {
+                    'ł' => "l", 'đ' => "d", 'ø' => "o", 'ı' => "i", 'ß' => "ss", 'æ' => "ae", 'œ' => "oe", _ => ch.ToString()
+                });
+
+        return bare.ToString();
+    }
+
     public static string FoldCedilla(string key)
     {
         return key.Replace('ş', 'ș').Replace('ţ', 'ț');

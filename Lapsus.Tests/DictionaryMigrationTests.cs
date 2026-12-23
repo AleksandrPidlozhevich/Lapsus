@@ -1,3 +1,6 @@
+using Lapsus.Core.Correction;
+using Lapsus.Core.Layout;
+using Lapsus.Core.Spelling;
 using Lapsus.Settings;
 using System.Globalization;
 
@@ -68,7 +71,7 @@ public sealed class DictionaryMigrationTests : IDisposable
         File.WriteAllText(store.PathFor("ru"), "привет 900\n");
         var others = DictionaryCatalog.Available.Select(d => d.Code).Where(code => code != "ru").ToArray();
 
-        var builtIn = store.ForCorrection(["ru", .. others]).Where(s => s.LookupOnly).ToArray();
+        var builtIn = store.ForCorrection(["ru", .. others]).Where(s => s.LookupOnly && s.Code != DictionaryStore.TermsCode).ToArray();
 
         Assert.Equal(others.Order(), builtIn.Select(s => s.Code).Order());
         Assert.All(builtIn, s => Assert.Equal(1500, File.ReadLines(s.Path).Count(line => !line.StartsWith('#'))));
@@ -98,6 +101,30 @@ public sealed class DictionaryMigrationTests : IDisposable
         var english = Assert.Single(store.ForCorrection(["en", "ru"]), s => s.Code == "en");
 
         Assert.False(english.LookupOnly);
+    }
+
+    [Theory]
+    [InlineData("kpi", "kpi")]
+    [InlineData("xcode", "xcode")]
+    [InlineData("пшерги", "github")]
+    [InlineData("jwt", "оце")]
+    public void A_term_the_list_lacks_is_a_word_after_a_line_in_another_language(string typed, string expected)
+    {
+        var store = new DictionaryStore(_directory);
+        File.WriteAllText(store.PathFor("en"), "the 900000\ncode 900\nhello 800\n");
+        File.WriteAllText(store.PathFor("uk"), "та 900000\nвона 900\nчекає 800\nоце 700\nлиш 600\n");
+        var corrector = new LayoutCorrector(new SpellChecker(store.ForCorrection(["en", "uk"])));
+        var en = new LayoutSource(Script.Latin, "en", BundledKeyboardMaps.En);
+        var uk = new LayoutSource(Script.Cyrillic, "uk", BundledKeyboardMaps.Uk);
+
+        var result = corrector.CorrectPhrase(typed, char.IsAscii(typed[0]) ? en : uk, [en, uk],
+        [
+            new(Script.Latin, KeyboardLayout.En, BundledKeyboardMaps.En, "en"),
+            new(Script.Cyrillic, KeyboardLayout.Uk, BundledKeyboardMaps.Uk, "uk")
+        ], null, new CorrectionHints(Before: "вона чекає "));
+
+        Assert.Equal(expected, result.Corrected);
+        Assert.Equal(typed == "jwt", result.Doubtful);
     }
 
     [Fact]

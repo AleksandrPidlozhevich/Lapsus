@@ -958,6 +958,110 @@ public sealed class CorrectionCycleTests : IDisposable
     }
 
     [Fact]
+    public void A_word_the_line_leaves_in_doubt_is_offered_not_changed()
+    {
+        var brain = new DoubtingCorrector();
+        var backend = new FakeInputBackend(brain).Listening().Focused();
+        backend.AutoMode = true;
+
+        var counted = new List<string>();
+        backend.FixCounted += (_, outcome) => counted.Add(outcome);
+
+        backend.Type("один два her ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal("один два ", brain.Before);
+        Assert.Empty(backend.Injected);
+
+        backend.Tab();
+
+        Assert.Equal((4, "рук "), Assert.Single(backend.Injected));
+        Assert.Equal(["offered layout rules", "taken layout rules"], counted);
+    }
+
+    [Fact]
+    public void A_short_word_is_offered_once_the_line_shows_its_language()
+    {
+        var (enPath, ruPath) = ShortWordLists();
+        var backend = AutoCorrectingEnRu(EnRuBrain(enPath, ruPath));
+
+        backend.Type("привет привет d ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.Empty(backend.Injected);
+        backend.Tab();
+        Assert.Equal((2, "в "), Assert.Single(backend.Injected));
+        File.Delete(enPath);
+        File.Delete(ruPath);
+    }
+
+    [Theory]
+    [InlineData("рук", "рук ")]
+    [InlineData("руки", "руки ")]
+    [InlineData("her", null)]
+    [InlineData(null, null)]
+    public void The_pairs_this_user_writes_settle_a_doubtful_word(string? learned, string? injected)
+    {
+        var backend = new FakeInputBackend(new DoubtingCorrector()).Listening().Focused();
+        backend.AutoMode = true;
+        backend.Pairs = new WordPairs();
+        if (learned is not null)
+            for (var time = 0; time < WordPairs.MinEvidence; time++)
+                backend.Pairs.Note("два", learned);
+
+        backend.Type("один два her ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(injected, backend.Injected.Count == 0 ? null : backend.Injected[^1].Text);
+        Assert.Equal(learned is null, backend.TabTaken);
+    }
+
+    [Fact]
+    public void A_term_left_standing_in_a_line_is_learned_though_alone_it_reads_as_a_slip()
+    {
+        var backend = new FakeInputBackend(new DoubtingCorrector()).Listening().Focused();
+        backend.Pairs = new WordPairs();
+
+        backend.Type("один два her\r");
+        backend.LearningKeptWords.GetAwaiter().GetResult();
+
+        Assert.Equal(1, backend.Pairs.KeptCount("her"));
+    }
+
+    private sealed class DoubtingCorrector : IPhraseCorrector
+    {
+        public string? Before { get; private set; }
+
+        public bool IsReady => true;
+
+        public bool SupportsLayoutCycle => true;
+
+        public bool PreferAsync => false;
+
+        public bool SupportsAutoMode => true;
+
+        public IReadOnlyList<(string Word, int Edits)> SpellSuggestions(string word, Script script)
+        {
+            return word == "рук" ? [("руки", 1)] : [];
+        }
+
+        public PhraseCorrection CorrectPhrase(string text, LayoutSource active, IReadOnlyList<LayoutSource> installed,
+            IReadOnlyList<LayoutCandidate> candidates, KeyboardLayout? preferred = null)
+        {
+            return new PhraseCorrection(text, text, false, null);
+        }
+
+        public PhraseCorrection CorrectPhrase(string text, LayoutSource active, IReadOnlyList<LayoutSource> installed,
+            IReadOnlyList<LayoutCandidate> candidates, KeyboardLayout? preferred, CorrectionHints hints)
+        {
+            Before = hints.Before;
+            return text == "her"
+                ? new PhraseCorrection(text, "рук", true, KeyboardLayout.Uk, "uk-UA", Doubtful: true)
+                : CorrectPhrase(text, active, installed, candidates, preferred);
+        }
+    }
+
+    [Fact]
     public void Tab_takes_an_offered_fix_and_lifts_the_doubt()
     {
         var (settings, _, memory) = Memory();
@@ -984,11 +1088,15 @@ public sealed class CorrectionCycleTests : IDisposable
         backend.AutoMode = true;
         backend.Memory = memory;
 
+        var counted = new List<string>();
+        backend.FixCounted += (_, outcome) => counted.Add(outcome);
+
         backend.Type("ghbdtn ");
         Avalonia.Threading.Dispatcher.UIThread.RunJobs();
         backend.UndoShortcut();
 
         Assert.Equal(1, settings.RejectedAutoFixes["ghbdtn"]);
+        Assert.Equal(["made", "undone"], counted.Select(c => c.Split(' ')[0]));
     }
 
     [Fact]

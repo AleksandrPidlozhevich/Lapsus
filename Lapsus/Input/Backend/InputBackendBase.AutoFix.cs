@@ -7,6 +7,7 @@ using Lapsus.Input.Dictation;
 using Lapsus.Localization;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -72,7 +73,7 @@ internal abstract partial class InputBackendBase<TFocus>
 
     private async Task<(PhraseCorrection Phrase, InstalledLayout? Source)?> AskAheadAsync(PendingAutoFix fix)
     {
-        if (!_pendingAutoFixes.Contains(fix) || !Corrector.IsReady || AutoFixHints(fix.Word) is not { } hints)
+        if (!_pendingAutoFixes.Contains(fix) || !Corrector.IsReady || AutoFixHints(fix.Word, fix.Tail) is not { } hints)
             return null;
 
         var layouts = ReadLayouts();
@@ -90,15 +91,32 @@ internal abstract partial class InputBackendBase<TFocus>
         }
     }
 
-    private CorrectionHints? AutoFixHints(string word)
+    private CorrectionHints? AutoFixHints(string word, string tail)
     {
         var letterDigits = AutoMode ? LetterDigits() : null;
-        if (!AutoCorrectPolicy.IsEligible(word, _lineDirection is not null, letterDigits: letterDigits))
+        var before = LineBefore(word + " " + tail);
+        var onlyByLine = !AutoCorrectPolicy.IsEligible(word, _lineDirection is not null, letterDigits: letterDigits);
+        if (onlyByLine && (!AutoMode || string.IsNullOrEmpty(before) || !Corrector.ReadsShortWordsByLine ||
+                           !AutoCorrectPolicy.IsEligible(word, true, letterDigits: letterDigits)))
             return null;
 
         return AutoMode
-            ? new CorrectionHints(_lineDirection, KeysOnly: AutoCorrectPolicy.KeysOnlyFor(word, !AutoFixTypos))
-            : new CorrectionHints(TypoOnly: true);
+            ? new CorrectionHints(
+                _lineDirection, KeysOnly: AutoCorrectPolicy.KeysOnlyFor(word, !AutoFixTypos), Before: before, Pairs: Pairs, OnlyByLine: onlyByLine)
+            : new CorrectionHints(TypoOnly: true, Before: before);
+    }
+
+    private const int MaxWordsBefore = 12;
+
+    private string? LineBefore(string typed)
+    {
+        var line = _buffer.Segment;
+        if (!line.EndsWith(typed, StringComparison.Ordinal))
+            return null;
+
+        var words = line[..^typed.Length].Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Where(w => !_restored.Contains(w)).TakeLast(MaxWordsBefore);
+        return string.Concat(words.Select(w => w + " "));
     }
 
     private void AutoCorrect(PendingAutoFix fix, (PhraseCorrection Phrase, InstalledLayout? Source)? askedAhead)
@@ -129,7 +147,7 @@ internal abstract partial class InputBackendBase<TFocus>
         }
 
         var letterDigits = AutoMode ? LetterDigits() : null;
-        if (!AutoCorrectPolicy.IsEligible(word, _lineDirection is not null, letterDigits: letterDigits))
+        if (AutoFixHints(word, tail) is not { } hints)
         {
             if (AutoMode && _lineDirection is null && AutoCorrectPolicy.IsEligible(word, true, letterDigits: letterDigits))
                 _skippedRun.Add(word);
@@ -152,7 +170,7 @@ internal abstract partial class InputBackendBase<TFocus>
             if (askedAhead is { } ready)
                 (phrase, source) = ready;
             else
-                phrase = TryCorrectInstalled(word, AutoFixHints(word)!.Value, out source);
+                phrase = TryCorrectInstalled(word, hints, out source);
         }
         catch (Exception ex)
         {
@@ -160,16 +178,22 @@ internal abstract partial class InputBackendBase<TFocus>
             return;
         }
 
+        if (hints.OnlyByLine && !phrase.Changed)
+        {
+            _skippedRun.AddRange([.. run, word]);
+            return;
+        }
+
         if (!AutoMode && (phrase.TargetLayout is not null || !string.IsNullOrEmpty(phrase.TargetLayoutId)))
             return;
 
-        phrase = PreferUsersWord(word, tail, phrase);
+        phrase = PreferUsersWord(word, tail, phrase, source);
         phrase = UsersChoice(word, phrase, source);
 
         if (phrase.Changed && !AutoCorrectPolicy.ReadsThrough(word, phrase.Corrected))
             return;
 
-        if (phrase.Changed && (Memory?.Doubts(word) == true || IsUnvouched(word, phrase.Corrected)))
+        if (phrase.Changed && (phrase.Doubtful || Memory?.Doubts(word) == true || IsUnvouched(word, phrase.Corrected)))
         {
             Offer(new OfferedFix(word, phrase, source, BufferOwner) { Tail = tail });
             return;
@@ -214,6 +238,8 @@ internal abstract partial class InputBackendBase<TFocus>
         SwitchLayoutIfRequested(phrase.TargetLayout, phrase.TargetLayoutId);
         AutoFixApplied?.Invoke(this, EventArgs.Empty);
         RaiseFixed(phrase.TargetLayout, phrase.TargetLayoutId);
+        _lastMade = (word, KindOf(phrase));
+        CountFix("made", _lastMade.Kind);
     }
 
     // A word moved into another script that no list there has: only the letter models chose it, and they are wrong
@@ -239,25 +265,42 @@ internal abstract partial class InputBackendBase<TFocus>
         {
             Corrected = choice.Text,
             Changed = true,
+            Odds = null,
             TargetLayout = switches ? layout!.Target : null,
             TargetLayoutId = switches ? layout!.LayoutId : null
         };
     }
 
-    private PhraseCorrection PreferUsersWord(string word, string tail, PhraseCorrection phrase)
+    private PhraseCorrection PreferUsersWord(string word, string tail, PhraseCorrection phrase, InstalledLayout? source)
     {
-        if (Pairs is not { } pairs || !phrase.Changed || phrase.SwitchesLayout || !word.All(char.IsLetter) ||
-            Scripts.Dominant(word) is not { } script || Scripts.Dominant(phrase.Corrected) != script)
+        if (Pairs is not { } pairs || !phrase.Changed || !word.All(char.IsLetter) ||
+            Scripts.Dominant(phrase.Corrected) is not { } script)
+            return phrase;
+
+        var asKeys = word;
+        if (script != Scripts.Dominant(word))
+        {
+            if (source is null || Layouts?.FirstOrDefault(l => l.LayoutId == phrase.TargetLayoutId) is not { } target)
+                return phrase;
+
+            asKeys = LayoutTranscoder.Transcode(word, source.Map, target.Map);
+        }
+
+        // Keys that spell the word without a slip leave nothing to choose.
+        if (!phrase.Doubtful && asKeys == phrase.Corrected)
             return phrase;
 
         var before = _buffer.Segment[..^(word.Length + 1 + tail.Length)];
         if (!before.EndsWith(' ') || LastWord(before) is not { } previous || !pairs.HasFollowers(previous))
             return phrase;
 
-        var spellings = Corrector.SpellSuggestions(word, script).Select(s => s.Word);
-        return pairs.Prefer(previous, word, phrase.Corrected, spellings) is { } preferred
-            ? phrase with { Corrected = preferred }
-            : phrase;
+        var spellings = Corrector.SpellSuggestions(asKeys, script).Select(s => s.Word);
+        var chosen = pairs.Prefer(previous, word, phrase.Corrected, spellings) ?? phrase.Corrected;
+        var count = pairs.CountOf(previous, chosen);
+        if (phrase.Doubtful && pairs.CountOf(previous, word) is var kept && kept >= WordPairs.MinEvidence && kept >= count)
+            return new PhraseCorrection(word, word, false, null);
+
+        return phrase with { Corrected = chosen, Doubtful = phrase.Doubtful && count < WordPairs.MinEvidence };
     }
 
     public event EventHandler? AutoFixApplied;
@@ -278,8 +321,26 @@ internal abstract partial class InputBackendBase<TFocus>
 
     public ICorrectionMemory? Memory { get; set; }
 
+    public event EventHandler<string>? FixCounted;
+
+    private (string? Word, string Kind) _lastMade;
+
+    private void CountFix(string outcome, string kind) => FixCounted?.Invoke(this, outcome + " " + kind);
+
+    private static string KindOf(in PhraseCorrection phrase)
+    {
+        var odds = phrase.Odds is { } known
+            ? (Math.Floor(Math.Clamp(known, -2, 4) * 2) / 2).ToString("0.0", CultureInfo.InvariantCulture)
+            : "rules";
+        return (phrase.SwitchesLayout ? "layout " : "typo ") + odds;
+    }
+
     private void RejectFix(string word)
     {
+        if (_lastMade.Word == word)
+            CountFix("undone", _lastMade.Kind);
+        _lastMade = default;
+        _restored.Add(word);
         Memory?.Rejected(word);
         AutoFixRejected?.Invoke(this, word);
     }
@@ -342,6 +403,7 @@ internal abstract partial class InputBackendBase<TFocus>
     {
         DropOffer();
         _offer = offer;
+        CountFix("offered", KindOf(offer.Phrase));
         UpdateWordHint();
     }
 
@@ -395,6 +457,7 @@ internal abstract partial class InputBackendBase<TFocus>
             ResetTypingBuffer();
 
         Memory?.Accepted(offer.Word);
+        CountFix("taken", KindOf(offer.Phrase));
         RaiseCorrected(offer.Word, offer.Phrase.Corrected, offer.Source?.Target, offer.Phrase.TargetLayout);
         SwitchLayoutIfRequested(offer.Phrase.TargetLayout, offer.Phrase.TargetLayoutId);
         RaiseFixed(offer.Phrase.TargetLayout, offer.Phrase.TargetLayoutId);
@@ -404,7 +467,7 @@ internal abstract partial class InputBackendBase<TFocus>
     // after Space; any other reading of one word is a choice.
     private void SettleCycle()
     {
-        if (_cycle is not { Index: > 0 } cycle || Memory is not { } memory)
+        if (_cycle is not { Index: > 0 } cycle)
             return;
 
         var text = cycle.Current.Text.TrimEnd(' ');
@@ -414,8 +477,10 @@ internal abstract partial class InputBackendBase<TFocus>
 
         if (cycle.AutoFixed && text == typed)
             RejectFix(typed);
+        else if (text == typed)
+            _restored.Add(typed);
         else if (text != typed)
-            memory.Chose(typed, new ChosenReading(text, cycle.Current.TargetLayoutId));
+            Memory?.Chose(typed, new ChosenReading(text, cycle.Current.TargetLayoutId));
     }
 
     private void UndoAutoFix(AppliedAutoFix fix)

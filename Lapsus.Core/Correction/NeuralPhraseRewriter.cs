@@ -34,6 +34,8 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
 
     public bool SupportsAutoMode => _llm.IsLoaded || _adviser is { SupportsAutoMode: true };
 
+    public bool ReadsShortWordsByLine => _adviser is { ReadsShortWordsByLine: true };
+
     public bool Knows(Script script)
     {
         return _adviser?.Knows(script) ?? false;
@@ -88,8 +90,12 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
         var advice = Advice(text, active, installed, candidates, preferred, hints);
         var fallback = advice?.Correction ?? new PhraseCorrection(text, text, false, null);
 
+        if (fallback.Changed && !string.IsNullOrWhiteSpace(hints.Before) && hints.Budget != TimeSpan.Zero && IsOneWord(text) &&
+            (fallback.Doubtful || (!hints.KeysOnly && !IsKeysAlone(fallback, active, candidates))))
+            return SettleInLine(fallback, active, installed, candidates, preferred, hints);
+
         // With typo fixes off only the dictionary may answer: the model respells too.
-        if (hints.KeysOnly || hints.Budget == TimeSpan.Zero)
+        if (hints.KeysOnly || hints.OnlyByLine || hints.Budget == TimeSpan.Zero)
             return fallback;
 
         var judgesEverything = JudgesEveryReading(active, candidates);
@@ -113,6 +119,79 @@ public sealed class NeuralPhraseRewriter : IPhraseCorrector
         {
             return fallback;
         }
+    }
+
+    // In nats, measured on natural sentences and on terms no list has: below the first, html turned into a common word.
+    private const double LeadOverATerm = 9.0;
+
+    private const double LeadOverAnotherGuess = 2.0;
+
+    private const int MaxLettersOfABareAcronym = 3;
+
+    // The words before choose among the readings of the one just typed.
+    private PhraseCorrection SettleInLine(
+        in PhraseCorrection advice, LayoutSource active, IReadOnlyList<LayoutSource> installed,
+        IReadOnlyList<LayoutCandidate> candidates, KeyboardLayout? preferred, CorrectionHints hints)
+    {
+        var typed = advice.Original;
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(hints.Cancellation);
+        budget.CancelAfter(hints.Budget ?? _baseBudget);
+        IReadOnlyList<Reading>? weighed;
+        try
+        {
+            weighed = _ranker.Weigh(
+                typed, hints.Before!, advice.Corrected, respell: !hints.KeysOnly, active, installed,
+                hints.TypoOnly ? [] : candidates, budget.Token);
+        }
+        catch (OperationCanceledException) when (!hints.Cancellation.IsCancellationRequested)
+        {
+            return advice;
+        }
+
+        if (weighed is null)
+            return advice;
+
+        double WeightOf(string reading) =>
+            weighed.Where(r => r.Text == reading).Select(r => r.Prior).DefaultIfEmpty(double.NegativeInfinity).Max();
+
+        var ranked = weighed.OrderByDescending(r => r.Prior).ToList();
+        var best = ranked[0];
+        if (!advice.Doubtful)
+            return best.Text == typed || best.Text == advice.Corrected ||
+                   best.Prior - WeightOf(advice.Corrected) < LeadOverAnotherGuess || !MovesOnlyIntoKnownWords(typed, best.Text)
+                ? advice
+                : Answer(best.Text, false);
+
+        if (best.Text == typed)
+            return new PhraseCorrection(typed, typed, false, null);
+
+        var known = Scripts.Dominant(typed) is { } script && KnowsWord(typed, script);
+        var sure = best.Prior - WeightOf(typed) >= (known ? WordReadingsBuilder.KnownBias : LeadOverATerm) &&
+                   ranked.Skip(1).All(r => best.Prior - r.Prior >= LeadOverAnotherGuess) &&
+                   (known || !IsBareAcronym(typed)) && MovesOnlyIntoKnownWords(typed, best.Text);
+        return Answer(best.Text, !sure);
+
+        PhraseCorrection Answer(string reading, bool doubtful)
+        {
+            var (target, targetId) = ModelAnswers.ResolveTarget(typed, reading, active, candidates, preferred);
+            return new PhraseCorrection(typed, reading, true, target, targetId, Doubtful: doubtful);
+        }
+    }
+
+    private static bool IsBareAcronym(string word)
+    {
+        return word.Length <= MaxLettersOfABareAcronym && word.All(char.IsAsciiLetter) &&
+               word.AsSpan().IndexOfAny("aeiouyAEIOUY") < 0;
+    }
+
+    private static bool IsKeysAlone(
+        in PhraseCorrection phrase, LayoutSource active, IReadOnlyList<LayoutCandidate> candidates)
+    {
+        foreach (var candidate in candidates)
+            if (LayoutTranscoder.Transcode(phrase.Original, active.Map, candidate.Map) == phrase.Corrected)
+                return true;
+
+        return false;
     }
 
     private PhraseCorrection AskTheModel(

@@ -98,7 +98,7 @@ uk en	скріншоти кинь сюди, {en:будь ласка}	ok	a word n
 uk en	слухай, до речі, {en:подивись} код	ok	commas around short words, the fix in the middle
 el en	στείλε μου το {el:file}	first,words,circle	a Greek verb no list has, English at the end — fails: στείλε → στείλω, then flipped
 el en	{en:έχουμε πρόβλημα} με το {el:server}	words	Greek on the wrong layout at the start, English at the end — fails: the next press flips με and το to me and to
-he en	תשלח לי את {he:file}	first,words,circle	a Hebrew verb no list has, English at the end — fails: תשלח → שלח (the prefix dropped), then flipped
+he en	תשלח לי את {he:file}	words	a Hebrew verb no list has, English at the end — fails: תשלח → שלח (the prefix dropped), then flipped
 he en	יש לנו בעיה עם {he:server}	ok	English at the end of a Hebrew line
 bg en	изпрати ми {bg:file}	ok	English at the end of a Bulgarian line
 bg en	имаме проблем със {bg:server}	ok	English after a three-letter preposition

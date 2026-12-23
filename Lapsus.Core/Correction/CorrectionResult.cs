@@ -17,7 +17,9 @@ public readonly record struct PhraseCorrection(
     KeyboardLayout? TargetLayout,
     string? TargetLayoutId = null,
     IReadOnlyList<TextSpan>? Settled = null,
-    IReadOnlyList<TextSpan>? Kept = null)
+    IReadOnlyList<TextSpan>? Kept = null,
+    bool Doubtful = false,
+    double? Odds = null)
 {
     public bool SwitchesLayout => TargetLayout is not null || !string.IsNullOrEmpty(TargetLayoutId);
 }

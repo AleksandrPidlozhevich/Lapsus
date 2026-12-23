@@ -22,6 +22,9 @@ internal sealed class PhraseContext(
 
     private List<TokenReading> Tokens => _line.Tokens;
 
+    // The word just typed after others: a guess at a word of another language yields to the one it follows.
+    public int? TypedAfter { get; set; }
+
     public void Add(in TokenReading token)
     {
         Tokens.Add(token);
@@ -88,6 +91,23 @@ internal sealed class PhraseContext(
         FollowIntoUnlistedScripts();
 
         return Tokens;
+    }
+
+    // A word both languages have, after a line in the other one: far commoner there, it crosses; about as common, it is
+    // only offered (true); otherwise, or written as a name, it stays.
+    public bool WeighTwin(int index)
+    {
+        var token = Tokens[index];
+        if (index != Tokens.Count - 1 || !token.IsWord || token.IsException || !WordScorer.IsDictionaryHit(token.Baseline) ||
+            _line.SideOf(index, -1) is not { } into || into == token.Source.Script || _line.Anchors(into) < Quorum ||
+            _line.IsBlindTo(token, into) || readInScript(token.Typed, token.Source, into) is not { Edits: 0 } twin ||
+            !WordScorer.IsDictionaryHit(twin.Score))
+            return false;
+
+        var lead = scorer.FrequencyOf(twin.Text, into) - token.BaselineFrequency;
+        var stays = char.IsUpper(token.Typed[0]) || lead <= -MinFrequencyLeadWithoutANeighbour;
+        Tokens[index] = stays ? token.Reverted() : token with { Chosen = twin, ChosenScript = into };
+        return !stays && lead < MinFrequencyLeadWithoutANeighbour;
     }
 
     // With no list for the script the line crossed into, nothing can vouch for "мир", so "ghbdtn vbh" would
@@ -275,7 +295,7 @@ internal sealed class PhraseContext(
                 anchors++;
         }
 
-        if (anchors < Quorum)
+        if (anchors < Quorum && (index != TypedAfter || token.Edits == 0 || _line.SideOf(index, -1) != token.Source.Script))
             return null;
 
         if (fixInOwnScript(token) is not { } fix)

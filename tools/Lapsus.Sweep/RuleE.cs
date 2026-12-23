@@ -165,9 +165,10 @@ internal static class RuleE
             if (!AutoCorrectPolicy.IsEligible(chunk, direction is not null, minLength, machine.LetterDigits))
                 continue;
 
-            var hints = new CorrectionHints(direction, AutoCorrectPolicy.KeysOnlyFor(chunk, variant.KeysOnly));
+            var hints = new CorrectionHints(direction, AutoCorrectPolicy.KeysOnlyFor(chunk, variant.KeysOnly),
+                Before: string.Concat(line.SkipLast(1).TakeLast(12).Select(w => w + " ")));
             var verdict = machine.Correct(chunk, phraseContext: true, hints: hints);
-            if (!AutoCorrectPolicy.ReadsThrough(chunk, verdict.Corrected))
+            if (verdict.Doubtful || !AutoCorrectPolicy.ReadsThrough(chunk, verdict.Corrected))
                 continue;
 
             line[^1] = verdict.Corrected;

@@ -133,17 +133,24 @@ public sealed class DictionaryStore
                 sources.Add(new DictionarySource(descriptor.Code, path, descriptor.Script, LookupOnly: true));
 
         foreach (var group in (keptWords ?? []).GroupBy(Scripts.Dominant))
-            if (group.Key is { } script && UserWordsPath(script, group) is { } path)
+            if (group.Key is { } script && WordsPath($"user-{script}", group.Select(word => word + " 1")) is { } path)
                 sources.Add(new DictionarySource($"user-{script}", path, script, LookupOnly: true));
+
+        // Count 0: known, yet no commoner than any word its keys spell on another layout ("jwt" is оце).
+        if (sources.Exists(s => s.Script == Script.Latin) &&
+            WordsPath(TermsCode, EnglishTerms.All.Select(term => term + " 0")) is { } terms)
+            sources.Add(new DictionarySource(TermsCode, terms, Script.Latin, LookupOnly: true));
 
         return sources;
     }
 
+    public const string TermsCode = "terms";
+
     // Rewritten only when the words changed, so the list cache keeps the loaded one otherwise.
-    private string? UserWordsPath(Script script, IEnumerable<string> words)
+    private string? WordsPath(string name, IEnumerable<string> lines)
     {
-        var path = Path.Combine(Directory, $"user-{script}.words.txt");
-        var text = string.Concat(words.Select(word => word + " 1\n"));
+        var path = Path.Combine(Directory, $"{name}.words.txt");
+        var text = string.Concat(lines.Select(line => line + "\n"));
         try
         {
             if (!File.Exists(path) || File.ReadAllText(path) != text)
@@ -156,7 +163,7 @@ public sealed class DictionaryStore
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            CrashLog.Log(ex, $"writing the learned {script} words");
+            CrashLog.Log(ex, $"writing the {name} words");
             return null;
         }
     }

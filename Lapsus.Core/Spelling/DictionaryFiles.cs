@@ -104,7 +104,7 @@ internal static class DictionaryFiles
         count = 0;
         return fields.Length >= 2 &&
                long.TryParse(fields[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out count) &&
-               count > 0;
+               count >= 0;
     }
 
     private static bool TryBuild(
@@ -154,8 +154,23 @@ internal static class DictionaryFiles
         });
 
         var ngrams = CharNgramModel.Build(counts.Select(e => (e.Key, e.Value)), script);
-        loaded = new LoadedDictionary(counts, index, Math.Log(1 + max), ngrams, script, commaBelow);
+        loaded = new LoadedDictionary(counts, index, Math.Log(1 + max), ngrams, script, commaBelow)
+        {
+            LogTotal = Math.Log(1 + counts.Values.Sum(count => (double)count)),
+            Marked = script is Script.Latin or Script.Greek ? new Lazy<Dictionary<string, string>>(() => MarkedWords(counts)) : null
+        };
         return true;
+    }
+
+    private static Dictionary<string, string> MarkedWords(Dictionary<string, long> counts)
+    {
+        var marked = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (word, count) in counts)
+            if (!System.Text.Ascii.IsValid(word) && LookupKeys.Unmarked(word) is var bare && bare != word &&
+                (!marked.TryGetValue(bare, out var known) || counts[known] < count))
+                marked[bare] = word;
+
+        return marked;
     }
 
     private static void PruneDeletedFiles()

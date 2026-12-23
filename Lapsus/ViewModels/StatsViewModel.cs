@@ -98,6 +98,8 @@ public sealed partial class StatsViewModel(AppSettings settings, Action save, Fu
         Refresh();
     }
 
+    public void NoteFixOutcome(string outcome) => _stats.NoteFixOutcome(outcome);
+
     public void NoteTranslation()
     {
         _stats.NoteTranslation();

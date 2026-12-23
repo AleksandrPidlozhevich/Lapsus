@@ -43,6 +43,7 @@ public sealed class NullInputBackend : IInputBackend
     public event EventHandler<CorrectionResult>? Corrected;
     public event EventHandler<string>? Diagnostic;
     public event EventHandler<string>? AutoFixRejected;
+    public event EventHandler<string>? FixCounted;
     public event EventHandler? AutoFixApplied;
     public event EventHandler<string?>? WordHintChanged;
     public event EventHandler<bool>? Fixed;

@@ -115,6 +115,7 @@ public partial class SettingsViewModel : ViewModelBase
         _backend.HotkeyCyclesLayout = _hotkeyCyclesLayout;
         _backend.Corrected += OnCorrected;
         // posted: the keyboard hook must not wait on a file
+        _backend.FixCounted += (_, outcome) => Dispatcher.UIThread.Post(() => Stats.NoteFixOutcome(outcome));
         _backend.Fixed += (_, switchedLayout) => Dispatcher.UIThread.Post(() =>
         {
             Stats.Note(switchedLayout);

@@ -20,38 +20,41 @@ public static class TypoCost
     {
         var a = typed.ToLowerInvariant();
         var b = meant.ToLowerInvariant();
+        var keysA = Array.ConvertAll(a.ToCharArray(), ch => KeyNeighbours.Position(ch, map));
+        var keysB = Array.ConvertAll(b.ToCharArray(), ch => KeyNeighbours.Position(ch, map));
         var d = new double[a.Length + 1, b.Length + 1];
 
         for (var i = 0; i <= a.Length; i++)
-            d[i, 0] = i == 0 ? 0 : d[i - 1, 0] + ExtraCost(a, i - 1, map);
+            d[i, 0] = i == 0 ? 0 : d[i - 1, 0] + ExtraCost(a, i - 1, keysA);
         for (var j = 1; j <= b.Length; j++)
             d[0, j] = d[0, j - 1] + Dropped;
 
         for (var i = 1; i <= a.Length; i++)
+        {
+            var extra = ExtraCost(a, i - 1, keysA);
             for (var j = 1; j <= b.Length; j++)
             {
                 var substitution = a[i - 1] == b[j - 1]
                     ? 0.0
-                    : KeyNeighbours.AreNeighbours(a[i - 1], b[j - 1], map) ? NeighbourSubstitution : FarSubstitution;
+                    : KeyNeighbours.AreNeighbours(keysA[i - 1], keysB[j - 1]) ? NeighbourSubstitution : FarSubstitution;
 
                 var best = Math.Min(d[i - 1, j - 1] + substitution,
-                    Math.Min(d[i - 1, j] + ExtraCost(a, i - 1, map), d[i, j - 1] + Dropped));
+                    Math.Min(d[i - 1, j] + extra, d[i, j - 1] + Dropped));
 
                 if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1] && a[i - 1] != a[i - 2])
                     best = Math.Min(best, d[i - 2, j - 2] + Transposition);
 
                 d[i, j] = best;
             }
+        }
 
         return d[a.Length, b.Length];
     }
 
-    private static double ExtraCost(string typed, int at, KeyboardMap map)
+    private static double ExtraCost(string typed, int at, (int Row, double X)?[] keys)
     {
-        var ch = typed[at];
-        var before = at > 0 ? typed[at - 1] : '\0';
-        var after = at + 1 < typed.Length ? typed[at + 1] : '\0';
-        return ch == before || KeyNeighbours.AreNeighbours(ch, before, map) || KeyNeighbours.AreNeighbours(ch, after, map)
+        return (at > 0 && (typed[at] == typed[at - 1] || KeyNeighbours.AreNeighbours(keys[at], keys[at - 1]))) ||
+               (at + 1 < typed.Length && KeyNeighbours.AreNeighbours(keys[at], keys[at + 1]))
             ? ExtraNeighbour
             : Extra;
     }

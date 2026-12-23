@@ -403,6 +403,51 @@ public class NeuralPhraseRewriterTests
                 new CorrectionHints(Cancellation: cancelled.Token)));
         }
 
+        [Theory]
+        [InlineData("her", "рук", true, "рук", false)]
+        [InlineData("her", "her", true, "her", false)]
+        [InlineData("her", "", true, "her", false)]
+        [InlineData("npm", "тень", false, "тень", true)]
+        [InlineData("npm", "npm", false, "npm", false)]
+        [InlineData("nea", "тень", false, "тень", false)]
+        public void The_line_settles_a_doubtful_word_and_an_acronym_is_only_ever_offered_another(
+            string typed, string natural, bool listed, string expected, bool doubtful)
+        {
+            var offered = typed == "her" ? "рук" : "тень";
+            var dictionary = new Dictionary(Script.Latin, listed ? [typed] : [])
+            {
+                Answer = new PhraseCorrection(typed, offered, true, KeyboardLayout.Ru, "ru", Doubtful: true)
+            };
+            var rewriter = new NeuralPhraseRewriter(new ScoringLlm(natural) { Weight = 20.0 }, dictionary);
+
+            var result = rewriter.CorrectPhrase(
+                typed, English, [English, Russian], Candidates, null, new CorrectionHints(Before: "привет мир "));
+
+            Assert.Equal(expected, result.Corrected);
+            Assert.Equal(doubtful, result.Doubtful);
+        }
+
+        [Theory]
+        [InlineData("near", "near")]
+        [InlineData("new", "new")]
+        [InlineData("", "new")]
+        public void The_words_before_pick_the_spelling(string natural, string expected)
+        {
+            var dictionary = new Dictionary(Script.Latin, "new", "near")
+            {
+                Answer = new PhraseCorrection("nea", "new", true, null),
+                Suggestions = { ["nea"] = [("new", 1), ("near", 1)] }
+            };
+            var rewriter = new NeuralPhraseRewriter(new ScoringLlm(natural), dictionary);
+
+            var result = rewriter.CorrectPhrase(
+                "nea", English, [English, Russian], Candidates, null, new CorrectionHints(Before: "my school is "));
+
+            Assert.Equal(expected, result.Corrected);
+            Assert.False(result.Doubtful);
+            Assert.False(result.SwitchesLayout);
+        }
+
         [Fact]
         public void A_model_past_its_time_gives_way_to_the_dictionary()
         {
@@ -444,6 +489,8 @@ public class NeuralPhraseRewriterTests
 
             public int LongestText { get; private set; }
 
+            public double Weight { get; init; } = 10.0;
+
             public bool IsLoaded => true;
 
             public void Unload()
@@ -457,7 +504,7 @@ public class NeuralPhraseRewriterTests
                 LongestText = Math.Max(LongestText,
                     texts.Max(t => t.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length));
                 IReadOnlyList<double> scores = texts
-                    .Select(t => 10.0 * t.Split(' ', StringSplitOptions.RemoveEmptyEntries).Count(natural.Contains))
+                    .Select(t => Weight * t.Split(' ', StringSplitOptions.RemoveEmptyEntries).Count(natural.Contains))
                     .ToList();
                 return Task.FromResult<IReadOnlyList<double>?>(scores);
             }

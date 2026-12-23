@@ -74,7 +74,8 @@ internal sealed class LayoutCorrectionCycle
             .Select(l => new LayoutSource(l.Script, l.LanguageCode, l.Map, l.LayoutId))
             .ToArray();
 
-        var first = corrector.CorrectPhrase(segment, activeSource, sources, candidates, preferred);
+        var first = corrector.CorrectPhrase(
+            segment, activeSource, sources, candidates, preferred, new CorrectionHints(Pressed: true));
         return FromReading(segment, first, corrector, active, installed, candidates);
     }
 
