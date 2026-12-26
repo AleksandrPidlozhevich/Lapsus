@@ -200,10 +200,10 @@
     <value>Չհաջողվեց թարմացնել մուտքի ժամանակ գործարկումը. {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Ստեղնաշարի հետևումը չհաջողվեց գործարկել։ Միացրեք Lapsus-ը՝ Համակարգի կարգավորումներ → Գաղտնիություն և անվտանգություն → Մատչելիություն. հետևումը կսկսվի ինքնուրույն։</value>
+    <value>Ստեղնաշարի հետևումը չհաջողվեց գործարկել։ Միացրեք Lapsus-ը՝ Համակարգի կարգավորումներ → Գաղտնիություն և անվտանգություն → {0}. հետևումը կսկսվի ինքնուրույն։</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus-ին պետք են այս թույլտվությունները։ Յուրաքանչյուր կոճակ ցույց է տալիս macOS-ի պատուհանը կամ բացում է ճիշտ ցուցակը System Settings → Privacy &amp; Security-ում, որտեղ միացնում եք Lapsus-ը։ Կարգավիճակն այստեղ ինքն է թարմացվում։</value>
+    <value>Lapsus-ին պետք են այս թույլտվությունները։ Յուրաքանչյուր կոճակ ցույց է տալիս macOS-ի պատուհանը կամ բացում է ճիշտ ցուցակը System Settings → Privacy &amp; Security-ում, որտեղ թույլատրում եք Lapsus-ը։ Կարգավիճակն այստեղ ինքն է թարմացվում։</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Ուղղված է. {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Դասավորություն {0}-ը տեղադրված չէ այս Mac-ում (հասանելի. {1})։ Ավելացրեք System Settings → Keyboard → Input Sources բաժնում։</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Չհաջողվեց ստեղնասեղմումներն ուղարկել ակտիվ հավելվածին ({0})։ Ստուգեք Lapsus-ի Մատչելիության թույլտվությունը։</value>
+    <value>Չհաջողվեց ստեղնասեղմումներն ուղարկել ակտիվ հավելվածին ({0})։ Ստուգեք Lapsus-ի «{1}» թույլտվությունը։</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Թեժ ստեղն. անտեսված է — ֆոկուսը տեղափոխվել է այլ պատուհան/հավելված ({0})։ Կրկին մուտքագրեք նպատակային դաշտում։</value>
@@ -680,7 +680,7 @@
     <value>Գաղտնաբառի դաշտերը անտեսվում են. երբ մուտքագրում եք դրանցում, macOS-ը թաքցնում է ստեղները այլ հավելվածներից, այդ թվում՝ Lapsus-ից։</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Թույլատրեք ներքևի յուրաքանչյուր թույլտվություն։ Կոճակը ցույց է տալիս macOS-ի պատուհանը կամ բացում է ճիշտ ցուցակը System Settings-ում, որտեղ միացնում եք Lapsus-ը։ Կարգավիճակն ինքը կկանաչի։</value>
+    <value>Թույլատրեք ներքևի յուրաքանչյուր թույլտվություն։ Կոճակը ցույց է տալիս macOS-ի պատուհանը կամ բացում է ճիշտ ցուցակը System Settings-ում, որտեղ թույլատրում եք Lapsus-ը։ Կարգավիճակն ինքը կկանաչի։</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Շարունակել</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Accessibility</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Device Control and Data Access</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>System &amp; App Protection Override</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Միայն որոշ հավելվածներ</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Թույլատրեք Lapsus-ը System Settings-ում</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Սեղմեք + և ընտրեք Lapsus-ը։</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Ընտրեք համակարգի պաշտպանության շրջանցումը, ոչ թե «Choose Apps»-ը։</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Սեղմեք OK յուրաքանչյուր զգուշացման կողքին։</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Թույլատրեք մուտքը և մուտքագրեք Mac-ի գաղտնաբառը։</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS-ը այս զգուշացումները ցույց է տալիս նաև նման մուտք ունեցող այլ հավելվածների համար։ Lapsus-ին այն պետք է, որ տեսնի ձեր մուտքագրած տեքստը և ուղղի այն։</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus-ը թույլատրված է միայն որոշ հավելվածներում, ուստի չի կարող աշխատել։ Ընտրեք այն ցուցակում, հեռացրեք − կոճակով, ապա կատարեք այս քայլերը։</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Պատրաստ է։ Lapsus-ն ունի անհրաժեշտ մուտքը։</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Խոսափող</value>

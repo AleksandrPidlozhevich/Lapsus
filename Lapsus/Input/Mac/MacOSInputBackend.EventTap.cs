@@ -38,7 +38,7 @@ internal sealed partial class MacOSInputBackend
 
             CaptureLog.Write(
                 $"Event tap could not be created (accessibility={MacAccessibility.IsProcessTrusted()}).");
-            _startError = new InvalidOperationException(Localizer.Instance["Status_AccessibilityRequired"]);
+            _startError = new InvalidOperationException(SystemPermissions.MacAccessRequired);
             _tapReady.Set();
             return;
         }

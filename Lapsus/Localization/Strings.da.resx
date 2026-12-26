@@ -200,10 +200,10 @@
     <value>Kunne ikke opdatere start ved login: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Tastaturopfangning kunne ikke starte. Slå Lapsus til i Systemindstillinger → Anonymitet og sikkerhed → Tilgængelighed; opfangningen starter af sig selv.</value>
+    <value>Tastaturopfangning kunne ikke starte. Slå Lapsus til i Systemindstillinger → Anonymitet og sikkerhed → {0}; opfangningen starter af sig selv.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus har brug for disse tilladelser. Hver knap viser macOS-dialogen eller åbner den rigtige liste i Systemindstillinger → Anonymitet og sikkerhed, hvor du slår Lapsus til. Status her opdateres af sig selv.</value>
+    <value>Lapsus har brug for disse tilladelser. Hver knap viser macOS-dialogen eller åbner den rigtige liste i Systemindstillinger → Anonymitet og sikkerhed, hvor du tillader Lapsus. Status her opdateres af sig selv.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Rettet: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Layoutet {0} er ikke installeret på denne Mac (tilgængelige: {1}). Tilføj det under Systemindstillinger → Tastatur → Inputkilder.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Tastetryk kunne ikke sendes til den aktive app ({0}). Tjek tilladelsen Tilgængelighed for Lapsus.</value>
+    <value>Tastetryk kunne ikke sendes til den aktive app ({0}). Tjek tilladelsen “{1}” for Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Genvejstast: ignoreret — fokus flyttede til et andet vindue eller program ({0}). Skriv igen i det ønskede felt.</value>
@@ -680,7 +680,7 @@
     <value>Adgangskodefelter bliver ikke rørt: mens du skriver i et, skjuler macOS tasterne for andre apps, også Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Tillad hver tilladelse nedenfor. Knappen viser macOS-dialogen eller åbner den rigtige liste i Systemindstillinger, hvor du slår Lapsus til. Status bliver grøn af sig selv.</value>
+    <value>Tillad hver tilladelse nedenfor. Knappen viser macOS-dialogen eller åbner den rigtige liste i Systemindstillinger, hvor du tillader Lapsus. Status bliver grøn af sig selv.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Fortsæt</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Tilgængelighed</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Enhedskontrol og dataadgang</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Tilsidesættelse af system- og appbeskyttelse</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Kun nogle apps</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Tillad Lapsus i Systemindstillinger</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Klik på +, og vælg Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Vælg at omgå systembeskyttelsen, ikke “Vælg apps”.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Tryk på OK ud for hver advarsel.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Tillad adgangen, og indtast adgangskoden til din Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS viser også disse advarsler for andre apps med denne adgang. Lapsus skal bruge den for at se den tekst, du skriver, og rette den.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus er kun tilladt i nogle apps og kan derfor ikke fungere. Vælg den på listen, fjern den med −, og følg så disse trin.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Færdig! Lapsus har den adgang, den skal bruge.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>

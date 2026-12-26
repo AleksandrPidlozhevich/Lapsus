@@ -200,10 +200,10 @@
     <value>Не атрымалася абнавіць аўтазапуск: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Не ўдалося запусціць перахоп клавіятуры. Уключыце Lapsus у Сістэмныя налады → Прыватнасць і бяспека → Універсальны доступ; перахоп запусціцца сам.</value>
+    <value>Не ўдалося запусціць перахоп клавіятуры. Уключыце Lapsus у Сістэмныя налады → Прыватнасць і бяспека → {0}; перахоп запусціцца сам.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus патрэбныя гэтыя дазволы. Кожная кнопка паказвае запыт macOS або адкрывае патрэбны спіс у «Сістэмныя налады» → «Прыватнасць і бяспека», дзе трэба ўключыць Lapsus. Статус тут абнаўляецца сам.</value>
+    <value>Lapsus патрэбныя гэтыя дазволы. Кожная кнопка паказвае запыт macOS або адкрывае патрэбны спіс у «Сістэмныя налады» → «Прыватнасць і бяспека», дзе трэба дазволіць Lapsus. Статус тут абнаўляецца сам.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Выпраўлена: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Раскладка {0} не ўсталявана на гэтым Mac (ёсць: {1}). Дадайце яе ў Сістэмныя налады → Клавіятура → Крыніцы ўводу.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Не ўдалося адправіць націсканні клавіш у актыўную праграму ({0}). Праверце дазвол «Універсальны доступ» для Lapsus.</value>
+    <value>Не ўдалося адправіць націсканні клавіш у актыўную праграму ({0}). Праверце дазвол «{1}» для Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Гарачая клавіша: праігнаравана — фокус перайшоў у іншае акно ці праграму ({0}). Набярыце тэкст зноў у патрэбным полі.</value>
@@ -680,7 +680,7 @@
     <value>Палі пароляў не закранаюцца: пакуль вы ўводзіце пароль, macOS хавае націсканні ад іншых праграм, у тым ліку ад Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Дазвольце кожны дазвол ніжэй. Кнопка паказвае запыт macOS або адкрывае патрэбны спіс у «Сістэмныя налады», дзе трэба ўключыць Lapsus. Статус стане зялёным сам.</value>
+    <value>Дазвольце кожны дазвол ніжэй. Кнопка паказвае запыт macOS або адкрывае патрэбны спіс у «Сістэмныя налады», дзе трэба дазволіць Lapsus. Статус стане зялёным сам.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Працягнуць</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Універсальны доступ</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Device Control and Data Access</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>System &amp; App Protection Override</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Толькі некаторыя праграмы</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Дазвольце Lapsus у Сістэмных наладах</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Націсніце + і выберыце Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Выберыце абыход сістэмнай абароны, а не «Choose Apps».</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Націсніце OK каля кожнага папярэджання.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Дазвольце доступ і ўвядзіце пароль ад Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS паказвае гэтыя папярэджанні і для іншых праграм з такім доступам. Lapsus ён патрэбны, каб бачыць тэкст, які вы набіраеце, і выпраўляць яго.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus дазволены толькі ў некаторых праграмах, таму ён не можа працаваць. Выберыце яго ў спісе, выдаліце кнопкай −, потым выканайце гэтыя крокі.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Гатова! Lapsus мае патрэбны доступ.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Мікрафон</value>

@@ -50,7 +50,7 @@ Press one hotkey — the line is fixed in place. No retyping, no waiting for the
 Also on [getlapsus.com](https://getlapsus.com/) and the [latest release](https://github.com/AleksandrPidlozhevich/Lapsus/releases/latest).
 
 - **Windows** — `Setup.exe` installs per-user (no admin). Not code-signed, so SmartScreen may warn — *More info* → *Run anyway*. Portable `.zip` needs no installer. MSI is for IT ([msiexec notes](#msi-for-it)).
-- **macOS** — Apple silicon `.dmg`, notarized by Apple. Grant **Accessibility** and **Input Monitoring** on first run.
+- **macOS** — Apple silicon `.dmg`, notarized by Apple. On first run, allow Lapsus in System Settings → Privacy & Security → **Accessibility** (macOS 27.0–27.2: **Device Control and Data Access**; 27.3 and later: **System & App Protection Override** — click **+**, choose Lapsus and override system protections; *Choose Apps* is not enough). Access given before an update to 27.3 stays.
 - **Ubuntu** 24.04 or newer, 64-bit Intel/AMD, GNOME desktop — `sudo apt install ./Lapsus-linux-amd64.deb`, log out and back in, open Lapsus and press the button that switches its GNOME extension on ([what is different](#linux)).
 
 Updates come from the tray menu; on Ubuntu, install the new `.deb`. Nothing else to install.

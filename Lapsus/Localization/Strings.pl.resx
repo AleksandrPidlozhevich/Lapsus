@@ -200,10 +200,10 @@
     <value>Nie udało się zaktualizować autostartu: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Nie udało się uruchomić przechwytywania klawiatury. Włącz Lapsus w Ustawienia systemowe → Prywatność i ochrona → Dostępność; przechwytywanie uruchomi się samo.</value>
+    <value>Nie udało się uruchomić przechwytywania klawiatury. Włącz Lapsus w Ustawienia systemowe → Prywatność i ochrona → {0}; przechwytywanie uruchomi się samo.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus potrzebuje tych uprawnień. Każdy przycisk pokazuje okno macOS lub otwiera właściwą listę w Ustawienia systemowe → Prywatność i ochrona, gdzie włączasz Lapsus. Stan tutaj odświeża się sam.</value>
+    <value>Lapsus potrzebuje tych uprawnień. Każdy przycisk pokazuje okno macOS lub otwiera właściwą listę w Ustawienia systemowe → Prywatność i ochrona, gdzie zezwalasz na Lapsus. Stan tutaj odświeża się sam.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Poprawiono: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Układ {0} nie jest zainstalowany na tym Macu (dostępne: {1}). Dodaj go w Ustawienia systemu → Klawiatura → Źródła wprowadzania.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Nie udało się wysłać naciśnięć klawiszy do aktywnej aplikacji ({0}). Sprawdź uprawnienie „Dostępność” dla Lapsus.</value>
+    <value>Nie udało się wysłać naciśnięć klawiszy do aktywnej aplikacji ({0}). Sprawdź uprawnienie „{1}” dla Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Skrót: zignorowano — fokus przeszedł do innego okna lub aplikacji ({0}). Wpisz tekst ponownie w docelowym polu.</value>
@@ -680,7 +680,7 @@
     <value>Pola haseł pozostają nietknięte: gdy w nich piszesz, macOS ukrywa klawisze przed innymi aplikacjami, także przed Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Zezwól na każde uprawnienie poniżej. Przycisk pokazuje okno macOS lub otwiera właściwą listę w Ustawienia systemowe, gdzie włączasz Lapsus. Stan sam zmieni się na zielony.</value>
+    <value>Zezwól na każde uprawnienie poniżej. Przycisk pokazuje okno macOS lub otwiera właściwą listę w Ustawienia systemowe, gdzie zezwalasz na Lapsus. Stan sam zmieni się na zielony.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Dalej</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Dostępność</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Sterowanie urządzeniem i dostęp do danych</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Obejście ochrony systemowej i aplikacji</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Tylko niektóre aplikacje</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Zezwól na Lapsus w Ustawieniach systemowych</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Kliknij + i wybierz Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Wybierz obejście ochrony systemowej, a nie „Wybierz aplikacje”.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Naciśnij OK przy każdym ostrzeżeniu.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Zezwól na dostęp i wpisz hasło do Maca.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS pokazuje te ostrzeżenia także przy innych aplikacjach z takim dostępem. Lapsus potrzebuje go, aby widzieć wpisywany tekst i go poprawiać.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus ma zgodę tylko w niektórych aplikacjach, więc nie może działać. Zaznacz go na liście, usuń przyciskiem −, a potem wykonaj te kroki.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Gotowe! Lapsus ma potrzebny dostęp.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>

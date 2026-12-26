@@ -200,10 +200,10 @@
     <value>ავტოგაშვების განახლება ვერ მოხერხდა: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>კლავიატურის მოსმენა ვერ ჩაირთო. ჩართეთ Lapsus: სისტემის პარამეტრები → კონფიდენციალურობა და უსაფრთხოება → წვდომადობა; მოსმენა თავად დაიწყება.</value>
+    <value>კლავიატურის მოსმენა ვერ ჩაირთო. ჩართეთ Lapsus: სისტემის პარამეტრები → კონფიდენციალურობა და უსაფრთხოება → {0}; მოსმენა თავად დაიწყება.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus-ს ეს ნებართვები სჭირდება. თითოეული ღილაკი აჩვენებს macOS-ის ფანჯარას ან ხსნის სწორ სიას System Settings → Privacy &amp; Security-ში, სადაც Lapsus-ს ჩართავთ. სტატუსი აქ თავად განახლდება.</value>
+    <value>Lapsus-ს ეს ნებართვები სჭირდება. თითოეული ღილაკი აჩვენებს macOS-ის ფანჯარას ან ხსნის სწორ სიას System Settings → Privacy &amp; Security-ში, სადაც Lapsus-ს დართავთ ნებას. სტატუსი აქ თავად განახლდება.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>გასწორდა: {0} ← {1}</value>
@@ -314,7 +314,7 @@
     <value>განლაგება {0} არ არის დაყენებული ამ Mac-ზე (ხელმისაწვდომია: {1}). დაამატეთ: System Settings ← Keyboard ← Input Sources.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>კლავიშების დაჭერა აქტიურ აპში ვერ გაიგზავნა ({0}). შეამოწმეთ Lapsus-ის წვდომადობის ნებართვა.</value>
+    <value>კლავიშების დაჭერა აქტიურ აპში ვერ გაიგზავნა ({0}). შეამოწმეთ Lapsus-ის ნებართვა „{1}“.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>ცხელი ღილაკი: იგნორირებულია — ფოკუსი სხვა ფანჯარაზე ან აპლიკაციაზე გადავიდა ({0}). აკრიფეთ ხელახლა სამიზნე ველში.</value>
@@ -680,7 +680,7 @@
     <value>პაროლის ველებს არ ეხება: სანამ პაროლს კრეფთ, macOS კლავიშებს მალავს სხვა აპებისგან, მათ შორის Lapsus-ისგანაც.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>დართეთ ნება თითოეულ ნებართვას ქვემოთ. ღილაკი აჩვენებს macOS-ის ფანჯარას ან ხსნის სწორ სიას System Settings-ში, სადაც Lapsus-ს ჩართავთ. სტატუსი თავად გამწვანდება.</value>
+    <value>დართეთ ნება თითოეულ ნებართვას ქვემოთ. ღილაკი აჩვენებს macOS-ის ფანჯარას ან ხსნის სწორ სიას System Settings-ში, სადაც Lapsus-ს დართავთ ნებას. სტატუსი თავად გამწვანდება.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>გაგრძელება</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Accessibility</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Device Control and Data Access</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>System &amp; App Protection Override</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>მხოლოდ ზოგი აპი</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>დართეთ ნება Lapsus-ს System Settings-ში</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>დააჭირეთ +-ს და აირჩიეთ Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>აირჩიეთ სისტემური დაცვის გვერდის ავლა და არა „Choose Apps“.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>დააჭირეთ OK-ს ყოველი გაფრთხილების გვერდით.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>დართეთ წვდომის ნება და შეიყვანეთ Mac-ის პაროლი.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS ამ გაფრთხილებებს ასეთი წვდომის მქონე სხვა აპებისთვისაც აჩვენებს. Lapsus-ს ის სჭირდება, რომ დაინახოს თქვენი აკრეფილი ტექსტი და გაასწოროს.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus ნებადართულია მხოლოდ ზოგ აპში, ამიტომ ვერ იმუშავებს. აირჩიეთ ის სიაში, წაშალეთ −-ით და შემდეგ მიჰყევით ამ ნაბიჯებს.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>მზადაა! Lapsus-ს აქვს საჭირო წვდომა.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>მიკროფონი</value>

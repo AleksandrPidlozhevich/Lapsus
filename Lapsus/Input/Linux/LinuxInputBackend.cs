@@ -538,7 +538,7 @@ internal sealed class LinuxInputBackend : InputBackendBase<LinuxFocus>
         }).ConfigureAwait(true);
 
         if (!done)
-            RaiseDiagnosticFormat("Diag_InjectFailed", ForegroundAppName());
+            RaiseDiagnosticFormat("Diag_InjectFailed", ForegroundAppName(), Localizer.Instance["Perm_LinuxExtension"]);
         if (pasted)
         {
             _clipboardSaved = true;

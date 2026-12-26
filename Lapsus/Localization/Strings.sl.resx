@@ -200,10 +200,10 @@
     <value>Zagona ob prijavi ni bilo mogoče posodobiti: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Zajemanja tipkovnice ni bilo mogoče zagnati. Vklopite Lapsus v Sistemske nastavitve → Zasebnost in varnost → Dostopnost; zajemanje se bo zagnalo samo.</value>
+    <value>Zajemanja tipkovnice ni bilo mogoče zagnati. Vklopite Lapsus v Nastavitve sistema → Zasebnost in varnost → {0}; zajemanje se bo zagnalo samo.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus potrebuje ta dovoljenja. Vsak gumb prikaže okno macOS ali odpre pravi seznam v »Sistemske nastavitve« → »Zasebnost in varnost«, kjer vklopite Lapsus. Stanje se tukaj posodablja samo.</value>
+    <value>Lapsus potrebuje ta dovoljenja. Vsak gumb prikaže okno macOS ali odpre pravi seznam v »Nastavitve sistema« → »Zasebnost in varnost«, kjer dovolite Lapsus. Stanje se tukaj posodablja samo.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Popravljeno: {0} → {1}</value>
@@ -311,10 +311,10 @@
     <value>Razporeditev {0} v Windows ni nameščena (na voljo: {1}). Dodajte jo v Nastavitve → Čas in jezik → Jezik in regija.</value>
   </data>
   <data name="Diag_LayoutNotInstalled_Mac" xml:space="preserve">
-    <value>Razporeditev {0} na tem Macu ni nameščena (na voljo: {1}). Dodajte jo v Sistemske nastavitve → Tipkovnica → Viri vnosa.</value>
+    <value>Razporeditev {0} na tem Macu ni nameščena (na voljo: {1}). Dodajte jo v Nastavitve sistema → Tipkovnica → Viri vnosa.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Pritiskov tipk ni bilo mogoče poslati aktivni aplikaciji ({0}). Preverite dovoljenje Dostopnost za Lapsus.</value>
+    <value>Pritiskov tipk ni bilo mogoče poslati aktivni aplikaciji ({0}). Preverite dovoljenje »{1}« za Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Bližnjica: prezrto — fokus se je premaknil v drugo okno ali aplikacijo ({0}). Znova vtipkajte v ciljno polje.</value>
@@ -680,7 +680,7 @@
     <value>Polja za gesla ostanejo nedotaknjena: ko tipkate vanje, macOS skrije tipke pred drugimi aplikacijami, tudi pred Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Dovolite vsako dovoljenje spodaj. Gumb prikaže okno macOS ali odpre pravi seznam v »Sistemske nastavitve«, kjer vklopite Lapsus. Stanje samo postane zeleno.</value>
+    <value>Dovolite vsako dovoljenje spodaj. Gumb prikaže okno macOS ali odpre pravi seznam v »Nastavitve sistema«, kjer dovolite Lapsus. Stanje samo postane zeleno.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Nadaljuj</value>
@@ -794,7 +794,7 @@
     <value>Imena in izrazi, ki morajo biti zapisani pravilno, po eden v vrstici, tako kot naj bodo natipkani. Če izraz zveni nenavadno, za | dodajte, kako se izgovori. Narobe slišana beseda, ki jo takoj po nareku znova natipkate v latinici, se sem doda sama.</value>
   </data>
   <data name="Diag_MicDenied" xml:space="preserve">
-    <value>Lapsus ne sme uporabljati mikrofona. Dovolite to v Sistemskih nastavitvah → Zasebnost in varnost → Mikrofon.</value>
+    <value>Lapsus ne sme uporabljati mikrofona. Dovolite to v Nastavitvah sistema → Zasebnost in varnost → Mikrofon.</value>
   </data>
   <data name="Diag_MicAsk" xml:space="preserve">
     <value>V prikazanem oknu dovolite aplikaciji Lapsus dostop do mikrofona, nato znova zaženite glasovno tipkanje.</value>
@@ -997,6 +997,39 @@
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Dostopnost</value>
   </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Nadzor naprave in dostop do podatkov</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Preglasitev zaščite sistema in aplikacij</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Samo nekatere aplikacije</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Dovolite Lapsus v Nastavitvah sistema</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Kliknite + in izberite Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Izberite preglasitev zaščite sistema, ne posameznih aplikacij.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Pritisnite OK ob vsakem opozorilu.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Dovolite dostop in vnesite geslo za Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS ta opozorila prikaže tudi pri drugih aplikacijah s takim dostopom. Lapsus ga potrebuje, da vidi besedilo, ki ga tipkate, in ga popravi.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus je dovoljen samo v nekaterih aplikacijah, zato ne more delovati. Izberite ga na seznamu, odstranite z −, nato sledite tem korakom.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Končano! Lapsus ima potreben dostop.</value>
+  </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>
   </data>
@@ -1019,7 +1052,7 @@
     <value>Dovoli…</value>
   </data>
   <data name="Perm_OpenSettings" xml:space="preserve">
-    <value>Odpri Sistemske nastavitve</value>
+    <value>Odpri Nastavitve sistema</value>
   </data>
   <data name="Voice_RemoveFillersHint" xml:space="preserve">
     <value>Odstrani oklevanja, kot so «eee», «eem», «uh», «um», iz prepoznanega besedila.</value>
@@ -1205,7 +1238,7 @@
     <value>Strežnika {0} ni mogoče doseči. Preverite naslov ter da strežnik deluje in je dosegljiv s tega računalnika.</value>
   </data>
   <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
-    <value>Na Macu dovolite Lapsus tudi v Sistemskih nastavitvah → Zasebnost in varnost → Lokalno omrežje.</value>
+    <value>Na Macu dovolite Lapsus tudi v Nastavitvah sistema → Zasebnost in varnost → Lokalno omrežje.</value>
   </data>
   <data name="Server_ErrorTimeout" xml:space="preserve">
     <value>Strežnik {0} ni odgovoril pravočasno. Morda je zaseden ali še nalaga model; poskusite čez minuto.</value>

@@ -200,10 +200,10 @@
     <value>Spúšťanie po prihlásení sa nepodarilo zmeniť: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Zachytávanie klávesnice sa nepodarilo spustiť. Zapnite Lapsus v Nastavenia systému → Súkromie a bezpečnosť → Prístupnosť; zachytávanie sa spustí samo.</value>
+    <value>Zachytávanie klávesnice sa nepodarilo spustiť. Zapnite Lapsus v Systémové nastavenia → Súkromie a bezpečnosť → {0}; zachytávanie sa spustí samo.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus potrebuje tieto povolenia. Každé tlačidlo zobrazí dialóg macOS alebo otvorí správny zoznam v Systémové nastavenia → Súkromie a bezpečnosť, kde Lapsus zapnete. Stav sa tu aktualizuje sám.</value>
+    <value>Lapsus potrebuje tieto povolenia. Každé tlačidlo zobrazí dialóg macOS alebo otvorí správny zoznam v Systémové nastavenia → Súkromie a bezpečnosť, kde Lapsus povolíte. Stav sa tu aktualizuje sám.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Opravené: {0} → {1}</value>
@@ -311,10 +311,10 @@
     <value>Rozloženie {0} nie je vo Windowse nainštalované (dostupné: {1}). Pridajte ho v Nastavenia → Čas a jazyk → Jazyk a oblasť.</value>
   </data>
   <data name="Diag_LayoutNotInstalled_Mac" xml:space="preserve">
-    <value>Rozloženie {0} nie je na tomto Macu nainštalované (dostupné: {1}). Pridajte ho v Nastavenia systému → Klávesnica → Zdroje vstupu.</value>
+    <value>Rozloženie {0} nie je na tomto Macu nainštalované (dostupné: {1}). Pridajte ho v Systémové nastavenia → Klávesnica → Zdroje vstupu.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Stlačenia klávesov sa nepodarilo odoslať do aktívnej aplikácie ({0}). Skontrolujte povolenie Prístupnosť pre Lapsus.</value>
+    <value>Stlačenia klávesov sa nepodarilo odoslať do aktívnej aplikácie ({0}). Skontrolujte povolenie „{1}“ pre Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Skratka: ignorované — zameranie prešlo do iného okna alebo aplikácie ({0}). Napíšte text znova v cieľovom poli.</value>
@@ -680,7 +680,7 @@
     <value>Polia pre heslá zostávajú nedotknuté: keď do nich píšete, macOS skrýva klávesy pred ostatnými aplikáciami vrátane Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Povoľte každé povolenie nižšie. Tlačidlo zobrazí dialóg macOS alebo otvorí správny zoznam v Systémové nastavenia, kde Lapsus zapnete. Stav sám zozelenie.</value>
+    <value>Povoľte každé povolenie nižšie. Tlačidlo zobrazí dialóg macOS alebo otvorí správny zoznam v Systémové nastavenia, kde Lapsus povolíte. Stav sám zozelenie.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Pokračovať</value>
@@ -997,6 +997,39 @@
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Prístupnosť</value>
   </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Ovládanie zariadenia a prístup k dátam</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Obchádzanie ochrany systému a apiek</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Len niektoré apky</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Povoľte Lapsus v Systémových nastaveniach</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Kliknite na + a vyberte Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Zvoľte obídenie ochrany systému, nie „Vybrať apky“.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Pri každom upozornení stlačte OK.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Povoľte prístup a zadajte heslo k Macu.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS tieto upozornenia zobrazuje aj pri iných apkách s týmto prístupom. Lapsus ho potrebuje, aby videl text, ktorý píšete, a mohol ho opraviť.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus je povolený len v niektorých apkách, preto nemôže pracovať. Vyberte ho v zozname, odstráňte tlačidlom − a potom postupujte podľa týchto krokov.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Hotovo! Lapsus má potrebný prístup.</value>
+  </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofón</value>
   </data>
@@ -1205,7 +1238,7 @@
     <value>Server {0} nie je dostupný. Skontrolujte adresu a či server beží a je z tohto počítača dostupný.</value>
   </data>
   <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
-    <value>Na Macu tiež povoľte Lapsus v Nastaveniach systému → Súkromie a bezpečnosť → Miestna sieť.</value>
+    <value>Na Macu tiež povoľte Lapsus v Systémových nastaveniach → Súkromie a bezpečnosť → Miestna sieť.</value>
   </data>
   <data name="Server_ErrorTimeout" xml:space="preserve">
     <value>Server {0} neodpovedal včas. Možno je vyťažený alebo ešte načítava model; skúste to o minútu.</value>

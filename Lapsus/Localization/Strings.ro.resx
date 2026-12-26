@@ -200,10 +200,10 @@
     <value>Pornirea la autentificare nu a putut fi actualizată: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Captura tastaturii nu a putut porni. Activați Lapsus în Configurări sistem → Confidențialitate și securitate → Accesibilitate; captura pornește singură.</value>
+    <value>Captura tastaturii nu a putut porni. Activați Lapsus în Configurări sistem → Intimitate și securitate → {0}; captura pornește singură.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus are nevoie de aceste permisiuni. Fiecare buton afișează dialogul macOS sau deschide lista potrivită în Configurări sistem → Confidențialitate și securitate, unde activați Lapsus. Starea de aici se actualizează singură.</value>
+    <value>Lapsus are nevoie de aceste permisiuni. Fiecare buton afișează dialogul macOS sau deschide lista potrivită în Configurări sistem → Intimitate și securitate, unde permiteți Lapsus. Starea de aici se actualizează singură.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Corectat: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Aranjamentul {0} nu este instalat pe acest Mac (disponibile: {1}). Adaugă-l din Setări sistem → Tastatură → Surse de introducere.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Apăsările de taste nu au putut fi trimise aplicației active ({0}). Verificați permisiunea Accesibilitate pentru Lapsus.</value>
+    <value>Apăsările de taste nu au putut fi trimise aplicației active ({0}). Verificați permisiunea „{1}” pentru Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Tastă rapidă: ignorată — focalizarea a trecut la altă fereastră sau aplicație ({0}). Scrie din nou în câmpul dorit.</value>
@@ -680,7 +680,7 @@
     <value>Câmpurile pentru parole nu sunt atinse: cât timp tastați într-unul, macOS ascunde tastele de celelalte aplicații, inclusiv de Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Permiteți fiecare permisiune de mai jos. Butonul afișează dialogul macOS sau deschide lista potrivită în Configurări sistem, unde activați Lapsus. Starea devine verde singură.</value>
+    <value>Permiteți fiecare permisiune de mai jos. Butonul afișează dialogul macOS sau deschide lista potrivită în Configurări sistem, unde permiteți Lapsus. Starea devine verde singură.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Continuă</value>
@@ -794,7 +794,7 @@
     <value>Nume și termeni care trebuie scriși corect, câte unul pe rând, așa cum trebuie tastați. Dacă un termen sună neobișnuit, adaugă după | cum se pronunță. Un cuvânt auzit greșit pe care îl retastați cu litere latine imediat după dictare se adaugă aici singur.</value>
   </data>
   <data name="Diag_MicDenied" xml:space="preserve">
-    <value>Lapsus nu are voie să folosească microfonul. Permite-i din Configurări sistem → Confidențialitate și securitate → Microfon.</value>
+    <value>Lapsus nu are voie să folosească microfonul. Permite-i din Configurări sistem → Intimitate și securitate → Microfon.</value>
   </data>
   <data name="Diag_MicAsk" xml:space="preserve">
     <value>Permite-i lui Lapsus să folosească microfonul în fereastra apărută, apoi pornește din nou dictarea vocală.</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Accesibilitate</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Control dispozitiv și acces la date</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Evitare protecție sistem și aplicații</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Doar unele aplicații</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Permiteți Lapsus în Configurări sistem</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Faceți clic pe + și alegeți Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Alegeți ocolirea protecțiilor sistemului, nu alegerea unor aplicații.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Apăsați OK lângă fiecare avertisment.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Permiteți accesul și introduceți parola Mac-ului.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS afișează aceste avertismente și pentru alte aplicații cu acest acces. Lapsus are nevoie de el ca să vadă textul pe care îl tastați și să îl corecteze.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus este permis doar în unele aplicații, așa că nu poate funcționa. Selectați-l în listă, eliminați-l cu −, apoi urmați acești pași.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Gata! Lapsus are accesul necesar.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Microfon</value>
@@ -1205,7 +1238,7 @@
     <value>Serverul {0} nu poate fi contactat. Verificați adresa și dacă serverul rulează și este accesibil de pe acest computer.</value>
   </data>
   <data name="Server_ErrorLocalNetworkMac" xml:space="preserve">
-    <value>Pe Mac, permiteți Lapsus și în Configurări sistem → Confidențialitate și securitate → Rețea locală.</value>
+    <value>Pe Mac, permiteți Lapsus și în Configurări sistem → Intimitate și securitate → Rețea locală.</value>
   </data>
   <data name="Server_ErrorTimeout" xml:space="preserve">
     <value>Serverul {0} nu a răspuns la timp. Poate e ocupat sau încă încarcă modelul; încercați din nou peste un minut.</value>

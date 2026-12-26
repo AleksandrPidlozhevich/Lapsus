@@ -200,10 +200,10 @@
     <value>Oturum açılışında başlatma güncellenemedi: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Klavye yakalama başlatılamadı. Lapsus'u Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik bölümünde açın; yakalama kendiliğinden başlar.</value>
+    <value>Klavye yakalama başlatılamadı. Lapsus'u Sistem Ayarları → Gizlilik ve Güvenlik → {0} bölümünde açın; yakalama kendiliğinden başlar.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus'un bu izinlere ihtiyacı var. Her düğme macOS penceresini gösterir ya da Sistem Ayarları → Gizlilik ve Güvenlik içinde doğru listeyi açar; orada Lapsus'u açın. Buradaki durum kendiliğinden güncellenir.</value>
+    <value>Lapsus'un bu izinlere ihtiyacı var. Her düğme macOS penceresini gösterir ya da Sistem Ayarları → Gizlilik ve Güvenlik içinde doğru listeyi açar; orada Lapsus'a izin verin. Buradaki durum kendiliğinden güncellenir.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Düzeltildi: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>{0} düzeni bu Mac'te kurulu değil (kullanılabilir: {1}). Sistem Ayarları → Klavye → Giriş Kaynakları yolundan ekleyin.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Tuş vuruşları etkin uygulamaya gönderilemedi ({0}). Lapsus için Erişilebilirlik iznini denetleyin.</value>
+    <value>Tuş vuruşları etkin uygulamaya gönderilemedi ({0}). Lapsus için “{1}” iznini denetleyin.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Kısayol: yok sayıldı — odak başka bir pencereye veya uygulamaya geçti ({0}). Hedef alanda yeniden yazın.</value>
@@ -680,7 +680,7 @@
     <value>Parola alanlarına dokunulmaz: birine yazarken macOS tuşları Lapsus dahil diğer uygulamalardan gizler.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Aşağıdaki her izni verin. Düğme macOS penceresini gösterir ya da Sistem Ayarları içinde doğru listeyi açar; orada Lapsus'u açın. Durum kendiliğinden yeşile döner.</value>
+    <value>Aşağıdaki her izni verin. Düğme macOS penceresini gösterir ya da Sistem Ayarları içinde doğru listeyi açar; orada Lapsus'a izin verin. Durum kendiliğinden yeşile döner.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Devam</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Erişilebilirlik</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Aygıt Denetimi ve Veri Erişimi</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Sistem ve Uygulama Korumasını Geçersiz Kılma</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Yalnızca bazı uygulamalar</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Sistem Ayarları'nda Lapsus'a izin verin</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>+ düğmesini tıklayın ve Lapsus'u seçin.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>“Uygulamaları Seç”i değil, sistem korumalarını aşmayı seçin.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Her uyarının yanındaki Tamam düğmesine basın.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Erişime izin verin ve Mac parolanızı girin.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS bu uyarıları aynı erişime sahip diğer uygulamalar için de gösterir. Lapsus'un yazdığınız metni görüp düzeltmesi için bu erişim gerekir.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus'a yalnızca bazı uygulamalarda izin verildiği için çalışamıyor. Listede seçip − ile kaldırın, ardından bu adımları izleyin.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Tamamlandı! Lapsus gereken erişime sahip.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>

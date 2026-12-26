@@ -200,10 +200,10 @@
     <value>Δεν ήταν δυνατή η ενημέρωση της εκκίνησης κατά τη σύνδεση: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Δεν ήταν δυνατή η έναρξη της καταγραφής πληκτρολογίου. Ενεργοποιήστε το Lapsus στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Προσβασιμότητα· η καταγραφή θα ξεκινήσει μόνη της.</value>
+    <value>Δεν ήταν δυνατή η έναρξη της καταγραφής πληκτρολογίου. Ενεργοποιήστε το Lapsus στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → {0}· η καταγραφή θα ξεκινήσει μόνη της.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Το Lapsus χρειάζεται αυτές τις άδειες. Κάθε κουμπί δείχνει το παράθυρο του macOS ή ανοίγει τη σωστή λίστα στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια, όπου ενεργοποιείτε το Lapsus. Η κατάσταση εδώ ενημερώνεται μόνη της.</value>
+    <value>Το Lapsus χρειάζεται αυτές τις άδειες. Κάθε κουμπί δείχνει το παράθυρο του macOS ή ανοίγει τη σωστή λίστα στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια, όπου επιτρέπετε το Lapsus. Η κατάσταση εδώ ενημερώνεται μόνη της.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Διορθώθηκε: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Η διάταξη {0} δεν είναι εγκατεστημένη σε αυτόν τον Mac (διαθέσιμες: {1}). Προσθέστε την από Ρυθμίσεις συστήματος → Πληκτρολόγιο → Πηγές εισόδου.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Δεν ήταν δυνατή η αποστολή πλήκτρων στην ενεργή εφαρμογή ({0}). Ελέγξτε την άδεια Προσβασιμότητας για το Lapsus.</value>
+    <value>Δεν ήταν δυνατή η αποστολή πλήκτρων στην ενεργή εφαρμογή ({0}). Ελέγξτε την άδεια «{1}» για το Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Συντόμευση: αγνοήθηκε — η εστίαση μετακινήθηκε σε άλλο παράθυρο ή εφαρμογή ({0}). Πληκτρολογήστε ξανά στο πεδίο που θέλετε.</value>
@@ -680,7 +680,7 @@
     <value>Τα πεδία κωδικών μένουν ανέγγιχτα: όσο πληκτρολογείτε σε ένα, το macOS κρύβει τα πλήκτρα από τις άλλες εφαρμογές, και από το Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Επιτρέψτε κάθε άδεια παρακάτω. Το κουμπί δείχνει το παράθυρο του macOS ή ανοίγει τη σωστή λίστα στις Ρυθμίσεις συστήματος, όπου ενεργοποιείτε το Lapsus. Η κατάσταση γίνεται πράσινη μόνη της.</value>
+    <value>Επιτρέψτε κάθε άδεια παρακάτω. Το κουμπί δείχνει το παράθυρο του macOS ή ανοίγει τη σωστή λίστα στις Ρυθμίσεις συστήματος, όπου επιτρέπετε το Lapsus. Η κατάσταση γίνεται πράσινη μόνη της.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Συνέχεια</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Προσβασιμότητα</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Έλεγχος συσκευής και πρόσβαση σε δεδομένα</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Παράκαμψη προστασίας συστήματος και εφαρμογών</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Μόνο ορισμένες εφαρμογές</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Επιτρέψτε το Lapsus στις Ρυθμίσεις συστήματος</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Κάντε κλικ στο + και επιλέξτε το Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Επιλέξτε την παράκαμψη των προστασιών συστήματος, όχι την «Επιλογή εφαρμογών».</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Πατήστε OK δίπλα σε κάθε προειδοποίηση.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Επιτρέψτε την πρόσβαση και εισαγάγετε το συνθηματικό του Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>Το macOS δείχνει αυτές τις προειδοποιήσεις και για άλλες εφαρμογές με αυτή την πρόσβαση. Το Lapsus τη χρειάζεται για να βλέπει το κείμενο που πληκτρολογείτε και να το διορθώνει.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Το Lapsus επιτρέπεται μόνο σε ορισμένες εφαρμογές και γι’ αυτό δεν μπορεί να λειτουργήσει. Επιλέξτε το στη λίστα, αφαιρέστε το με το − και μετά ακολουθήστε αυτά τα βήματα.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Έτοιμο! Το Lapsus έχει την πρόσβαση που χρειάζεται.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Μικρόφωνο</value>

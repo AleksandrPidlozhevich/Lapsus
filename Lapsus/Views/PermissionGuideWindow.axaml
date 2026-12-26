@@ -1,0 +1,93 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Lapsus.ViewModels"
+        x:Class="Lapsus.Views.PermissionGuideWindow"
+        x:DataType="vm:PermissionsViewModel"
+        Title="{Binding L[Guide_Title]}"
+        FlowDirection="{Binding FlowDirection}"
+        Width="380"
+        SizeToContent="Height"
+        CanResize="False"
+        Topmost="True"
+        ShowActivated="False"
+        WindowStartupLocation="Manual">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.point">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.number">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="{DynamicResource LapsusAccentBrush}" />
+        </Style>
+        <Style Selector="Border.number > TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource LapsusNoticeInkBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.key">
+            <Setter Property="Width" Value="52" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="{DynamicResource LapsusRaisedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LapsusBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.key > TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.notice">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource LapsusNoticeInkBrush}" />
+        </Style>
+        <Style Selector="Button.notice /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource LapsusAccentBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LapsusAccentBrush}" />
+        </Style>
+    </Window.Styles>
+
+    <Border Background="{DynamicResource LapsusSurfaceBrush}" Padding="18"
+            BorderBrush="{DynamicResource LapsusAccentBrush}" BorderThickness="0,3,0,0">
+        <Panel>
+            <StackPanel Spacing="14" IsVisible="{Binding !CaptureGranted}">
+                <TextBlock Classes="point" FontWeight="SemiBold" Text="{Binding L[Guide_Partial]}"
+                           IsVisible="{Binding CaptureIsPartial}" />
+
+                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto"
+                      ColumnSpacing="12" RowSpacing="12">
+                <Border Grid.Row="0" Grid.Column="0" Classes="number"><TextBlock Text="1" /></Border>
+                <TextBlock Grid.Row="0" Grid.Column="1" Classes="point" Text="{Binding L[Guide_Step1]}" />
+                <Border Grid.Row="0" Grid.Column="2" Classes="key"><TextBlock Text="+" /></Border>
+                <Border Grid.Row="1" Grid.Column="0" Classes="number"><TextBlock Text="2" /></Border>
+                <TextBlock Grid.Row="1" Grid.Column="1" Classes="point" Text="{Binding L[Guide_Step2]}" />
+                <StackPanel Grid.Row="1" Grid.Column="2" Spacing="4">
+                    <Border Classes="key"><TextBlock Text="✓" Foreground="#30A46C" /></Border>
+                    <Border Classes="key" Opacity="0.55"><TextBlock Text="✕" /></Border>
+                </StackPanel>
+                <Border Grid.Row="2" Grid.Column="0" Classes="number"><TextBlock Text="3" /></Border>
+                <TextBlock Grid.Row="2" Grid.Column="1" Classes="point" Text="{Binding L[Guide_Step3]}" />
+                <Border Grid.Row="2" Grid.Column="2" Classes="key"><TextBlock Text="OK" /></Border>
+                <Border Grid.Row="3" Grid.Column="0" Classes="number"><TextBlock Text="4" /></Border>
+                <TextBlock Grid.Row="3" Grid.Column="1" Classes="point" Text="{Binding L[Guide_Step4]}" />
+                <Border Grid.Row="3" Grid.Column="2" Classes="key"><TextBlock Text="••••" /></Border>
+                </Grid>
+
+                <TextBlock Text="{Binding L[Guide_Why]}" FontSize="11" TextWrapping="Wrap"
+                           Foreground="{DynamicResource LapsusHintBrush}" />
+                <Button Classes="notice" Content="{Binding L[Perm_OpenSettings]}" Command="{Binding OpenCaptureSettingsCommand}" />
+            </StackPanel>
+
+            <TextBlock Classes="point" FontSize="15" FontWeight="SemiBold" Text="{Binding L[Guide_Done]}"
+                       IsVisible="{Binding CaptureGranted}" />
+        </Panel>
+    </Border>
+</Window>

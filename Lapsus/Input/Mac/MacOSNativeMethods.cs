@@ -14,8 +14,8 @@ internal static class MacOSNativeMethods
             "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation");
         RunLoopDefaultMode = ReadGlobalConstant(coreFoundation, "kCFRunLoopDefaultMode");
         CFBooleanTrue = ReadGlobalConstant(coreFoundation, "kCFBooleanTrue");
-        DictionaryKeyCallBacks = ReadGlobalConstant(coreFoundation, "kCFTypeDictionaryKeyCallBacks");
-        DictionaryValueCallBacks = ReadGlobalConstant(coreFoundation, "kCFTypeDictionaryValueCallBacks");
+        DictionaryKeyCallBacks = NativeLibrary.GetExport(coreFoundation, "kCFTypeDictionaryKeyCallBacks");
+        DictionaryValueCallBacks = NativeLibrary.GetExport(coreFoundation, "kCFTypeDictionaryValueCallBacks");
 
         var carbon = NativeLibrary.Load("/System/Library/Frameworks/Carbon.framework/Carbon");
         PropertyInputSourceId = ReadGlobalConstant(carbon, "kTISPropertyInputSourceID");
@@ -25,7 +25,20 @@ internal static class MacOSNativeMethods
         var appServices = NativeLibrary.Load(
             "/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices");
 
-        TrustedCheckOptionPromptKey = ReadGlobalConstant(appServices, "kAXTrustedCheckOptionPrompt");
+        var promptKey = ReadGlobalConstant(appServices, "kAXTrustedCheckOptionPrompt");
+        // both constants are new in macOS 27.3
+        if (NativeLibrary.TryGetExport(appServices, "kAXTrustedCheckOptionTargetBundleIdentifier", out var targetKey)
+            && NativeLibrary.TryGetExport(appServices, "kAXTrustedCheckTargetAllApplications", out var allApps))
+        {
+            var target = Marshal.ReadIntPtr(targetKey);
+            var all = Marshal.ReadIntPtr(allApps);
+            AllAppsTrustOptions = CreateOptions([target], [all]);
+            AccessibilityPromptOptions = CreateOptions([promptKey, target], [CFBooleanTrue, all]);
+        }
+        else
+        {
+            AccessibilityPromptOptions = CreateOptions([promptKey], [CFBooleanTrue]);
+        }
 
         AxFocusedUiElementChangedNotification = CreateCFString("AXFocusedUIElementChanged");
         AxFocusedWindowChangedNotification = CreateCFString("AXFocusedWindowChanged");
@@ -60,8 +73,6 @@ internal static class MacOSNativeMethods
     public static IntPtr PropertyInputSourceLanguages { get; }
 
     public static IntPtr CFBooleanTrue { get; }
-
-    public static IntPtr TrustedCheckOptionPromptKey { get; }
 
     public static IntPtr AxFocusedUiElementChangedNotification { get; }
 
@@ -122,8 +133,6 @@ internal static class MacOSNativeMethods
             }
         }
     }
-
-    private static IntPtr? _accessibilityPromptOptions;
 
     public const ushort UCKeyActionDisplay = 3;
 
@@ -557,16 +566,14 @@ internal static class MacOSNativeMethods
         IntPtr keyCallBacks,
         IntPtr valueCallBacks);
 
-    public static IntPtr GetAccessibilityPromptOptions()
-    {
-        if (_accessibilityPromptOptions is { } cached)
-            return cached;
+    public static IntPtr AccessibilityPromptOptions { get; }
 
-        var keys = new[] { TrustedCheckOptionPromptKey };
-        var values = new[] { CFBooleanTrue };
-        cached = CFDictionaryCreate(
-            IntPtr.Zero, keys, values, 1, DictionaryKeyCallBacks, DictionaryValueCallBacks);
-        _accessibilityPromptOptions = cached;
-        return cached;
+    // zero before macOS 27.3, where access is all or nothing
+    public static IntPtr AllAppsTrustOptions { get; }
+
+    private static IntPtr CreateOptions(IntPtr[] keys, IntPtr[] values)
+    {
+        return CFDictionaryCreate(
+            IntPtr.Zero, keys, values, keys.Length, DictionaryKeyCallBacks, DictionaryValueCallBacks);
     }
 }

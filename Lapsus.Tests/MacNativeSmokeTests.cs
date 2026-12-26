@@ -90,6 +90,19 @@ public class MacNativeSmokeTests
     }
 
     [Fact]
+    public void Access_to_only_some_apps_does_not_count_as_trusted()
+    {
+        if (!OperatingSystem.IsMacOS())
+            return;
+
+        Assert.NotEqual(IntPtr.Zero, MacOSNativeMethods.AccessibilityPromptOptions);
+        if (MacAccessibility.HasPerAppAccess)
+            Assert.Equal(
+                MacOSNativeMethods.AXIsProcessTrustedWithOptions(MacOSNativeMethods.AllAppsTrustOptions),
+                MacAccessibility.IsProcessTrusted());
+    }
+
+    [Fact]
     public void Caret_sampling_does_not_throw_when_accessibility_is_not_granted()
     {
         if (!OperatingSystem.IsMacOS())

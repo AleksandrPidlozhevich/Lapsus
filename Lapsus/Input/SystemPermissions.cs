@@ -16,12 +16,24 @@ public enum PermissionState
 {
     Granted,
     NotAsked,
+    SomeApps,
     Denied
 }
 
 internal static class SystemPermissions
 {
     public static bool AccessibilityGranted => State(PermissionKind.Accessibility) == PermissionState.Granted;
+
+    public static bool MacHasPerAppAccess => OperatingSystem.IsMacOS() && MacAccessibility.HasPerAppAccess;
+
+    // the name System Settings shows, which Apple changed in macOS 27 and again in 27.3
+    public static string MacAccessName => Localizer.Instance[
+        MacHasPerAppAccess ? "Perm_ProtectionOverride"
+        : OperatingSystem.IsMacOSVersionAtLeast(27) ? "Perm_DeviceControl"
+        : "Perm_Accessibility"];
+
+    public static string MacAccessRequired =>
+        Localizer.Instance.Format("Status_AccessibilityRequired", MacAccessName);
 
     public static PermissionState State(PermissionKind kind)
     {
@@ -35,9 +47,8 @@ internal static class SystemPermissions
 
         return kind switch
         {
-            PermissionKind.Accessibility => MacAccessibility.IsProcessTrusted()
-                ? PermissionState.Granted
-                : PermissionState.NotAsked,
+            PermissionKind.Accessibility => MacAccess(
+                MacOSNativeMethods.AXIsProcessTrusted(), MacAccessibility.IsProcessTrusted()),
             _ => MacMicrophone.Access() switch
             {
                 MicrophoneAccess.Granted => PermissionState.Granted,
@@ -46,6 +57,11 @@ internal static class SystemPermissions
             }
         };
     }
+
+    internal static PermissionState MacAccess(bool anyApp, bool allApps) =>
+        allApps ? PermissionState.Granted
+        : anyApp ? PermissionState.SomeApps
+        : PermissionState.NotAsked;
 
     public static string? LinuxProblem =>
         !OperatingSystem.IsLinux() ? null

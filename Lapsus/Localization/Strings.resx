@@ -200,10 +200,10 @@
     <value>Couldn't update login startup: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Couldn't start keyboard capture. Switch Lapsus on in System Settings → Privacy &amp; Security → Accessibility; capture starts by itself.</value>
+    <value>Couldn't start keyboard capture. Switch Lapsus on in System Settings → Privacy &amp; Security → {0}; capture starts by itself.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus needs these permissions. Each button shows the macOS dialog, or opens the right list in System Settings → Privacy &amp; Security, where you switch Lapsus on. The status here updates by itself.</value>
+    <value>Lapsus needs these permissions. Each button shows the macOS dialog, or opens the right list in System Settings → Privacy &amp; Security, where you allow Lapsus. The status here updates by itself.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Corrected: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Layout {0} is not installed on this Mac (available: {1}). Add it under System Settings → Keyboard → Input Sources.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Couldn't inject keystrokes into the active app ({0}). Check the Accessibility permission for Lapsus.</value>
+    <value>Couldn't inject keystrokes into the active app ({0}). Check the “{1}” permission for Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Hotkey: ignored — focus moved to another window/app ({0}). Type again in the target field.</value>
@@ -680,7 +680,7 @@
     <value>Password fields are left alone: while you type in one, macOS hides the keys from other apps, Lapsus included.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Allow each permission below. The button shows the macOS dialog, or opens the right list in System Settings, where you switch Lapsus on. The status turns green by itself.</value>
+    <value>Allow each permission below. The button shows the macOS dialog, or opens the right list in System Settings, where you allow Lapsus. The status turns green by itself.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Continue</value>
@@ -999,6 +999,39 @@
   </data>
   <data name="Perm_Accessibility_Why" xml:space="preserve">
     <value>To type the corrected text and find the cursor.</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Device Control and Data Access</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>System &amp; App Protection Override</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Some apps only</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Allow Lapsus in System Settings</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Click + and choose Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Choose to override system protections, not “Choose Apps”.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Press OK next to each warning.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Allow the access and enter your Mac password.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS shows these warnings for other apps with this access too. Lapsus needs it to see the text you type and correct it.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus is allowed in some apps only, so it can't work. Select it in the list, remove it with −, then follow these steps.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Done! Lapsus has the access it needs.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Microphone</value>

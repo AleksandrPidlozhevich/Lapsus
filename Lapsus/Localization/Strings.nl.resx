@@ -200,10 +200,10 @@
     <value>Kon starten bij aanmelden niet bijwerken: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Toetsenbordregistratie kon niet starten. Zet Lapsus aan in Systeeminstellingen → Privacy en beveiliging → Toegankelijkheid; de registratie start dan vanzelf.</value>
+    <value>Toetsenbordregistratie kon niet starten. Zet Lapsus aan in Systeeminstellingen → Privacy en beveiliging → {0}; de registratie start dan vanzelf.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus heeft deze machtigingen nodig. Elke knop toont het macOS-venster of opent de juiste lijst in Systeeminstellingen → Privacy en beveiliging, waar je Lapsus inschakelt. De status hier werkt zichzelf bij.</value>
+    <value>Lapsus heeft deze machtigingen nodig. Elke knop toont het macOS-venster of opent de juiste lijst in Systeeminstellingen → Privacy en beveiliging, waar je Lapsus toestaat. De status hier werkt zichzelf bij.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Gecorrigeerd: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Indeling {0} is niet geïnstalleerd op deze Mac (beschikbaar: {1}). Voeg die toe via Systeeminstellingen → Toetsenbord → Invoerbronnen.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Toetsaanslagen konden niet naar de actieve app worden gestuurd ({0}). Controleer de toestemming Toegankelijkheid voor Lapsus.</value>
+    <value>Toetsaanslagen konden niet naar de actieve app worden gestuurd ({0}). Controleer de toestemming ‘{1}’ voor Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Sneltoets: genegeerd — de focus is naar een ander venster of programma gegaan ({0}). Typ opnieuw in het beoogde veld.</value>
@@ -680,7 +680,7 @@
     <value>Wachtwoordvelden blijven onaangeroerd: terwijl je erin typt, verbergt macOS de toetsen voor andere apps, ook voor Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Sta hieronder elke machtiging toe. De knop toont het macOS-venster of opent de juiste lijst in Systeeminstellingen, waar je Lapsus inschakelt. De status wordt vanzelf groen.</value>
+    <value>Sta hieronder elke machtiging toe. De knop toont het macOS-venster of opent de juiste lijst in Systeeminstellingen, waar je Lapsus toestaat. De status wordt vanzelf groen.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Doorgaan</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Toegankelijkheid</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Apparaatbeheer en gegevenstoegang</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Opheffing systeem- en appbeveiliging</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Alleen sommige apps</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Sta Lapsus toe in Systeeminstellingen</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Klik op + en kies Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Kies om de systeembeveiliging op te heffen, niet ‘Kies apps’.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Druk op OK naast elke waarschuwing.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Sta de toegang toe en voer het wachtwoord van je Mac in.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS toont deze waarschuwingen ook voor andere apps met deze toegang. Lapsus heeft die nodig om de tekst die je typt te zien en te verbeteren.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus is maar in sommige apps toegestaan en kan daardoor niet werken. Selecteer het in de lijst, verwijder het met − en volg dan deze stappen.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Klaar! Lapsus heeft de toegang die het nodig heeft.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Microfoon</value>

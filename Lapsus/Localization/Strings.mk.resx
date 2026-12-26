@@ -200,10 +200,10 @@
     <value>Стартувањето при најава не можеше да се ажурира: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Не успеа да се вклучи следењето на тастатурата. Вклучете го Lapsus во Системски поставки → Приватност и безбедност → Пристапност; следењето ќе започне само.</value>
+    <value>Не успеа да се вклучи следењето на тастатурата. Вклучете го Lapsus во Системски поставки → Приватност и безбедност → {0}; следењето ќе започне само.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>На Lapsus му се потребни овие дозволи. Секое копче го прикажува прозорецот на macOS или ја отвора вистинската листа во „Системски поставки“ → „Приватност и безбедност“, каде што го вклучувате Lapsus. Состојбата тука се ажурира сама.</value>
+    <value>На Lapsus му се потребни овие дозволи. Секое копче го прикажува прозорецот на macOS или ја отвора вистинската листа во „Системски поставки“ → „Приватност и безбедност“, каде што го дозволувате Lapsus. Состојбата тука се ажурира сама.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Поправено: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Распоредот {0} не е инсталиран на овој Mac (достапни: {1}). Додајте го во Системски поставки → Тастатура → Извори на внес.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Не успеа да се испратат притисоци на копчиња во активната апликација ({0}). Проверете ја дозволата „Пристапност“ за Lapsus.</value>
+    <value>Не успеа да се испратат притисоци на копчиња во активната апликација ({0}). Проверете ја дозволата „{1}“ за Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Кратенка: игнорирана — фокусот премина на друг прозорец или апликација ({0}). Напишете повторно во саканото поле.</value>
@@ -680,7 +680,7 @@
     <value>Полињата за лозинки не се допираат: додека пишувате во такво поле, macOS ги крие копчињата од другите апликации, вклучително и од Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Дозволете ја секоја дозвола подолу. Копчето го прикажува прозорецот на macOS или ја отвора вистинската листа во „Системски поставки“, каде што го вклучувате Lapsus. Состојбата сама станува зелена.</value>
+    <value>Дозволете ја секоја дозвола подолу. Копчето го прикажува прозорецот на macOS или ја отвора вистинската листа во „Системски поставки“, каде што го дозволувате Lapsus. Состојбата сама станува зелена.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Продолжи</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Пристапност</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Device Control and Data Access</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>System &amp; App Protection Override</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Само некои апликации</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Дозволете го Lapsus во Системски поставки</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Кликнете на + и изберете Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Изберете заобиколување на системската заштита, а не „Choose Apps“.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Притиснете OK до секое предупредување.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Дозволете го пристапот и внесете ја лозинката за Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS ги прикажува овие предупредувања и за други апликации со ваков пристап. На Lapsus му треба за да го гледа текстот што го пишувате и да го поправа.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus е дозволен само во некои апликации, па не може да работи. Изберете го во листата, отстранете го со −, па следете ги овие чекори.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Готово! Lapsus го има потребниот пристап.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Микрофон</value>

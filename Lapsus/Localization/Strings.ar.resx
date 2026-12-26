@@ -200,10 +200,10 @@
     <value>تعذّر تحديث التشغيل عند بدء الجلسة: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>تعذّر بدء التقاط لوحة المفاتيح. فعّل Lapsus في إعدادات النظام ← الخصوصية والأمن ← تسهيلات الاستخدام؛ وسيبدأ الالتقاط تلقائيًا.</value>
+    <value>تعذّر بدء التقاط لوحة المفاتيح. فعّل Lapsus في إعدادات النظام ← الخصوصية والأمن ← {0}؛ وسيبدأ الالتقاط تلقائيًا.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>يحتاج Lapsus إلى هذه الأذونات. كل زر يعرض نافذة macOS أو يفتح القائمة الصحيحة في إعدادات النظام ← الخصوصية والأمن، حيث تشغّل Lapsus. تتحدث الحالة هنا تلقائيًا.</value>
+    <value>يحتاج Lapsus إلى هذه الأذونات. كل زر يعرض نافذة macOS أو يفتح القائمة الصحيحة في إعدادات النظام ← الخصوصية والأمن، حيث تسمح لـ Lapsus. تتحدث الحالة هنا تلقائيًا.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>تم التصحيح: {0} ‏←‏ {1}</value>
@@ -314,7 +314,7 @@
     <value>التخطيط {0} غير مثبّت على هذا الـ Mac (المتاح: {1}). أضفه من System Settings ‏←‏ Keyboard ‏←‏ Input Sources.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>تعذّر إرسال ضغطات المفاتيح إلى التطبيق النشط ({0}). تحقق من إذن تسهيلات الاستخدام لـ Lapsus.</value>
+    <value>تعذّر إرسال ضغطات المفاتيح إلى التطبيق النشط ({0}). تحقق من إذن «{1}» لـ Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>مفتاح الاختصار: تم التجاهل — انتقل التركيز إلى نافذة أو تطبيق آخر ({0}). اكتب من جديد في الحقل الهدف.</value>
@@ -680,7 +680,7 @@
     <value>حقول كلمات المرور لا تُمس: أثناء الكتابة فيها يخفي macOS المفاتيح عن التطبيقات الأخرى، بما فيها Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>اسمح بكل إذن أدناه. يعرض الزر نافذة macOS أو يفتح القائمة الصحيحة في إعدادات النظام، حيث تشغّل Lapsus. تصبح الحالة خضراء تلقائيًا.</value>
+    <value>اسمح بكل إذن أدناه. يعرض الزر نافذة macOS أو يفتح القائمة الصحيحة في إعدادات النظام، حيث تسمح لـ Lapsus. تصبح الحالة خضراء تلقائيًا.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>متابعة</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>تسهيلات الاستخدام</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>التحكم في الجهاز والوصول إلى البيانات</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>تجاوز حماية النظام والتطبيقات</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>بعض التطبيقات فقط</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>اسمح لـ Lapsus في إعدادات النظام</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>انقر على + واختر Lapsus.‏</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>اختر تجاوز وسائل حماية النظام، وليس «اختيار التطبيقات».</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>اضغط على زر الموافقة بجانب كل تحذير.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>اسمح بالوصول وأدخل كلمة سر جهاز Mac.‏</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>يعرض macOS هذه التحذيرات للتطبيقات الأخرى التي لها هذا الوصول أيضًا. يحتاج Lapsus إليه ليرى النص الذي تكتبه ويصححه.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>سُمح لـ Lapsus في بعض التطبيقات فقط، لذلك لا يمكنه العمل. حدده في القائمة وأزله بزر −، ثم اتبع هذه الخطوات.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>تم! لدى Lapsus الوصول الذي يحتاجه.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>الميكروفون</value>

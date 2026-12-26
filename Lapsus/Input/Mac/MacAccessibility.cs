@@ -10,8 +10,13 @@ internal static class MacAccessibility
 {
     public static bool IsProcessTrusted()
     {
-        return MacOSNativeMethods.AXIsProcessTrusted();
+        // since macOS 27.3 the plain check passes once a single app is allowed, but the event tap needs all of them
+        return MacOSNativeMethods.AXIsProcessTrusted()
+               && (!HasPerAppAccess
+                   || MacOSNativeMethods.AXIsProcessTrustedWithOptions(MacOSNativeMethods.AllAppsTrustOptions));
     }
+
+    public static bool HasPerAppAccess => MacOSNativeMethods.AllAppsTrustOptions != IntPtr.Zero;
 
     private static readonly IntPtr AxValue = MacOSNativeMethods.CFStringCreateWithCString(
         IntPtr.Zero, "AXValue", MacOSNativeMethods.CFStringEncodingUtf8);
@@ -59,7 +64,7 @@ internal static class MacAccessibility
         if (IsProcessTrusted())
             return;
 
-        MacOSNativeMethods.AXIsProcessTrustedWithOptions(MacOSNativeMethods.GetAccessibilityPromptOptions());
+        MacOSNativeMethods.AXIsProcessTrustedWithOptions(MacOSNativeMethods.AccessibilityPromptOptions);
     }
 
     public static void OpenSettings()

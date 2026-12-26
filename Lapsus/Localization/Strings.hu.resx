@@ -200,10 +200,10 @@
     <value>Az indítás bejelentkezéskor nem frissült: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Nem sikerült elindítani a billentyűzetfigyelést. Kapcsolja be a Lapsust: Rendszerbeállítások → Adatvédelem és biztonság → Kisegítő lehetőségek; a figyelés magától elindul.</value>
+    <value>Nem sikerült elindítani a billentyűzetfigyelést. Kapcsolja be a Lapsust: Rendszerbeállítások → Adatvédelem és biztonság → {0}; a figyelés magától elindul.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>A Lapsusnak szüksége van ezekre az engedélyekre. Minden gomb megjeleníti a macOS párbeszédablakát, vagy megnyitja a megfelelő listát itt: Rendszerbeállítások → Adatvédelem és biztonság, ahol bekapcsolja a Lapsust. Az állapot magától frissül.</value>
+    <value>A Lapsusnak szüksége van ezekre az engedélyekre. Minden gomb megjeleníti a macOS párbeszédablakát, vagy megnyitja a megfelelő listát itt: Rendszerbeállítások → Adatvédelem és biztonság, ahol engedélyezi a Lapsust. Az állapot magától frissül.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Javítva: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>A(z) {0} kiosztás nincs telepítve ezen a Macen (elérhető: {1}). Adja hozzá itt: Rendszerbeállítások → Billentyűzet → Beviteli források.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Nem sikerült billentyűleütéseket küldeni az aktív alkalmazásnak ({0}). Ellenőrizze a Lapsus Kisegítő lehetőségek engedélyét.</value>
+    <value>Nem sikerült billentyűleütéseket küldeni az aktív alkalmazásnak ({0}). Ellenőrizze a Lapsus „{1}” engedélyét.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Gyorsbillentyű: figyelmen kívül hagyva — a fókusz másik ablakra vagy alkalmazásra került ({0}). Gépelje be újra a célmezőben.</value>
@@ -680,7 +680,7 @@
     <value>A jelszómezőket nem érinti: amíg jelszót gépelsz, a macOS elrejti a billentyűket a többi alkalmazás, így a Lapsus elől is.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Engedélyezze alább mindegyik engedélyt. A gomb megjeleníti a macOS párbeszédablakát, vagy megnyitja a megfelelő listát itt: Rendszerbeállítások, ahol bekapcsolja a Lapsust. Az állapot magától zöldre vált.</value>
+    <value>Engedélyezze alább mindegyik engedélyt. A gomb megjeleníti a macOS párbeszédablakát, vagy megnyitja a megfelelő listát itt: Rendszerbeállítások, ahol engedélyezi a Lapsust. Az állapot magától zöldre vált.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Tovább</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Kisegítő lehetőségek</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Eszközvezérlés és adathozzáférés</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Rendszer- és appbiztonsági funkciók felülbírálása</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Csak néhány alkalmazás</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Engedélyezze a Lapsust a Rendszerbeállításokban</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Kattintson a + gombra, és válassza a Lapsust.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>A rendszervédelem megkerülését válassza, ne az „Alkalmazások kiválasztása” lehetőséget.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Nyomja meg az OK gombot minden figyelmeztetésnél.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Engedélyezze a hozzáférést, és írja be a Mac jelszavát.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>A macOS más, ilyen hozzáférésű alkalmazásoknál is megjeleníti ezeket a figyelmeztetéseket. A Lapsusnak azért kell, hogy lássa és javítsa a begépelt szöveget.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>A Lapsus csak néhány alkalmazásban engedélyezett, ezért nem tud működni. Jelölje ki a listában, távolítsa el a − gombbal, majd kövesse ezeket a lépéseket.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Kész! A Lapsus megkapta a szükséges hozzáférést.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>

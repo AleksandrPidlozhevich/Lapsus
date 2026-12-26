@@ -200,10 +200,10 @@
     <value>Spouštění po přihlášení se nepodařilo změnit: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Zachytávání klávesnice se nepodařilo spustit. Zapněte Lapsus v Nastavení systému → Soukromí a zabezpečení → Zpřístupnění; zachytávání se spustí samo.</value>
+    <value>Zachytávání klávesnice se nepodařilo spustit. Zapněte Lapsus v Nastavení systému → Soukromí a zabezpečení → {0}; zachytávání se spustí samo.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus potřebuje tato oprávnění. Každé tlačítko zobrazí dialog macOS nebo otevře správný seznam v Nastavení systému → Soukromí a zabezpečení, kde Lapsus zapnete. Stav se tu aktualizuje sám.</value>
+    <value>Lapsus potřebuje tato oprávnění. Každé tlačítko zobrazí dialog macOS nebo otevře správný seznam v Nastavení systému → Soukromí a zabezpečení, kde Lapsus povolíte. Stav se tu aktualizuje sám.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Opraveno: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Rozložení {0} není na tomto Macu nainstalováno (dostupná: {1}). Přidejte je v Nastavení systému → Klávesnice → Zdroje vstupu.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Stisky kláves se nepodařilo odeslat do aktivní aplikace ({0}). Zkontrolujte oprávnění Zpřístupnění pro Lapsus.</value>
+    <value>Stisky kláves se nepodařilo odeslat do aktivní aplikace ({0}). Zkontrolujte oprávnění „{1}“ pro Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Zkratka: ignorováno — zaměření přešlo do jiného okna nebo aplikace ({0}). Napište text znovu v cílovém poli.</value>
@@ -680,7 +680,7 @@
     <value>Pole pro hesla zůstávají nedotčená: když do nich píšete, macOS skrývá klávesy před ostatními aplikacemi, včetně Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Povolte každé oprávnění níže. Tlačítko zobrazí dialog macOS nebo otevře správný seznam v Nastavení systému, kde Lapsus zapnete. Stav sám zezelená.</value>
+    <value>Povolte každé oprávnění níže. Tlačítko zobrazí dialog macOS nebo otevře správný seznam v Nastavení systému, kde Lapsus povolíte. Stav sám zezelená.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Pokračovat</value>
@@ -996,6 +996,39 @@
   </data>
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Zpřístupnění</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Ovládání zařízení a přístup k datům</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Obcházení ochrany systému a aplikací</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Jen některé aplikace</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Povolte Lapsus v Nastavení systému</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Klikněte na + a vyberte Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Zvolte obejití ochran systému, ne „Vybrat aplikace“.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>U každého varování stiskněte OK.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Povolte přístup a zadejte heslo k Macu.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS tato varování ukazuje i u jiných aplikací s tímto přístupem. Lapsus ho potřebuje, aby viděl text, který píšete, a mohl ho opravit.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus je povolen jen v některých aplikacích, a proto nemůže pracovat. Vyberte ho v seznamu, odeberte tlačítkem − a pak postupujte podle těchto kroků.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Hotovo! Lapsus má potřebný přístup.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>

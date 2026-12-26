@@ -2,7 +2,6 @@ using Avalonia.Threading;
 using Lapsus.Core.Correction;
 using Lapsus.Core.Input;
 using Lapsus.Core.Layout;
-using Lapsus.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -121,7 +120,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
             if (!_tapReady.Wait(TimeSpan.FromSeconds(3)))
             {
                 StopCapture();
-                throw new InvalidOperationException(Localizer.Instance["Status_AccessibilityRequired"]);
+                throw new InvalidOperationException(SystemPermissions.MacAccessRequired);
             }
 
             lock (_lifecycle)
@@ -130,7 +129,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
                     throw error;
 
                 if (Volatile.Read(ref _eventTap) == IntPtr.Zero)
-                    throw new InvalidOperationException(Localizer.Instance["Status_AccessibilityRequired"]);
+                    throw new InvalidOperationException(SystemPermissions.MacAccessRequired);
 
                 if (!_wantCapture)
                 {
@@ -270,7 +269,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
         if (MacTextInjection.TypeOver(count, text))
             return true;
 
-        RaiseDiagnosticFormat("Diag_InjectFailed", ForegroundAppName());
+        RaiseDiagnosticFormat("Diag_InjectFailed", ForegroundAppName(), SystemPermissions.MacAccessName);
         return false;
     }
 
@@ -287,7 +286,7 @@ internal sealed partial class MacOSInputBackend : InputBackendBase<MacTypingFocu
 
         if (count > 0 && !MacTextInjection.SendBackspaces(count))
         {
-            RaiseDiagnosticFormat("Diag_InjectFailed", ForegroundAppName());
+            RaiseDiagnosticFormat("Diag_InjectFailed", ForegroundAppName(), SystemPermissions.MacAccessName);
             return false;
         }
 

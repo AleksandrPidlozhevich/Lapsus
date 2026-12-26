@@ -200,10 +200,10 @@
     <value>Не вдалося оновити автозапуск: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Не вдалося запустити перехоплення клавіатури. Увімкніть Lapsus у Системні параметри → Конфіденційність і безпека → Універсальний доступ; перехоплення запуститься саме.</value>
+    <value>Не вдалося запустити перехоплення клавіатури. Увімкніть Lapsus у Системні параметри → Приватність і безпека → {0}; перехоплення запуститься саме.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus потрібні ці дозволи. Кожна кнопка показує запит macOS або відкриває потрібний список у «Системні параметри» → «Приватність і безпека», де треба увімкнути Lapsus. Статус тут оновлюється сам.</value>
+    <value>Lapsus потрібні ці дозволи. Кожна кнопка показує запит macOS або відкриває потрібний список у «Системні параметри» → «Приватність і безпека», де треба дозволити Lapsus. Статус тут оновлюється сам.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Виправлено: {0} → {1}</value>
@@ -311,10 +311,10 @@
     <value>Розкладка {0} не встановлена у Windows (є: {1}). Додайте її в Налаштування → Час і мова → Мова й регіон.</value>
   </data>
   <data name="Diag_LayoutNotInstalled_Mac" xml:space="preserve">
-    <value>Розкладка {0} не встановлена на цьому Mac (є: {1}). Додайте її в Системні налаштування → Клавіатура → Джерела введення.</value>
+    <value>Розкладка {0} не встановлена на цьому Mac (є: {1}). Додайте її в Системні параметри → Клавіатура → Джерела введення.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Не вдалося надіслати натискання клавіш у активний застосунок ({0}). Перевірте дозвіл «Універсальний доступ» для Lapsus.</value>
+    <value>Не вдалося надіслати натискання клавіш у активний застосунок ({0}). Перевірте дозвіл «{1}» для Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Гаряча клавіша: проігноровано — фокус перейшов до іншого вікна чи застосунку ({0}). Наберіть текст ще раз у потрібному полі.</value>
@@ -680,7 +680,7 @@
     <value>Поля паролів не зачіпаються: поки ви вводите пароль, macOS приховує натискання від інших програм, зокрема від Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Дозвольте кожен дозвіл нижче. Кнопка показує запит macOS або відкриває потрібний список у «Системні параметри», де треба увімкнути Lapsus. Статус стане зеленим сам.</value>
+    <value>Дозвольте кожен дозвіл нижче. Кнопка показує запит macOS або відкриває потрібний список у «Системні параметри», де треба дозволити Lapsus. Статус стане зеленим сам.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Продовжити</value>
@@ -999,6 +999,39 @@
   </data>
   <data name="Perm_Accessibility_Why" xml:space="preserve">
     <value>Щоб вводити виправлений текст і знаходити курсор.</value>
+  </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Керування пристроєм і доступ до даних</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Обхід захисту системи та програм</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Лише деякі програми</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Дозвольте Lapsus у Системних параметрах</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Натисніть + і виберіть Lapsus.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Виберіть обхід захисту системи, а не «Вибрати програми».</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Натисніть OK біля кожного попередження.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Дозвольте доступ і введіть пароль від Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>macOS показує ці попередження і для інших програм із таким доступом. Lapsus він потрібен, щоб бачити набраний текст і виправляти його.</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus дозволено лише в деяких програмах, тому він не може працювати. Виберіть його у списку, видаліть кнопкою −, а потім виконайте ці кроки.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Готово! Lapsus має потрібний доступ.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Мікрофон</value>
