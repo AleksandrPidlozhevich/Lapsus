@@ -43,11 +43,15 @@ internal sealed class BrainBuilder(
 
     private DispatcherTimer? _compact;
 
+    private bool _releaseWorkingSet;
+
     private RemoteLlm? _remote;
 
     private bool _shutDown;
 
     public SettingsViewModel? Settings { get; set; }
+
+    public Func<bool>? OtherModelLoaded { get; set; }
 
     public ILocalLlm? ModelInUse()
     {
@@ -111,8 +115,9 @@ internal sealed class BrainBuilder(
         CompactWhenNotTyping();
     }
 
-    private void CompactWhenNotTyping()
+    public void CompactWhenNotTyping(bool releaseWorkingSet = false)
     {
+        _releaseWorkingSet |= releaseWorkingSet;
         if (_compact is null)
         {
             _compact = new DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
@@ -123,7 +128,15 @@ internal sealed class BrainBuilder(
                     || LayoutBadge.MsSinceInput() < LayoutBadge.ActiveAfterInput.TotalMilliseconds)
                     return;
                 _compact.Stop();
-                _ = Task.Run(ProcessFootprint.Compact);
+                // a loaded model would be pushed out of memory too
+                var release = _releaseWorkingSet && _llm is not { IsLoaded: true } && OtherModelLoaded?.Invoke() != true;
+                _releaseWorkingSet = false;
+                _ = Task.Run(() =>
+                {
+                    ProcessFootprint.Compact();
+                    if (release)
+                        ProcessFootprint.ReleaseWorkingSet();
+                });
             };
         }
 
@@ -154,7 +167,11 @@ internal sealed class BrainBuilder(
         try
         {
             if (_llm is { IsLoaded: true } llm && (!onlyIfIdle || IdleTooLong()))
+            {
                 await Task.Run(llm.Unload).ConfigureAwait(true);
+                if (onlyIfIdle)
+                    CompactWhenNotTyping(releaseWorkingSet: true);
+            }
         }
         finally
         {

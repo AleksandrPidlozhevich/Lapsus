@@ -1,0 +1,24 @@
+# typed	expected	status	note — what a Georgian speaker types with English (or Georgian) active
+dRes	დღეს	ok	ღ is Shift+r
+saqarTvelo	საქართველო	ok	თ is Shift+t
+Zalian	ძალიან	ok	opens on Shift+z
+SeiZleba	შეიძლება	ok	შ and ძ, both shifted
+ra aris es	რა არის ეს	ok	a line of short words
+Cveni qveyana	ჩვენი ქვეყანა	ok	ჩ is Shift+c
+ratom	რატომ	ok	plain word
+rogor	როგორ	ok	plain word
+Tqva	თქვა	ok	three consonants in a row
+axali ambavi	ახალი ამბავი	ok	two words
+ki, dRes	კი, დღეს	ok	a real comma after a short word
+ar aris	არ არის	ok	two short words
+pirveli	პირველი	ok	plain word
+mxolod erTi	მხოლოდ ერთი	ok	two words
+rodesac	როდესაც	ok	ends on the c key
+dRes the report	დღეს the report	ok	one Georgian word, then English
+ეს არის Zalian კარგი	ეს არის ძალიან კარგი	ok	a word in the middle of a line typed right
+ეს არის ახალი	ეს არის ახალი	ok	real Georgian stays
+დღეს meeting არის	დღეს meeting არის	ok	an English word inside a line typed right stays
+hello world	hello world	ok	English stays English
+good morning	good morning	ok	English stays English
+ტჰე წატერ	the water	ok	typed on the Georgian layout meaning English
+სენდ მე ტჰე რეპორტ	send me the report	ok	a whole English line on the Georgian layout

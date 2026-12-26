@@ -1,10 +1,11 @@
 using Lapsus.Core.Layout;
 using Lapsus.Core.Spelling;
+using System.Text.RegularExpressions;
 using static Lapsus.Core.Correction.WordSources;
 
 namespace Lapsus.Core.Correction;
 
-public sealed class LayoutCorrector : IPhraseCorrector
+public sealed partial class LayoutCorrector : IPhraseCorrector
 {
     // ln of list count.
     public const double DefaultPunctuationHeadStart = 1.7;
@@ -222,10 +223,10 @@ public sealed class LayoutCorrector : IPhraseCorrector
             hints.KeysOnly);
 
         // Before WordScanner, which would split a listed chunk at a non-letter key.
-        var excluded = _exceptions.IsEmpty ? null : _exceptions.ChunkSpans(text);
+        List<TextSpan> excluded = [.. _exceptions.ChunkSpans(text) ?? [], .. Addresses(text)];
 
         IReadOnlyList<TokenReading> readings = ReadTokens(
-            text, preferred, phraseSourceLanguageCode, sourceFor, installed, excluded, hints.KeysOnly, hints.TypoOnly);
+            text, preferred, phraseSourceLanguageCode, sourceFor, installed, excluded.Count > 0 ? excluded : null, hints.KeysOnly, hints.TypoOnly);
         var lead = 0;
         var doubtful = false;
         if (_phraseContext)
@@ -250,7 +251,7 @@ public sealed class LayoutCorrector : IPhraseCorrector
             }
         }
 
-        var phrase = PhraseEmitter.Emit(_scorer, text, readings, preferred, excluded) with { Doubtful = doubtful };
+        var phrase = PhraseEmitter.Emit(_scorer, text, readings, preferred, excluded.Count > 0 ? excluded : null) with { Doubtful = doubtful };
         if (lead == 0 || phrase.Changed)
             return phrase;
 
@@ -353,6 +354,10 @@ public sealed class LayoutCorrector : IPhraseCorrector
                 var asTyped = text[wordStart..i];
                 best = ScoredWord.AsTyped(asTyped, _scorer.Score(asTyped, source.Script, source.LanguageCode));
             }
+            else if (ScoreOfKnownCompound(text, firstLetter, source) is { } known)
+            {
+                best = ScoredWord.AsTyped(text[wordStart..i], known);
+            }
             else
             {
                 best = _reader.CorrectWord(text[wordStart..i], source, preferred, keysOnly);
@@ -364,6 +369,9 @@ public sealed class LayoutCorrector : IPhraseCorrector
                     var typedAsIs = text[wordStart..i];
                     best = ScoredWord.AsTyped(typedAsIs, _scorer.Score(typedAsIs, source.Script, source.LanguageCode));
                 }
+
+                if (best.Edits > 0 && IsPartOfAName(text, wordStart, i))
+                    best = ScoredWord.AsTyped(text[wordStart..i], _scorer.Score(text[wordStart..i], source.Script, source.LanguageCode));
 
                 (best, i) = _reader.ExtendOverTrailingRun(text, wordStart, i, best, source, preferred);
             }
@@ -383,6 +391,38 @@ public sealed class LayoutCorrector : IPhraseCorrector
 
         CloseVerbatim(text.Length);
         return readings;
+    }
+
+    private static IEnumerable<TextSpan> Addresses(string text)
+    {
+        return Address().Matches(text).Select(m => new TextSpan(m.Index, m.Length, true));
+    }
+
+    [GeneratedRegex(@"(?<!\S)(?:[a-z][a-z0-9+.-]*://\S+|www\.\S+|[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+\S*)", RegexOptions.IgnoreCase)]
+    private static partial Regex Address();
+
+    // "file.txt", "docs/readme": a part of a name is no slip of a word.
+    private static bool IsPartOfAName(string text, int start, int end)
+    {
+        return (start > 1 && Joins(text[start - 1]) && char.IsLetterOrDigit(text[start - 2])) ||
+               (end + 1 < text.Length && Joins(text[end]) && char.IsLetterOrDigit(text[end + 1]));
+
+        static bool Joins(char ch) => ch is '.' or '/' or '\\' or '_' or '@';
+    }
+
+    // Half of a listed "по-українськи" is no word of its own and must not be respelled.
+    private double? ScoreOfKnownCompound(string text, int at, WordSource source)
+    {
+        var (start, end) = (at, at);
+        while (start > 0 && !char.IsWhiteSpace(text[start - 1])) start--;
+        while (end < text.Length && !char.IsWhiteSpace(text[end])) end++;
+
+        var compound = WordScanner.TrimToLetters(text[start..end], source.Script);
+        if (!compound.Contains('-'))
+            return null;
+
+        var score = _scorer.Score(compound, source.Script, source.LanguageCode);
+        return WordScorer.IsDictionaryHit(score) ? score : null;
     }
 
     private (KeyboardMap Map, string? LanguageCode) ResolveSource(

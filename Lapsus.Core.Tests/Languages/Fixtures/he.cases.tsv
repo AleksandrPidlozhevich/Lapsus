@@ -13,3 +13,17 @@ urumv	ורוצה	ok	the list has רוצה and not ורוצה; the ו is a word o
 יקךךם	hello	ok	typed on the Hebrew layout meaning English
 שלום עולם	שלום עולם	ok	real Hebrew stays
 vagu,	השעות	ok	final ת on the comma key after ה + a word the list has (שעות)
+cceav	בבקשה	ok	plain word
+xkhjv	סליחה	ok	plain word
+tbh kt husg	אני לא יודע	ok	a line of common words
+vfk cxsr	הכל בסדר	ok	two words
+thpv t,v	איפה אתה	ok	two words
+thi cghv	אין בעיה	ok	two words
+fx;	כסף	ok	final pe on the semicolon key
+tbh mrhl kscr th,l	אני צריך לדבר איתך	ok	final kaf on the l key, twice
+eshnv	קדימה	ok	plain word
+kt' ,usv	לא, תודה	ok	a real comma after a short word
+אני rumv לדבר	אני רוצה לדבר	ok	a word in the middle of a line typed right
+יש לי meeting עכשיו	יש לי meeting עכשיו	ok	an English word inside a line typed right stays
+good morning	good morning	ok	English stays English
+דקמג צק איק רקפםרא	send me the report	ok	a whole English line on the Hebrew layout

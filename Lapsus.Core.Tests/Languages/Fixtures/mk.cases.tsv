@@ -1,0 +1,24 @@
+# typed	expected	status	note — what a Macedonian speaker types with English (or Macedonian) active
+zdravo	здраво	ok	plain word
+dobro	добро	ok	plain word
+kade si	каде си	ok	short word at the end
+[to pravi[	што правиш	ok	two words, ш on the [ key
+no'	ноќ	ok	ends on the ' key
+ku'a	куќа	ok	ќ on the ' key inside
+lu]e	луѓе	ok	ѓ on the ] key inside
+mo\e	може	ok	ж on the \ key
+mojot \ivot	мојот живот	ok	ј and ж in one line
+ubavo, blagodaram	убаво, благодарам	ok	a real comma between switched words
+ne znam	не знам	ok	a common pair
+;ovek	човек	ok	ч on the ; key at the start
+devojka	девојка	ok	ј inside
+[to e ova	што е ова	ok	a one-letter word in the middle
+sekoga[	секогаш	ok	ends on the [ key
+zdravo the report	здраво the report	ok	one Macedonian word, then English
+ова е mnogu добро	ова е многу добро	ok	a word in the middle of a line typed right
+добар ден	добар ден	ok	real Macedonian stays
+ова meeting е важно	ова meeting е важно	ok	an English word inside a line typed right stays
+hello world	hello world	ok	English stays English
+good morning	good morning	ok	English stays English
+тхе њатер	the water	ok	typed on the Macedonian layout meaning English
+сенд ме тхе репорт	send me the report	ok	a whole English line on the Macedonian layout

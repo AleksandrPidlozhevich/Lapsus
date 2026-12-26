@@ -9,9 +9,9 @@ namespace Lapsus.Core.Correction;
 internal sealed record LineWeights(
     double Forgotten, double StillForgotten, double OtherLanguage, double Slip, double SlipCost, double Unlisted,
     double Letters, double Listed, double Name, double Make, double MakeAgreed, double Offer,
-    double NoForms, double Form, double Marks, double AtStart, double Press, double PressListed, double Stop, double RareMark, double NoMarks, double PressSlip)
+    double NoForms, double Form, double Marks, double AtStart, double Press, double PressListed, double Stop, double RareMark, double NoMarks, double PressSlip, double PressLikelySlip, double PressSwitched, double AloneListed, double AloneUnlisted, double MarkForLetter)
 {
-    public static readonly LineWeights Fitted = new(-2.75, -0.1, -3, -0.8, 3.6, -4.7, 1.6, -11.4, 2.2, 2.25, 1.3, 0.85, 5, 3, 0.8, -0.7, 0.7, 2, -2, -4, -1, 4);
+    public static readonly LineWeights Fitted = new(-2.75, -0.1, -3, -0.8, 3.6, -4.7, 1.6, -11.4, 2.2, 2.25, 1.3, 0.85, 5, 3, 0.8, -1, 0.7, 2, -2, -4, -1, 8, 2, 8, -0.7, -2.5, -0.7);
 }
 
 // Reads the word just typed as the likeliest of: which language the line goes on in, whether the layout was
@@ -22,6 +22,19 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
 
     private const int MinLettersToFix = 3;
 
+    private const int LettersMeantAsTyped = 4;
+
+    // Nats: a listed word this common was meant as typed; the lists' tails are full of junk.
+    private const double CommonAsTyped = -12;
+
+    private const double CommonShortAsTyped = -8.5;
+
+    private const int WordsThatSettleTheLine = 4;
+
+    private const double MaxLikelySlipCost = 0.55;
+
+    private const double CommonEnoughToBeSlippedOn = -11.5;
+
     // A word too short to say anything of its own follows only a language the line may already be in.
     private const double MinShareToPullAShortWord = 0.1;
 
@@ -30,7 +43,7 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
     // How many sightings the word's own frequency is worth against the pairs this user writes.
     private const double PairWeight = 5;
 
-    private const string Marks = ".,!?;:()\"«»…։،؛؟·";
+    private const string Marks = ".,!?;:()\"'«»…։،؛؟·";
 
     private sealed record Tongue(string Code, Script Script, KeyboardMap Map, KeyboardLayout? Target, string? LayoutId);
 
@@ -43,7 +56,7 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
     {
         if (hints.Before is null || TonguesOf(active, installed, candidates) is not { } tongues ||
             Scripts.Dominant(typed) is { } script && script != active.Script ||
-            typed.Any(ch => char.IsWhiteSpace(ch) || (char.IsDigit(ch) && !IsLetterKey(ch, active.Map, tongues))) || typed.Skip(1).Any(char.IsUpper))
+            typed.Any(ch => char.IsWhiteSpace(ch) || (char.IsDigit(ch) && !IsLetterKey(ch, active.Map, tongues))) || typed.Skip(1).Any(ch => char.IsUpper(ch) && !IsShiftedLetter(ch, tongues)))
             return null;
 
         var own = tongues.FindIndex(t => ReferenceEquals(t.Map, active.Map));
@@ -152,8 +165,8 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
         for (var i = 0; i < chunks.Length; i++)
         {
             var typed = chunks[i];
-            if (Scripts.Dominant(typed) is not { } layout || isException(typed) || typed.Contains('\'') ||
-                typed.Skip(1).Any(char.IsUpper) || typed.Any(ch => char.IsDigit(ch) && !IsLetterKey(ch, active.Map, tongues)))
+            if (Scripts.Dominant(typed) is not { } layout || isException(typed) || Apostrophe().IsMatch(typed) ||
+                typed.Skip(1).Any(ch => char.IsUpper(ch) && !IsShiftedLetter(ch, tongues)) || typed.Any(ch => char.IsDigit(ch) && !IsLetterKey(ch, active.Map, tongues)))
                 continue;
 
             var from = own >= 0 && tongues[own].Script == layout ? own : tongues.FindIndex(t => t.Script == layout);
@@ -161,7 +174,8 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
                 continue;
 
             var readings = Readings(typed, from, tongues, fixes: true, crossings: true, typedNow: true).ToList();
-            if (readings.Sum(m => m.Weight) <= 0)
+            // "SabaT-kviras" reads as a word nowhere, so it says nothing of the line.
+            if (readings.Sum(m => m.Weight) <= 0 || readings.TrueForAll(m => m.Word == typed && typed.Contains('-')))
                 continue;
 
             words.Add((i, readings, lastLayout == layout));
@@ -198,8 +212,13 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
         for (var t = 0; t < tongues.Count; t++)
             line[t, 0] = 1.0 / tongues.Count;
 
+        // One word with no line to tell: an unknown one is sooner a slip than a forgotten layout.
+        double? alone = words.Count > 1 ? null
+            : words[0].Readings.Exists(m => m is { Forgotten: false, Known: true, Fixed: false } && m.Text == chunks[words[0].At])
+                ? weights.AloneListed : weights.AloneUnlisted;
         Meant last = default;
         Tongue? into = null;
+        var crossedInto = new Tongue?[chunks.Length];
         var crossings = 0;
         for (var w = 0; w < words.Count; w++)
         {
@@ -208,7 +227,7 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
             var sums = new Dictionary<string, (double Weight, double Best, Meant Meant)>(StringComparer.Ordinal);
             foreach (var meant in readings)
             {
-                var weight = meant.Weight * Arrive(line, meant, sameLayout, w == 0);
+                var weight = meant.Weight * Arrive(line, meant, sameLayout, w == 0, alone);
                 next[meant.Tongue, meant.Forgotten ? 1 : 0] += weight;
                 weight *= after[w][meant.Tongue, meant.Forgotten ? 1 : 0];
                 var seen = sums.GetValueOrDefault(meant.Text);
@@ -219,22 +238,51 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
                 line = next;
 
             var (best, found) = sums.MaxBy(s => s.Value.Weight);
-            var stands = sums.TryGetValue(chunks[at], out var asTyped) && LogOdds(found.Weight, asTyped.Weight) <
-                (asTyped.Meant.Word is { Length: >= MinLettersToFix } word && IsListed(word, tongues, asTyped.Meant.Tongue)
-                    ? weights.PressListed : weights.Press);
+            bool? beforeCrossed = w > 0 && sameLayout ? crossedInto[words[w - 1].At] is not null : null;
+            bool? afterCrossed = w + 1 < words.Count && words[w + 1].SameLayout ? read[words[w + 1].At] != chunks[words[w + 1].At] : null;
+            var besideCrossed = words.Count >= WordsThatSettleTheLine &&
+                                (beforeCrossed ?? afterCrossed) is true && (afterCrossed ?? beforeCrossed) is true;
+            var switchedTo = words.Count > 1 && !sameLayout && (w + 1 == words.Count || !words[w + 1].SameLayout);
+            var stands = sums.TryGetValue(chunks[at], out var asTyped) &&
+                         LogOdds(found.Weight, asTyped.Weight) < OddsToChange(asTyped.Meant);
+
+            double OddsToChange(in Meant typed)
+            {
+                if (typed.Word is { Length: > 0 and < MinLettersToFix } && besideCrossed)
+                    return 0;
+
+                if (switchedTo && typed.Word is { Length: >= LettersMeantAsTyped } && Scripts.Dominant(read[at]) == Scripts.Dominant(chunks[at]))
+                    return weights.PressSwitched;
+
+                if (typed.Word is { } word && (word.Length >= MinLettersToFix
+                        ? IsListed(word, tongues, typed.Tongue) : IsCommon(word, tongues, typed.Tongue, CommonShortAsTyped)))
+                    return weights.PressListed;
+
+                return weights.Press;
+            }
+
             if (stands && !asTyped.Meant.Known && readings.Find(m => m.Text == read[at] && m is { Forgotten: true, Known: true }) is { Known: true } crossed)
                 (stands, best, found.Meant) = (false, crossed.Text, crossed);
             last = stands ? asTyped.Meant : found.Meant;
             // Never against the rules: a crossing into a word no list has; a respelled word where they need no slip, or
             // whose neighbours were both typed on another layout, for that one was switched to on purpose.
-            var switchedTo = words.Count > 1 && !sameLayout && (w + 1 == words.Count || !words[w + 1].SameLayout);
-            var ruledAsKeys = readings.Exists(m => m.Text == read[at] && m is { Forgotten: true, Fixed: false }) &&
-                              LogOdds(found.Weight, sums[read[at]].Weight) < weights.PressSlip;
-            if (stands || (last.Known && !(last.Fixed && (switchedTo || ruledAsKeys))))
-                read[at] = stands ? chunks[at] : best;
+            var likelySlip = !stands && last.Forgotten && crossings > 0 &&
+                             readings.Find(m => m.Tongue == found.Meant.Tongue && m is { Forgotten: true, Fixed: false }) is { Text: not null } plain &&
+                             IsLikelySlip(plain, last, tongues);
+            // A lone word has no line to argue with the rules.
+            var ruledAsKeys = !stands && readings.Find(m => m.Text == read[at] && m is { Forgotten: true, Fixed: false }) is { Text: not null } asKeys &&
+                              (words.Count == 1 || LogOdds(found.Weight, sums[read[at]].Weight) <
+                                  (IsLikelySlip(asKeys, found.Meant, tongues) ? weights.PressLikelySlip : weights.PressSlip));
+            // In an abjad nearly any string of letters is a slip away from some word.
+            var guessed = !likelySlip && (Scripts.IsAbjad(tongues[last.Tongue].Script) ||
+                          (Scripts.Dominant(chunks[at]) is { } typedIn && Scripts.IsAbjad(typedIn)));
+            if (stands || (last.Known && !(last.Fixed && (switchedTo || ruledAsKeys || guessed))))
+                read[at] = !stands ? best : ReadsNoSuchWord(read[at]) && !asTyped.Meant.Known ? read[at] : chunks[at];
             if (read[at] == best && last.Forgotten)
-                (into, crossings) = (tongues[last.Tongue], crossings + 1);
+                (into, crossings, crossedInto[at]) = (tongues[last.Tongue], crossings + 1, tongues[last.Tongue]);
         }
+
+        RetypeNumbers(chunks, read, [.. words.Select(w => w.At)], crossedInto, active);
 
         var corrected = string.Concat(read);
         if (corrected == text || corrected == ruled.Corrected)
@@ -250,8 +298,45 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
         return ruled with { Corrected = corrected, Changed = true, TargetLayout = into?.Target, TargetLayoutId = into?.LayoutId };
     }
 
+    // "10^30?" among words of a forgotten layout is "10:30,".
+    private static void RetypeNumbers(
+        string[] chunks, string[] read, IReadOnlyList<int> words, Tongue?[] crossedInto, LayoutSource active)
+    {
+        for (var i = 0; i < chunks.Length; i++)
+        {
+            if (read[i] != chunks[i] || !chunks[i].Any(char.IsDigit) || chunks[i].Any(char.IsLetter))
+                continue;
+
+            var before = words.LastOrDefault(at => at < i, -1);
+            var after = words.FirstOrDefault(at => at > i, -1);
+            var tongue = crossedInto[before >= 0 ? before : after];
+            if (tongue is null || (after >= 0 && crossedInto[after] != tongue))
+                continue;
+
+            var retyped = LayoutTranscoder.Transcode(chunks[i], active.Map, tongue.Map);
+            if (!retyped.Any(char.IsLetter))
+                read[i] = retyped;
+        }
+    }
+
+    // "don't", and the "'s" subtitles cut off a word.
+    [GeneratedRegex(@"\p{L}'\p{L}|^'(s|m|d|t|re|ve|ll)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex Apostrophe();
+
     [GeneratedRegex(@"(\s+)")]
     private static partial Regex Whitespace();
+
+    private static bool ReadsNoSuchWord(string ruled)
+    {
+        return ruled.Any(ch => ch is '\'' or '-');
+    }
+
+    private bool IsLikelySlip(in Meant keys, in Meant fix, List<Tongue> tongues)
+    {
+        return keys.Tongue == fix.Tongue && keys.Text.Length - keys.Word.Length == fix.Text.Length - fix.Word.Length &&
+               SlipCost(keys.Word, fix.Word, tongues[fix.Tongue].Map) <= MaxLikelySlipCost &&
+               Known(fix.Word, tongues[fix.Tongue]) >= CommonEnoughToBeSlippedOn;
+    }
 
     private static double LogOdds(double weight, double against)
     {
@@ -274,7 +359,7 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
             : null;
     }
 
-    private double Arrive(double[,] line, in Meant meant, bool sameLayout, bool atStart)
+    private double Arrive(double[,] line, in Meant meant, bool sameLayout, bool atStart, double? alone = null)
     {
         var tongues = line.GetLength(0);
         var other = Math.Exp(weights.OtherLanguage);
@@ -285,7 +370,7 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
                 var goesOn = from == meant.Tongue;
                 var forgets = Math.Exp(goesOn && sameLayout && !meant.SameScript
                     ? forgotten == 1 ? weights.StillForgotten : 2 * weights.Forgotten
-                    : atStart ? weights.AtStart : weights.Forgotten);
+                    : alone is { } start ? start : atStart ? weights.AtStart : weights.Forgotten);
                 sum += line[from, forgotten] * (goesOn ? 1 - other : other / Math.Max(1, tongues - 1)) *
                        (meant.Forgotten ? forgets : 1 - forgets);
             }
@@ -298,6 +383,7 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
     {
         var asTyped = false;
         var listedAsTyped = fixes && IsListed(Split(typed).Word, tongues, from);
+        var meantAsTyped = listedAsTyped && IsCommon(Split(typed).Word, tongues, from, CommonAsTyped);
         for (var t = 0; t < tongues.Count; t++)
         {
             var tongue = tongues[t];
@@ -306,6 +392,7 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
             if (crossings && (!sameScript || (typedNow && !ReferenceEquals(tongue.Map, tongues[from].Map))))
                 read = read.Concat(Transcoded(typed, tongues[from].Map, tongue.Map).Where(k => k != typed).Select(k => (k, true)));
 
+            var (longerIsWord, longerIsListed) = (false, false);
             foreach (var (keys, forgotten) in read)
             {
                 var (lead, word, trail) = Split(keys);
@@ -315,12 +402,20 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
 
                 asTyped |= !forgotten;
                 var listed = Known(word, tongue);
+                // "ndj." is "твою": the mark is the letter that makes it a word.
+                if (forgotten && listed is null && longerIsListed)
+                    continue;
+
+                // A comma ends a word more rarely than its key writes the letter it shares, "ת".
+                var markForLetter = longerIsWord && trail.Length > 0 ? weights.MarkForLetter : 0;
+                longerIsWord |= forgotten && lead.Length + trail.Length == 0;
+                longerIsListed |= forgotten && listed is not null;
                 // The list's texts are not this user's: a word it has is never rarer than the floor when typed as it is.
                 var name = char.IsUpper(word[0]) ? weights.Name : 0;
                 var weight = listed is { } known
                     ? forgotten ? known : Math.Max(known, weights.Listed + name)
                     : Unlisted(word, tongue) + name + (spell.HasLexicon(tongue.Code) ? 0 : weights.NoForms);
-                var marks = Math.Exp(lead.Concat(trail).Sum(ch => ch is '.' or ',' or '։' or '،' ? weights.Stop : weights.RareMark));
+                var marks = Math.Exp(lead.Concat(trail).Sum(ch => ch is '.' or ',' or '։' or '،' ? weights.Stop : weights.RareMark) + markForLetter);
                 yield return new Meant(keys, word, t, forgotten, marks * Paired(word, weight), sameScript, listed is not null);
 
                 // "etre" and "sie" are on the lists too: careless subtitles.
@@ -329,8 +424,8 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
                     yield return new Meant(lead + marked + trail, marked, t, forgotten, marks * Paired(marked, meantMarks) *
                         Math.Exp(weights.NoMarks), sameScript, true);
 
-                if (!fixes || listed is not null || (listedAsTyped && !forgotten) || word.Length < MinLettersToFix ||
-                    tongue.Script == Script.Hangul)
+                if (!fixes || listed is not null || (forgotten ? meantAsTyped : listedAsTyped) || word.Length < MinLettersToFix ||
+                    word.Contains('\'') || tongue.Script == Script.Hangul)
                     continue;
 
                 foreach (var fix in spell.QuickFixes(word, tongue.Code, tongue.Map, MaxFixes))
@@ -376,6 +471,15 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
         return WordReader.DifferOnlyByMarks(typed, meant, Script.Latin) ? weights.Marks : TypoCost.Between(typed, meant, map);
     }
 
+    // Georgian and Korean keep other letters under Shift: "diliT" is "დილით", no odd capital.
+    private static bool IsShiftedLetter(char capital, List<Tongue> tongues)
+    {
+        return tongues.Exists(on => on.Map.TryGetKey(capital, out var slot, out var shift) &&
+                                    tongues.Exists(t => t.Map.CharAtSlot(slot, shift) is var shifted && char.IsLetter(shifted) &&
+                                                        t.Map.CharAtSlot(slot) is var plain && char.IsLetter(plain) &&
+                                                        char.ToLowerInvariant(shifted) != char.ToLowerInvariant(plain)));
+    }
+
     private static bool IsLetterKey(char digit, KeyboardMap active, List<Tongue> tongues)
     {
         return active.TryGetSlot(digit, out var slot) && tongues.Exists(t => char.IsLetter(t.Map.CharAtSlot(slot)));
@@ -384,17 +488,25 @@ internal sealed partial class LineDecoder(SpellChecker spell, LineWeights weight
     // A mark at the end may be the mark itself or a letter of the layout meant ("," is б).
     private static IEnumerable<string> Transcoded(string typed, KeyboardMap from, KeyboardMap to)
     {
-        var whole = LayoutTranscoder.Transcode(typed, from, to);
-        yield return whole;
+        var read = new List<string>();
+        for (var end = typed.Length; end == typed.Length || (end > 0 && typed[end] is '.' or ',' or '!' or '?'); end--)
+        {
+            read.Add(LayoutTranscoder.Transcode(typed[..end], from, to) + typed[end..]);
+            // "لا" is one key or two: "back" and "night" both hold it.
+            read.Add(LayoutTranscoder.TranscodeLigaturesAsKeys(typed[..end], from, to) + typed[end..]);
+        }
 
-        for (var end = typed.Length - 1; end > 0 && typed[end] is '.' or ',' or '!' or '?'; end--)
-            if (LayoutTranscoder.Transcode(typed[..end], from, to) + typed[end..] is var marked && marked != whole)
-                yield return marked;
+        return read.Distinct();
     }
 
     private bool IsListed(string word, List<Tongue> tongues, int own)
     {
         return word.Length > 0 && tongues.Exists(t => t.Script == tongues[own].Script && spell.LogProbability(word, t.Code, out _) is not null);
+    }
+
+    private bool IsCommon(string word, List<Tongue> tongues, int own, double atLeast)
+    {
+        return tongues.Exists(t => t.Script == tongues[own].Script && Known(word, t) >= atLeast);
     }
 
     private static bool Normalise(double[,] line)

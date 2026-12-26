@@ -138,7 +138,7 @@ public static partial class HallucinationFilter
         return (exact, contains.Where(c => c.Length > 0).ToArray());
     }
 
-    [GeneratedRegex(@"(?<=[.!?…])\s+")]
+    [GeneratedRegex(@"(?<=[.!?…؟։])\s+")]
     private static partial Regex SentenceEnd();
 }
 

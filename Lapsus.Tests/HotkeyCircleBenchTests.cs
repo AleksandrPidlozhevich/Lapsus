@@ -24,7 +24,9 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
         new("he", Script.Hebrew, KeyboardLayout.He, BundledKeyboardMaps.He),
         new("ar", Script.Arabic, KeyboardLayout.Ar, BundledKeyboardMaps.Ar),
         new("ka", Script.Georgian, KeyboardLayout.Ka, BundledKeyboardMaps.Ka),
-        new("hy", Script.Armenian, KeyboardLayout.Hy, BundledKeyboardMaps.Hy)
+        new("hy", Script.Armenian, KeyboardLayout.Hy, BundledKeyboardMaps.Hy),
+        new("mk", Script.Cyrillic, KeyboardLayout.Mk, BundledKeyboardMaps.Mk),
+        new("ko", Script.Hangul, KeyboardLayout.Ko, BundledKeyboardMaps.Ko)
     ];
 
     public static TheoryData<string, string, string, string> Cases()
@@ -83,6 +85,51 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
             problem = $"\"{walk.Line.Expected}\" is not on the circle";
 
         Expect("circle", status, problem is null, problem ?? string.Empty, walk, note);
+    }
+
+    [Theory]
+    [InlineData("ru", "спасибо", "привет")]
+    [InlineData("uk", "дякую", "привіт")]
+    [InlineData("be", "чалавек", "беларускі")]
+    [InlineData("bg", "благодаря", "здравей")]
+    [InlineData("mk", "благодарам", "здраво")]
+    [InlineData("el", "ευχαριστώ", "παρακαλώ")]
+    [InlineData("he", "תודה", "שלום")]
+    [InlineData("ar", "ماذا", "مرحبا")]
+    [InlineData("ka", "საქართველო", "ძალიან")]
+    [InlineData("hy", "ժամանակ", "այսօր")]
+    [InlineData("ko", "고마워요", "안녕하세요")]
+    public void Space_puts_right_a_word_typed_on_the_forgotten_layout(string code, string first, string second)
+    {
+        var languages = Find($"en {code}");
+        var installed = languages.Select((l, i) => l.Installed(i + 1)).ToList();
+        var backend = new FakeInputBackend(new LayoutCorrector(new SpellChecker(languages.Select(lists.Source).ToList())))
+        {
+            InstalledLayouts = installed,
+            FollowLayoutSwitches = true,
+            AutoMode = true,
+            SwitchSystemLayout = true
+        }.Listening().Focused();
+        backend.Active = installed[0];
+
+        foreach (var word in new[] { first, second })
+        {
+            backend.DiscardLine();
+            backend.Active = installed[0];
+            backend.TypeOn(1, LayoutTranscoder.Transcode(word, languages[1].Map, languages[0].Map) + " ");
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(word + " ", backend.Injected[^1].Text);
+            Assert.Equal($"{code}-id", backend.LayoutSwitches[^1].Id);
+        }
+
+        var made = backend.Injected.Count;
+        backend.DiscardLine();
+        backend.TypeOn(2, first + " ");
+        backend.DiscardLine();
+        backend.TypeOn(1, "hello ");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.Equal(made, backend.Injected.Count);
     }
 
     [Theory]
@@ -169,6 +216,9 @@ public sealed class HotkeyCircleBenchTests(HotkeyCircleBenchTests.Lists lists)
 
         public bool CanType(string text)
         {
+            if (Map.ComposesHangul)
+                text = Hangul.Decompose(text);
+
             foreach (var ch in text)
                 if (char.IsLetter(ch) && !Map.TryGetKey(ch, out _, out _) &&
                     !Map.TryGetKey(ch.ToString().Normalize(NormalizationForm.FormD)[0], out _, out _))

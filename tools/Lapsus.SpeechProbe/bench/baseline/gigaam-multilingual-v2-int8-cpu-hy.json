@@ -1,0 +1,9 @@
+{
+  "Model": "gigaam-multilingual-v2-int8",
+  "Device": "cpu",
+  "Language": "hy",
+  "Phrases": 25,
+  "Wer": 4.21,
+  "Cer": 0.93,
+  "MsPerPhrase": 1418
+}

@@ -89,7 +89,7 @@ public sealed partial class SpellChecker
             engines = [_byLanguage[languageCode!]];
 
         var typed = prefix.ToLowerInvariant();
-        var found = new Dictionary<string, double>(StringComparer.Ordinal);
+        var found = new Dictionary<string, (double Frequency, LoadedDictionary In, string Key)>(StringComparer.Ordinal);
         foreach (var loaded in engines)
         {
             var key = loaded.Key(prefix);
@@ -105,8 +105,8 @@ public sealed partial class SpellChecker
             {
                 var frequency = loaded.Normalise(loaded.Counts[keys[i]]);
                 var spelled = typed + keys[i][key.Length..];
-                if (!found.TryGetValue(spelled, out var known) || known < frequency)
-                    found[spelled] = frequency;
+                if (!found.TryGetValue(spelled, out var known) || known.Frequency < frequency)
+                    found[spelled] = (frequency, loaded, keys[i]);
             }
         }
 
@@ -114,11 +114,20 @@ public sealed partial class SpellChecker
             : own ? _lexiconByLanguage.TryGetValue(languageCode!, out var words) ? [words] : null
             : _lexiconsByScript.GetValueOrDefault(script);
         return found
-            .OrderByDescending(f => f.Value)
+            .OrderByDescending(f => f.Value.Frequency)
             .Select(f => f.Key)
             .Where(term => lexicons is null || term.Length < (_minLexiconLetters ?? MinLexiconLetters(script)) ||
                            lexicons.Exists(l => LookupKeys.InLexicon(l, term)))
             .Take(max)
-            .ToList();
+            .ToList()
+            .ConvertAll(term => Finished(typed, term, found[term].In, found[term].Key));
+    }
+
+    private string Finished(string typed, string spelled, in LoadedDictionary loaded, string key)
+    {
+        var written = Written(loaded, key, spelled);
+        return written.StartsWith(typed, StringComparison.Ordinal) ? written
+            : written.Length == spelled.Length ? typed + written[typed.Length..]
+            : spelled;
     }
 }

@@ -4,13 +4,15 @@ namespace Lapsus.Core.Correction;
 
 public static class TypoCost
 {
-    internal const double NeighbourSubstitution = 0.6;
+    internal const double NeighbourSubstitution = 0.5;
 
     internal const double FarSubstitution = 1.4;
 
-    internal const double Transposition = 0.7;
+    internal const double Transposition = 0.5;
 
-    internal const double Dropped = 0.8;
+    internal const double Dropped = 0.5;
+
+    internal const double Doubled = 0.4;
 
     internal const double ExtraNeighbour = 0.6;
 
@@ -53,7 +55,10 @@ public static class TypoCost
 
     private static double ExtraCost(string typed, int at, (int Row, double X)?[] keys)
     {
-        return (at > 0 && (typed[at] == typed[at - 1] || KeyNeighbours.AreNeighbours(keys[at], keys[at - 1]))) ||
+        if (at > 0 && typed[at] == typed[at - 1])
+            return Doubled;
+
+        return (at > 0 && KeyNeighbours.AreNeighbours(keys[at], keys[at - 1])) ||
                (at + 1 < typed.Length && KeyNeighbours.AreNeighbours(keys[at], keys[at + 1]))
             ? ExtraNeighbour
             : Extra;

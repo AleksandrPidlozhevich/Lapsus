@@ -31,6 +31,8 @@
 
     <ItemGroup>
         <None Include="Languages\Fixtures\*.txt;Languages\Fixtures\*.tsv" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="..\tools\Lapsus.Sweep\sentences\*.txt" Link="Languages\Fixtures\Sentences\%(Filename)%(Extension)"
+              CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
 </Project>

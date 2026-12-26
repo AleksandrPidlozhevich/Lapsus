@@ -56,6 +56,15 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     public bool IsLoaded => _settings().DictationServer.UseServer
                             || (_current is { } slot && (slot.Nemo?.IsLoaded ?? _recognizer.IsLoaded));
 
+    public bool HoldsModel
+    {
+        get
+        {
+            lock (_gate)
+                return _slots.Count > 0;
+        }
+    }
+
     public bool CanStream => !_settings().DictationServer.UseServer
                              && _current is { } slot
                              && (slot.Nemo?.IsLoaded ?? (_recognizer.IsLoaded && _recognizer.FullWindowIsCheap));
@@ -69,6 +78,8 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     };
 
     public event Action? Loaded;
+
+    public event Action? UnloadedIdle;
 
     // a class, not a record: slots are compared by identity
     private sealed class Slot(SpeechModel model, bool preferGpu, NemoRecognizer? nemo)
@@ -349,6 +360,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 _current = _slots.LastOrDefault();
         }
         Release(idle).GetAwaiter().GetResult();
+        UnloadedIdle?.Invoke();
     }
 
     private TermRestorer Restorer(string[] glossary)

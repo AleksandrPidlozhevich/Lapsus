@@ -13,3 +13,16 @@ sork eorkfl rmfo	내가 대가리 그래	ok	대가리 is on no list here: it fol
 hello world	hello world	ok	English is left alone
 내가 좀 그래	내가 좀 그래	ok	Korean is left alone
 eorkfl	eorkfl	ok	a word no list has, alone, is not evidence enough to cross
+dkssudgktpdy	안녕하세요	ok	five syllables
+rhakdnjdy	고마워요	ok	a compound vowel
+rhoscksgdkdy	괜찮아요	ok	a compound vowel over a double final consonant
+rkatkgkqslek	감사합니다	ok	a formal ending
+djqtdjdy	없어요	ok	the final cluster ㅄ
+aksgdl	많이	ok	the final cluster ㄶ
+antms akfdldi	무슨 말이야	ok	two words
+Qkffl rkwk	빨리 가자	ok	Shift doubles the opening consonant
+wlrma djel dlTdj	지금 어디 있어	ok	a whole line
+aldksgo, djaak	미안해, 엄마	ok	a real comma after a switched word
+내가 wjdakf 미안해	내가 정말 미안해	ok	a word in the middle of a line typed right
+지금 meeting 있어요	지금 meeting 있어요	ok	an English word inside a line typed right stays
+good morning	good morning	ok	English is left alone

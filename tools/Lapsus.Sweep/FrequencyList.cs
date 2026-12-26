@@ -1,5 +1,7 @@
 using Lapsus.Core.Layout;
 using Lapsus.Core.Spelling;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Lapsus.Sweep;
 
@@ -13,7 +15,7 @@ internal readonly record struct LoadStats(int Kept, int Folded, int Merged, int 
     }
 }
 
-internal sealed class FrequencyList
+internal sealed partial class FrequencyList
 {
     private readonly List<FrequencyWord> _words;
     private readonly long[] _cumulative;
@@ -26,7 +28,7 @@ internal sealed class FrequencyList
         long running = 0;
         for (var i = 0; i < words.Count; i++)
         {
-            running += words[i].Count;
+            running += LacksItsAccent(words[i].Word) ? 0 : words[i].Count;
             _cumulative[i] = running;
         }
 
@@ -102,6 +104,15 @@ internal sealed class FrequencyList
         return new FrequencyList(order.Select(w => new FrequencyWord(w, counts[w])).ToList());
     }
 
+    // "ειναι" is a careless "είναι": the app is right to put the accent back, so it is no word to expect.
+    private static bool LacksItsAccent(string word)
+    {
+        return GreekVowels().Count(word) > 1 && !word.Normalize(NormalizationForm.FormD).Contains('\u0301');
+    }
+
+    [GeneratedRegex("[αεηιουω]+", RegexOptions.IgnoreCase)]
+    private static partial Regex GreekVowels();
+
     public string Sample(Random random)
     {
         var pick = (long)(random.NextDouble() * Total);
@@ -136,7 +147,7 @@ internal sealed class FrequencyList
 
         for (var i = 0; i < _words.Count; i++)
         {
-            if (i > 500 && i % n == 0)
+            if (i > 500 && i % n == 0 && !LacksItsAccent(_words[i].Word))
                 heldOut.Add(_words[i]);
             else
                 kept.Add(_words[i]);

@@ -36,7 +36,6 @@ public sealed class BrainTests
         _corrector = new LayoutCorrector(spell);
     }
 
-    private static readonly List<LayoutCandidate> ToEnglish = [new(Script.Latin, KeyboardLayout.En, EnMap)];
     private static readonly List<LayoutCandidate> ToRussian = [new(Script.Cyrillic, KeyboardLayout.Ru, RuMap)];
 
     [Fact]
@@ -66,59 +65,79 @@ public sealed class BrainTests
         Assert.Equal("как-цуке", withTypos.Corrected);
     }
 
-    [Fact]
-    public void Pure_layout_remap_cyrillic_to_latin()
+    // key, a line typed right, a word of the list, the same word mistyped (none for Korean: it is never typo-fixed)
+    public static TheoryData<string, string, string, string?> Lines => new()
     {
-        var result = _corrector.CorrectPhrase("сфк", Script.Cyrillic, UkMap, ToEnglish);
+        { "uk", "кава з молоком", "молоко", "молок" },
+        { "ru", "кофе с молоком", "спасибо", "спосибо" },
+        { "be", "кава з малаком", "дзякуй", "дзякй" },
+        { "bg", "кафе със захар", "благодаря", "благдаря" },
+        { "mk", "кафе со млеко", "благодарам", "благодрам" },
+        { "el", "καφές με γάλα", "παρακαλώ", "παρκαλώ" },
+        { "he", "קפה עם חלב", "תודה", "תודב" },
+        { "ar", "قهوة مع حليب", "مرحبا", "مرحنا" },
+        { "ka", "ყავა და რძე", "გმადლობთ", "გმადლობ" },
+        { "hy", "սուրճ եւ կաթ", "խնդրեմ", "խնդեմ" },
+        { "ko", "커피 하고 우유", "고마워요", null }
+    };
 
-        Assert.True(result.Changed);
-        Assert.Equal("car", result.Corrected);
-        Assert.Equal(KeyboardLayout.En, result.TargetLayout);
+    [Theory]
+    [MemberData(nameof(Lines))]
+    public void A_word_is_read_off_the_wrong_layout_both_ways(string key, string line, string word, string? slip)
+    {
+        _ = slip;
+        var own = Layouts.Find(key);
+
+        var into = Correct(own, line, word, Layouts.English, own.TypedOn(Layouts.English, word));
+        Assert.Equal(word, into.Corrected);
+        Assert.Equal(own.Candidate.Target, into.TargetLayout);
+
+        var back = Correct(own, line, word, own, Layouts.English.TypedOn(own, "milk"));
+        Assert.Equal("milk", back.Corrected);
+        Assert.Equal(KeyboardLayout.En, back.TargetLayout);
     }
 
-    [Fact]
-    public void Pure_layout_remap_latin_to_russian()
+    public static TheoryData<string, string, string, string> Slips
     {
-        var result = _corrector.CorrectPhrase("ghbdtn", Script.Latin, EnMap, ToRussian);
-
-        Assert.True(result.Changed);
-        Assert.Equal("привет", result.Corrected);
-        Assert.Equal(KeyboardLayout.Ru, result.TargetLayout);
+        get
+        {
+            var data = new TheoryData<string, string, string, string>();
+            foreach (var row in Lines)
+                if (row[3] is string slip)
+                    data.Add((string)row[0], (string)row[1], (string)row[2], slip);
+            return data;
+        }
     }
 
-    [Fact]
-    public void Fixes_a_word_typed_in_the_wrong_layout()
+    [Theory]
+    [MemberData(nameof(Slips))]
+    public void An_in_place_typo_fix_does_not_switch_the_layout(string key, string line, string word, string slip)
     {
-        var result = _corrector.CorrectPhrase("сфе", Script.Cyrillic, UkMap, ToEnglish);
+        var result = Correct(Layouts.Find(key), line, word, Layouts.Find(key), slip);
 
-        Assert.True(result.Changed);
-        Assert.Equal("cat", result.Corrected);
-        Assert.Equal(KeyboardLayout.En, result.TargetLayout);
-    }
-
-    [Fact]
-    public void In_place_typo_fix_does_not_switch_layout()
-    {
-        var result = _corrector.CorrectPhrase("молок", Script.Cyrillic, UkMap, ToEnglish);
-        Assert.True(result.Changed);
-        Assert.Equal("молоко", result.Corrected);
+        Assert.Equal(word, result.Corrected);
         Assert.Null(result.TargetLayout);
     }
 
-    [Fact]
-    public void Leaves_a_valid_word_untouched()
+    [Theory]
+    [MemberData(nameof(Lines))]
+    public void A_word_and_a_line_typed_right_stay(string key, string line, string word, string? slip)
     {
-        var result = _corrector.CorrectPhrase("молоко", Script.Cyrillic, UkMap, ToEnglish);
-        Assert.False(result.Changed);
-        Assert.Equal("молоко", result.Corrected);
+        _ = slip;
+        var own = Layouts.Find(key);
+
+        Assert.False(Correct(own, line, word, own, word).Changed);
+        Assert.False(Correct(own, line, word, own, line).Changed);
     }
 
-    [Fact]
-    public void Leaves_a_correct_phrase_untouched()
+    private static PhraseCorrection Correct(TestLayout own, string line, string word, TestLayout active, string typed)
     {
-        var result = _corrector.CorrectPhrase("кава з молоком", Script.Cyrillic, UkMap, ToEnglish);
-        Assert.False(result.Changed);
-        Assert.Equal("кава з молоком", result.Corrected);
+        return new TestDictionaries()
+            .With("en", Script.Latin, "cat 100", "milk 70", "with 90")
+            .With(own.Code, own.Script, line.Split(' ').Append(word).Select(w => $"{w} 100"))
+            .Corrector()
+            .CorrectPhrase(typed, active.Source, [Layouts.English.Source, own.Source],
+                [Layouts.English.Candidate, own.Candidate]);
     }
 
     [Theory]

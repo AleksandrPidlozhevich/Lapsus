@@ -109,7 +109,8 @@ internal static class WordSources
                     layout.LayoutId));
             }
 
-            if (fromInstalled.Count > 0)
+            // Two Latin layouts are the user's whole set; one alone, or none of Latin, may be a missing layout.
+            if (fromInstalled.Count > 0 || (installed.Count > 1 && sourceScript == Script.Latin))
                 return fromInstalled;
         }
 

@@ -211,4 +211,46 @@ public sealed class ArabicCorrectionTests
         return _corrector.CorrectPhrase(
             typed, english, [english, arabic], ToArabic, null, new CorrectionHints(null, true));
     }
+
+    [Theory]
+    [InlineData("مدررسة", "مدرسة")]
+    [InlineData("مدرسسة", "مدرسة")]
+    [InlineData("أأنا", "أنا")]
+    public void A_fixed_word_is_written_as_the_list_writes_it(string typed, string expected)
+    {
+        var spell = new SpellChecker([new DictionarySource("ar", _arPath, Script.Arabic)]);
+
+        Assert.True(spell.TryCorrect(typed, Script.Arabic, out var corrected, out _));
+        Assert.Equal(expected, corrected);
+        Assert.Equal([expected], spell.QuickFixes(typed, "ar", BundledKeyboardMaps.Ar, 8));
+        Assert.Contains(spell.Suggestions(typed, Script.Arabic, 8), s => s.Word == expected);
+    }
+
+    [Fact]
+    public void A_completed_word_keeps_its_last_letter()
+    {
+        var spell = new SpellChecker([new DictionarySource("ar", _arPath, Script.Arabic)]);
+
+        Assert.Equal(["مدرسة"], spell.Completions("مدر", Script.Arabic, 8));
+    }
+
+    [Theory]
+    [InlineData("back")]
+    [InlineData("night")]
+    public void The_line_reads_lam_alef_as_one_key_or_two(string word)
+    {
+        var english = new LayoutSource(Script.Latin, "en", BundledKeyboardMaps.En, "en-US");
+        var arabic = new LayoutSource(Script.Arabic, "ar", BundledKeyboardMaps.Ar, "ar-id");
+        var corrector = new LayoutCorrector(new SpellChecker(
+        [
+            new DictionarySource("en", TestDictionaries.Fixture("en"), Script.Latin),
+            new DictionarySource("ar", TestDictionaries.Fixture("ar"), Script.Arabic)
+        ]));
+
+        var result = corrector.CorrectPhrase(
+            LayoutTranscoder.Transcode(word, BundledKeyboardMaps.En, BundledKeyboardMaps.Ar), arabic, [english, arabic],
+            [.. ToLatin, .. ToArabic], null, new CorrectionHints(Pressed: true));
+
+        Assert.Equal(word, result.Corrected);
+    }
 }

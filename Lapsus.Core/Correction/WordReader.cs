@@ -12,7 +12,7 @@ internal sealed class WordReader
 
     private const double MaxCheapSlipCost = TypoCost.Extra;
 
-    private const double MaxSlipCostToRespell = 1.6;
+    private const double MaxSlipCostToRespell = 1.45;
 
     private const double MinFrequencyToRespell = 0.5;
 

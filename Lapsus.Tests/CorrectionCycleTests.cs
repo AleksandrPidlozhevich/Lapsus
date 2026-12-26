@@ -20,26 +20,45 @@ public sealed class CorrectionCycleTests : IDisposable
             File.Delete(path);
     }
 
-    [Fact]
-    public void Cycling_past_the_last_hypothesis_restores_the_typed_text()
+    public static TheoryData<string, string, string> Scripted => new()
     {
-        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening();
-        backend.Type("ghbdtn");
+        { "ghbdsn", "привіт", "uk-UA" },
+        { "kalhmera", "καλημερα", "el-GR" },
+        { "akuo", "שלום", "he-IL" },
+        { "lvpfh", "مرحبا", "ar-SA" },
+        { "dkssud", "안녕", "ko-KR" }
+    };
 
-        backend.PressHotkey();
-        Assert.Equal("привет", backend.Injected[^1].Text);
-
-        backend.PressHotkey();
-        Assert.Equal("ghbdtn", backend.Injected[^1].Text);
+    private static InstalledLayout Installed(string id)
+    {
+        return new[] { FakeInputBackend.Uk, FakeInputBackend.El, FakeInputBackend.He, FakeInputBackend.Ar, FakeInputBackend.Ko }
+            .Single(l => l.LayoutId == id);
     }
 
-    [Fact]
-    public void A_failed_injection_does_not_switch_the_system_layout()
+    [Theory]
+    [MemberData(nameof(Scripted))]
+    public void Cycling_past_the_last_hypothesis_restores_the_typed_text(string typed, string meant, string layout)
     {
-        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening();
+        var backend = new FakeInputBackend(new ScriptedCorrector(typed, meant)).Listening();
+        backend.InstalledLayouts = [FakeInputBackend.En, Installed(layout)];
+        backend.Type(typed);
+
+        backend.PressHotkey();
+        Assert.Equal(meant, backend.Injected[^1].Text);
+
+        backend.PressHotkey();
+        Assert.Equal(typed, backend.Injected[^1].Text);
+    }
+
+    [Theory]
+    [MemberData(nameof(Scripted))]
+    public void A_failed_injection_does_not_switch_the_system_layout(string typed, string meant, string layout)
+    {
+        var backend = new FakeInputBackend(new ScriptedCorrector(typed, meant)).Listening();
+        backend.InstalledLayouts = [FakeInputBackend.En, Installed(layout)];
         backend.SwitchSystemLayout = true;
         backend.InjectionFails = true;
-        backend.Type("ghbdtn");
+        backend.Type(typed);
 
         backend.PressHotkey();
 
@@ -47,55 +66,61 @@ public sealed class CorrectionCycleTests : IDisposable
         Assert.Empty(backend.LayoutSwitches);
     }
 
-    [Fact]
-    public void Cycling_wraps_around_instead_of_stopping()
+    [Theory]
+    [MemberData(nameof(Scripted))]
+    public void Cycling_wraps_around_instead_of_stopping(string typed, string meant, string layout)
     {
-        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening();
-        backend.Type("ghbdtn");
+        var backend = new FakeInputBackend(new ScriptedCorrector(typed, meant)).Listening();
+        backend.InstalledLayouts = [FakeInputBackend.En, Installed(layout)];
+        backend.Type(typed);
 
         backend.PressHotkey();
-        Assert.Equal("привет", backend.Injected[^1].Text);
+        Assert.Equal(meant, backend.Injected[^1].Text);
 
         backend.PressHotkey();
-        Assert.Equal("ghbdtn", backend.Injected[^1].Text);
+        Assert.Equal(typed, backend.Injected[^1].Text);
 
         backend.PressHotkey();
-        Assert.Equal("привет", backend.Injected[^1].Text);
+        Assert.Equal(meant, backend.Injected[^1].Text);
 
         backend.PressHotkey();
-        Assert.Equal("ghbdtn", backend.Injected[^1].Text);
+        Assert.Equal(typed, backend.Injected[^1].Text);
 
     }
 
-    [Fact]
-    public void Wrapping_does_not_ask_the_brain_again()
+    [Theory]
+    [MemberData(nameof(Scripted))]
+    public void Wrapping_does_not_ask_the_brain_again(string typed, string meant, string layout)
     {
-        var brain = new ScriptedCorrector("ghbdtn", "привет");
+        var brain = new ScriptedCorrector(typed, meant);
         var backend = new FakeInputBackend(brain).Listening();
-        backend.Type("ghbdtn");
+        backend.InstalledLayouts = [FakeInputBackend.En, Installed(layout)];
+        backend.Type(typed);
 
         backend.PressHotkey();
         backend.PressHotkey();
         backend.PressHotkey();
 
         Assert.Equal(1, brain.Calls);
-        Assert.Equal("привет", backend.Injected[^1].Text);
+        Assert.Equal(meant, backend.Injected[^1].Text);
     }
 
-    [Fact]
-    public void Each_press_switches_the_os_layout_in_the_same_circle()
+    [Theory]
+    [MemberData(nameof(Scripted))]
+    public void Each_press_switches_the_os_layout_in_the_same_circle(string typed, string meant, string layout)
     {
-        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening();
-        backend.Type("ghbdtn");
+        var backend = new FakeInputBackend(new ScriptedCorrector(typed, meant)).Listening();
+        backend.InstalledLayouts = [FakeInputBackend.En, Installed(layout)];
+        backend.Type(typed);
 
         backend.PressHotkey();
-        Assert.Equal("uk-UA", backend.LayoutSwitches[^1].Id);
+        Assert.Equal(layout, backend.LayoutSwitches[^1].Id);
 
         backend.PressHotkey();
         Assert.Equal("en-US", backend.LayoutSwitches[^1].Id);
 
         backend.PressHotkey();
-        Assert.Equal("uk-UA", backend.LayoutSwitches[^1].Id);
+        Assert.Equal(layout, backend.LayoutSwitches[^1].Id);
     }
 
     [Fact]

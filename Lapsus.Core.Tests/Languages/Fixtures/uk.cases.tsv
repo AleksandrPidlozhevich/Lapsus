@@ -14,3 +14,10 @@ j,`'rn	об'єкт	pending	apostrophe next to б and є, both on punctuation key
 ghjcnf	проста	ok	a form the list lacks, one slip from one it has (просто): the keys as they stand win
 ішеу	site	ok	і on the s key
 вітання світ	вітання світ	ok	real Ukrainian stays
+oj wt	що це	ok	щ on the o key, a two-letter word
+qjuj	його	ok	plain word
+,enb	бути	ok	б on the comma key at the start
+;bnnz	життя	ok	ж on the ; key at the start
+' xfc	є час	ok	є on the ' key, alone
+це le;t добре	це дуже добре	ok	a word in the middle of a line typed right
+зараз meeting почнеться	зараз meeting почнеться	ok	an English word inside a line typed right stays

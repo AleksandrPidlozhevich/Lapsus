@@ -33,19 +33,21 @@ public sealed class VoiceSettingsTests : IDisposable
     [InlineData(false, "ru,uk,en", SpeechModelCatalog.ParakeetId)]
     [InlineData(true, "ru,uk,en", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "en,he", SpeechModelCatalog.DefaultId)]
-    [InlineData(false, "be,ru", SpeechModelCatalog.BelarusianId)]
-    [InlineData(true, "be,ru", SpeechModelCatalog.BelarusianId)]
+    [InlineData(false, "be,ru", SpeechModelCatalog.GigaAmId)]
+    [InlineData(true, "be,ru", SpeechModelCatalog.GigaAmId)]
     [InlineData(false, "ar,en", SpeechModelCatalog.ArabicId)]
     [InlineData(true, "ar,en", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "en,ar", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "", SpeechModelCatalog.DefaultId)]
-    [InlineData(false, "en", SpeechModelCatalog.ParakeetEnglishId)]
+    [InlineData(false, "en", SpeechModelCatalog.ParakeetId)]
     [InlineData(true, "en", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "he,en", SpeechModelCatalog.HebrewId)]
     [InlineData(true, "he,en", SpeechModelCatalog.HebrewId)]
-    [InlineData(false, "ka,ru,en", SpeechModelCatalog.GeorgianId)]
-    [InlineData(true, "hy,ru", SpeechModelCatalog.ArmenianId)]
-    [InlineData(false, "ru,ka", SpeechModelCatalog.DefaultId)]
+    [InlineData(false, "ka,ru,en", SpeechModelCatalog.GigaAmId)]
+    [InlineData(true, "hy,ru", SpeechModelCatalog.GigaAmId)]
+    [InlineData(false, "ru,ka", SpeechModelCatalog.GigaAmId)]
+    [InlineData(false, "uk,ka", SpeechModelCatalog.DefaultId)]
+    [InlineData(false, "el,en", SpeechModelCatalog.DefaultId)]
     public void Parakeet_is_suggested_only_without_a_GPU_and_for_languages_it_hears(bool gpu, string languages, string expected)
     {
         var model = SpeechModelCatalog.Recommended(gpu, languages.Split(',', StringSplitOptions.RemoveEmptyEntries));
@@ -57,6 +59,8 @@ public sealed class VoiceSettingsTests : IDisposable
     [InlineData(SpeechModelCatalog.GeorgianId, "ru", "", SpeechModelCatalog.GeorgianId)]
     [InlineData(SpeechModelCatalog.GeorgianId, "ru", "whisper-large-v3-turbo-q8", "whisper-large-v3-turbo-q8")]
     [InlineData(SpeechModelCatalog.GeorgianId, "ru", "whisper-large-v3-turbo-q8,parakeet-tdt-v3-int8", "parakeet-tdt-v3-int8")]
+    [InlineData("whisper-large-v3-turbo-q8", "ka", "fastconformer-ka,gigaam-multilingual-v2-int8", SpeechModelCatalog.GigaAmId)]
+    [InlineData(SpeechModelCatalog.GigaAmId, "uk", "whisper-large-v3-turbo-q8", "whisper-large-v3-turbo-q8")]
     [InlineData(SpeechModelCatalog.GeorgianId, "ka", "parakeet-tdt-v3-int8", SpeechModelCatalog.GeorgianId)]
     [InlineData("whisper-large-v3-turbo-q8", "ka", SpeechModelCatalog.GeorgianId, SpeechModelCatalog.GeorgianId)]
     [InlineData("whisper-large-v3-turbo-q8", "ru", SpeechModelCatalog.GeorgianId, "whisper-large-v3-turbo-q8")]
@@ -81,7 +85,7 @@ public sealed class VoiceSettingsTests : IDisposable
 
         var row = Assert.Single(voice.LayoutModels);
         Assert.StartsWith("ქართული", row.Text);
-        Assert.Contains(SpeechModelCatalog.Find(SpeechModelCatalog.GeorgianId)!.DisplayName, row.Text);
+        Assert.Contains(SpeechModelCatalog.Find(SpeechModelCatalog.GigaAmId)!.DisplayName, row.Text);
         Assert.NotNull(row.Download);
     }
 
@@ -115,6 +119,39 @@ public sealed class VoiceSettingsTests : IDisposable
 
         Assert.Equal(SpeechModelCatalog.ParakeetId, _settings.SpeechModelId);
         Assert.Equal(SpeechModelCatalog.ParakeetId, Voice().SelectedModel?.Model.Id);
+    }
+
+    [Theory]
+    [InlineData(true, SpeechModelCatalog.ParakeetV3Id)]
+    [InlineData(false, SpeechModelCatalog.ParakeetId)]
+    public void A_replaced_model_is_offered_only_while_it_is_still_on_disk(bool onDisk, string expected)
+    {
+        var speech = new SpeechModelStore(directory: Path.Combine(_dir, "speech"));
+        void Install(string id)
+        {
+            var model = SpeechModelCatalog.Find(id)!;
+            foreach (var (path, size) in model.Files.Select(f => (Path.Combine(speech.FolderFor(model), f.Path), f.Size)))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                using var file = File.Create(path);
+                file.SetLength(size);
+            }
+        }
+        Install(onDisk ? SpeechModelCatalog.ParakeetV3Id : SpeechModelCatalog.GeorgianId);
+        _settings.SpeechModelId = SpeechModelCatalog.ParakeetV3Id;
+
+        var voice = new VoiceViewModel(_settings, _store, speech, true, _ => { }, () => { }, () => Task.CompletedTask,
+            recommend: _ => SpeechModelCatalog.Default);
+
+        Assert.Equal(expected, voice.SelectedModel?.Model.Id);
+        Assert.Equal(onDisk, voice.ModelOptions.Any(o => o.Model.Id == SpeechModelCatalog.ParakeetV3Id));
+    }
+
+    [Fact]
+    public void Every_replaced_model_names_a_current_one()
+    {
+        foreach (var old in SpeechModelCatalog.Available.Where(m => m.ReplacedBy is not null))
+            Assert.Null(SpeechModelCatalog.Find(old.ReplacedBy)!.ReplacedBy);
     }
 
     [Fact]

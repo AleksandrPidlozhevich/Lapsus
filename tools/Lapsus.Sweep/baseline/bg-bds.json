@@ -5,55 +5,55 @@
   "TargetWords": 48407,
   "Metrics": {
     "Rule B — a whole Bulgarian line typed on the English layout · lines recovered in full · without": {
-      "Value": 0.1003,
+      "Value": 0.9902,
       "Better": "Higher"
     },
     "Rule B — a whole Bulgarian line typed on the English layout · lines recovered in full · with": {
-      "Value": 0.969,
+      "Value": 0.9914,
       "Better": "Higher"
     },
     "Rule B — a whole Bulgarian line typed on the English layout · words recovered · without": {
-      "Value": 0.6948,
+      "Value": 0.9985,
       "Better": "Higher"
     },
     "Rule B — a whole Bulgarian line typed on the English layout · words recovered · with": {
-      "Value": 0.9944,
+      "Value": 0.9987,
       "Better": "Higher"
     },
     "Rule B — the same Bulgarian line with a comma inside and a full stop at the end · lines recovered in full, punctuation kept · without": {
-      "Value": 0.1006,
+      "Value": 0.8494,
       "Better": "Higher"
     },
     "Rule B — the same Bulgarian line with a comma inside and a full stop at the end · lines recovered in full, punctuation kept · with": {
-      "Value": 0.6997,
+      "Value": 0.9613,
       "Better": "Higher"
     },
     "Rule B — the same Bulgarian line with a comma inside and a full stop at the end · the comma survived as a comma · without": {
-      "Value": 0.8628,
+      "Value": 0.9978,
       "Better": "Higher"
     },
     "Rule B — the same Bulgarian line with a comma inside and a full stop at the end · the comma survived as a comma · with": {
-      "Value": 0.8627,
+      "Value": 0.9977,
       "Better": "Higher"
     },
     "Rule B — English words standing beside two wrong-layout Bulgarian ones · English words pulled into Cyrillic · without": {
-      "Value": 0.0002,
+      "Value": 0.0005,
       "Better": "Lower"
     },
     "Rule B — English words standing beside two wrong-layout Bulgarian ones · English words pulled into Cyrillic · with": {
-      "Value": 0.0007,
+      "Value": 0.0005,
       "Better": "Lower"
     },
     "Rule A — one out-of-vocabulary word inside a correct English line · pulled across into Cyrillic · without": {
-      "Value": 0.0154,
+      "Value": 0.0124,
       "Better": "Lower"
     },
     "Rule A — one out-of-vocabulary word inside a correct English line · pulled across into Cyrillic · with": {
-      "Value": 0.0074,
+      "Value": 0.0075,
       "Better": "Lower"
     },
     "Rule A — one out-of-vocabulary word inside a correct English line · spell-fixed in place, still English": {
-      "Value": 0.3124,
+      "Value": 0.2348,
       "Better": "Either"
     },
     "Rule A — one out-of-vocabulary word inside a correct English line · control: known word left alone · without": {
@@ -65,7 +65,7 @@
       "Better": "Higher"
     },
     "Rule A — one out-of-vocabulary English word inside a correct Bulgarian line · pulled across into Cyrillic · without": {
-      "Value": 0.0162,
+      "Value": 0.0145,
       "Better": "Lower"
     },
     "Rule A — one out-of-vocabulary English word inside a correct Bulgarian line · pulled across into Cyrillic · with": {
@@ -73,7 +73,7 @@
       "Better": "Lower"
     },
     "Rule A — one out-of-vocabulary English word inside a correct Bulgarian line · spell-fixed in place, still English · without": {
-      "Value": 0.3062,
+      "Value": 0.2084,
       "Better": "Either"
     },
     "Rule A — one out-of-vocabulary English word inside a correct Bulgarian line · spell-fixed in place, still English · with": {
@@ -81,67 +81,67 @@
       "Better": "Either"
     },
     "Rule A — a typo'd word inside a wholly wrong-layout Bulgarian line · typo'd word still crossed into Cyrillic · without": {
-      "Value": 0.523,
+      "Value": 0.5372,
       "Better": "Higher"
     },
     "Rule A — a typo'd word inside a wholly wrong-layout Bulgarian line · typo'd word still crossed into Cyrillic · with": {
-      "Value": 0.5294,
+      "Value": 0.5404,
       "Better": "Higher"
     },
     "Rule A — a typo'd word inside a wholly wrong-layout Bulgarian line · and came back as the word that was meant · without": {
-      "Value": 0.1688,
+      "Value": 0.2128,
       "Better": "Higher"
     },
     "Rule A — a typo'd word inside a wholly wrong-layout Bulgarian line · and came back as the word that was meant · with": {
-      "Value": 0.1686,
+      "Value": 0.2128,
       "Better": "Higher"
     },
     "Rule C — where the OS layout is asked to go · wrong-layout line asks for Bulgarian · without": {
-      "Value": 0.8918,
+      "Value": 1,
       "Better": "Higher"
     },
     "Rule C — where the OS layout is asked to go · wrong-layout line asks for Bulgarian · with": {
-      "Value": 0.9986,
+      "Value": 1,
       "Better": "Higher"
     },
     "Rule C — where the OS layout is asked to go · line finished in English does not ask for Bulgarian · without": {
-      "Value": 1,
+      "Value": 0.9998,
       "Better": "Higher"
     },
     "Rule C — where the OS layout is asked to go · line finished in English does not ask for Bulgarian · with": {
-      "Value": 1,
+      "Value": 0.9998,
       "Better": "Higher"
     },
     "Rule D — an English typo stays English · typo alone crossed into Cyrillic": {
-      "Value": 0.0163,
+      "Value": 0.019,
       "Better": "Lower"
     },
     "Rule D — an English typo stays English · typo alone fixed back to its word": {
-      "Value": 0.6381,
+      "Value": 0.705,
       "Better": "Higher"
     },
     "Rule D — an English typo stays English · typo in an English line crossed into Cyrillic · without": {
-      "Value": 0.0163,
+      "Value": 0.0039,
       "Better": "Lower"
     },
     "Rule D — an English typo stays English · typo in an English line crossed into Cyrillic · with": {
-      "Value": 0.0008,
+      "Value": 0.0004,
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · wrong-layout Bulgarian words recovered · alone": {
-      "Value": 0.5923,
+      "Value": 0.5937,
       "Better": "Higher"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · wrong-layout Bulgarian words recovered · keys only": {
-      "Value": 0.5923,
+      "Value": 0.5967,
       "Better": "Higher"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · wrong-layout Bulgarian words recovered · sticky": {
-      "Value": 0.8732,
+      "Value": 0.8719,
       "Better": "Higher"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · wrong-layout Bulgarian words recovered · sticky keys only": {
-      "Value": 0.8732,
+      "Value": 0.8746,
       "Better": "Higher"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · correct English words changed · alone": {
@@ -149,7 +149,7 @@
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · correct English words changed · keys only": {
-      "Value": 0,
+      "Value": 0.0001,
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · correct English words changed · sticky": {
@@ -157,23 +157,23 @@
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · correct English words changed · sticky keys only": {
-      "Value": 0,
+      "Value": 0.0001,
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · English typo at line end crossed into Cyrillic · alone": {
-      "Value": 0.0256,
+      "Value": 0,
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · English typo at line end crossed into Cyrillic · keys only": {
-      "Value": 0.0252,
+      "Value": 0.0095,
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · English typo at line end crossed into Cyrillic · sticky": {
-      "Value": 0.0256,
+      "Value": 0,
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · English typo at line end crossed into Cyrillic · sticky keys only": {
-      "Value": 0.0252,
+      "Value": 0.0095,
       "Better": "Lower"
     },
     "Rule E — auto-after-space, word by word (alone → keys only → sticky → sticky keys only) · two-letter chunks English does not use, sent to Cyrillic (264 of 676)": {
@@ -185,19 +185,19 @@
       "Better": "Higher"
     },
     "Rule F — a wrong-layout Bulgarian word the list does not have · the word ending a line of its language, recovered": {
-      "Value": 0.799,
+      "Value": 0.7966,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed back to the meant word": {
-      "Value": 0.9025,
+      "Value": 0.9264,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · changed into another word": {
-      "Value": 0.0589,
+      "Value": 0.0438,
       "Better": "Lower"
     },
     "Rule G — a Bulgarian word with one typo, on its own · crossed into another layout": {
-      "Value": 0.0386,
+      "Value": 0.0297,
       "Better": "Lower"
     },
     "Rule G — a Bulgarian word with one typo, on its own · left as typed": {
@@ -205,15 +205,15 @@
       "Better": "Either"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by slip · neighbour": {
-      "Value": 0.9542,
+      "Value": 0.9596,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by slip · swapped": {
-      "Value": 0.8712,
+      "Value": 0.9141,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by slip · dropped": {
-      "Value": 0.6799,
+      "Value": 0.7535,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by slip · extra": {
@@ -221,31 +221,31 @@
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by slip · doubled": {
-      "Value": 0.9925,
+      "Value": 0.995,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by word length · 4": {
-      "Value": 0.7859,
+      "Value": 0.8287,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by word length · 5-6": {
-      "Value": 0.912,
+      "Value": 0.934,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by word length · 7-9": {
-      "Value": 0.956,
+      "Value": 0.9725,
       "Better": "Higher"
     },
     "Rule G — a Bulgarian word with one typo, on its own · fixed, by word length · 10+": {
-      "Value": 0.9818,
+      "Value": 0.9909,
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed back to the meant word": {
-      "Value": 0.9174,
+      "Value": 0.9396,
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · changed into another word": {
-      "Value": 0.0715,
+      "Value": 0.0456,
       "Better": "Lower"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · crossed into another layout": {
@@ -253,7 +253,7 @@
       "Better": "Lower"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · left as typed": {
-      "Value": 0.0111,
+      "Value": 0.0148,
       "Better": "Either"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed, by slip · neighbour": {
@@ -265,7 +265,7 @@
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed, by slip · dropped": {
-      "Value": 0.7372,
+      "Value": 0.859,
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed, by slip · extra": {
@@ -273,7 +273,7 @@
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed, by slip · doubled": {
-      "Value": 0.9819,
+      "Value": 0.9759,
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed, by word length · 4": {
@@ -281,11 +281,11 @@
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed, by word length · 5-6": {
-      "Value": 0.9091,
+      "Value": 0.9455,
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed, by word length · 7-9": {
-      "Value": 0.9432,
+      "Value": 0.9583,
       "Better": "Higher"
     },
     "Rule G — a typo inside a natural Bulgarian sentence · fixed, by word length · 10+": {

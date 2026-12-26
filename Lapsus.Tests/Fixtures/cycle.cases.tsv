@@ -104,3 +104,43 @@ bg en	изпрати ми {bg:file}	ok	English at the end of a Bulgarian line
 bg en	имаме проблем със {bg:server}	ok	English after a three-letter preposition
 ka en	გვაქვს პრობლემა {ka:server}	ok	English at the end of a Georgian line
 ar en	لدينا مشكلة مع {ar:server}	ok	English at the end of an Arabic line
+
+# --- The same slips in the languages above, and in Korean and Macedonian -----------------------------------------
+he en	{en:אני רוצה לדבר}	ok	the whole line on the wrong layout, three words
+he en	אני {en:יודע} מה זה	ok	a word in the middle, short words around it
+he en	{en:תודה}, הכל בסדר	ok	the first word on the wrong layout, a real comma
+he en	הוא אמר {en:לא עכשיו}	ok	two words at the end
+he en	בוא {he:here} עכשיו	first	an English word on the Hebrew layout in the middle — fails: "here" types יקרק, one letter from יקרה, and the typo fix wins; the second press gives "here"
+ar en	{en:ماذا تريد أن تفعل}	ok	the whole line on the wrong layout
+ar en	هل {en:أنت} بخير	ok	a word in the middle
+ar en	{en:شكرا} على كل شيء	ok	the first word on the wrong layout, a lone hamza after it
+ar en	لا أعرف {en:ماذا أقول}	ok	two words at the end, lam-alef typed right
+ar en	هذا {ar:good} جدا	ok	an English word on the Arabic layout in the middle
+ko en	{en:지금 어디 있어}	ok	the whole line on the wrong layout
+ko en	{en:안녕하세요}, 고마워요	ok	the first word on the wrong layout, a real comma
+ko en	내가 {en:정말} 미안해	ok	a word in the middle
+ko en	우리는 {en:지금 여기} 있어요	ok	two words in the middle
+ko en	사람이 {en:많이} 있어	ok	a syllable closed by two consonants
+ko en	지금 {ko:meeting} 있어요	ok	an English word on the Korean layout in the middle
+ko en	좋은 {ko:idea}	ok	an English word at the end
+mk en	{en:добар ден}	ok	the whole line on the wrong layout
+mk en	ова е {en:многу} добро	ok	a word in the middle
+mk en	{en:благодарам}, добро	ok	the first word on the wrong layout, a real comma
+mk en	{en:што правиш} сега	ok	two words, ш on the [ key
+mk en	имаме {mk:meeting} утре	ok	an English word on the Macedonian layout in the middle
+ka en	ეს {en:ძალიან} კარგი	ok	a word in the middle, ძ on a shifted key
+ka en	{en:დღეს} არის ახალი	ok	the first word on the wrong layout
+ka en	რა არის {ka:meeting} დღეს	ok	an English word on the Georgian layout in the middle
+hy en	սա {en:շատ} լավ է	ok	a word in the middle, շ on the backslash key
+hy en	{en:այսօր} շատ լավ է	ok	the first word on the wrong layout
+hy en	այսօր {hy:meeting} կա	ok	an English word on the Armenian layout in the middle
+el en	αυτό είναι {en:πολύ} καλό	ok	a word in the middle, the accent on its last letter
+el en	{en:ευχαριστώ}, εντάξει	ok	the first word on the wrong layout, a real comma
+el en	δεν ξέρω {en:τι θέλεις}	ok	two words at the end
+el en	είναι πολύ {el:good}	ok	an English word on the Greek layout at the end
+be en	яна {en:будзе} сёння	ok	a word in the middle
+be en	{en:што гэта} такое	ok	two words at the start, э on the ' key
+be en	гэта вельмі {be:good}	ok	an English word on the Belarusian layout at the end
+bg en	искам {en:още} време	ok	a word in the middle, щ on the ] key
+bg en	{en:благодаря}, добре	ok	the first word on the wrong layout, a real comma
+bg en	това е {bg:good} време	ok	an English word on the Bulgarian layout in the middle

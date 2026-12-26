@@ -45,9 +45,13 @@ public sealed class LlamaTranslator(
     private Timer? _idle;
     private long _lastUse;
 
+    public bool IsLoaded => _weights is not null;
+
     public event Action<bool>? Working;
 
     public event Action<string>? Translated;
+
+    public event Action? UnloadedIdle;
 
     public Task<string?> TranslateAsync(string text, string? app = null, CancellationToken cancellationToken = default)
     {
@@ -145,13 +149,15 @@ public sealed class LlamaTranslator(
             return;
         try
         {
-            if (IdleTooLong())
-                Free();
+            if (!IdleTooLong())
+                return;
+            Free();
         }
         finally
         {
             _gate.Release();
         }
+        UnloadedIdle?.Invoke();
     }
 
     private async Task<string> RunAsync(string prompt, CancellationToken cancellationToken)

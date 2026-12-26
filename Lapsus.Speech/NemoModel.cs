@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using Lapsus.Core.Speech;
 using Lapsus.Core.Spelling;
 using System.Text.RegularExpressions;
@@ -27,19 +28,19 @@ internal abstract partial class NemoModel : IDisposable
     protected readonly string[] Vocab;
     protected readonly int Blank;
 
-    protected NemoModel(string dir, InferenceSession encoder, SessionOptions options)
+    protected NemoModel(string dir, InferenceSession encoder, SessionOptions options, string vocab = "vocab.txt")
     {
         Encoder = encoder;
-        Vocab = ReadVocab(Path.Combine(dir, "vocab.txt"));
+        Vocab = ReadVocab(Path.Combine(dir, vocab));
         Blank = Array.IndexOf(Vocab, "<blk>");
         if (Blank < 0)
             throw new InvalidDataException("vocab.txt has no <blk> token.");
 
-        // 128 bands for the Parakeets (nemo128.onnx in their folder), 80 for the CTCs (nemo80.onnx beside the app).
         var bands = Encoder.InputMetadata["audio_signal"].Dimensions[1];
-        var features = Path.Combine(dir, $"nemo{bands}.onnx");
+        var name = bands == 64 ? "gigaam_v4.onnx" : $"nemo{bands}.onnx";
+        var features = Path.Combine(dir, name);
         _features = new InferenceSession(
-            File.Exists(features) ? features : Path.Combine(AppContext.BaseDirectory, $"nemo{bands}.onnx"), options);
+            File.Exists(features) ? features : Path.Combine(AppContext.BaseDirectory, name), options);
         var vad = Path.Combine(dir, "silero_vad.onnx");
         if (File.Exists(vad))
             _vad = new SileroVad(vad, options);
@@ -48,6 +49,8 @@ internal abstract partial class NemoModel : IDisposable
     public static NemoModel Load(string dir, int threads)
     {
         using var options = CpuOptions(threads);
+        if (File.Exists(Model(dir, GigaAmModel.EncoderName)))
+            return new GigaAmModel(dir, new InferenceSession(Model(dir, GigaAmModel.EncoderName), options), options);
         return File.Exists(Model(dir, "model"))
             ? new CtcModel(dir, new InferenceSession(Model(dir, "model"), options), options)
             : new TdtModel(dir, new InferenceSession(Model(dir, "encoder-model"), options), options);
@@ -73,6 +76,7 @@ internal abstract partial class NemoModel : IDisposable
         [
             NamedOnnxValue.CreateFromTensor("audio_signal", Output(featureOut, "features")),
             NamedOnnxValue.CreateFromTensor("length", Output<long>(featureOut, "features_lens")),
+            .. LanguageInput(language),
         ]);
         if (cancel.IsCancellationRequested)
             return null;
@@ -82,6 +86,8 @@ internal abstract partial class NemoModel : IDisposable
             bias is { IsEmpty: false } ? bias : null, cancel);
         return tokens is null ? null : Detokenize(tokens.Select(t => Vocab[t]));
     }
+
+    protected virtual IEnumerable<NamedOnnxValue> LanguageInput(string language) => [];
 
     private bool[]? Foreign(string language)
     {
@@ -124,7 +130,9 @@ internal abstract partial class NemoModel : IDisposable
     // Greedy TDT decoding as onnx-asr does it: a blank or a jump moves on, and a frame emits at most
     // MaxTokensPerFrame tokens so a confused joint cannot stall. joint(frame, lastToken) returns the token and the
     // jump; accept(token) is called for each token kept, so the caller can advance the decoder state only then.
-    internal static List<int> DecodeTdt(int frames, int blank, Func<int, int, (int Token, int Skip)> joint, Action<int> accept)
+    internal static List<int> DecodeTdt(
+        int frames, int blank, Func<int, int, (int Token, int Skip)> joint, Action<int> accept,
+        int maxPerFrame = MaxTokensPerFrame)
     {
         var tokens = new List<int>();
         int t = 0, emitted = 0;
@@ -143,7 +151,7 @@ internal abstract partial class NemoModel : IDisposable
                 t += skip;
                 emitted = 0;
             }
-            else if (token == blank || emitted == MaxTokensPerFrame)
+            else if (token == blank || emitted == maxPerFrame)
             {
                 t++;
                 emitted = 0;
@@ -374,6 +382,98 @@ internal sealed class TdtModel : NemoModel
         foreach (var owned in _owned)
             owned.Dispose();
         _run.Dispose();
+        _joint.Dispose();
+        base.Dispose();
+    }
+}
+
+internal sealed class GigaAmModel : NemoModel
+{
+    public const string EncoderName = "multilingual_v2_rnnt_encoder";
+    private const string Head = "multilingual_v2_rnnt_e2e";
+    private const int StateSize = 320;
+    private const int LanguageSlots = 32;
+    private const int TokensPerFrame = 3;
+
+    private readonly InferenceSession _decoder;
+    private readonly InferenceSession _joint;
+    private readonly Dictionary<string, int> _slots;
+
+    public GigaAmModel(string dir, InferenceSession encoder, SessionOptions options)
+        : base(dir, encoder, options, $"{Head}_vocab.txt")
+    {
+        _decoder = new InferenceSession(Model(dir, $"{Head}_decoder"), options);
+        _joint = new InferenceSession(Model(dir, $"{Head}_joint"), options);
+        using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "config.json")));
+        _slots = config.RootElement.GetProperty("language_slots").EnumerateObject()
+            .ToDictionary(s => s.Name, s => s.Value.GetInt32());
+    }
+
+    protected override IEnumerable<NamedOnnxValue> LanguageInput(string language)
+    {
+        var slots = new DenseTensor<float>([1, LanguageSlots]);
+        slots[0, _slots.GetValueOrDefault(language, _slots["auto"])] = 1;
+        return [NamedOnnxValue.CreateFromTensor("language_vector", slots)];
+    }
+
+    protected override List<int>? Decode(
+        IReadOnlyCollection<DisposableNamedOnnxValue> encoderOut, long featureFrames, bool[]? foreign,
+        GlossaryBias? bias, CancellationToken cancel)
+    {
+        var encoded = Output(encoderOut, "encoded");
+        var (width, stride) = (encoded.Dimensions[1], encoded.Dimensions[2]);
+        var frames = Math.Min(Output<int>(encoderOut, "encoded_len")[0], stride);
+        var frame = new DenseTensor<float>([1, width, 1]);
+        var (h, c) = (new DenseTensor<float>([1, 1, StateSize]), new DenseTensor<float>([1, 1, StateSize]));
+        DenseTensor<float> predicted = null!;
+        var cancelled = false;
+
+        void Predict(int token)
+        {
+            using var output = _decoder.Run(
+            [
+                NamedOnnxValue.CreateFromTensor("x", new DenseTensor<long>(new long[] { token }, [1, 1])),
+                NamedOnnxValue.CreateFromTensor("h.1", h),
+                NamedOnnxValue.CreateFromTensor("c.1", c),
+            ]);
+            predicted = new DenseTensor<float>(Output(output, "dec").ToArray(), [1, StateSize, 1]);
+            h = (DenseTensor<float>)Output(output, "h").Clone();
+            c = (DenseTensor<float>)Output(output, "c").Clone();
+        }
+
+        (int, int) Joint(int t, int last)
+        {
+            if (cancel.IsCancellationRequested)
+            {
+                cancelled = true;
+                return (Blank, frames);
+            }
+            var source = encoded.Buffer.Span;
+            for (var d = 0; d < width; d++)
+                frame.Buffer.Span[d] = source[d * stride + t];
+            using var output = _joint.Run(
+            [
+                NamedOnnxValue.CreateFromTensor("enc", frame),
+                NamedOnnxValue.CreateFromTensor("dec", predicted),
+            ]);
+            var logits = Output(output, "joint").Buffer.Span;
+            bias?.Apply(logits, foreign, ForeignPenalty);
+            return (ArgMax(logits, foreign, ForeignPenalty), 0);
+        }
+
+        bias?.Reset();
+        Predict(Blank);
+        var tokens = DecodeTdt(frames, Blank, Joint, token =>
+        {
+            Predict(token);
+            bias?.Accept(token);
+        }, TokensPerFrame);
+        return cancelled ? null : tokens;
+    }
+
+    public override void Dispose()
+    {
+        _decoder.Dispose();
         _joint.Dispose();
         base.Dispose();
     }

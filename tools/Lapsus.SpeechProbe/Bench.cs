@@ -17,7 +17,7 @@ internal static class Bench
     private static readonly Dictionary<string, string> Configs = new()
     {
         ["ru"] = "ru_ru", ["uk"] = "uk_ua", ["en"] = "en_us", ["he"] = "he_il", ["ka"] = "ka_ge", ["hy"] = "hy_am",
-        ["de"] = "de_de", ["pl"] = "pl_pl", ["be"] = "be_by", ["bg"] = "bg_bg", ["ar"] = "ar_eg", ["ko"] = "ko_kr",
+        ["de"] = "de_de", ["pl"] = "pl_pl", ["be"] = "be_by", ["bg"] = "bg_bg", ["ar"] = "ar_eg", ["ko"] = "ko_kr", ["el"] = "el_gr",
     };
 
     private static readonly string Here = Path.Combine(FindRepo(), "tools", "Lapsus.SpeechProbe", "bench");

@@ -53,3 +53,10 @@ ru	экран	ru.cases.tsv
 ru	поезжай	ru.cases.tsv
 uk	їжа	mixed.cases.tsv
 ru	слушаю	mixed.cases.tsv: "я слушаю" typed right
+#
+# Everyday words the lists of the smaller languages, built from news, keep below the cut
+be	ну	mixed.cases.tsv: interjection that reads "ye"
+be	дзякуй	mixed.cases.tsv
+ka	სად	mixed.cases.tsv: reads "sad"
+ka	ამბავი	ka.cases.tsv
+hy	այո	mixed.cases.tsv

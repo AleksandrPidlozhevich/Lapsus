@@ -96,4 +96,27 @@ public sealed class SameScriptLayoutTests
     {
         Assert.Equal(expected, LayoutTranscoder.HasMistypedLetterKey(text, Script.Latin, _us, _germanQwertz));
     }
+
+    [Fact]
+    public void The_hotkey_never_crosses_into_a_script_where_every_layout_is_latin()
+    {
+        var english = new LayoutSource(Script.Latin, "en", BundledKeyboardMaps.En, "en-US");
+        var finnish = new LayoutSource(Script.Latin, "fi", new KeyboardMap(BundledKeyboardMaps.CreateEnSlots()), "fi-FI");
+        var corrector = new LayoutCorrector(new SpellChecker(
+        [
+            new DictionarySource("en", TestDictionaries.Fixture("en"), Script.Latin),
+            new DictionarySource("fi", TestDictionaries.Fixture("fi"), Script.Latin)
+        ]));
+
+        foreach (var word in new[] { "asukasluku", "koiralaumat", "olympiakomitean" })
+        {
+            var result = corrector.CorrectPhrase(word, finnish, [english, finnish],
+            [
+                new LayoutCandidate(Script.Latin, KeyboardLayout.En, english.Map, "en", "en-US"),
+                new LayoutCandidate(Script.Latin, null, finnish.Map, "fi", "fi-FI")
+            ], null, new CorrectionHints(Pressed: true));
+
+            Assert.Equal(Script.Latin, Scripts.Dominant(result.Corrected));
+        }
+    }
 }

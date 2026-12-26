@@ -6,11 +6,8 @@ namespace Lapsus.Core.Tests.Correction;
 
 public sealed class CapsSlipTests
 {
-    private static readonly List<LayoutCandidate> ToCyrillic =
-        [new(Script.Cyrillic, KeyboardLayout.Uk, BundledKeyboardMaps.Uk, "uk")];
-
-    private static readonly List<LayoutCandidate> ToLatin =
-        [new(Script.Latin, KeyboardLayout.En, BundledKeyboardMaps.En, "en")];
+    private static readonly List<LayoutCandidate> ToGreek =
+        [new(Script.Greek, KeyboardLayout.El, BundledKeyboardMaps.El, "el")];
 
     private readonly LayoutCorrector _corrector = Corrector(new WordExceptions());
 
@@ -21,20 +18,15 @@ public sealed class CapsSlipTests
             [
                 new DictionarySource("en", TestDictionaries.List(
                     "en", "hello 900", "world 800", "the 700", "how 600", "are 500", "you 400", "ids 300"), Script.Latin),
-                new DictionarySource("uk", TestDictionaries.List(
-                    "uk", "привіт 900", "світ 800", "як 700", "справи 600"), Script.Cyrillic)
+                new DictionarySource("el", TestDictionaries.List(
+                    "el", "ευχαριστω 900", "κοσμε 800", "καλα 700"), Script.Greek)
             ]),
             exceptions: exceptions);
     }
 
     private string Latin(string typed)
     {
-        return _corrector.CorrectPhrase(typed, Script.Latin, BundledKeyboardMaps.En, ToCyrillic).Corrected;
-    }
-
-    private string Cyrillic(string typed)
-    {
-        return _corrector.CorrectPhrase(typed, Script.Cyrillic, BundledKeyboardMaps.Uk, ToLatin).Corrected;
+        return _corrector.CorrectPhrase(typed, Script.Latin, BundledKeyboardMaps.En, ToGreek).Corrected;
     }
 
     [Theory]
@@ -47,20 +39,40 @@ public sealed class CapsSlipTests
         Assert.Equal(expected, Latin(typed));
     }
 
-    [Theory]
-    [InlineData("пРИВІТ", "Привіт")]
-    [InlineData("пРИВІТ, ЯК СПРАВИ", "Привіт, як справи")]
-    public void Caps_lock_is_undone_in_cyrillic_too(string typed, string expected)
+    public static TheoryData<string, string, string> CasedLines => new()
     {
-        Assert.Equal(expected, Cyrillic(typed));
-    }
+        { "uk", "привіт", "як справи" },
+        { "ru", "привет", "как дела" },
+        { "be", "прывітанне", "як справы" },
+        { "bg", "здравей", "как вървят" },
+        { "mk", "здраво", "како одат" },
+        { "el", "ευχαριστω", "τι κανεις" },
+        { "hy", "կատակ", "ինչպես լավ" }
+    };
 
     [Theory]
-    [InlineData("gHBDSN", "Привіт")]
-    [InlineData("GHbdsn", "Привіт")]
-    public void A_slip_on_the_wrong_layout_is_put_right_together_with_the_layout(string typed, string expected)
+    [MemberData(nameof(CasedLines))]
+    public void A_slip_is_undone_in_every_cased_script_on_the_right_layout_and_on_the_wrong_one(
+        string key, string word, string rest)
     {
-        Assert.Equal(expected, Latin(typed));
+        var own = Layouts.Find(key);
+        var corrector = new TestDictionaries()
+            .With("en", Script.Latin, "hello 900", "world 800")
+            .With(own.Code, own.Script, $"{word} {rest}".Split(' ').Select(w => $"{w} 900"))
+            .Corrector();
+        var title = char.ToUpperInvariant(word[0]) + word[1..];
+        var capsLock = word[0] + word[1..].ToUpperInvariant();
+        var secondCapital = word[..2].ToUpperInvariant() + word[2..];
+
+        Assert.Equal(title, Correct(capsLock, own));
+        Assert.Equal($"{title}, {rest}", Correct($"{capsLock}, {rest.ToUpperInvariant()}", own));
+        Assert.Equal(title, Correct(secondCapital, own));
+        Assert.Equal(title, Correct(own.TypedOn(Layouts.English, capsLock), Layouts.English));
+        Assert.Equal(title, Correct(own.TypedOn(Layouts.English, secondCapital), Layouts.English));
+        Assert.True(AutoCorrectPolicy.IsEligible(capsLock));
+
+        string Correct(string typed, TestLayout active) => corrector.CorrectPhrase(typed, active.Source,
+            [Layouts.English.Source, own.Source], [Layouts.English.Candidate, own.Candidate]).Corrected;
     }
 
     [Theory]
@@ -83,7 +95,7 @@ public sealed class CapsSlipTests
     [InlineData("iPhone")]
     public void Names_acronyms_and_shouting_are_not_slips(string typed)
     {
-        var result = _corrector.CorrectPhrase(typed, Script.Latin, BundledKeyboardMaps.En, ToCyrillic);
+        var result = _corrector.CorrectPhrase(typed, Script.Latin, BundledKeyboardMaps.En, ToGreek);
 
         Assert.False(result.Changed);
         Assert.Equal(typed, result.Corrected);
@@ -94,8 +106,8 @@ public sealed class CapsSlipTests
     {
         var corrector = Corrector(new WordExceptions(["hELLO", "HEllo"]));
 
-        Assert.Equal("hELLO", corrector.CorrectPhrase("hELLO", Script.Latin, BundledKeyboardMaps.En, ToCyrillic).Corrected);
-        Assert.Equal("HEllo", corrector.CorrectPhrase("HEllo", Script.Latin, BundledKeyboardMaps.En, ToCyrillic).Corrected);
+        Assert.Equal("hELLO", corrector.CorrectPhrase("hELLO", Script.Latin, BundledKeyboardMaps.En, ToGreek).Corrected);
+        Assert.Equal("HEllo", corrector.CorrectPhrase("HEllo", Script.Latin, BundledKeyboardMaps.En, ToGreek).Corrected);
     }
 
     [Theory]
@@ -105,7 +117,7 @@ public sealed class CapsSlipTests
     {
         var source = new LayoutSource(Script.Latin, "en", BundledKeyboardMaps.En, "en");
         var result = _corrector.CorrectPhrase(
-            typed, source, [source], ToCyrillic, null, new CorrectionHints(KeysOnly: true));
+            typed, source, [source], ToGreek, null, new CorrectionHints(KeysOnly: true));
 
         Assert.False(result.Changed);
     }
@@ -113,7 +125,6 @@ public sealed class CapsSlipTests
     [Theory]
     [InlineData("hELLO", true)]
     [InlineData("HEllo", true)]
-    [InlineData("пРИВІТ", true)]
     [InlineData("myVar", false)]
     [InlineData("iPhone", false)]
     [InlineData("iOS", false)]

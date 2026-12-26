@@ -260,9 +260,9 @@ public class DictationSessionTests
             })
         };
         rig.Engine.CanStream = true;
-        rig.Engine.Answers.Enqueue("Привет, как");
-        rig.Engine.Answers.Enqueue("Привет, как дела");
-        rig.Engine.Answers.Enqueue("Привет, как дела у тебя?");
+        rig.Engine.Answers.Enqueue("Γεια σου, τι");
+        rig.Engine.Answers.Enqueue("Γεια σου, τι κάνεις");
+        rig.Engine.Answers.Enqueue("Γεια σου, τι κάνεις σήμερα;");
         rig.Host.DictationTranslates = true;
 
         rig.Host.PressHotkey();
@@ -274,7 +274,7 @@ public class DictationSessionTests
         rig.Host.PressHotkey();
         await rig.Session.Pending!;
 
-        Assert.Equal(["EN[Привет, как дела у тебя?]"], rig.Host.Typed);
+        Assert.Equal(["EN[Γεια σου, τι κάνεις σήμερα;]"], rig.Host.Typed);
         Assert.Equal("translating", shown);
     }
 
@@ -339,21 +339,21 @@ public class DictationSessionTests
     {
         var rig = new Rig();
         rig.Engine.CanStream = true;
-        rig.Engine.Answers.Enqueue("Привет, как");
-        rig.Engine.Answers.Enqueue("Привет, как дела");
-        rig.Engine.Answers.Enqueue("Привет, как дела?");
+        rig.Engine.Answers.Enqueue("שלום, מה");
+        rig.Engine.Answers.Enqueue("שלום, מה שלומך");
+        rig.Engine.Answers.Enqueue("שלום, מה שלומך?");
 
         rig.Host.HoldHotkey();
         SpeakAndStream(rig);
         SpeakAndStream(rig);
         Assert.Empty(rig.Host.Typed);
-        Assert.Equal("Привет, как", rig.Badge.Heard);
+        Assert.Equal("שלום, מה", rig.Badge.Heard);
 
         rig.Now += DictationSession.HoldToTalk;
         rig.Host.LetGo();
         await rig.Session.Pending!;
 
-        Assert.Equal(["Привет, как дела?"], rig.Host.Typed);
+        Assert.Equal(["שלום, מה שלומך?"], rig.Host.Typed);
     }
 
     [Fact]
@@ -361,27 +361,27 @@ public class DictationSessionTests
     {
         var rig = new Rig();
         rig.Engine.CanStream = true;
-        rig.Engine.Answers.Enqueue("Раз два");
-        rig.Engine.Answers.Enqueue("Раз два три");
-        rig.Engine.Answers.Enqueue("Раз два три четыре.");
-        rig.Engine.Answers.Enqueue("Пять.");
+        rig.Engine.Answers.Enqueue("하나 둘");
+        rig.Engine.Answers.Enqueue("하나 둘 셋");
+        rig.Engine.Answers.Enqueue("하나 둘 셋 넷.");
+        rig.Engine.Answers.Enqueue("다섯.");
 
         rig.Host.PressHotkey();
         SpeakAndStream(rig);
         SpeakAndStream(rig);
         await SayAPartAsync(rig);
-        Assert.Equal(["Раз два", "три четыре."], rig.Host.Typed);
+        Assert.Equal(["하나 둘", "셋 넷."], rig.Host.Typed);
 
         rig.Mic.Hear(0.1f);
         rig.Host.PressHotkey();
         await rig.Session.Pending!;
 
-        Assert.Equal(["Раз два", "три четыре.", "Пять."], rig.Host.Typed);
-        Assert.Equal("Раз два три четыре.", rig.Engine.LastRequest!.PreviousText);
+        Assert.Equal(["하나 둘", "셋 넷.", "다섯."], rig.Host.Typed);
+        Assert.Equal("하나 둘 셋 넷.", rig.Engine.LastRequest!.PreviousText);
     }
 
     [Fact]
-    public void A_slow_live_recognition_is_followed_by_the_next_once_it_is_done()
+    public void A_slow_live_recognition_rests_as_long_as_it_ran()
     {
         var rig = new Rig();
         rig.Engine.CanStream = true;
@@ -393,13 +393,22 @@ public class DictationSessionTests
         rig.Engine.Recognising = null;
 
         rig.Mic.Hear(0.1f);
-        rig.Now = started + TimeSpan.FromMilliseconds(450);
+        rig.Now = started + TimeSpan.FromMilliseconds(950);
         rig.Session.Tick();
         Assert.Single(rig.Engine.Requests);
 
-        rig.Now = started + TimeSpan.FromMilliseconds(500);
+        rig.Now = started + TimeSpan.FromMilliseconds(1000);
         rig.Session.Tick();
         Assert.Equal(2, rig.Engine.Requests.Count);
+    }
+
+    [Theory]
+    [InlineData(100, 300)]
+    [InlineData(300, 600)]
+    [InlineData(11000, 12000)]
+    public void A_live_recognition_rests_no_longer_than_a_second(int took, int next)
+    {
+        Assert.Equal(TimeSpan.FromMilliseconds(next), DictationSession.NextStreamAfter(TimeSpan.FromMilliseconds(took)));
     }
 
     [Fact]
@@ -454,6 +463,10 @@ public class DictationSessionTests
     [Theory]
     [InlineData("", "один два", 0)]
     [InlineData("один два", "один два три", 2)]
+    [InlineData("ένα δύο", "ένα δύο τρία", 2)]
+    [InlineData("אחת שתיים", "אחת שתיים שלוש", 2)]
+    [InlineData("واحد اثنان", "واحد اثنان ثلاثة", 2)]
+    [InlineData("하나 둘", "하나 둘 셋", 2)]
     [InlineData("один два", "один два", 1)]
     [InlineData("один дво", "один два три", 1)]
     public void Only_words_before_the_latest_last_one_can_be_agreed_on(string previous, string latest, int agreed)
@@ -1090,16 +1103,23 @@ public class DictationInsertTests
 {
     private static FakeInputBackend Backend() => new FakeInputBackend(new TableCorrector()).Focused();
 
-    [Fact]
-    public void Text_dictated_mid_sentence_continues_it()
+    [Theory]
+    [InlineData("Я думаю, что", "Мы пойдём.", " мы пойдём.")]
+    [InlineData("Νομίζω ότι", "Θα πάμε.", " θα πάμε.")]
+    [InlineData("Je pense que", "Nous irons.", " nous irons.")]
+    [InlineData("Կարծում եմ, որ", "Մենք կգնանք։", " մենք կգնանք։")]
+    [InlineData("אני חושב", "נלך מחר.", " נלך מחר.")]
+    [InlineData("أعتقد أننا", "سنذهب غدا.", " سنذهب غدا.")]
+    [InlineData("제 생각에는", "내일 갈게요.", " 내일 갈게요.")]
+    public void Text_dictated_mid_sentence_continues_it(string typed, string dictated, string landed)
     {
         var backend = Backend();
-        backend.Type("Я думаю, что");
+        backend.Type(typed);
 
-        Assert.True(backend.InsertDictatedText("Мы пойдём."));
+        Assert.True(backend.InsertDictatedText(dictated));
 
-        Assert.Equal((0, " мы пойдём."), backend.Injected.Single());
-        Assert.Equal("Я думаю, что мы пойдём.", backend.DictationTextBefore());
+        Assert.Equal((0, landed), backend.Injected.Single());
+        Assert.Equal(typed + landed, backend.DictationTextBefore());
     }
 
     [Fact]

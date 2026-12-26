@@ -74,6 +74,8 @@ public partial class VoiceViewModel : ViewModelBase
         _recommend = recommend;
         if (recommend is not null && !SpeechModelCatalog.Available.Any(speech.IsInstalled))
             settings.SpeechModelId = recommend(_layouts()).Id;
+        else if (SpeechModelCatalog.Find(settings.SpeechModelId) is { ReplacedBy: { } next } old && !speech.IsInstalled(old))
+            settings.SpeechModelId = next;
 
         _deviceLabel = deviceLabel ?? (() => "");
         _settings = settings;
@@ -370,6 +372,12 @@ public partial class VoiceViewModel : ViewModelBase
         {
             await _releaseModel().ConfigureAwait(true);
             _speech.Remove(model);
+            if (model.ReplacedBy is { } next)
+            {
+                _settings.SpeechModelId = next;
+                _store.Save(_settings);
+                BuildOptions();
+            }
         }
         catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
         {
@@ -510,7 +518,7 @@ public partial class VoiceViewModel : ViewModelBase
         try
         {
             ModelOptions.Clear();
-            foreach (var model in SpeechModelCatalog.Available)
+            foreach (var model in SpeechModelCatalog.Available.Where(m => m.ReplacedBy is null || _speech.IsInstalled(m)))
                 ModelOptions.Add(new VoiceModelOption(() => model.Languages is { Count: 1 } only
                     ? $"{model.DisplayName} ({Localizer.Instance.Format(model.WithoutGpu ? "Voice_ModelFastestFor" : "Voice_ModelBestFor", LanguageName(only.First()))}) — {model.SizeMb} MB"
                     : $"{model.DisplayName} — {model.SizeMb} MB", model));

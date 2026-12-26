@@ -14,3 +14,17 @@ obg	خلال	ok	lam-alef inside a word: one key for لا
 hgw]dr	الصديق	ok	the list has صديق and not الصديق; ال is written as part of the word
 ؤشف	cat	ok	typed on the Arabic layout meaning English
 مرحبا بكم	مرحبا بكم	ok	real Arabic stays
+lh`h	ماذا	ok	plain word
+Hdk Hkj	أين أنت	ok	hamza at the start of both words
+b la;gm	لا مشكلة	ok	lam-alef alone before a word
+hBk	الآن	ok	the lam-alef with madda is one shifted key
+aow	شخص	ok	plain word
+ig Hkj fodv	هل أنت بخير	ok	three words
+Hvd] Hk Huvt	أريد أن أعرف	ok	three hamzas
+hgd,l	اليوم	ok	plain word
+hkj/v	انتظر	ok	ظ on the slash key inside
+;g adx	كل شيء	ok	leading semicolon is ك, a final lone hamza
+[d]	جيد	ok	ج on [ and د on ] in one word
+أنا Hvd] هذا	أنا أريد هذا	ok	a word in the middle of a line typed right
+لدينا meeting اليوم	لدينا meeting اليوم	ok	an English word inside a line typed right stays
+سثىي ةث فاث قثحخقف	send me the report	ok	a whole English line on the Arabic layout

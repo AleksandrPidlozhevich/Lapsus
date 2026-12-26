@@ -5,43 +5,41 @@ namespace Lapsus.Core.Tests.Spelling;
 
 public class CharNgramModelTests
 {
-    private static CharNgramModel BuildRussian()
+    public static TheoryData<string> Keys => Layouts.Keys;
+
+    private static List<(string Word, long Count)> Words(string code)
     {
-        var words = SampleWords.Russian.Select((w, i) => (w, (long)(100000 / (i + 1))));
-        return CharNgramModel.Build(words, Script.Cyrillic, minWords: 1)!;
+        return File.ReadLines(TestDictionaries.Fixture(code)).Select(l => l.Split(' '))
+            .Select(f => (f[0], long.Parse(f[1]))).ToList();
     }
 
-    [Fact]
-    public void A_training_word_scores_high_and_its_keystrokes_on_the_wrong_layout_score_low()
+    // Every fifth word is held back, so what the model is asked about it has not seen.
+    [Theory]
+    [MemberData(nameof(Keys))]
+    public void Unseen_words_of_the_language_read_better_than_english_typed_on_its_keys(string key)
     {
-        var model = BuildRussian();
+        var own = Layouts.Find(key);
+        var words = Words(own.Code).Where(w => w.Word.Length >= 4 || own.Script == Script.Hangul).ToList();
+        var model = CharNgramModel.Build(words.Where((_, i) => i % 5 != 0), own.Script, minWords: 1)!;
 
-        Assert.True(model.Score("привет") > 0.8);
-        Assert.True(model.Score("руддщ") < 0.2);
+        var unseen = words.Where((_, i) => i % 5 == 0).Average(w => model.Score(w.Word));
+        var noise = Words("en").Where(w => w.Word.Length >= 4).Take(300)
+            .Average(w => model.Score(Layouts.English.TypedOn(own, w.Word)));
+
+        Assert.True(unseen > noise + 0.2, $"{key}: unseen {unseen:0.00}, English on its keys {noise:0.00}");
     }
 
-    [Fact]
-    public void An_unseen_word_of_the_language_still_reads_as_the_language()
+    [Theory]
+    [InlineData("ru", "привет")]
+    [InlineData("el", "καλά")]
+    [InlineData("hy", "հայ")]
+    [InlineData("de", "nicht")]
+    public void Case_does_not_matter_and_an_empty_word_scores_nothing(string code, string word)
     {
-        var model = BuildRussian();
+        var model = CharNgramModel.Build(Words(code), Scripts.Dominant(word)!.Value, minWords: 1)!;
 
-        Assert.True(model.Score("приветик") > 0.5);
-        Assert.True(model.Score("приветик") > model.Score("gjhbdtn"));
-    }
-
-    [Fact]
-    public void Case_does_not_matter()
-    {
-        var model = BuildRussian();
-
-        Assert.Equal(model.Score("привет"), model.Score("Привет"));
-    }
-
-    [Fact]
-    public void An_empty_word_scores_nothing()
-    {
-        var model = BuildRussian();
-
+        Assert.True(model.Score(word) > 0);
+        Assert.Equal(model.Score(word), model.Score(char.ToUpperInvariant(word[0]) + word[1..]));
         Assert.Equal(0.0, model.Score(""));
     }
 

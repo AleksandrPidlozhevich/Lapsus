@@ -1,0 +1,9 @@
+{
+  "Model": "whisper-large-v3-turbo-q8",
+  "Device": "gpu",
+  "Language": "el",
+  "Phrases": 25,
+  "Wer": 12.62,
+  "Cer": 4.22,
+  "MsPerPhrase": 558
+}

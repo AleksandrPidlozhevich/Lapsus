@@ -104,14 +104,14 @@ Not bundled — nothing downloads until you click Download in **Settings → Lib
 
 ## Local models (optional)
 
-**Settings → AI** turns the neural brain on. Four curated packs — Qwen3 0.6B (default), Qwen2.5 0.5B, Qwen3 1.7B, Phi-3.5 mini — plus a Hugging Face search that keeps only runnable ONNX GenAI packs. Pick **Auto / CPU / GPU** (DirectML on Windows, WebGPU on Apple Silicon, CUDA where a pack ships it; always falls back to CPU). A short correction is roughly a third of a second on a small pack. After 15 minutes without corrections (or when you choose) the model leaves memory; the next correction brings it back, and the dictionary answers while it loads. When the computer runs short of memory, every idle AI model (voice and translation too) leaves after a minute; one set to “Never” stays. Files: `%APPDATA%\Lapsus\models\{id}`.
+**Settings → AI** turns the neural brain on. Two curated packs — Qwen3 0.6B (default) and Qwen3 1.7B — plus a Hugging Face search that keeps only runnable ONNX GenAI packs. Pick **Auto / CPU / GPU** (DirectML on Windows, WebGPU on Apple Silicon, CUDA where a pack ships it; always falls back to CPU). A short correction is roughly a third of a second on a small pack. After 15 minutes without corrections (or when you choose) the model leaves memory; the next correction brings it back, and the dictionary answers while it loads. When the computer runs short of memory, every idle AI model (voice and translation too) leaves after a minute; one set to “Never” stays. Files: `%APPDATA%\Lapsus\models\{id}`.
 
 ## Voice typing (optional)
 
 **Settings → Voice** downloads the speech model; the hotkey is on the Hotkeys tab. Hold while you speak and let go, or tap once for hands-free and tap again to finish — Esc throws it away. A microphone badge sits at the cursor; a short tone marks start and end (can be turned off). On Windows a small button at the bottom of the screen starts or finishes without taking focus. The password-field setting does not apply — dictation only types into the field.
 
 - **Whisper** large-v3-turbo (default), a smaller download of the same, full large-v3, or Whisper small — GPU where available (Vulkan / Metal), else CPU.
-- **No GPU?** Parakeet TDT v3 is suggested (~⅓ s/phrase on CPU, 25 European languages). English-only layouts get Parakeet TDT v2; Hebrew gets ivrit.ai’s turbo fine-tune; Georgian / Armenian get NVIDIA FastConformer for that language.
+- **No GPU?** Parakeet Ultra is suggested (under a second a phrase on CPU, 24 European languages). Belarusian, Georgian and Armenian get GigaAM Multilingual v2 (21 languages, also on CPU); Hebrew gets ivrit.ai’s turbo fine-tune.
 - **The model follows the layout** — each dictation picks a downloaded model for that language. Long speech is typed in chunks as you pause. English terms stay Latin (`пулл реквест` → `pull request`); the glossary takes your own (`Kubernetes|кубер`) and can learn from a backspace-and-retype right after dictating. Silence is cut with Silero VAD before recognition.
 - On a Mac the first dictation asks for the microphone. Models land in `%APPDATA%\Lapsus\speech`.
 

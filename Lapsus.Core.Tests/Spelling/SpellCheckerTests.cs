@@ -28,7 +28,7 @@ public class SpellCheckerTests
     [Fact]
     public void A_list_big_enough_teaches_a_trigram_model_and_a_tiny_one_does_not()
     {
-        var ruPath = TestDictionaries.List("ngram", SampleWords.RussianLines());
+        var ruPath = TestDictionaries.Fixture("ru");
         var tinyPath = TestDictionaries.List("tiny", ["cat 10", "dog 5"]);
         var spell = new SpellChecker(
         [

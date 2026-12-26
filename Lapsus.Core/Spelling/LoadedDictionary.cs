@@ -15,6 +15,9 @@ internal readonly record struct LoadedDictionary(
     // The commonest word with accents for each spelling without them; no search by edits finds "zaczac" → "zacząć".
     public Lazy<Dictionary<string, string>>? Marked { get; init; }
 
+    // How the list writes each word its key folds: "رساله" is only the key of "رسالة".
+    public Dictionary<string, List<(string Word, long Count)>>? Spellings { get; init; }
+
     public SymSpellEngine Engine => Index.Value;
 
     public string Key(string word)

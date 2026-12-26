@@ -140,6 +140,7 @@ public partial class App : Application
                 _backend, store, settings, supported, _dictionaryStore, _modelStore,
                 _brain.RebuildAsync, _exceptions, _excludedApps, _layoutBadge, _updater, licenseViewModel);
             _brain.Settings = _settingsViewModel;
+            _brain.OtherModelLoaded = () => _dictationEngine?.HoldsModel == true || _translator?.IsLoaded == true;
 
             SetupDictation(settings, store);
             SetupTranslation(settings, store);
@@ -273,6 +274,7 @@ public partial class App : Application
             recommend: languages => SpeechModelCatalog.Recommended(
                 ComputeDeviceProbe.Capabilities().Providers.Count > 0, languages));
         _dictationEngine.Loaded += () => Dispatcher.UIThread.Post(() => _settingsViewModel.Voice?.RefreshLabels());
+        _dictationEngine.UnloadedIdle += ReleaseMemoryLater;
         _settingsViewModel.Voice.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(VoiceViewModel.Hint))
@@ -285,6 +287,9 @@ public partial class App : Application
     }
 
     private bool GameRunning => _settingsViewModel?.Pausing.GameRunning == true;
+
+    private void ReleaseMemoryLater() =>
+        Dispatcher.UIThread.Post(() => _brain?.CompactWhenNotTyping(releaseWorkingSet: true));
 
     private void PreloadKeptModelsLater(AppSettings settings) => DispatcherTimer.RunOnce(() =>
     {
@@ -403,6 +408,7 @@ public partial class App : Application
         if (settings.TranslationUnloadAfter == SpeechUnloadAfter.Never)
             PreloadKeptModelsLater(settings);
 
+        translator.UnloadedIdle += ReleaseMemoryLater;
         translator.Translated += text => Dispatcher.UIThread.Post(() =>
         {
             _translations.Add(text);

@@ -30,6 +30,22 @@ public class LayoutCorrectorTests
     }
 
     [Theory]
+    [InlineData("тільки-но", "тільки-но")]
+    [InlineData("тільки-но,", "тільки-но,")]
+    [InlineData("тілки-на", "тільки-на")]
+    public void Half_of_a_known_hyphenated_word_is_not_respelled(string typed, string expected)
+    {
+        var list = TestDictionaries.List("uk", "тільки 9000", "по 8000", "на 7000", "тільки-но 50");
+        var corrector = new LayoutCorrector(new SpellChecker([new DictionarySource("uk", list, Script.Cyrillic)]));
+        var ukrainian = new LayoutSource(Script.Cyrillic, "uk", BundledKeyboardMaps.Uk, "uk");
+
+        var result = corrector.CorrectPhrase(typed, ukrainian, [ukrainian],
+            [new LayoutCandidate(Script.Cyrillic, KeyboardLayout.Uk, BundledKeyboardMaps.Uk, "uk", "uk")]);
+
+        Assert.Equal(expected, result.Corrected);
+    }
+
+    [Theory]
     [InlineData("-“cat")]
     [InlineData("-“привет")]
     [InlineData("=/«word")]

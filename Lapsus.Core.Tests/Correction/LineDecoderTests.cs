@@ -108,6 +108,32 @@ public sealed class LineDecoderTests
             new LayoutCandidate(Script.Cyrillic, KeyboardLayout.Uk, BundledKeyboardMaps.Uk, "uk", "uk-UA")
         ], null, new CorrectionHints(Pressed: true));
 
+    [Theory]
+    [InlineData("the good 's")]
+    [InlineData("flat-out good")]
+    public void The_hotkey_keeps_what_the_rules_read_with_an_apostrophe_or_a_hyphen(string meant)
+    {
+        var typed = LayoutTranscoder.Transcode(meant, BundledKeyboardMaps.En, BundledKeyboardMaps.Uk);
+
+        Assert.Equal(meant, Press(typed, Ukrainian).Corrected);
+    }
+
+    [Fact]
+    public void The_hotkey_reads_a_hyphenated_word_typed_on_the_english_layout()
+    {
+        var typed = LayoutTranscoder.Transcode("по-перше це добре", BundledKeyboardMaps.Uk, BundledKeyboardMaps.En);
+
+        Assert.Equal("по-перше це добре", Press(typed, English).Corrected);
+    }
+
+    [Fact]
+    public void A_contraction_does_not_lose_its_first_letter()
+    {
+        var typed = LayoutTranscoder.Transcode("i'm good", BundledKeyboardMaps.En, BundledKeyboardMaps.Uk);
+
+        Assert.DoesNotMatch("^'m ", Press(typed, Ukrainian).Corrected);
+    }
+
     [Fact]
     public void The_hotkey_reads_a_slip_by_the_words_after_it()
     {

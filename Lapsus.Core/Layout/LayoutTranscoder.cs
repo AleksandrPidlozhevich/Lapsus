@@ -192,7 +192,7 @@ public static class LayoutTranscoder
             if (i > start)
             {
                 var run = text[start..i];
-                sb.Append(Scripts.Dominant(run) == toScript ? run : Transcode(run, from, to));
+                sb.Append(Scripts.Dominant(run) == toScript ? run : Transcode(run, OwnMapFirst(run, from), to));
             }
 
             while (i < text.Length && char.IsWhiteSpace(text[i]))
@@ -245,6 +245,9 @@ public static class LayoutTranscoder
             return;
         }
 
+        if (spareByScript)
+            from = OwnMapFirst(run, from);
+
         var i = start;
         while (i < end)
         {
@@ -256,6 +259,12 @@ public static class LayoutTranscoder
             var segment = text[segmentStart..i];
             sb.Append(kept ? segment : Transcode(segment, from, to));
         }
+    }
+
+    // A comma or full stop is on several layouts: it belongs to the one that typed the letters around it.
+    private static IReadOnlyList<KeyboardMap> OwnMapFirst(string run, IReadOnlyList<KeyboardMap> from)
+    {
+        return [.. from.OrderByDescending(map => run.Count(ch => char.IsLetter(ch) && map.TryGetKey(ch, out _, out _)))];
     }
 
     public static bool HasMistypedLetterKey(string text, Script script, KeyboardMap from, KeyboardMap to)

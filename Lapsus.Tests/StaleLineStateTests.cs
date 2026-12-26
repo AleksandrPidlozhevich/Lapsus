@@ -118,14 +118,14 @@ public class StaleLineStateTests
     [Fact]
     public void A_word_deleting_backspace_drops_the_line_instead_of_one_character()
     {
-        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening();
+        var backend = new FakeInputBackend(new ScriptedCorrector("dkssud", "안녕")).Listening();
         backend.Type("hello world");
 
         backend.Backspace(withModifier: true);
-        backend.Type("ghbdtn");
+        backend.Type("dkssud");
         backend.PressHotkey();
 
-        Assert.Equal((6, "привет"), Assert.Single(backend.Injected));
+        Assert.Equal((6, "안녕"), Assert.Single(backend.Injected));
     }
 
     [Fact]
@@ -133,9 +133,9 @@ public class StaleLineStateTests
     {
         var backend = RunNeuralRewrite(whileRunning: _ => { });
 
-        Assert.Equal((6, "привет"), Assert.Single(backend.Injected));
+        Assert.Equal((6, "안녕"), Assert.Single(backend.Injected));
         Assert.False(backend.SwitchSystemLayout);
-        Assert.Equal("uk-UA", Assert.Single(backend.LayoutSwitches).Id);
+        Assert.Equal("ko-KR", Assert.Single(backend.LayoutSwitches).Id);
     }
 
     [Fact]
@@ -303,12 +303,12 @@ public class StaleLineStateTests
         var backend = RunNeuralRewrite(whileRunning: _ => { }, afterwards: (b, _) =>
         {
             b.Type("\n");
-            b.Type("ghbdtn");
+            b.Type("dkssud");
             b.PressHotkey();
         });
 
         Assert.Equal(2, backend.Injected.Count);
-        Assert.Equal((6, "привет"), backend.Injected[^1]);
+        Assert.Equal((6, "안녕"), backend.Injected[^1]);
     }
 
     [Fact]
@@ -322,7 +322,7 @@ public class StaleLineStateTests
         });
 
         Assert.Equal(1, calls);
-        Assert.Equal((6, "ghbdtn"), backend.Injected[^1]);
+        Assert.Equal((2, "dkssud"), backend.Injected[^1]);
         Assert.Equal("en-US", backend.LayoutSwitches[^1].Id);
     }
 
@@ -338,8 +338,8 @@ public class StaleLineStateTests
         });
 
         Assert.Equal(1, calls);
-        Assert.Equal((6, "привет"), backend.Injected[^1]);
-        Assert.Equal("uk-UA", backend.LayoutSwitches[^1].Id);
+        Assert.Equal((6, "안녕"), backend.Injected[^1]);
+        Assert.Equal("ko-KR", backend.LayoutSwitches[^1].Id);
     }
 
     [Fact]
@@ -372,7 +372,7 @@ public class StaleLineStateTests
         var backend = RunNeuralRewrite(whileRunning: b =>
         {
             b.DiscardLine();
-            b.Type("ghbdtn");
+            b.Type("dkssud");
         });
 
         Assert.Empty(backend.Injected);
@@ -385,7 +385,7 @@ public class StaleLineStateTests
         {
             using var brain = new CancellableAsyncCorrector();
             var backend = new FakeInputBackend(brain).Listening().Focused();
-            backend.Type("ghbdtn");
+            backend.Type("dkssud");
 
             backend.PressHotkey();
             Assert.True(brain.Entered.Wait(TimeSpan.FromSeconds(5)));
@@ -424,9 +424,9 @@ public class StaleLineStateTests
         SynchronizationContext.SetSynchronizationContext(null);
         try
         {
-            using var brain = new GatedAsyncCorrector("ghbdtn", "привет");
+            using var brain = new GatedAsyncCorrector("dkssud", "안녕");
             var backend = new FakeInputBackend(brain).Listening().Focused();
-            backend.Type("ghbdtn");
+            backend.Type("dkssud");
 
             backend.PressHotkey();
             Assert.True(brain.Entered.Wait(TimeSpan.FromSeconds(5)));
@@ -451,35 +451,35 @@ public class StaleLineStateTests
     [Fact]
     public void An_unreadable_focus_keeps_a_word_typed_in_electron()
     {
-        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет"))
+        var backend = new FakeInputBackend(new ScriptedCorrector("dkssud", "안녕"))
         {
             KeepUnreadableFocus = true
         }.Listening().Focused();
-        backend.Type("ghbdtn");
+        backend.Type("dkssud");
 
         Assert.False(backend.MoveFocus(default));
         backend.PressHotkey();
 
-        Assert.Equal("привет", Assert.Single(backend.Injected).Text);
+        Assert.Equal("안녕", Assert.Single(backend.Injected).Text);
     }
 
     [Fact]
     public void A_focus_known_only_by_its_app_keeps_the_word()
     {
-        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening().Focused();
-        backend.Type("ghbdtn");
+        var backend = new FakeInputBackend(new ScriptedCorrector("dkssud", "안녕")).Listening().Focused();
+        backend.Type("dkssud");
 
         Assert.False(backend.MoveFocus(new FakeFocus(1, 0)));
         backend.PressHotkey();
 
-        Assert.Equal("привет", Assert.Single(backend.Injected).Text);
+        Assert.Equal("안녕", Assert.Single(backend.Injected).Text);
     }
 
     [Fact]
     public void An_unreadable_focus_drops_a_word_typed_elsewhere()
     {
-        var backend = new FakeInputBackend(new ScriptedCorrector("ghbdtn", "привет")).Listening().Focused();
-        backend.Type("ghbdtn");
+        var backend = new FakeInputBackend(new ScriptedCorrector("dkssud", "안녕")).Listening().Focused();
+        backend.Type("dkssud");
 
         Assert.True(backend.MoveFocus(default));
         backend.PressHotkey();

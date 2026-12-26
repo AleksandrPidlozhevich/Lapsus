@@ -1,0 +1,9 @@
+{
+  "Model": "parakeet-ultra-int8",
+  "Device": "cpu",
+  "Language": "ru",
+  "Phrases": 25,
+  "Wer": 6.3,
+  "Cer": 1.84,
+  "MsPerPhrase": 1223
+}

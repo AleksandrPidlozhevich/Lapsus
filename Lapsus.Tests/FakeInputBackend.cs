@@ -28,6 +28,22 @@ internal sealed class FakeInputBackend(IPhraseCorrector corrector, AppExclusions
     public static readonly InstalledLayout Ko = new(
         "ko-KR", 4, Script.Hangul, "ko", KeyboardLayout.Ko, BundledKeyboardMaps.Ko);
 
+    public static readonly InstalledLayout El = new(
+        "el-GR", 5, Script.Greek, "el", KeyboardLayout.El, BundledKeyboardMaps.El);
+
+    public static readonly InstalledLayout He = new(
+        "he-IL", 6, Script.Hebrew, "he", KeyboardLayout.He, BundledKeyboardMaps.He);
+
+    public static readonly InstalledLayout Ar = new(
+        "ar-SA", 7, Script.Arabic, "ar", KeyboardLayout.Ar, BundledKeyboardMaps.Ar);
+
+    // The answer of a scripted corrector, on the layout that types it.
+    public static PhraseCorrection Answer(string text, string to)
+    {
+        var layout = new[] { Uk, El, He, Ar, Ko }.FirstOrDefault(l => l.Script == Scripts.Dominant(to)) ?? Uk;
+        return new PhraseCorrection(text, to, true, layout.Target, layout.LayoutId);
+    }
+
     public List<InstalledLayout> InstalledLayouts { get; set; } = [En, Uk];
 
     public string? BlockedReason { get; set; }
@@ -271,7 +287,7 @@ internal sealed class TableCorrector(params (string From, string To)[] table) : 
         Asked.Add(text);
         foreach (var (from, to) in table)
             if (text == from)
-                return new PhraseCorrection(text, to, true, KeyboardLayout.Uk, "uk-UA");
+                return FakeInputBackend.Answer(text, to);
 
         return new PhraseCorrection(text, text, false, null);
     }
@@ -302,7 +318,7 @@ internal sealed class GatedAsyncCorrector(string from, string to) : IPhraseCorre
         Entered.Set();
         Release.Wait(TimeSpan.FromSeconds(5));
         return text == from
-            ? new PhraseCorrection(text, to, true, KeyboardLayout.Uk, "uk-UA")
+            ? FakeInputBackend.Answer(text, to)
             : new PhraseCorrection(text, text, false, null);
     }
 
@@ -382,7 +398,7 @@ internal sealed class ScriptedCorrector(string from, string to) : IPhraseCorrect
     {
         Calls++;
         return text == from
-            ? new PhraseCorrection(text, To, true, KeyboardLayout.Uk, "uk-UA")
+            ? FakeInputBackend.Answer(text, To)
             : new PhraseCorrection(text, text, false, null);
     }
 }

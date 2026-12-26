@@ -111,6 +111,9 @@ internal static class DictionaryFiles
         string path, Script script, string languageCode, int suggestionIndexSize, out LoadedDictionary loaded)
     {
         var counts = new Dictionary<string, long>(StringComparer.Ordinal);
+        var spellings = script is Script.Arabic or Script.Armenian
+            ? new Dictionary<string, List<(string Word, long Count)>>(StringComparer.Ordinal)
+            : null;
         var commaBelow = string.Equals(languageCode, "ro", StringComparison.OrdinalIgnoreCase);
 
         foreach (var line in File.ReadLines(path))
@@ -130,7 +133,18 @@ internal static class DictionaryFiles
             counts[key] = counts.TryGetValue(key, out var earlier) && earlier > long.MaxValue - count
                 ? long.MaxValue
                 : earlier + count;
+
+            if (spellings is null)
+                continue;
+
+            if (!spellings.TryGetValue(key, out var written))
+                spellings[key] = written = [];
+            written.Add((Scripts.FoldMarks(word.ToLowerInvariant(), script), count));
         }
+
+        foreach (var (key, written) in spellings ?? [])
+            if (written.TrueForAll(s => s.Word == key))
+                spellings!.Remove(key);
 
         if (counts.Count == 0)
         {
@@ -156,6 +170,7 @@ internal static class DictionaryFiles
         var ngrams = CharNgramModel.Build(counts.Select(e => (e.Key, e.Value)), script);
         loaded = new LoadedDictionary(counts, index, Math.Log(1 + max), ngrams, script, commaBelow)
         {
+            Spellings = spellings,
             LogTotal = Math.Log(1 + counts.Values.Sum(count => (double)count)),
             Marked = script is Script.Latin or Script.Greek ? new Lazy<Dictionary<string, string>>(() => MarkedWords(counts)) : null
         };

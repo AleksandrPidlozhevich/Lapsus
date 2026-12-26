@@ -18,7 +18,10 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
         new("bg", Script.Cyrillic, KeyboardLayout.Bg, BundledKeyboardMaps.Bg),
         new("el", Script.Greek, KeyboardLayout.El, BundledKeyboardMaps.El),
         new("he", Script.Hebrew, KeyboardLayout.He, BundledKeyboardMaps.He),
-        new("ar", Script.Arabic, KeyboardLayout.Ar, BundledKeyboardMaps.Ar)
+        new("ar", Script.Arabic, KeyboardLayout.Ar, BundledKeyboardMaps.Ar),
+        new("ka", Script.Georgian, KeyboardLayout.Ka, BundledKeyboardMaps.Ka),
+        new("hy", Script.Armenian, KeyboardLayout.Hy, BundledKeyboardMaps.Hy),
+        new("ko", Script.Hangul, KeyboardLayout.Ko, BundledKeyboardMaps.Ko)
     ];
 
     public static TheoryData<string, string, string> Combinations()
@@ -165,8 +168,8 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
     {
         return typedWords.Select(e => e.Word)
             .FirstOrDefault(w => w.Length <= 2 && IsAllLetters(w, typed.Script) &&
-                                 others.Any(o => Lists.Full[o.Code].Any(e =>
-                                     e.Word == LayoutTranscoder.Transcode(w, typed.Map, o.Map))));
+                                 others.Any(o => Lists.FullWords[o.Code].Contains(
+                                     LayoutTranscoder.Transcode(w, typed.Map, o.Map))));
     }
 
     private (string Word, string OnWrongKeys) WordTypedOnWrongKeys(
@@ -174,13 +177,13 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
     {
         foreach (var word in lists.Of(meant).Listed)
         {
-            if (word.Length < 4)
+            if (word.Length < (meant.Script == Script.Hangul ? 2 : 4))
                 continue;
 
             var onKeys = LayoutTranscoder.Transcode(word, meant.Map, typed.Map);
             if (onKeys == word || !IsAllLetters(onKeys, typed.Script) || onKeys.Any(char.IsUpper) ||
                 LayoutTranscoder.Transcode(onKeys, typed.Map, meant.Map) != word ||
-                installed.Any(l => lists.Of(l).Knows(onKeys)))
+                installed.Any(l => lists.Of(l).Knows(onKeys) || lists.Of(l).HasASlipOf(onKeys)))
                 continue;
 
             return (word, onKeys);
@@ -220,6 +223,11 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
 
         public List<string> Short { get; } = shortWords;
 
+        public bool HasASlipOf(string word)
+        {
+            return all.Any(w => Math.Abs(w.Length - word.Length) <= 1 && Lists.Distance(w, word) == 1);
+        }
+
         public bool Knows(string word)
         {
             return all.Contains(word);
@@ -234,6 +242,9 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
         public static readonly Dictionary<string, List<(string Word, long Count)>> Full =
             Languages.ToDictionary(l => l.Code, Read);
 
+        public static readonly Dictionary<string, HashSet<string>> FullWords =
+            Full.ToDictionary(l => l.Key, l => l.Value.Select(e => e.Word).ToHashSet(StringComparer.Ordinal));
+
         public Lists()
         {
             var full = Full;
@@ -242,14 +253,17 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
                 var entries = full[language.Code];
                 var others = Languages.Where(l => l.Script != language.Script).ToArray();
 
+                // Korean is never typo-fixed, so a near word is no trap there, and a syllable holds two or three letters
+                var hangul = language.Script == Script.Hangul;
+
                 // no listed word two edits away in any list of the script (lists are pooled), and no word in another script
                 var words = entries.Select(e => e.Word).ToList();
                 var sameScript = Languages.Where(l => l.Script == language.Script)
                     .SelectMany(l => full[l.Code].Select(e => e.Word)).Distinct().ToList();
                 var unlisted = words.Skip(100)
-                    .Where(w => w.Length >= 6 && IsAllLetters(w, language.Script) &&
-                                !sameScript.Any(n => n != w && Math.Abs(n.Length - w.Length) <= 2 && Distance(n, w) <= 2) &&
-                                others.All(o => !full[o.Code].Any(e => e.Word ==
+                    .Where(w => w.Length >= (hangul ? 3 : 6) && IsAllLetters(w, language.Script) &&
+                                (hangul || !sameScript.Any(n => n != w && Math.Abs(n.Length - w.Length) <= 2 && Distance(n, w) <= 2)) &&
+                                others.All(o => !FullWords[o.Code].Contains(
                                     LayoutTranscoder.Transcode(w, language.Map, o.Map))))
                     .Take(2)
                     .ToList();
@@ -284,7 +298,7 @@ public sealed class CycleAcrossLanguagesTests(CycleAcrossLanguagesTests.Lists li
                 File.Delete(path);
         }
 
-        private static int Distance(string a, string b)
+        public static int Distance(string a, string b)
         {
             var d = new int[a.Length + 1, b.Length + 1];
             for (var i = 0; i <= a.Length; i++)

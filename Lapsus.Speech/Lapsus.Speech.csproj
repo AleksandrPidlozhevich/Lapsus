@@ -24,9 +24,11 @@
         <ProjectReference Include="..\Lapsus.Neural\Lapsus.Neural.csproj"/>
     </ItemGroup>
 
-    <!-- The 80-band mel preprocessor of NVIDIA's FastConformer CTC models, from onnx-asr 0.12.0 (MIT, Ilya Stupakov). -->
+    <!-- Mel preprocessors from onnx-asr: nemo80 0.12.0, nemo128 and gigaam_v4 0.13.0 (MIT, Ilya Stupakov). -->
     <ItemGroup>
         <None Include="Data\nemo80.onnx" Link="nemo80.onnx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+        <None Include="Data\nemo128.onnx" Link="nemo128.onnx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+        <None Include="Data\gigaam_v4.onnx" Link="gigaam_v4.onnx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
     </ItemGroup>
 
     <ItemGroup>

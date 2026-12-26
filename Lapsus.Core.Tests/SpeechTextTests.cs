@@ -39,6 +39,19 @@ public class SpeechTextTests
     }
 
     [Theory]
+    [InlineData("Σε ευχαριστώ πολύ. Σε ευχαριστώ πολύ.", "Σε ευχαριστώ πολύ.")]
+    [InlineData("תודה רבה לך. תודה רבה לך.", "תודה רבה לך.")]
+    [InlineData("هل أنت هنا؟ هل أنت هنا؟", "هل أنت هنا؟")]
+    [InlineData("도와줘서 고마워요. 도와줘서 고마워요.", "도와줘서 고마워요.")]
+    [InlineData("დიდი მადლობა. დიდი მადლობა.", "დიდი მადლობა.")]
+    [InlineData("Շատ շնորհակալ եմ։ Շատ շնորհակալ եմ։", "Շատ շնորհակալ եմ։")]
+    [InlineData("Bis morgen dann. Bis morgen dann.", "Bis morgen dann.")]
+    public void A_sentence_heard_twice_in_a_row_is_written_once(string heard, string expected)
+    {
+        Assert.Equal(expected, HallucinationFilter.Clean(heard));
+    }
+
+    [Theory]
     [InlineData("Нет, нет, нет, я не согласен.")]
     [InlineData("Привет, я буду минут через десять, начинайте без меня.")]
     [InlineData("Закинул pull request в GitHub. Посмотри, когда будет время.")]
@@ -98,7 +111,16 @@ public class SpeechTextTests
     [Theory]
     [InlineData("ko")]
     [InlineData("hy")]
-    public void Korean_and_Armenian_have_a_mixed_english_sample(string language)
+    [InlineData("he")]
+    [InlineData("ar")]
+    [InlineData("el")]
+    [InlineData("ka")]
+    [InlineData("be")]
+    [InlineData("bg")]
+    [InlineData("mk")]
+    [InlineData("uk")]
+    [InlineData("ru")]
+    public void Every_layout_language_has_a_mixed_english_sample(string language)
     {
         var sample = SpeechPromptBuilder.SampleFor(language);
         Assert.False(string.IsNullOrWhiteSpace(sample));
@@ -120,9 +142,14 @@ public class SpeechTextTests
     [InlineData("en", 0.9f, "en")]
     [InlineData("ru", 0.2f, "ru")]
     [InlineData(null, 0f, "ru")]
-    public void Leaving_the_main_language_takes_a_confident_detection(string? detected, float p, string expected)
+    [InlineData("en", 0.5f, "ko")]
+    [InlineData("en", 0.9f, "en", "ko")]
+    [InlineData("he", 0.2f, "ar")]
+    [InlineData("he", 0.9f, "he", "ar")]
+    public void Leaving_the_main_language_takes_a_confident_detection(
+        string? detected, float p, string expected, string? main = null)
     {
-        Assert.Equal(expected, DictationLanguagePicker.Resolve("ru", detected, p));
+        Assert.Equal(expected, DictationLanguagePicker.Resolve(main ?? (expected == "en" ? "ru" : expected), detected, p));
     }
 
     [Theory]
@@ -139,6 +166,17 @@ public class SpeechTextTests
     [InlineData("Я думаю, что", "Я прав.", " я прав.")]
     [InlineData("Купи хлеб", ", молоко.", ", молоко.")]
     [InlineData("hello", "...", "...")]
+    [InlineData("Νομίζω ότι", "Θα πάμε.", " θα πάμε.")]
+    [InlineData("Έτοιμο.", "Θα πάμε.", " Θα πάμε.")]
+    [InlineData("Ich denke, dass", "Wir gehen.", " wir gehen.")]
+    [InlineData("Կարծում եմ, որ", "Մենք կգնանք։", " մենք կգնանք։")]
+    [InlineData("Պատրաստ է։", "Մենք կգնանք։", " Մենք կգնանք։")]
+    [InlineData("אני חושב ש", "נלך מחר.", " נלך מחר.")]
+    [InlineData("أعتقد أننا", "سنذهب غدا.", " سنذهب غدا.")]
+    [InlineData("هل أنت هنا؟", "README جاهز.", " README جاهز.")]
+    [InlineData("اشتر الخبز", "، والحليب.", "، والحليب.")]
+    [InlineData("제 생각에는", "내일 갈게요.", " 내일 갈게요.")]
+    [InlineData("ვფიქრობ რომ", "ხვალ წავალთ.", " ხვალ წავალთ.")]
     public void Dictated_text_fits_the_line_before_the_caret(string before, string text, string expected)
     {
         Assert.Equal(expected, DictationText.FitAfter(before, text));

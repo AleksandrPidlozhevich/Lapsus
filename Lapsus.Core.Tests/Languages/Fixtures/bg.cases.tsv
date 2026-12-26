@@ -11,3 +11,7 @@ the cat	the cat	ok	English stays English
 dobre the cat	добре the cat	ok	one Bulgarian word at the front of an English line
 цат	cat	ok	typed on the phonetic layout meaning English
 добър ден	добър ден	ok	real Bulgarian stays
+blagodar[, dobre	благодаря, добре	ok	a real comma between switched words
+o]e vednyx	още веднъж	ok	щ on ] inside a word
+аз iskam кафе	аз искам кафе	ok	a word in the middle of a line typed right
+good morning	good morning	ok	English stays English

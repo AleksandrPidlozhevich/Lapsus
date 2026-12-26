@@ -25,12 +25,14 @@ public sealed class NemoDecodingTests
         Assert.Equal(2, accepted);
     }
 
-    [Fact]
-    public void AFrameThatNeverStopsEmittingMovesOnAfterTenTokens()
+    [Theory]
+    [InlineData(10, 20)]
+    [InlineData(3, 6)]
+    public void AFrameThatNeverStopsEmittingMovesOnAfterItsLimit(int limit, int expected)
     {
-        var tokens = NemoModel.DecodeTdt(2, Blank, (_, _) => (5, 0), _ => { });
+        var tokens = NemoModel.DecodeTdt(2, Blank, (_, _) => (5, 0), _ => { }, limit);
 
-        Assert.Equal(20, tokens.Count);
+        Assert.Equal(expected, tokens.Count);
     }
 
     [Fact]

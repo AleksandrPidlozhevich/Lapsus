@@ -37,6 +37,8 @@ internal sealed class DictationSession : IDisposable
 
     public static readonly TimeSpan StreamEvery = TimeSpan.FromMilliseconds(300);
 
+    private static readonly TimeSpan LongestRest = TimeSpan.FromSeconds(1);
+
     public static readonly TimeSpan LongLivePart = TimeSpan.FromSeconds(6);
     public static readonly TimeSpan ShortPauseEndsPart = TimeSpan.FromMilliseconds(300);
 
@@ -218,10 +220,16 @@ internal sealed class DictationSession : IDisposable
             }
 
             if (_early is null && _stream.IsCompleted && lastLoud > _lastCut && lastLoud > _streamedAt
-                && now - _streamedAt >= (StreamEvery > _streamTook ? StreamEvery : _streamTook)
+                && now - _streamedAt >= NextStreamAfter(_streamTook)
                 && _engine.CanStream)
                 Stream(now);
         }
+    }
+
+    internal static TimeSpan NextStreamAfter(TimeSpan took)
+    {
+        var rested = took + (took < LongestRest ? took : LongestRest);
+        return rested > StreamEvery ? rested : StreamEvery;
     }
 
     private void Stream(DateTime now)

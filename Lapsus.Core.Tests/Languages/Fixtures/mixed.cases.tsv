@@ -10,6 +10,7 @@
 # [B] "nfr, let me check": three English words and nothing Ukrainian, so the one crossing gives way to the
 #     typo fix "nor". Trusting the crossing when the fix is a far key moved more English typos across
 #     (sweep, Rule D and G) than it saved.
+# [H] the Hebrew comma is on the ' key: after an English word that crosses it is retyped with it, as an apostrophe.
 # [G] the word is in no list at all ("html"): nothing to cross to.
 #
 # --- English + Russian: every switch made, nothing to fix
@@ -177,3 +178,126 @@ en ru	я слушаю {en:ники минаж}	ok	a name the list lacks: ; is ж
 en ru	ok; {en:давай}	ok	a real semicolon after an English word stays
 en uk	{en:щось є}	ok	є on the ' key, alone
 en uk	це {en:їжа}	ok	ї on the ] key opens the word
+#
+# --- English + Hebrew: more lines
+en he	כן, אני יודע, ok	ok	clean
+en he	wow, זה טוב	ok	clean: English interjection opens a Hebrew line
+en he	אני רוצה לדבר על ה deploy	ok	clean
+en he	יש לנו {en:בעיה} עם ה server	ok	one word in the middle
+en he	אני {en:לא יודע} מה זה	ok	two words in the middle
+en he	{en:אני חושב} שזה bug	ok	forgotten at the start, English after
+en he	טוב, {he:let me check}	ok	English forgotten after a Hebrew interjection
+en he	כן, {he:send me the report}, תודה	pending	[H] English part forgotten between Hebrew words
+en he	ok, {en:בסדר}	ok	English interjection before a forgotten Hebrew word
+en he	סליחה, {en:אני צריך} pull request	ok	forgotten between a Hebrew word and English
+en he	איפה אתה {en:עכשיו}	ok	forgotten at the end
+en he	לא, {en:זה} bug, {he:fix} יש כבר	ok	one word each way
+en he	wow, {en:זה נהדר}	ok	forgotten after an English interjection
+#
+# --- English + Arabic: more lines
+en ar	نعم، هذا bug	ok	clean: an Arabic comma
+en ar	wow, هذا رائع	ok	clean: English interjection opens an Arabic line
+en ar	أنا في meeting الآن	ok	clean
+en ar	لا، wrong chat	ok	clean
+en ar	حسنا، let me check	ok	clean
+en ar	هل يمكنك أن {en:تفعل} هذا	ok	one word in the middle
+en ar	لدينا {en:مشكلة} مع server	ok	one word in the middle
+en ar	{en:أنا أعرف} هذا	ok	forgotten at the start
+en ar	{en:شكرا}, see you	ok	forgotten at the start, English after
+en ar	حسنا, {ar:let me check}	ok	English forgotten after an Arabic word
+en ar	نعم, {ar:send me the report}, شكرا	ok	English part forgotten between Arabic words
+en ar	ok, {en:حسنا}	ok	English interjection before a forgotten Arabic word
+en ar	أين أنت {en:الآن}	ok	forgotten at the end
+en ar	أريد أن {en:أقول شيء}	ok	two words at the end
+en ar	هذا {ar:release} جيد جدا	ok	an English word forgotten in the middle
+#
+# --- English + Korean: more lines
+en ko	네, 이건 bug	ok	clean
+en ko	wow, 정말 좋아	ok	clean: English interjection opens a Korean line
+en ko	지금 meeting 있어요	ok	clean
+en ko	아니, wrong chat	ok	clean
+en ko	좋아, let me check	ok	clean
+en ko	내일 see you	ok	clean
+en ko	내가 {en:지금} 갈게	ok	one word in the middle, after it a word the list lacks
+en ko	이건 {en:정말} 좋아요	ok	one word in the middle
+en ko	{en:고마워}, see you	ok	forgotten at the start, English after
+en ko	{en:우리는 지금} 여기 있어	ok	two words at the start
+en ko	네, send me the {ko:report}	ok	English forgotten at the end
+en ko	좋아, {ko:let me check}	ok	English forgotten after a Korean word
+en ko	ok, {en:알았어}	ok	English interjection before a forgotten Korean word
+en ko	지금 어디 {en:있어}	ok	forgotten at the end
+en ko	wow, {en:정말 좋아}	ok	forgotten after an English interjection
+en ko	이건 {ko:release} 아니야	ok	an English word forgotten in the middle
+#
+# --- English + Georgian: more lines
+en ka	კი, ეს არის bug	ok	clean
+en ka	wow, ეს ახალი არის	ok	clean: English interjection opens a Georgian line
+en ka	დღეს meeting არის	ok	clean
+en ka	არა, wrong chat	ok	clean
+en ka	კარგი, see you	ok	clean
+en ka	ეს {en:ძალიან} კარგი	ok	one word in the middle
+en ka	{en:დღეს}, see you	ok	forgotten at the start, English after
+en ka	{en:რა არის} ეს	ok	two words at the start
+en ka	არა, {ka:let me check}	ok	English forgotten after a Georgian word
+en ka	კი, send me the {ka:report}	ok	English forgotten at the end
+en ka	ok, {en:კარგი}	ok	English interjection before a forgotten Georgian word
+en ka	სად არის {en:ახლა}	ok	forgotten at the end
+en ka	ეს {ka:release} არის ახალი	ok	an English word forgotten in the middle
+#
+# --- English + Armenian: more lines
+en hy	այո, սա bug է	ok	clean
+en hy	wow, շատ լավ	ok	clean: English interjection opens an Armenian line
+en hy	այսօր meeting կա	ok	clean
+en hy	ոչ, wrong chat	ok	clean
+en hy	լավ, let me check	ok	clean
+en hy	սա {en:շատ} լավ է	ok	one word in the middle, շ on the backslash key
+en hy	{en:այսօր}, see you	ok	forgotten at the start, English after
+en hy	{en:ինչ կա} այստեղ	ok	two words at the start
+en hy	լավ, {hy:let me check}	ok	English forgotten after an Armenian word
+en hy	ոչ, send me the {hy:report}	ok	English forgotten at the end
+en hy	ok, {en:լավ}	ok	English interjection before a forgotten Armenian word
+en hy	որտեղ ես {en:հիմա}	ok	forgotten at the end
+en hy	սա {hy:release} չէ	ok	an English word forgotten in the middle
+#
+# --- English + Belarusian: more lines
+en be	так, гэта bug	ok	clean
+en be	wow, вельмі добра	ok	clean: English interjection opens a Belarusian line
+en be	сёння meeting у Мінску	ok	clean
+en be	ну, let me check	ok	clean
+en be	ой, wrong chat	ok	clean
+en be	гэта {en:вельмі} добра	ok	one word in the middle
+en be	{en:дзякуй}, see you	ok	forgotten at the start, English after
+en be	{en:што гэта} такое	ok	two words at the start
+en be	так, {be:let me check}	ok	English forgotten after a Belarusian word
+en be	не, send me the {be:report}	ok	English forgotten at the end
+en be	ok, {en:добра}	ok	English interjection before a forgotten Belarusian word
+en be	яна будзе {en:сёння}	ok	forgotten at the end, ё on the backtick key
+en be	гэта {be:release} новы	ok	an English word forgotten in the middle
+#
+# --- English + Macedonian: more lines
+en mk	да, ова е bug	ok	clean
+en mk	wow, многу добро	ok	clean: English interjection opens a Macedonian line
+en mk	утре имаме meeting	ok	clean
+en mk	не, wrong chat	ok	clean
+en mk	добро, let me check	ok	clean
+en mk	ова е {en:многу} добро	ok	one word in the middle
+en mk	{en:благодарам}, see you	ok	forgotten at the start, English after
+en mk	{en:што правиш} сега	ok	two words at the start, ш on the [ key
+en mk	добро, {mk:let me check}	ok	English forgotten after a Macedonian word
+en mk	да, send me the {mk:report}	ok	English forgotten at the end
+en mk	ok, {en:добро}	ok	English interjection before a forgotten Macedonian word
+en mk	каде си {en:сега}	ok	forgotten at the end
+en mk	ова е {mk:release} нов	ok	an English word forgotten in the middle
+#
+# --- English + Bulgarian: more lines
+en bg	да, това е bug	ok	clean
+en bg	утре имаме meeting	ok	clean
+en bg	{en:благодаря}, see you	ok	forgotten at the start, я on the [ key
+en bg	добре, {bg:let me check}	ok	English forgotten after a Bulgarian word
+en bg	ok, {en:добре}	ok	English interjection before a forgotten Bulgarian word
+#
+# --- English + Greek: more lines
+en el	wow, πολύ καλό	ok	clean: English interjection opens a Greek line
+en el	{en:ευχαριστώ}, see you	ok	forgotten at the start, the accent on the last letter
+en el	αυτό είναι {en:πολύ} καλό	ok	one word in the middle
+en el	ok, {en:εντάξει}	ok	English interjection before a forgotten Greek word

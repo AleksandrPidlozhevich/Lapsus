@@ -21,7 +21,7 @@ internal readonly record struct LinuxFocus(ulong Window) : ITypingFocus
 [SupportedOSPlatform("linux")]
 internal sealed class LinuxInputBackend : InputBackendBase<LinuxFocus>
 {
-    private const int VkBack = 0x08, VkTab = 0x09, VkEnter = 0x0D, VkPause = 0x13, VkEscape = 0x1B, VkSpace = 0x20;
+    private const int VkBack = 0x08, VkEnter = 0x0D, VkPause = 0x13, VkEscape = 0x1B, VkSpace = 0x20;
     private const int VkZ = 0x5A, VkNumpad0 = 0x60, VkDecimal = 0x6E;
 
     private const int ConnectWaitMs = 3000;
@@ -383,9 +383,6 @@ internal sealed class LinuxInputBackend : InputBackendBase<LinuxFocus>
     {
         if (vk == VkEscape && DictationActive)
             return RaiseDictationCancel;
-
-        if (vk == VkTab && WordHintShowing && !_modifiers.IsShortcutDown && !_modifiers.Shift)
-            return AcceptWordHint;
 
         var held = _modifiers.Held();
         var plainAllowed = !_modifiers.IsShortcutDown;

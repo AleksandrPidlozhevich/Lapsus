@@ -21,12 +21,12 @@ public class TypingBufferTests
     public void Segment_survives_while_it_is_fresh()
     {
         var buffer = new TypingBuffer();
-        foreach (var c in "ghbdtn")
+        foreach (var c in "akuo")
             buffer.Append(c);
 
         Assert.False(buffer.DropIfIdle(TimeSpan.FromHours(1)));
 
-        Assert.Equal("ghbdtn", buffer.Segment);
+        Assert.Equal("akuo", buffer.Segment);
     }
 
     [Fact]
@@ -42,7 +42,7 @@ public class TypingBufferTests
 
     [Theory]
     [InlineData("pyf.", "pyf.")]
-    [InlineData("hello ghbdtn?", "ghbdtn?")]
+    [InlineData("hello akuo?", "akuo?")]
     [InlineData("co-op", "co-op")]
     [InlineData("word ", "")]
     [InlineData("", "")]
@@ -75,21 +75,21 @@ public class TypingBufferTests
     public void Segment_keeps_the_whole_line_including_spaces()
     {
         var buffer = new TypingBuffer();
-        foreach (var c in "rfif c vjkjrjv")
+        foreach (var c in "kalo nero edo")
             buffer.Append(c);
 
-        Assert.Equal("rfif c vjkjrjv", buffer.Segment);
-        Assert.Equal(14, buffer.Length);
+        Assert.Equal("kalo nero edo", buffer.Segment);
+        Assert.Equal(13, buffer.Length);
     }
 
     [Fact]
     public void Trailing_space_stays_in_the_segment()
     {
         var buffer = new TypingBuffer();
-        foreach (var c in "vjkjrjv ")
+        foreach (var c in "lvpfh ")
             buffer.Append(c);
 
-        Assert.Equal("vjkjrjv ", buffer.Segment);
+        Assert.Equal("lvpfh ", buffer.Segment);
         Assert.Equal(string.Empty, buffer.CurrentChunk);
     }
 
@@ -118,26 +118,26 @@ public class TypingBufferTests
     public void Replace_trailing_text_keeps_the_buffer_in_sync_after_auto_correction()
     {
         var buffer = new TypingBuffer();
-        foreach (var c in "before ghbdtn ")
+        foreach (var c in "before akuo ")
             buffer.Append(c);
 
-        var replaced = buffer.TryReplaceTrailing("ghbdtn ", "привет ");
+        var replaced = buffer.TryReplaceTrailing("akuo ", "שלום ");
 
         Assert.True(replaced);
-        Assert.Equal("before привет ", buffer.Segment);
+        Assert.Equal("before שלום ", buffer.Segment);
     }
 
     [Fact]
     public void Replace_trailing_text_rejects_a_stale_auto_correction()
     {
         var buffer = new TypingBuffer();
-        foreach (var c in "ghbdtn next")
+        foreach (var c in "akuo next")
             buffer.Append(c);
 
-        var replaced = buffer.TryReplaceTrailing("ghbdtn ", "привет ");
+        var replaced = buffer.TryReplaceTrailing("akuo ", "שלום ");
 
         Assert.False(replaced);
-        Assert.Equal("ghbdtn next", buffer.Segment);
+        Assert.Equal("akuo next", buffer.Segment);
     }
 
     [Fact]

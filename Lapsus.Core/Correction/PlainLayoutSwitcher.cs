@@ -110,13 +110,15 @@ public sealed class PlainLayoutSwitcher(WordExceptions? exceptions = null) : IPh
             if (Scripts.Of(ch) is not { } script)
                 continue;
 
+            // A syllable is two or three keys, and is weighed against letters that are one each.
+            var keys = script == Script.Hangul ? Hangul.Decompose(ch.ToString()).Length : 1;
             if (counts.TryGetValue(script, out var seen))
             {
-                counts[script] = seen + 1;
+                counts[script] = seen + keys;
                 continue;
             }
 
-            counts[script] = 1;
+            counts[script] = keys;
             order.Add(script);
         }
 

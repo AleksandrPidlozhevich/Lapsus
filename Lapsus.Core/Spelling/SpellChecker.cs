@@ -310,6 +310,7 @@ public sealed partial class SpellChecker
             return false;
 
         string? bestTerm = null;
+        LoadedDictionary bestIn = default;
         var bestDistance = int.MaxValue;
         var bestFrequency = 0.0;
 
@@ -347,8 +348,12 @@ public sealed partial class SpellChecker
                 bestDistance = top.distance;
                 bestFrequency = frequency;
                 bestTerm = top.term;
+                bestIn = loaded;
             }
         }
+
+        if (bestTerm is not null)
+            bestTerm = Written(bestIn, bestTerm, word);
 
         if (bestDistance > 1 && LexiconFix(word, script, languageCode, map) is { } form)
         {
@@ -379,8 +384,8 @@ public sealed partial class SpellChecker
             // "All", not "Closest": for a word the list already holds, Closest returns only the word itself (distance 0).
             foreach (var hit in loaded.Engine.Lookup(loaded.Key(word), SymSpellEngine.Verbosity.All,
                          MaxEditDistance))
-                if (hit.distance > 0 && !found.Exists(f => f.Term == hit.term))
-                    found.Add((hit.term, hit.distance, loaded.Normalise(hit.count)));
+                if (hit.distance > 0 && Written(loaded, hit.term, word) is var term && !found.Exists(f => f.Term == term))
+                    found.Add((term, hit.distance, loaded.Normalise(hit.count)));
         }
 
         if (found.Count > 0)
@@ -432,8 +437,23 @@ public sealed partial class SpellChecker
         // A form only Hunspell knows, one slip away, is nearer than any listed word two slips away.
         var fixes = hits is not [{ distance: <= 1 }, ..] && LexiconFix(word, loaded.Script, languageCode, map) is { } form
             ? [form]
-            : hits.Take(max).Select(hit => hit.term);
+            : hits.Take(max).Select(hit => Written(loaded, hit.term, word));
         return fixes.Select(fix => LookupKeys.RestoreLeadingCase(word, fix)).ToList();
+    }
+
+    // Of a key's spellings: one the word forms accept, then the nearest to what was typed, then the commonest.
+    private string Written(in LoadedDictionary loaded, string key, string typed)
+    {
+        if (loaded.Spellings?.GetValueOrDefault(key) is not { } spellings)
+            return key;
+
+        var lexicons = _lexiconsByScript.GetValueOrDefault(loaded.Script) ?? [];
+        var lower = typed.ToLowerInvariant();
+        return spellings
+            .OrderByDescending(s => lexicons.Exists(l => LookupKeys.InLexicon(l, s.Word)))
+            .ThenBy(s => Distance(lower, s.Word))
+            .ThenByDescending(s => s.Count)
+            .First().Word;
     }
 
     private static int Distance(string a, string b)

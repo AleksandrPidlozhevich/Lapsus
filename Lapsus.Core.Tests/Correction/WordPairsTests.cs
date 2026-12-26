@@ -28,20 +28,28 @@ public class WordPairsTests
         Assert.False(pairs.HasFollowers(previous));
     }
 
-    [Fact]
-    public void Counts_survive_a_save_and_forgetting_empties_them()
+    [Theory]
+    [InlineData("добрий", "день")]
+    [InlineData("Good", "morning")]
+    [InlineData("καλή", "μέρα")]
+    [InlineData("בוקר", "טוב")]
+    [InlineData("صباح", "الخير")]
+    [InlineData("좋은", "아침")]
+    [InlineData("დილა", "მშვიდობისა")]
+    [InlineData("բարի", "լույս")]
+    public void Counts_survive_a_save_and_forgetting_empties_them(string previous, string word)
     {
         var path = TestDictionaries.NewFile("pairs", ".tsv");
         var pairs = new WordPairs();
-        pairs.Note("добрий", "день");
-        pairs.Note("добрий", "день");
+        pairs.Note(previous, word);
+        pairs.Note(previous, word);
         pairs.SaveIfChanged(path);
 
         var loaded = WordPairs.Load(path);
-        Assert.Equal(2, loaded.CountOf("Добрий", "день"));
+        Assert.Equal(2, loaded.CountOf(previous.ToUpperInvariant(), word));
 
         loaded.Clear();
-        Assert.False(loaded.HasFollowers("добрий"));
+        Assert.False(loaded.HasFollowers(previous));
     }
 
     [Fact]

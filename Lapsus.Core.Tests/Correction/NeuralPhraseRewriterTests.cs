@@ -246,6 +246,32 @@ public class NeuralPhraseRewriterTests
             Assert.Equal(KeyboardLayout.Ru, result.TargetLayout);
         }
 
+        [Theory]
+        [InlineData("uk", "візьми дані з")]
+        [InlineData("be", "вазьмі даныя з")]
+        [InlineData("bg", "вземи данни от")]
+        [InlineData("bg-bds", "вземи данни от")]
+        [InlineData("mk", "земи податоци од")]
+        [InlineData("el", "παρε δεδομενα απο")]
+        [InlineData("he", "קח נתונים מתוך")]
+        [InlineData("ar", "خذ البيانات من")]
+        [InlineData("ka", "აიღე მონაცემები იქ")]
+        [InlineData("hy", "վերցնել տվյալներ այստեղ")]
+        [InlineData("ko", "데이터 가져와 여기서")]
+        public void Each_word_is_read_in_the_layout_it_was_meant_in_whatever_the_language(string key, string words)
+        {
+            var own = Layouts.Find(key);
+            var rewriter = new NeuralPhraseRewriter(new ScoringLlm([.. words.Split(' '), "api"]));
+            PhraseCorrection Read(string typed, TestLayout active) => rewriter.CorrectPhrase(typed, active.Source,
+                [Layouts.English.Source, own.Source], [Layouts.English.Candidate, own.Candidate]);
+
+            var result = Read(own.TypedOn(Layouts.English, words) + " api", Layouts.English);
+            Assert.Equal($"{words} api", result.Corrected);
+            Assert.Equal(own.Candidate.Target, result.TargetLayout);
+
+            Assert.Equal($"{words} api", Read($"{words} {Layouts.English.TypedOn(own, "api")}", own).Corrected);
+        }
+
         [Fact]
         public void A_slip_on_the_wrong_layout_is_switched_and_spell_fixed_together()
         {

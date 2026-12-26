@@ -90,12 +90,7 @@ internal sealed class MixedLine
     private static readonly MixedLayout[] Known =
     [
         new("en", Script.Latin, KeyboardLayout.En, BundledKeyboardMaps.En, "en-US"),
-        new("ru", Script.Cyrillic, KeyboardLayout.Ru, BundledKeyboardMaps.Ru, "ru-RU"),
-        new("uk", Script.Cyrillic, KeyboardLayout.Uk, BundledKeyboardMaps.Uk, "uk-UA"),
-        new("bg", Script.Cyrillic, KeyboardLayout.Bg, BundledKeyboardMaps.Bg, "bg-BG"),
-        new("el", Script.Greek, KeyboardLayout.El, BundledKeyboardMaps.El, "el-GR"),
-        new("he", Script.Hebrew, KeyboardLayout.He, BundledKeyboardMaps.He, "he-IL"),
-        new("ar", Script.Arabic, KeyboardLayout.Ar, BundledKeyboardMaps.Ar, "ar-SA")
+        .. Support.Layouts.Others.Select(l => new MixedLayout(l.Code, l.Script, l.Candidate.Target!.Value, l.Map, l.Key + "-id"))
     ];
 
     private MixedLine(IReadOnlyList<MixedLayout> layouts, string typed, string expected, MixedLayout active)
@@ -196,6 +191,9 @@ internal sealed class MixedLine
 
     private static bool CanType(KeyboardMap map, string text)
     {
+        if (map.ComposesHangul)
+            text = Hangul.Decompose(text);
+
         foreach (var ch in text)
             if (char.IsLetter(ch) && !map.TryGetKey(ch, out _, out _) && !map.TryGetKey(Decomposed(ch), out _, out _))
                 return false;

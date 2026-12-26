@@ -20,7 +20,7 @@ public static class DictationText
         var i = before.Length - 1;
         while (i >= 0 && (char.IsWhiteSpace(before[i]) || IsClosing(before[i])))
             i--;
-        return i < 0 || before[i] is '.' or '!' or '?' or '…' or ':';
+        return i < 0 || before[i] is '.' or '!' or '?' or '…' or ':' or '؟' or '։';
     }
 
     // A name or term starting the text is lowercased too; the lists keep no case.
@@ -37,5 +37,5 @@ public static class DictationText
 
     private static bool IsClosing(char ch) => ch is '"' or '\'' or ')' or ']' or '»' or '”' or '’';
 
-    private static bool ClosesUp(char ch) => ch is '.' or ',' or '!' or '?' or '…' or ':' or ';' or ')' or ']' or '»';
+    private static bool ClosesUp(char ch) => ch is '.' or ',' or '!' or '?' or '…' or ':' or ';' or ')' or ']' or '»' or '،' or '؛' or '؟' or '։';
 }

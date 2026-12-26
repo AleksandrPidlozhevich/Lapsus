@@ -12,3 +12,16 @@ the water	the water	ok	English stays English
 haje8en text	հայերեն text	ok	one Armenian word, then English
 տհե ոատեռ	the water	ok	typed on the Armenian layout meaning English
 ինչպես ես	ինչպես ես	ok	real Armenian stays
+\at lav	շատ լավ	ok	շ on the backslash key
+hna8avw8 1	հնարավոր է	ok	է is on the 1 key, alone
+petq 1	պետք է	ok	the same after a word
+mi\t	միշտ	ok	շ inside
+=amanak	ժամանակ	ok	ժ is on the = key at the start
+3wq8	փոքր	ok	փ on 3 and ր on 8
+[ndi8y	խնդիրը	ok	խ is on the [ key at the start
+0i\t	ճիշտ	ok	ճ is on the 0 key at the start
+ajs ma8dik	այս մարդիկ	ok	two words, a digit key inside
+սա \at կարեւոր է	սա շատ կարեւոր է	ok	a word in the middle of a line typed right
+այսօր meeting կա	այսօր meeting կա	ok	an English word inside a line typed right stays
+good morning	good morning	ok	English stays English
+սենդ մե տհե ռեպօռտ	send me the report	ok	a whole English line on the Armenian layout
