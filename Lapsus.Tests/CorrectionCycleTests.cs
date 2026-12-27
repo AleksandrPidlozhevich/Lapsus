@@ -731,6 +731,43 @@ public sealed class CorrectionCycleTests : IDisposable
         }
     }
 
+    [Theory]
+    [InlineData("לפני שאני מראה הקופה")]
+    [InlineData("לפני, שאני מראה הקופה, אשמח")]
+    [InlineData("לפני שאני מראה הקופה אשמח לעבור איתך על")]
+    public void The_hotkey_leaves_a_word_no_list_knows_among_words_typed_right(string line)
+    {
+        var he = WriteTemp("he-short", "לפני 900", "שאני 800", "מראה 700", "אשמח 600", "לעבור 500", "איתך 400", "על 300");
+        try
+        {
+            var brain = new LayoutCorrector(new SpellChecker(
+            [
+                new DictionarySource("he", he, Script.Hebrew, LookupOnly: true),
+                new DictionarySource("en", _enPath, Script.Latin)
+            ]));
+            var backend = new FakeInputBackend(brain).Listening().Focused();
+            backend.InstalledLayouts = [FakeInputBackend.He, FakeInputBackend.En];
+            backend.AutoMode = true;
+
+            backend.Type(line + " ");
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            backend.PressHotkey();
+            Assert.Empty(backend.Injected);
+
+            backend.DiscardLine();
+            backend.Type("הקופה ");
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.Empty(backend.Injected);
+
+            backend.PressHotkey();
+            Assert.Equal("veupv ", backend.Injected[^1].Text);
+        }
+        finally
+        {
+            File.Delete(he);
+        }
+    }
+
     private static List<string> WalkCircle(
         IPhraseCorrector brain, string typed, List<Lapsus.Input.InstalledLayout>? layouts = null)
     {

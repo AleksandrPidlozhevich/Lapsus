@@ -200,9 +200,15 @@ internal sealed class LayoutCorrectionCycle
 
         IReadOnlyList<TextSpan> spans = [.. first.Settled ?? [], .. KnownWords(segment, corrector)];
 
-        if (first.Kept is { Count: > 0 } kept &&
-            !TextSpans.CoversEveryLetter(segment, [.. spans, .. kept]))
-            return [.. spans, .. kept];
+        if (first.Kept is { Count: > 0 } kept)
+        {
+            if (!TextSpans.CoversEveryLetter(segment, [.. spans, .. kept]))
+                return [.. spans, .. kept];
+
+            if (spans.Any(s => !s.Absolute) && !TextSpans.CoversEveryLetter(segment, spans) &&
+                kept.All(k => IsKnown(k) || LooksLikeAWord(k)))
+                return [new TextSpan(0, segment.Length)];
+        }
 
         if (spans.Count == 0)
             return null;
@@ -212,6 +218,12 @@ internal sealed class LayoutCorrectionCycle
 
         var absolute = spans.Where(s => s.Absolute).ToArray();
         return absolute.Length == 0 ? null : absolute;
+
+        bool IsKnown(TextSpan span) => spans.Any(s => s.Start >= span.Start && s.Start < span.Start + span.Length);
+
+        // The letters of an acronym or a two-letter word say nothing of its language.
+        bool LooksLikeAWord(TextSpan span) => span.Length >= MinKnownWordLetters &&
+            segment.Substring(span.Start, span.Length).Any(ch => char.IsLetter(ch) && !char.IsUpper(ch));
     }
 
     private static List<TextSpan> KnownWords(string segment, IPhraseCorrector corrector)

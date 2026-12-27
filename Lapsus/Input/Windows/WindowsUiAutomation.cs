@@ -260,6 +260,8 @@ internal static class WindowsUiAutomation
     // an MSAA or UIA query switches Chromium and Firefox accessibility on for the session
     internal static bool IsBrowserEngineWindow(nint hwnd) => IsBrowserEngine(ClassOf(hwnd));
 
+    internal static bool IsWinUiEditor(nint hwnd) => ClassOf(hwnd) == "RichEditD2DPT";
+
     private static bool IsBrowserEngine(string className) =>
         className.StartsWith("Chrome_", StringComparison.Ordinal) || className.StartsWith("Mozilla", StringComparison.Ordinal);
 

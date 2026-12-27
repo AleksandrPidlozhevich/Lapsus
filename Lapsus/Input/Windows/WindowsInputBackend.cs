@@ -282,7 +282,11 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
 
     private bool TypeOrReport(int backspaces, string text)
     {
-        if (WindowsTextInjection.ReplaceTrailing(backspaces, text))
+        var focus = _focus.Read().Focus;
+        var sent = WindowsUiAutomation.IsWinUiEditor(focus)
+            ? WindowsTextInjection.ReplaceTrailingPaced(backspaces, text, focus)
+            : WindowsTextInjection.ReplaceTrailing(backspaces, text);
+        if (sent)
             return true;
 
         ReportSendFailed(backspaces, text);
@@ -292,8 +296,6 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
     private void ReportSendFailed(int backspaces, string text) =>
         RaiseDiagnosticFormat("Diag_SendFailed", 0, backspaces * 2, 0, text.Length * 2,
             Marshal.GetLastWin32Error(), WindowsFocusProbe.ForegroundWindowName());
-
-    private const int PacedBackspaceMs = 5;
 
     // WinUI editors (new Notepad) garble typed bursts; one paste goes in whole
     protected override async Task<bool> ReplaceTypedAsync(int backspaces, string text)
@@ -310,7 +312,9 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         if (saved is { Complete: false })
             return TryInject(backspaces, text);
 
-        if (!await Task.Run(() => WindowsTextInjection.SendBackspacesPaced(backspaces, PacedBackspaceMs))
+        var focus = _focus.Read().Focus;
+        var editor = WindowsUiAutomation.IsWinUiEditor(focus) ? focus : IntPtr.Zero;
+        if (!await Task.Run(() => WindowsTextInjection.ReplaceTrailingPaced(backspaces, string.Empty, editor))
                 .ConfigureAwait(true))
         {
             ReportSendFailed(backspaces, text);
@@ -648,6 +652,9 @@ internal sealed class WindowsInputBackend : InputBackendBase<TypingFocus>
         var isDown = msg is WM_KEYDOWN or WM_SYSKEYDOWN;
         var isUp = msg is WM_KEYUP or WM_SYSKEYUP;
         var vk = data.vkCode;
+
+        if ((isDown || isUp) && WindowsTextInjection.HoldKey(data, isUp))
+            return 1;
 
         _modifiers.Track(vk, isDown, isUp);
 
