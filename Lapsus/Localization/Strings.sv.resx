@@ -1010,25 +1010,37 @@
     <value>Tillåt Lapsus i Systeminställningar</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Klicka på + och välj Lapsus.</value>
+    <value>Klicka på + under listan och välj Lapsus under ”{0}”.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Välj att förbigå systemskydden, inte ”Välj appar”.</value>
+    <value>Klicka på ”{0}”, inte på den markerade knappen ”{1}”.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Tryck på OK bredvid varje varning.</value>
+    <value>Tryck på OK bredvid varje varning, annars ger macOS inte åtkomst.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Tillåt åtkomsten och ange lösenordet till din Mac.</value>
+    <value>Klicka på ”{0}” och bekräfta med Touch ID eller lösenordet till din Mac.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS visar de här varningarna även för andra appar med den här åtkomsten. Lapsus behöver den för att se texten du skriver och rätta den.</value>
+    <value>Listan är ett krav från Apple: macOS visar den även för andra appar med den här åtkomsten, och det går inte att godkänna bara en del.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus öppnar inte dina bilder eller din webbhistorik och ändrar inget där. Åtkomsten behövs för att se texten du skriver, även i webbläsaren, och rätta den.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Används</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Används inte</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus är bara tillåten i vissa appar och kan därför inte fungera. Markera den i listan, ta bort den med − och följ sedan de här stegen.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Klart! Lapsus har den åtkomst som behövs.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>Menyraden kan visa att Lapsus styr andra appar. Så talar macOS om att åtkomsten används.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>
@@ -1133,7 +1145,7 @@
     <value>Översättningsmodellen är inte hämtad än ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Översätt: ingen översättningsmodell än. Hämta en i inställningarna.</value>
+    <value>Översätt: slå på ”Översättning” i inställningarna och hämta en modell.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Översättningen misslyckades: {0}</value>

@@ -8,7 +8,7 @@ namespace Lapsus.Views;
 
 public partial class PermissionGuideWindow : Window
 {
-    private static readonly TimeSpan DoneShownFor = TimeSpan.FromSeconds(4);
+    private static readonly TimeSpan DoneShownFor = TimeSpan.FromSeconds(12);
 
     public PermissionGuideWindow()
     {

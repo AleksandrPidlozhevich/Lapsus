@@ -1010,25 +1010,37 @@
     <value>Дозволете го Lapsus во Системски поставки</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Кликнете на + и изберете Lapsus.</value>
+    <value>Кликнете на + под списокот и изберете Lapsus во „{0}“.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Изберете заобиколување на системската заштита, а не „Choose Apps“.</value>
+    <value>Кликнете на „{0}“, а не на истакнатото копче „{1}“.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Притиснете OK до секое предупредување.</value>
+    <value>Притиснете OK до секое предупредување, инаку macOS нема да даде пристап.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Дозволете го пристапот и внесете ја лозинката за Mac.</value>
+    <value>Кликнете на „{0}“ и потврдете со Touch ID или со лозинката за Mac.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS ги прикажува овие предупредувања и за други апликации со ваков пристап. На Lapsus му треба за да го гледа текстот што го пишувате и да го поправа.</value>
+    <value>Овој список е барање на Apple: macOS го прикажува и за други апликации со ваков пристап и не може да се прифати само дел од него.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus не ги отвора вашите фотографии ни историјата на прелистувачот и ништо не менува таму. Пристапот му треба за да го гледа текстот што го пишувате, и во прелистувачот, и да го поправа.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Се користи</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Не се користи</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus е дозволен само во некои апликации, па не може да работи. Изберете го во листата, отстранете го со −, па следете ги овие чекори.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Готово! Lapsus го има потребниот пристап.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>Во лентата со менија може да се прикаже дека Lapsus управува со други апликации. Така macOS ве известува дека пристапот се користи.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Микрофон</value>
@@ -1133,7 +1145,7 @@
     <value>Моделот за превод сè уште не е преземен ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Превод: сè уште нема модел за превод. Преземете го во поставките.</value>
+    <value>Превод: вклучете „Превод“ во поставките и преземете модел.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Преводот не успеа: {0}</value>

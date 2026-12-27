@@ -1010,25 +1010,37 @@
     <value>Povoľte Lapsus v Systémových nastaveniach</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Kliknite na + a vyberte Lapsus.</value>
+    <value>Kliknite na + pod zoznamom a v časti „{0}“ vyberte Lapsus.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Zvoľte obídenie ochrany systému, nie „Vybrať apky“.</value>
+    <value>Kliknite na „{0}“, nie na zvýraznené tlačidlo „{1}“.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Pri každom upozornení stlačte OK.</value>
+    <value>Pri každom upozornení stlačte OK, inak macOS prístup nepovolí.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Povoľte prístup a zadajte heslo k Macu.</value>
+    <value>Kliknite na „{0}“ a potvrďte pomocou Touch ID alebo hesla k Macu.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS tieto upozornenia zobrazuje aj pri iných apkách s týmto prístupom. Lapsus ho potrebuje, aby videl text, ktorý píšete, a mohol ho opraviť.</value>
+    <value>Tento zoznam vyžaduje Apple: macOS ho zobrazuje aj pri iných apkách s týmto prístupom a nedá sa prijať iba jeho časť.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus neotvára vaše fotky ani históriu prehliadača a nič tam nemení. Prístup potrebuje, aby videl text, ktorý píšete, aj v prehliadači, a mohol ho opraviť.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Využíva</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Nevyužíva</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus je povolený len v niektorých apkách, preto nemôže pracovať. Vyberte ho v zozname, odstráňte tlačidlom − a potom postupujte podľa týchto krokov.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Hotovo! Lapsus má potrebný prístup.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>V lište sa môže zobrazovať, že Lapsus ovláda iné apky. macOS vám tak dáva vedieť, že sa prístup používa.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofón</value>
@@ -1133,7 +1145,7 @@
     <value>Model prekladu ešte nie je stiahnutý ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Preklad: zatiaľ žiadny model prekladu. Stiahnite ho v nastaveniach.</value>
+    <value>Preklad: zapnite „Preklad“ v nastaveniach a stiahnite model.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Preklad zlyhal: {0}</value>

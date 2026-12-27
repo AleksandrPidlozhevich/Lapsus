@@ -27,7 +27,8 @@ internal static class SystemPermissions
     public static bool MacHasPerAppAccess => OperatingSystem.IsMacOS() && MacAccessibility.HasPerAppAccess;
 
     // the name System Settings shows, which Apple changed in macOS 27 and again in 27.3
-    public static string MacAccessName => Localizer.Instance[
+    public static string MacAccessName =>
+        (OperatingSystem.IsMacOS() ? MacPrivacyPane.Name : null) ?? Localizer.Instance[
         MacHasPerAppAccess ? "Perm_ProtectionOverride"
         : OperatingSystem.IsMacOSVersionAtLeast(27) ? "Perm_DeviceControl"
         : "Perm_Accessibility"];

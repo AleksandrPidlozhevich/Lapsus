@@ -1013,25 +1013,37 @@
     <value>Дозвольте Lapsus у Системних параметрах</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Натисніть + і виберіть Lapsus.</value>
+    <value>Натисніть + під списком і виберіть Lapsus у розділі «{0}».</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Виберіть обхід захисту системи, а не «Вибрати програми».</value>
+    <value>Натисніть «{0}», а не виділену кнопку «{1}».</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Натисніть OK біля кожного попередження.</value>
+    <value>Натисніть OK біля кожного попередження, інакше macOS не надасть доступу.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Дозвольте доступ і введіть пароль від Mac.</value>
+    <value>Натисніть «{0}» і підтвердьте за допомогою Touch ID або пароля від Mac.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS показує ці попередження і для інших програм із таким доступом. Lapsus він потрібен, щоб бачити набраний текст і виправляти його.</value>
+    <value>Цей список — вимога Apple: macOS показує його і для інших програм із таким доступом, і погодитися лише на частину не можна.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus не відкриває ваші фото чи історію браузера й нічого там не змінює. Доступ потрібен, щоб бачити текст, який ви набираєте, зокрема в браузері, і виправляти його.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Використовує</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Не використовує</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus дозволено лише в деяких програмах, тому він не може працювати. Виберіть його у списку, видаліть кнопкою −, а потім виконайте ці кроки.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Готово! Lapsus має потрібний доступ.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>У рядку меню може з’являтися позначка, що Lapsus керує іншими програмами. Так macOS повідомляє, що доступ використовується.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Мікрофон</value>
@@ -1133,7 +1145,7 @@
     <value>Модель перекладу ще не завантажена ({0} МБ).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Переклад: моделі перекладу ще немає. Завантажте її в налаштуваннях.</value>
+    <value>Переклад: увімкніть «Переклад» у налаштуваннях і завантажте модель.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Не вдалося перекласти: {0}</value>

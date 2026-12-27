@@ -1010,25 +1010,37 @@
     <value>Sta Lapsus toe in Systeeminstellingen</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Klik op + en kies Lapsus.</value>
+    <value>Klik op + onder de lijst en kies Lapsus onder ‘{0}’.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Kies om de systeembeveiliging op te heffen, niet ‘Kies apps’.</value>
+    <value>Klik op ‘{0}’, niet op de gemarkeerde knop ‘{1}’.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Druk op OK naast elke waarschuwing.</value>
+    <value>Druk op OK naast elke waarschuwing, anders geeft macOS geen toegang.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Sta de toegang toe en voer het wachtwoord van je Mac in.</value>
+    <value>Klik op ‘{0}’ en bevestig met Touch ID of het wachtwoord van je Mac.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS toont deze waarschuwingen ook voor andere apps met deze toegang. Lapsus heeft die nodig om de tekst die je typt te zien en te verbeteren.</value>
+    <value>Deze lijst is een eis van Apple: macOS toont die ook voor andere apps met deze toegang, en je kunt niet maar een deel accepteren.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus opent je foto’s en browsergeschiedenis niet en verandert daar niets. De toegang is nodig om de tekst die je typt te zien, ook in de browser, en te verbeteren.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Gebruikt</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Niet gebruikt</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus is maar in sommige apps toegestaan en kan daardoor niet werken. Selecteer het in de lijst, verwijder het met − en volg dan deze stappen.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Klaar! Lapsus heeft de toegang die het nodig heeft.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>In de menubalk kan staan dat Lapsus andere apps bedient. Zo laat macOS je weten dat de toegang wordt gebruikt.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Microfoon</value>
@@ -1133,7 +1145,7 @@
     <value>Het vertaalmodel is nog niet gedownload ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Vertalen: nog geen vertaalmodel. Download er een in de instellingen.</value>
+    <value>Vertalen: zet ‘Vertaling’ aan in de instellingen en download een model.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Vertalen mislukt: {0}</value>

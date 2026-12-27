@@ -1010,25 +1010,37 @@
     <value>Թույլատրեք Lapsus-ը System Settings-ում</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Սեղմեք + և ընտրեք Lapsus-ը։</value>
+    <value>Սեղմեք ցանկի տակ գտնվող +-ը և «{0}» բաժնում ընտրեք Lapsus-ը։</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Ընտրեք համակարգի պաշտպանության շրջանցումը, ոչ թե «Choose Apps»-ը։</value>
+    <value>Սեղմեք «{0}», ոչ թե ընդգծված «{1}» կոճակը։</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Սեղմեք OK յուրաքանչյուր զգուշացման կողքին։</value>
+    <value>Սեղմեք OK յուրաքանչյուր զգուշացման կողքին, այլապես macOS-ը մուտք չի տա։</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Թույլատրեք մուտքը և մուտքագրեք Mac-ի գաղտնաբառը։</value>
+    <value>Սեղմեք «{0}» և հաստատեք Touch ID-ով կամ Mac-ի գաղտնաբառով։</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS-ը այս զգուշացումները ցույց է տալիս նաև նման մուտք ունեցող այլ հավելվածների համար։ Lapsus-ին այն պետք է, որ տեսնի ձեր մուտքագրած տեքստը և ուղղի այն։</value>
+    <value>Այս ցանկը Apple-ի պահանջն է. macOS-ը այն ցույց է տալիս նաև նման մուտք ունեցող այլ հավելվածների համար, և միայն մի մասին համաձայնել հնարավոր չէ։</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus-ը չի բացում ձեր լուսանկարներն ու դիտարկիչի պատմությունը և այնտեղ ոչինչ չի փոխում։ Մուտքը պետք է, որ տեսնի ձեր մուտքագրած տեքստը, նաև դիտարկիչում, և ուղղի այն։</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Օգտագործում է</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Չի օգտագործում</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus-ը թույլատրված է միայն որոշ հավելվածներում, ուստի չի կարող աշխատել։ Ընտրեք այն ցուցակում, հեռացրեք − կոճակով, ապա կատարեք այս քայլերը։</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Պատրաստ է։ Lapsus-ն ունի անհրաժեշտ մուտքը։</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>Ընտրացանկի տողում կարող է երևալ, որ Lapsus-ը կառավարում է այլ հավելվածներ։ Այդպես macOS-ը հայտնում է, որ մուտքն օգտագործվում է։</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Խոսափող</value>
@@ -1133,7 +1145,7 @@
     <value>Թարգմանության մոդելը դեռ ներբեռնված չէ ({0} ՄԲ)։</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Թարգմանություն․ թարգմանության մոդել դեռ չկա։ Ներբեռնեք այն կարգավորումներում։</value>
+    <value>Թարգմանություն․ միացրեք «Թարգմանություն»-ը կարգավորումներում և ներբեռնեք մոդել։</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Թարգմանությունը ձախողվեց՝ {0}</value>

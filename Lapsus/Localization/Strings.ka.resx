@@ -1010,25 +1010,37 @@
     <value>დართეთ ნება Lapsus-ს System Settings-ში</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>დააჭირეთ +-ს და აირჩიეთ Lapsus.</value>
+    <value>დააჭირეთ +-ს სიის ქვემოთ და აირჩიეთ Lapsus განყოფილებაში „{0}“.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>აირჩიეთ სისტემური დაცვის გვერდის ავლა და არა „Choose Apps“.</value>
+    <value>დააჭირეთ „{0}“-ს და არა გამოკვეთილ ღილაკს „{1}“.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>დააჭირეთ OK-ს ყოველი გაფრთხილების გვერდით.</value>
+    <value>დააჭირეთ OK-ს ყოველი გაფრთხილების გვერდით, თორემ macOS წვდომას არ მოგცემთ.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>დართეთ წვდომის ნება და შეიყვანეთ Mac-ის პაროლი.</value>
+    <value>დააჭირეთ „{0}“-ს და დაადასტურეთ Touch ID-ით ან Mac-ის პაროლით.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS ამ გაფრთხილებებს ასეთი წვდომის მქონე სხვა აპებისთვისაც აჩვენებს. Lapsus-ს ის სჭირდება, რომ დაინახოს თქვენი აკრეფილი ტექსტი და გაასწოროს.</value>
+    <value>ეს სია Apple-ის მოთხოვნაა: macOS მას ასეთი წვდომის მქონე სხვა აპებისთვისაც აჩვენებს და მხოლოდ ნაწილზე დათანხმება შეუძლებელია.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus არ ხსნის თქვენს ფოტოებსა და ბრაუზერის ისტორიას და იქ არაფერს ცვლის. წვდომა სჭირდება, რომ დაინახოს თქვენი აკრეფილი ტექსტი, ბრაუზერშიც, და გაასწოროს.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>იყენებს</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>არ იყენებს</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus ნებადართულია მხოლოდ ზოგ აპში, ამიტომ ვერ იმუშავებს. აირჩიეთ ის სიაში, წაშალეთ −-ით და შემდეგ მიჰყევით ამ ნაბიჯებს.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>მზადაა! Lapsus-ს აქვს საჭირო წვდომა.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>მენიუს ზოლში შეიძლება გამოჩნდეს, რომ Lapsus სხვა აპებს მართავს. ასე გატყობინებთ macOS, რომ წვდომა გამოიყენება.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>მიკროფონი</value>
@@ -1133,7 +1145,7 @@
     <value>თარგმანის მოდელი ჯერ არ არის ჩამოტვირთული ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>თარგმნა: თარგმანის მოდელი ჯერ არ არის. ჩამოტვირთეთ პარამეტრებში.</value>
+    <value>თარგმნა: ჩართეთ „თარგმანი“ პარამეტრებში და ჩამოტვირთეთ მოდელი.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>თარგმნა ვერ მოხერხდა: {0}</value>

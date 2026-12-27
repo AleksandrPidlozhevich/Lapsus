@@ -78,6 +78,11 @@ public sealed partial class PermissionItem : ObservableObject
     }
 }
 
+public sealed record GuideWarning(string Title, bool IsUsed)
+{
+    public string StatusText => Localizer.Instance[IsUsed ? "Guide_Used" : "Guide_NotUsed"];
+}
+
 public sealed partial class PermissionsViewModel : ObservableObject
 {
     // System Settings doesn't tell us when a permission changes, so poll while one is missing
@@ -128,9 +133,36 @@ public sealed partial class PermissionsViewModel : ObservableObject
 
     public event Action? GuideNeeded;
 
+    public string GuideStep1 => GuideStep("Guide_Step1", () => [MacPrivacyPane.RecentlyRequested]);
+
+    public string GuideStep2 => GuideStep(
+        "Guide_Step2", () => [MacPrivacyPane.OverrideProtections, MacPrivacyPane.ChooseApps]);
+
+    public string GuideStep4 => GuideStep("Guide_Step4", () => [MacPrivacyPane.AllowOverride]);
+
+    public IReadOnlyList<GuideWarning> GuideWarnings =>
+        OperatingSystem.IsMacOS()
+            ? [.. MacPrivacyPane.Warnings.Select(w => new GuideWarning(w.Title, w.Used))]
+            : [];
+
+    private static string GuideStep(string key, Func<string[]> labels) =>
+        OperatingSystem.IsMacOS()
+            ? Localizer.Instance.Format(key, [.. labels().Select(KeepQuotes)])
+            : string.Empty;
+
+    // a left-to-right label would otherwise drag the quotes around it to the wrong side;
+    // Avalonia ignores the Unicode isolates, so these are plain right-to-left marks
+    private static string KeepQuotes(string label) =>
+        Localizer.Instance.IsRightToLeft ? $"\u200F{label}\u200F" : label;
+
     private void OnCaptureAsked()
     {
         Refresh();
+        GuideIfNeeded();
+    }
+
+    internal void GuideIfNeeded()
+    {
         // before macOS 27.3 it is a single switch, so there is nothing to guide through
         if (SystemPermissions.MacHasPerAppAccess && !CaptureGranted)
             GuideNeeded?.Invoke();

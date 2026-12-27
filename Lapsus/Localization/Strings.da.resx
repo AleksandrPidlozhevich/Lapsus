@@ -1010,25 +1010,37 @@
     <value>Tillad Lapsus i Systemindstillinger</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Klik på +, og vælg Lapsus.</value>
+    <value>Klik på + under listen, og vælg Lapsus under “{0}”.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Vælg at omgå systembeskyttelsen, ikke “Vælg apps”.</value>
+    <value>Klik på “{0}”, ikke den fremhævede knap “{1}”.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Tryk på OK ud for hver advarsel.</value>
+    <value>Tryk på OK ud for hver advarsel, ellers giver macOS ikke adgang.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Tillad adgangen, og indtast adgangskoden til din Mac.</value>
+    <value>Klik på “{0}”, og bekræft med Touch ID eller adgangskoden til din Mac.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS viser også disse advarsler for andre apps med denne adgang. Lapsus skal bruge den for at se den tekst, du skriver, og rette den.</value>
+    <value>Listen er et krav fra Apple: macOS viser den også for andre apps med denne adgang, og man kan ikke nøjes med at acceptere en del af den.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus åbner ikke dine fotos eller din browserhistorik og ændrer intet der. Adgangen bruges til at se den tekst, du skriver, også i browseren, og rette den.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Bruges</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Bruges ikke</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus er kun tilladt i nogle apps og kan derfor ikke fungere. Vælg den på listen, fjern den med −, og følg så disse trin.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Færdig! Lapsus har den adgang, den skal bruge.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>Menulinjen viser måske, at Lapsus styrer andre apps. Sådan fortæller macOS dig, at adgangen er i brug.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>
@@ -1133,7 +1145,7 @@
     <value>Oversættelsesmodellen er ikke hentet endnu ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Oversæt: ingen oversættelsesmodel endnu. Hent en i indstillingerne.</value>
+    <value>Oversæt: slå “Oversættelse” til i indstillingerne, og hent en model.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Oversættelsen mislykkedes: {0}</value>

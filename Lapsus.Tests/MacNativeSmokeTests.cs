@@ -1,5 +1,6 @@
 using Lapsus.Input;
 using Lapsus.Settings;
+using Lapsus.ViewModels;
 using System.Runtime.Versioning;
 
 namespace Lapsus.Tests;
@@ -100,6 +101,23 @@ public class MacNativeSmokeTests
             Assert.Equal(
                 MacOSNativeMethods.AXIsProcessTrustedWithOptions(MacOSNativeMethods.AllAppsTrustOptions),
                 MacAccessibility.IsProcessTrusted());
+    }
+
+    [Fact]
+    public void The_guide_quotes_the_labels_of_System_Settings()
+    {
+        if (!OperatingSystem.IsMacOS())
+            return;
+
+        // null means macOS renamed its labels and the guide shows the English fallback
+        Assert.Equal(MacAccessibility.HasPerAppAccess, MacPrivacyPane.Name is not null);
+        Assert.NotEqual(MacPrivacyPane.OverrideProtections, MacPrivacyPane.ChooseApps);
+
+        var guide = new PermissionsViewModel(() => false);
+        Assert.Contains(MacPrivacyPane.RecentlyRequested, guide.GuideStep1);
+        Assert.Contains(MacPrivacyPane.OverrideProtections, guide.GuideStep2);
+        Assert.Contains(MacPrivacyPane.ChooseApps, guide.GuideStep2);
+        Assert.Contains(MacPrivacyPane.AllowOverride, guide.GuideStep4);
     }
 
     [Fact]

@@ -1010,25 +1010,37 @@
     <value>Autorisez Lapsus dans Réglages Système</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Cliquez sur + et choisissez Lapsus.</value>
+    <value>Cliquez sur + sous la liste et choisissez Lapsus dans « {0} ».</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Choisissez d’ignorer les protections du système, pas « Choisir des apps ».</value>
+    <value>Cliquez sur « {0} », pas sur le bouton en surbrillance « {1} ».</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Cliquez sur OK à côté de chaque avertissement.</value>
+    <value>Cliquez sur OK à côté de chaque avertissement, sinon macOS n’accordera pas l’accès.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Autorisez l’accès et saisissez le mot de passe du Mac.</value>
+    <value>Cliquez sur « {0} », puis confirmez avec Touch ID ou le mot de passe du Mac.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS affiche aussi ces avertissements pour d’autres apps ayant cet accès. Lapsus en a besoin pour voir le texte que vous tapez et le corriger.</value>
+    <value>Cette liste est une exigence d’Apple : macOS l’affiche aussi pour d’autres apps ayant cet accès, et il est impossible de n’en accepter qu’une partie.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus n’ouvre ni vos photos ni votre historique de navigation et n’y modifie rien. Il a besoin de l’accès pour voir le texte que vous tapez, y compris dans le navigateur, et le corriger.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Utilisé</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Non utilisé</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus n’est autorisé que dans certaines apps et ne peut donc pas fonctionner. Sélectionnez-le dans la liste, supprimez-le avec −, puis suivez ces étapes.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>C’est fait ! Lapsus a l’accès nécessaire.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>La barre des menus peut indiquer que Lapsus contrôle d’autres apps. macOS vous signale ainsi que l’accès est utilisé.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Microphone</value>
@@ -1133,7 +1145,7 @@
     <value>Le modèle de traduction n’est pas encore téléchargé ({0} Mo).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Traduire : aucun modèle de traduction. Téléchargez-en un dans les réglages.</value>
+    <value>Traduire : activez « Traduction » dans les réglages et téléchargez un modèle.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Échec de la traduction : {0}</value>

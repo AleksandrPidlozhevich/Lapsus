@@ -5,7 +5,7 @@
         x:DataType="vm:PermissionsViewModel"
         Title="{Binding L[Guide_Title]}"
         FlowDirection="{Binding FlowDirection}"
-        Width="380"
+        Width="420"
         SizeToContent="Height"
         CanResize="False"
         Topmost="True"
@@ -45,6 +45,17 @@
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
+        <Style Selector="Border.use">
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LapsusBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.use.used">
+            <Setter Property="Background" Value="#2030A46C" />
+            <Setter Property="BorderBrush" Value="#30A46C" />
+        </Style>
         <Style Selector="Button.notice">
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="{DynamicResource LapsusNoticeInkBrush}" />
@@ -65,10 +76,10 @@
                 <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto"
                       ColumnSpacing="12" RowSpacing="12">
                 <Border Grid.Row="0" Grid.Column="0" Classes="number"><TextBlock Text="1" /></Border>
-                <TextBlock Grid.Row="0" Grid.Column="1" Classes="point" Text="{Binding L[Guide_Step1]}" />
+                <TextBlock Grid.Row="0" Grid.Column="1" Classes="point" Text="{Binding GuideStep1}" />
                 <Border Grid.Row="0" Grid.Column="2" Classes="key"><TextBlock Text="+" /></Border>
                 <Border Grid.Row="1" Grid.Column="0" Classes="number"><TextBlock Text="2" /></Border>
-                <TextBlock Grid.Row="1" Grid.Column="1" Classes="point" Text="{Binding L[Guide_Step2]}" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Classes="point" Text="{Binding GuideStep2}" />
                 <StackPanel Grid.Row="1" Grid.Column="2" Spacing="4">
                     <Border Classes="key"><TextBlock Text="✓" Foreground="#30A46C" /></Border>
                     <Border Classes="key" Opacity="0.55"><TextBlock Text="✕" /></Border>
@@ -77,17 +88,38 @@
                 <TextBlock Grid.Row="2" Grid.Column="1" Classes="point" Text="{Binding L[Guide_Step3]}" />
                 <Border Grid.Row="2" Grid.Column="2" Classes="key"><TextBlock Text="OK" /></Border>
                 <Border Grid.Row="3" Grid.Column="0" Classes="number"><TextBlock Text="4" /></Border>
-                <TextBlock Grid.Row="3" Grid.Column="1" Classes="point" Text="{Binding L[Guide_Step4]}" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Classes="point" Text="{Binding GuideStep4}" />
                 <Border Grid.Row="3" Grid.Column="2" Classes="key"><TextBlock Text="••••" /></Border>
                 </Grid>
 
-                <TextBlock Text="{Binding L[Guide_Why]}" FontSize="11" TextWrapping="Wrap"
-                           Foreground="{DynamicResource LapsusHintBrush}" />
+                <Border Padding="12,10" CornerRadius="8" Background="{DynamicResource LapsusCardBrush}"
+                        BorderBrush="{DynamicResource LapsusBorderBrush}" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="{Binding L[Guide_Why]}" FontSize="12" TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{Binding GuideWarnings}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GuideWarning">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,3">
+                                        <TextBlock Grid.Column="0" Text="{Binding Title}" FontSize="11"
+                                                   TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        <Border Grid.Column="1" Classes="use" Classes.used="{Binding IsUsed}">
+                                            <TextBlock Text="{Binding StatusText}" FontSize="11" />
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding L[Guide_Privacy]}" FontSize="12" FontWeight="SemiBold"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
                 <Button Classes="notice" Content="{Binding L[Perm_OpenSettings]}" Command="{Binding OpenCaptureSettingsCommand}" />
             </StackPanel>
 
-            <TextBlock Classes="point" FontSize="15" FontWeight="SemiBold" Text="{Binding L[Guide_Done]}"
-                       IsVisible="{Binding CaptureGranted}" />
+            <StackPanel Spacing="8" IsVisible="{Binding CaptureGranted}">
+                <TextBlock Classes="point" FontSize="15" FontWeight="SemiBold" Text="{Binding L[Guide_Done]}" />
+                <TextBlock Classes="point" Text="{Binding L[Guide_Indicator]}" />
+            </StackPanel>
         </Panel>
     </Border>
 </Window>

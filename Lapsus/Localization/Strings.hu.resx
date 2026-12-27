@@ -1010,25 +1010,37 @@
     <value>Engedélyezze a Lapsust a Rendszerbeállításokban</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Kattintson a + gombra, és válassza a Lapsust.</value>
+    <value>Kattintson a lista alatti + gombra, és válassza a Lapsust a „{0}” részben.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>A rendszervédelem megkerülését válassza, ne az „Alkalmazások kiválasztása” lehetőséget.</value>
+    <value>A(z) „{0}” gombra kattintson, ne a kiemelt „{1}” gombra.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Nyomja meg az OK gombot minden figyelmeztetésnél.</value>
+    <value>Nyomja meg az OK gombot minden figyelmeztetésnél, különben a macOS nem ad hozzáférést.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Engedélyezze a hozzáférést, és írja be a Mac jelszavát.</value>
+    <value>Kattintson a(z) „{0}” gombra, majd erősítse meg Touch ID-val vagy a Mac jelszavával.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>A macOS más, ilyen hozzáférésű alkalmazásoknál is megjeleníti ezeket a figyelmeztetéseket. A Lapsusnak azért kell, hogy lássa és javítsa a begépelt szöveget.</value>
+    <value>Ezt a listát az Apple írja elő: a macOS más, ilyen hozzáférésű alkalmazásoknál is megjeleníti, és nem lehet csak egy részét elfogadni.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>A Lapsus nem nyitja meg a fotóit vagy a böngészési előzményeit, és semmit sem módosít bennük. A hozzáférés azért kell, hogy lássa és javítsa a begépelt szöveget, a böngészőben is.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Használja</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Nem használja</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>A Lapsus csak néhány alkalmazásban engedélyezett, ezért nem tud működni. Jelölje ki a listában, távolítsa el a − gombbal, majd kövesse ezeket a lépéseket.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Kész! A Lapsus megkapta a szükséges hozzáférést.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>A menüsorban megjelenhet, hogy a Lapsus más alkalmazásokat vezérel. A macOS így jelzi, hogy a hozzáférés használatban van.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>
@@ -1133,7 +1145,7 @@
     <value>A fordítási modell még nincs letöltve ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Fordítás: még nincs fordítási modell. Töltsön le egyet a beállításokban.</value>
+    <value>Fordítás: kapcsolja be a „Fordítás” funkciót a beállításokban, és töltsön le egy modellt.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>A fordítás sikertelen: {0}</value>

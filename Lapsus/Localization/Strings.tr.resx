@@ -1010,25 +1010,37 @@
     <value>Sistem Ayarları'nda Lapsus'a izin verin</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>+ düğmesini tıklayın ve Lapsus'u seçin.</value>
+    <value>Listenin altındaki + düğmesini tıklayın ve “{0}” altında Lapsus'u seçin.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>“Uygulamaları Seç”i değil, sistem korumalarını aşmayı seçin.</value>
+    <value>Vurgulanan “{1}” düğmesini değil, “{0}” düğmesini tıklayın.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Her uyarının yanındaki Tamam düğmesine basın.</value>
+    <value>Her uyarının yanındaki Tamam düğmesine basın, yoksa macOS erişim vermez.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Erişime izin verin ve Mac parolanızı girin.</value>
+    <value>“{0}” düğmesini tıklayın, ardından Touch ID veya Mac parolanızla onaylayın.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS bu uyarıları aynı erişime sahip diğer uygulamalar için de gösterir. Lapsus'un yazdığınız metni görüp düzeltmesi için bu erişim gerekir.</value>
+    <value>Bu liste Apple'ın şartıdır: macOS onu aynı erişime sahip diğer uygulamalar için de gösterir ve yalnızca bir kısmı kabul edilemez.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus fotoğraflarınızı veya tarama geçmişinizi açmaz ve orada hiçbir şeyi değiştirmez. Bu erişim, tarayıcı dahil yazdığınız metni görüp düzeltmesi için gerekir.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Kullanılıyor</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Kullanılmıyor</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus'a yalnızca bazı uygulamalarda izin verildiği için çalışamıyor. Listede seçip − ile kaldırın, ardından bu adımları izleyin.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Tamamlandı! Lapsus gereken erişime sahip.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>Menü çubuğunda Lapsus'un diğer uygulamaları denetlediği görünebilir. macOS, erişimin kullanıldığını size böyle bildirir.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>
@@ -1133,7 +1145,7 @@
     <value>Çeviri modeli henüz indirilmedi ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Çevir: henüz çeviri modeli yok. Ayarlardan bir tane indirin.</value>
+    <value>Çevir: ayarlardan “Çeviri”yi açın ve bir model indirin.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Çeviri başarısız: {0}</value>

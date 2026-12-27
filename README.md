@@ -117,7 +117,7 @@ Not bundled — nothing downloads until you click Download in **Settings → Lib
 
 ## Translation (optional)
 
-The **Translation** card at the bottom of the **Hotkeys** tab downloads the model and sets the one language everything is translated into. Then give keys to **Translate** (under selection actions) and, if you use voice typing, to **Voice typing with translation**.
+Turn on **Translation** in **Settings → AI**: its card then downloads the model and sets the one language everything is translated into. Then give keys to **Translate** (under selection actions) and, if you use voice typing, to **Voice typing with translation**.
 
 - **Selection or the line you typed** — select text in any app, or just type a line, and press the key; it is replaced by the translation. Press again to put the original back. The spaces and line breaks around it stay; typing while it works cancels it; a long text goes paragraph by paragraph.
 - **Both ways** — text already in the target language goes into your own (your first layout's, or the one you pick), so one key covers replies in both directions.

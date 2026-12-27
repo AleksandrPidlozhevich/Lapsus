@@ -647,6 +647,9 @@ public partial class SettingsViewModel : ViewModelBase
 
         RefreshPermissionState();
         UpdateStatus();
+        // macOS 27.3 answers the permission request with silence, so without the guide nothing would show
+        if (Capturing)
+            Permissions.GuideIfNeeded();
     }
 
     private void RefreshPermissionState() => Permissions.Refresh();

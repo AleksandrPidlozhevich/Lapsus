@@ -1010,25 +1010,37 @@
     <value>Permiteți Lapsus în Configurări sistem</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>Faceți clic pe + și alegeți Lapsus.</value>
+    <value>Faceți clic pe + sub listă și alegeți Lapsus în secțiunea „{0}”.</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>Alegeți ocolirea protecțiilor sistemului, nu alegerea unor aplicații.</value>
+    <value>Faceți clic pe „{0}”, nu pe butonul evidențiat „{1}”.</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>Apăsați OK lângă fiecare avertisment.</value>
+    <value>Apăsați OK lângă fiecare avertisment, altfel macOS nu acordă accesul.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>Permiteți accesul și introduceți parola Mac-ului.</value>
+    <value>Faceți clic pe „{0}” și confirmați cu Touch ID sau cu parola Mac-ului.</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>macOS afișează aceste avertismente și pentru alte aplicații cu acest acces. Lapsus are nevoie de el ca să vadă textul pe care îl tastați și să îl corecteze.</value>
+    <value>Această listă este o cerință Apple: macOS o afișează și pentru alte aplicații cu acest acces și nu poate fi acceptată doar parțial.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus nu vă deschide fotografiile sau istoricul de navigare și nu modifică nimic acolo. Are nevoie de acces ca să vadă textul pe care îl tastați, inclusiv în browser, și să îl corecteze.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Folosit</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Nefolosit</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>Lapsus este permis doar în unele aplicații, așa că nu poate funcționa. Selectați-l în listă, eliminați-l cu −, apoi urmați acești pași.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>Gata! Lapsus are accesul necesar.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>Bara de meniu poate arăta că Lapsus controlează alte aplicații. Astfel vă anunță macOS că accesul este folosit.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Microfon</value>
@@ -1133,7 +1145,7 @@
     <value>Modelul de traducere nu este descărcat încă ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Traduce: încă nu există un model de traducere. Descarcă unul din setări.</value>
+    <value>Traduce: activează „Traducere” în setări și descarcă un model.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Traducerea a eșuat: {0}</value>

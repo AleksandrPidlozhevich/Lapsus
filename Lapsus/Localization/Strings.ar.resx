@@ -1010,25 +1010,37 @@
     <value>اسمح لـ Lapsus في إعدادات النظام</value>
   </data>
   <data name="Guide_Step1" xml:space="preserve">
-    <value>انقر على + واختر Lapsus.‏</value>
+    <value>انقر على + أسفل القائمة واختر Lapsus ضمن «{0}».‏</value>
   </data>
   <data name="Guide_Step2" xml:space="preserve">
-    <value>اختر تجاوز وسائل حماية النظام، وليس «اختيار التطبيقات».</value>
+    <value>انقر على «{0}»، وليس على الزر المميز «{1}».‏</value>
   </data>
   <data name="Guide_Step3" xml:space="preserve">
-    <value>اضغط على زر الموافقة بجانب كل تحذير.</value>
+    <value>اضغط على زر الموافقة بجانب كل تحذير، وإلا فلن يمنح macOS الوصول.</value>
   </data>
   <data name="Guide_Step4" xml:space="preserve">
-    <value>اسمح بالوصول وأدخل كلمة سر جهاز Mac.‏</value>
+    <value>انقر على «{0}» ثم أكّد باستخدام Touch ID أو كلمة سر جهاز Mac.‏</value>
   </data>
   <data name="Guide_Why" xml:space="preserve">
-    <value>يعرض macOS هذه التحذيرات للتطبيقات الأخرى التي لها هذا الوصول أيضًا. يحتاج Lapsus إليه ليرى النص الذي تكتبه ويصححه.</value>
+    <value>هذه القائمة من متطلبات Apple: يعرضها macOS للتطبيقات الأخرى التي لها هذا الوصول أيضًا، ولا يمكن قبول جزء منها فقط.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>لا يفتح Lapsus صورك أو سجل التصفح ولا يغيّر شيئًا فيهما. يحتاج إلى الوصول ليرى النص الذي تكتبه، في المتصفح أيضًا، ويصححه.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>مستخدم</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>غير مستخدم</value>
   </data>
   <data name="Guide_Partial" xml:space="preserve">
     <value>سُمح لـ Lapsus في بعض التطبيقات فقط، لذلك لا يمكنه العمل. حدده في القائمة وأزله بزر −، ثم اتبع هذه الخطوات.</value>
   </data>
   <data name="Guide_Done" xml:space="preserve">
     <value>تم! لدى Lapsus الوصول الذي يحتاجه.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>قد يظهر في شريط القوائم أن Lapsus يتحكم في تطبيقات أخرى. هكذا يخبرك macOS بأن الوصول قيد الاستخدام.</value>
   </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>الميكروفون</value>
@@ -1133,7 +1145,7 @@
     <value>لم يتم تنزيل نموذج الترجمة بعد ({0} ميغابايت).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>ترجمة: لا يوجد نموذج ترجمة بعد. نزّل واحدًا من الإعدادات.</value>
+    <value>ترجمة: فعّل «الترجمة» في الإعدادات ونزّل نموذجًا.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>فشلت الترجمة: {0}</value>

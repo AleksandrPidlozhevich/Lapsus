@@ -378,7 +378,7 @@ public partial class App : Application
             return TranslationFlow.KnownShare(text, word => checker.IsKnownInLanguage(word, language));
         }
 
-        var translator = new LlamaTranslator(() => card?.InstalledModelPath, OptionsFor,
+        var translator = new LlamaTranslator(() => card?.ActiveModelPath, OptionsFor,
             () => settings.TranslationDevice != ComputeDevicePreference.Cpu,
             () => settings.TranslationUnloadAfter.Delay(ProcessFootprint.MemoryIsTight()));
         _translator = translator;
@@ -393,7 +393,7 @@ public partial class App : Application
         string? applied = null;
         void Apply()
         {
-            var path = card?.InstalledModelPath;
+            var path = card?.ActiveModelPath;
             _backend.Translator = path is null ? null : translator;
             if (applied is not null && path != applied)
                 _ = translator.UnloadAsync();
