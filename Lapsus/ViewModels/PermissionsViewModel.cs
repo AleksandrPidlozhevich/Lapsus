@@ -133,22 +133,25 @@ public sealed partial class PermissionsViewModel : ObservableObject
 
     public event Action? GuideNeeded;
 
-    public string GuideStep1 => GuideStep("Guide_Step1", () => [MacPrivacyPane.RecentlyRequested]);
+    public string GuideStep1 => OperatingSystem.IsMacOS()
+        ? GuideStep("Guide_Step1", MacPrivacyPane.RecentlyRequested)
+        : string.Empty;
 
-    public string GuideStep2 => GuideStep(
-        "Guide_Step2", () => [MacPrivacyPane.OverrideProtections, MacPrivacyPane.ChooseApps]);
+    public string GuideStep2 => OperatingSystem.IsMacOS()
+        ? GuideStep("Guide_Step2", MacPrivacyPane.OverrideProtections, MacPrivacyPane.ChooseApps)
+        : string.Empty;
 
-    public string GuideStep4 => GuideStep("Guide_Step4", () => [MacPrivacyPane.AllowOverride]);
+    public string GuideStep4 => OperatingSystem.IsMacOS()
+        ? GuideStep("Guide_Step4", MacPrivacyPane.AllowOverride)
+        : string.Empty;
 
     public IReadOnlyList<GuideWarning> GuideWarnings =>
         OperatingSystem.IsMacOS()
             ? [.. MacPrivacyPane.Warnings.Select(w => new GuideWarning(w.Title, w.Used))]
             : [];
 
-    private static string GuideStep(string key, Func<string[]> labels) =>
-        OperatingSystem.IsMacOS()
-            ? Localizer.Instance.Format(key, [.. labels().Select(KeepQuotes)])
-            : string.Empty;
+    private static string GuideStep(string key, params string[] labels) =>
+        Localizer.Instance.Format(key, [.. labels.Select(KeepQuotes)]);
 
     // a left-to-right label would otherwise drag the quotes around it to the wrong side;
     // Avalonia ignores the Unicode isolates, so these are plain right-to-left marks

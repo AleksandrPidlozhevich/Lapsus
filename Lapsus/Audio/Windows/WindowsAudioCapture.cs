@@ -20,7 +20,7 @@ internal sealed class WindowsAudioCapture : IAudioCapture
     private readonly object _gate = new();
     private readonly List<float> _samples = new(SampleRate * 30);
     private readonly Func<string?> _device;
-    private WaveInEvent? _input;
+    private WaveIn? _input;
     private ManualResetEventSlim? _stopped;
 
     public WindowsAudioCapture(Func<string?> device)
@@ -32,11 +32,11 @@ internal sealed class WindowsAudioCapture : IAudioCapture
     public static IReadOnlyList<string> Microphones()
     {
         var names = new List<string>();
-        for (var i = 0; i < WaveInEvent.DeviceCount; i++)
+        for (var i = 0; i < WaveIn.DeviceCount; i++)
         {
             try
             {
-                names.Add(WaveInEvent.GetCapabilities(i).ProductName);
+                names.Add(WaveIn.GetCapabilities(i).ProductName);
             }
             catch (NAudio.MmException)
             {
@@ -75,11 +75,11 @@ internal sealed class WindowsAudioCapture : IAudioCapture
 
             var uiContext = SynchronizationContext.Current;
             SynchronizationContext.SetSynchronizationContext(null);
-            WaveInEvent input;
+            WaveIn input;
             ManualResetEventSlim stopped;
             try
             {
-                input = new WaveInEvent
+                input = new WaveIn
                 {
                     DeviceNumber = DeviceNumber(_device()),
                     WaveFormat = new WaveFormat(SampleRate, 16, 1),
@@ -113,7 +113,7 @@ internal sealed class WindowsAudioCapture : IAudioCapture
 
     public float[] Stop()
     {
-        WaveInEvent? input;
+        WaveIn? input;
         ManualResetEventSlim? stopped;
         lock (_gate)
         {
