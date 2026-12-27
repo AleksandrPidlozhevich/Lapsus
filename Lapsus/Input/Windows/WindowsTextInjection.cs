@@ -1,6 +1,9 @@
+using Avalonia.Threading;
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using System.Threading;
 using static Lapsus.Input.NativeMethods;
 
 namespace Lapsus.Input;
@@ -33,17 +36,123 @@ internal static class WindowsTextInjection
     }
 
     // WinUI editors (new Notepad) drop keys from a burst; one key at a time they keep up
-    public static bool SendBackspacesPaced(int count, int pauseMs)
+    public static bool ReplaceTrailingPaced(int count, string text, IntPtr editor = default)
     {
-        INPUT[] press = [KeyboardInput((ushort)VK_BACK, '\0', false), KeyboardInput((ushort)VK_BACK, '\0', true)];
-        for (var i = 0; i < count; i++)
+        lock (Held)
+            _holdUntil = Environment.TickCount64 + MaxHoldMs;
+        _ = timeBeginPeriod(1);
+        try
         {
-            if (SendInput(2, press, Marshal.SizeOf<INPUT>()) != 2)
-                return false;
-            System.Threading.Thread.Sleep(pauseMs);
+            var caret = SettledCaret(editor);
+            for (var i = 0; i < count + text.Length; i++)
+            {
+                var (vk, ch, unicode) = i < count ? ((ushort)VK_BACK, '\0', false) : ((ushort)0, text[i - count], true);
+                INPUT[] press = [KeyboardInput(vk, ch, false, unicode), KeyboardInput(vk, ch, true, unicode)];
+                var before = caret;
+                for (var tries = 0; tries < 2 && (tries == 0 || (caret is not null && caret == before)); tries++)
+                {
+                    if (SendInput(2, press, Marshal.SizeOf<INPUT>()) != 2)
+                        return false;
+                    Thread.Sleep(PauseMs);
+                    caret = MovedCaret(editor, before);
+                }
+            }
+
+            return true;
+        }
+        finally
+        {
+            _ = timeEndPeriod(1);
+            // after the caller has switched the layout: the next word is typed on the new one
+            Dispatcher.UIThread.Post(ReleaseHeldKeys);
+        }
+    }
+
+    private const int PauseMs = 5;
+
+    private const int SettleMs = 25;
+
+    private const int MaxWaitMs = 100;
+
+    // The space that called for the fix may still be on its way to the editor.
+    private static int? SettledCaret(IntPtr editor)
+    {
+        var caret = CaretOf(editor);
+        var start = Environment.TickCount64;
+        for (var since = start; caret is not null && Environment.TickCount64 - since < SettleMs && Environment.TickCount64 - start < MaxWaitMs;)
+        {
+            Thread.Sleep(1);
+            if (CaretOf(editor) is var now && now != caret)
+                (caret, since) = (now, Environment.TickCount64);
         }
 
-        return true;
+        return caret;
+    }
+
+    private static int? MovedCaret(IntPtr editor, int? before)
+    {
+        var start = Environment.TickCount64;
+        var caret = before is null ? null : CaretOf(editor);
+        while (caret is not null && caret == before && Environment.TickCount64 - start < MaxWaitMs)
+        {
+            Thread.Sleep(1);
+            caret = CaretOf(editor);
+        }
+
+        return caret;
+    }
+
+    // Null past 65,535 characters, where the message has no answer: then the pause alone paces the keys.
+    private static int? CaretOf(IntPtr editor)
+    {
+        return editor != IntPtr.Zero &&
+               SendMessageTimeout(editor, EM_GETSEL, IntPtr.Zero, IntPtr.Zero, SMTO_ABORTIFHUNG, MaxWaitMs, out var range) != IntPtr.Zero &&
+               unchecked((int)range.ToInt64()) is var both and not -1
+            ? both
+            : null;
+    }
+
+    private static readonly UIntPtr ReleasedMarker = Marker + 1;
+
+    private static readonly Queue<INPUT> Held = [];
+
+    private const int MaxHoldMs = 3000;
+
+    private static long _holdUntil;
+
+    // The user's keys wait out a paced replacement, or they would land in the middle of it.
+    public static bool HoldKey(in KBDLLHOOKSTRUCT key, bool isUp)
+    {
+        lock (Held)
+        {
+            if (Environment.TickCount64 >= _holdUntil || key.dwExtraInfo == ReleasedMarker)
+                return false;
+
+            var input = ScanInput((ushort)key.vkCode, (ushort)key.scanCode, isUp);
+            input.u.ki.dwFlags |= key.flags & KEYEVENTF_EXTENDEDKEY;
+            input.u.ki.dwExtraInfo = ReleasedMarker;
+            Held.Enqueue(input);
+            return true;
+        }
+    }
+
+    private static void ReleaseHeldKeys()
+    {
+        while (true)
+        {
+            INPUT key;
+            lock (Held)
+            {
+                if (!Held.TryDequeue(out key))
+                {
+                    _holdUntil = 0;
+                    return;
+                }
+            }
+
+            SendInput(1, [key], Marshal.SizeOf<INPUT>());
+            Thread.Sleep(PauseMs);
+        }
     }
 
     private static bool SendUnicodeAccepted(string text)
@@ -72,7 +181,7 @@ internal static class WindowsTextInjection
     public static bool SendCtrlChord(byte vk)
     {
         // a stray Alt release opens WinUI access keys and eats the chord, so only held modifiers are released
-        var inputs = new System.Collections.Generic.List<INPUT>();
+        var inputs = new List<INPUT>();
         var masked = false;
         foreach (var modifier in (byte[])[VK_SHIFT, VK_MENU, VK_LWIN, VK_RWIN])
         {
