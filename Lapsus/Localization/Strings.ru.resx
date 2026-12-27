@@ -200,10 +200,10 @@
     <value>Не удалось изменить автозапуск: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Не удалось запустить перехват клавиатуры. Включите Lapsus в Системные настройки → Конфиденциальность и безопасность → Универсальный доступ; перехват запустится сам.</value>
+    <value>Не удалось запустить перехват клавиатуры. Включите Lapsus в Системные настройки → Конфиденциальность и безопасность → {0}; перехват запустится сам.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus нужны эти разрешения. Каждая кнопка показывает запрос macOS или открывает нужный список в «Системные настройки» → «Конфиденциальность и безопасность», где нужно включить Lapsus. Статус здесь обновляется сам.</value>
+    <value>Lapsus нужны эти разрешения. Каждая кнопка показывает запрос macOS или открывает нужный список в «Системные настройки» → «Конфиденциальность и безопасность», где нужно разрешить Lapsus. Статус здесь обновляется сам.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Исправлено: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Раскладка {0} не установлена на этом Mac (есть: {1}). Добавьте её в Системные настройки → Клавиатура → Источники ввода.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Не удалось отправить нажатия клавиш в активное приложение ({0}). Проверьте разрешение «Универсальный доступ» для Lapsus.</value>
+    <value>Не удалось отправить нажатия клавиш в активное приложение ({0}). Проверьте разрешение «{1}» для Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Горячая клавиша: проигнорирована — фокус ушёл в другое окно или приложение ({0}). Наберите текст заново в нужном поле.</value>
@@ -680,7 +680,7 @@
     <value>Поля паролей не затрагиваются: пока вы вводите пароль, macOS скрывает нажатия от других приложений, в том числе от Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Разрешите каждое разрешение ниже. Кнопка показывает запрос macOS или открывает нужный список в «Системные настройки», где нужно включить Lapsus. Статус станет зелёным сам.</value>
+    <value>Разрешите каждое разрешение ниже. Кнопка показывает запрос macOS или открывает нужный список в «Системные настройки», где нужно разрешить Lapsus. Статус станет зелёным сам.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Продолжить</value>
@@ -1000,6 +1000,51 @@
   <data name="Perm_Accessibility_Why" xml:space="preserve">
     <value>Чтобы вводить исправленный текст и находить курсор.</value>
   </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Управление устройством и доступ к данным</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Обход защиты системы и приложений</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Только некоторые приложения</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Разрешите Lapsus в Системных настройках</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Нажмите + под списком и выберите Lapsus в разделе «{0}».</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Нажмите «{0}», а не выделенную кнопку «{1}».</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Нажмите OK возле каждого предупреждения, иначе macOS не даст доступ.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Нажмите «{0}» и подтвердите с помощью Touch ID или пароля от Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>Этот список — требование Apple: macOS показывает его и для других приложений с таким доступом, и согласиться только на часть нельзя.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus не открывает ваши фото и историю браузера и ничего там не меняет. Доступ нужен, чтобы видеть текст, который вы набираете, в том числе в браузере, и исправлять его.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Использует</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Не использует</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus разрешён только в некоторых приложениях, поэтому работать не может. Выберите его в списке, удалите кнопкой −, затем выполните эти шаги.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Готово! У Lapsus есть нужный доступ.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>В строке меню может появляться отметка, что Lapsus управляет другими приложениями. Так macOS сообщает, что доступ используется.</value>
+  </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Микрофон</value>
   </data>
@@ -1100,7 +1145,7 @@
     <value>Модель перевода ещё не загружена ({0} МБ).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Перевод: модели перевода ещё нет. Загрузите её в настройках.</value>
+    <value>Перевод: включите «Перевод» в настройках и загрузите модель.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Не удалось перевести: {0}</value>

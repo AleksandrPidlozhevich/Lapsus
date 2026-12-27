@@ -72,7 +72,7 @@ internal sealed partial class MacOSInputBackend
                 CaptureLog.Write("Permission revoked while capturing; capture stopped until it is granted again.");
                 StopCapture();
                 running = false;
-                Dispatcher.UIThread.Post(() => RaiseDiagnostic(Localizer.Instance["Status_AccessibilityRequired"]));
+                Dispatcher.UIThread.Post(() => RaiseDiagnostic(SystemPermissions.MacAccessRequired));
                 break;
 
             case WatchdogAction.Restart:

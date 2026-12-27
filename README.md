@@ -50,7 +50,7 @@ Press one hotkey — the line is fixed in place. No retyping, no waiting for the
 Also on [getlapsus.com](https://getlapsus.com/) and the [latest release](https://github.com/AleksandrPidlozhevich/Lapsus/releases/latest).
 
 - **Windows** — `Setup.exe` installs per-user (no admin). Not code-signed, so SmartScreen may warn — *More info* → *Run anyway*. Portable `.zip` needs no installer. MSI is for IT ([msiexec notes](#msi-for-it)).
-- **macOS** — Apple silicon `.dmg`, notarized by Apple. Grant **Accessibility** and **Input Monitoring** on first run.
+- **macOS** — Apple silicon `.dmg`, notarized by Apple. On first run, allow Lapsus in System Settings → Privacy & Security → **Accessibility** (macOS 27.0–27.2: **Device Control and Data Access**; 27.3 and later: **System & App Protection Override** — click **+**, choose Lapsus and override system protections; *Choose Apps* is not enough). Access given before an update to 27.3 stays.
 - **Ubuntu** 24.04 or newer, 64-bit Intel/AMD, GNOME desktop — `sudo apt install ./Lapsus-linux-amd64.deb`, log out and back in, open Lapsus and press the button that switches its GNOME extension on ([what is different](#linux)).
 
 Updates come from the tray menu; on Ubuntu, install the new `.deb`. Nothing else to install.
@@ -117,7 +117,7 @@ Not bundled — nothing downloads until you click Download in **Settings → Lib
 
 ## Translation (optional)
 
-The **Translation** card at the bottom of the **Hotkeys** tab downloads the model and sets the one language everything is translated into. Then give keys to **Translate** (under selection actions) and, if you use voice typing, to **Voice typing with translation**.
+Turn on **Translation** in **Settings → AI**: its card then downloads the model and sets the one language everything is translated into. Then give keys to **Translate** (under selection actions) and, if you use voice typing, to **Voice typing with translation**.
 
 - **Selection or the line you typed** — select text in any app, or just type a line, and press the key; it is replaced by the translation. Press again to put the original back. The spaces and line breaks around it stay; typing while it works cancels it; a long text goes paragraph by paragraph.
 - **Both ways** — text already in the target language goes into your own (your first layout's, or the one you pick), so one key covers replies in both directions.

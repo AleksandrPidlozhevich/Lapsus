@@ -200,10 +200,10 @@
     <value>Couldn't update login startup: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Couldn't start keyboard capture. Switch Lapsus on in System Settings → Privacy &amp; Security → Accessibility; capture starts by itself.</value>
+    <value>Couldn't start keyboard capture. Switch Lapsus on in System Settings → Privacy &amp; Security → {0}; capture starts by itself.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus needs these permissions. Each button shows the macOS dialog, or opens the right list in System Settings → Privacy &amp; Security, where you switch Lapsus on. The status here updates by itself.</value>
+    <value>Lapsus needs these permissions. Each button shows the macOS dialog, or opens the right list in System Settings → Privacy &amp; Security, where you allow Lapsus. The status here updates by itself.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Corrected: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Layout {0} is not installed on this Mac (available: {1}). Add it under System Settings → Keyboard → Input Sources.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Couldn't inject keystrokes into the active app ({0}). Check the Accessibility permission for Lapsus.</value>
+    <value>Couldn't inject keystrokes into the active app ({0}). Check the “{1}” permission for Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Hotkey: ignored — focus moved to another window/app ({0}). Type again in the target field.</value>
@@ -680,7 +680,7 @@
     <value>Password fields are left alone: while you type in one, macOS hides the keys from other apps, Lapsus included.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Allow each permission below. The button shows the macOS dialog, or opens the right list in System Settings, where you switch Lapsus on. The status turns green by itself.</value>
+    <value>Allow each permission below. The button shows the macOS dialog, or opens the right list in System Settings, where you allow Lapsus. The status turns green by itself.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Continue</value>
@@ -1000,6 +1000,51 @@
   <data name="Perm_Accessibility_Why" xml:space="preserve">
     <value>To type the corrected text and find the cursor.</value>
   </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Device Control and Data Access</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>System &amp; App Protection Override</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Some apps only</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Allow Lapsus in System Settings</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Click + below the list and choose Lapsus under “{0}”.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Click “{0}”, not the highlighted “{1}”.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Press OK next to every warning, otherwise macOS won't give the access.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Click “{0}”, then confirm with Touch ID or your Mac password.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>Apple requires this list: macOS shows it for other apps with this access too, and it can't be accepted in part.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus doesn't open your photos or browsing history and changes nothing there. It needs the access to see the text you type, in the browser too, and correct it.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Not used</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus is allowed in some apps only, so it can't work. Select it in the list, remove it with −, then follow these steps.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Done! Lapsus has the access it needs.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>The menu bar may show that Lapsus is controlling other apps. This is how macOS tells you the access is in use.</value>
+  </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Microphone</value>
   </data>
@@ -1100,7 +1145,7 @@
     <value>The translation model is not downloaded yet ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Translate: no translation model yet. Download one in Settings.</value>
+    <value>Translate: turn on Translation in Settings and download a model.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Translation failed: {0}</value>

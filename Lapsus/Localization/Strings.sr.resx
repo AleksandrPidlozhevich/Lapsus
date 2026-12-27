@@ -200,10 +200,10 @@
     <value>Pokretanje pri prijavljivanju nije moglo da se ažurira: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Praćenje tastature nije pokrenuto. Uključite Lapsus u Sistemska podešavanja → Privatnost i bezbednost → Pristupačnost; praćenje će se pokrenuti samo.</value>
+    <value>Praćenje tastature nije pokrenuto. Uključite Lapsus u Sistemska podešavanja → Privatnost i bezbednost → {0}; praćenje će se pokrenuti samo.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus-u su potrebne ove dozvole. Svako dugme prikazuje prozor macOS-a ili otvara pravu listu u „Sistemska podešavanja“ → „Privatnost i bezbednost“, gde uključujete Lapsus. Stanje se ovde samo osvežava.</value>
+    <value>Lapsus-u su potrebne ove dozvole. Svako dugme prikazuje prozor macOS-a ili otvara pravu listu u „Sistemska podešavanja“ → „Privatnost i bezbednost“, gde dozvoljavate Lapsus. Stanje se ovde samo osvežava.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Ispravljeno: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Raspored {0} nije instaliran na ovom Macu (dostupni: {1}). Dodajte ga u Sistemska podešavanja → Tastatura → Izvori unosa.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Pritisci tastera nisu poslati aktivnoj aplikaciji ({0}). Proverite dozvolu „Pristupačnost“ za Lapsus.</value>
+    <value>Pritisci tastera nisu poslati aktivnoj aplikaciji ({0}). Proverite dozvolu „{1}“ za Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Prečica: zanemareno — fokus je prešao na drugi prozor ili aplikaciju ({0}). Otkucajte ponovo u ciljnom polju.</value>
@@ -680,7 +680,7 @@
     <value>Polja za lozinke ostaju netaknuta: dok kucate u njima, macOS skriva tastere od drugih aplikacija, uključujući Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Dozvolite svaku dozvolu ispod. Dugme prikazuje prozor macOS-a ili otvara pravu listu u „Sistemska podešavanja“, gde uključujete Lapsus. Stanje samo postaje zeleno.</value>
+    <value>Dozvolite svaku dozvolu ispod. Dugme prikazuje prozor macOS-a ili otvara pravu listu u „Sistemska podešavanja“, gde dozvoljavate Lapsus. Stanje samo postaje zeleno.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Nastavi</value>
@@ -997,6 +997,51 @@
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Pristupačnost</value>
   </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Device Control and Data Access</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>System &amp; App Protection Override</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Samo neke aplikacije</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Dozvolite Lapsus u Sistemskim podešavanjima</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Kliknite na + ispod liste i izaberite Lapsus u odeljku „{0}“.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Kliknite na „{0}“, a ne na istaknuto dugme „{1}“.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Pritisnite OK pored svakog upozorenja, inače macOS neće dati pristup.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Kliknite na „{0}“ i potvrdite pomoću Touch ID-a ili lozinke za Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>Ovaj spisak je zahtev kompanije Apple: macOS ga prikazuje i za druge aplikacije sa ovakvim pristupom i ne može se prihvatiti samo deo.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus ne otvara vaše fotografije ni istoriju pregledača i ništa tamo ne menja. Pristup mu je potreban da vidi tekst koji kucate, i u pregledaču, i da ga ispravi.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Koristi</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Ne koristi</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus je dozvoljen samo u nekim aplikacijama, pa ne može da radi. Izaberite ga na listi, uklonite ga pomoću −, pa pratite ove korake.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Gotovo! Lapsus ima potreban pristup.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>U traci menija može da se prikaže da Lapsus upravlja drugim aplikacijama. Tako vas macOS obaveštava da se pristup koristi.</value>
+  </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Mikrofon</value>
   </data>
@@ -1100,7 +1145,7 @@
     <value>Model za prevod još nije preuzet ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Prevod: još nema modela za prevod. Preuzmite ga u podešavanjima.</value>
+    <value>Prevod: uključite „Prevod“ u podešavanjima i preuzmite model.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Prevođenje nije uspelo: {0}</value>

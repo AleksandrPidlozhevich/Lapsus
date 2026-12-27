@@ -1,3 +1,4 @@
+using Avalonia.Media;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -37,14 +38,19 @@ public sealed partial class PermissionItem : ObservableObject
 
     public bool IsMissing => IsWanted && !IsGranted;
 
-    public string Title => Localizer.Instance[$"Perm_{_key}"];
+    private bool IsMacAccess => _key == "Accessibility";
+
+    public string Title => IsMacAccess ? SystemPermissions.MacAccessName : Localizer.Instance[$"Perm_{_key}"];
 
     public string Why =>
-        (_requestFailed ? SystemPermissions.LinuxProblem : null) ?? Localizer.Instance[$"Perm_{_key}_Why"];
+        (_requestFailed ? SystemPermissions.LinuxProblem : null)
+        ?? (State == PermissionState.SomeApps ? Localizer.Instance["Guide_Partial"] : null)
+        ?? Localizer.Instance[$"Perm_{_key}_Why"];
 
     public string StatusText => Localizer.Instance[State switch
     {
         PermissionState.Granted => "Perm_Granted",
+        PermissionState.SomeApps => "Perm_SomeApps",
         PermissionState.Denied => "Perm_Denied",
         _ => "Perm_NotGranted"
     }];
@@ -72,6 +78,11 @@ public sealed partial class PermissionItem : ObservableObject
     }
 }
 
+public sealed record GuideWarning(string Title, bool IsUsed)
+{
+    public string StatusText => Localizer.Instance[IsUsed ? "Guide_Used" : "Guide_NotUsed"];
+}
+
 public sealed partial class PermissionsViewModel : ObservableObject
 {
     // System Settings doesn't tell us when a permission changes, so poll while one is missing
@@ -86,7 +97,7 @@ public sealed partial class PermissionsViewModel : ObservableObject
         Items =
         [
             new PermissionItem(PermissionKind.Accessibility,
-                OperatingSystem.IsLinux() ? "LinuxExtension" : "Accessibility", Refresh),
+                OperatingSystem.IsLinux() ? "LinuxExtension" : "Accessibility", OnCaptureAsked),
             new PermissionItem(PermissionKind.Microphone, "Microphone", Refresh)
         ];
         _timer = new DispatcherTimer { Interval = Poll };
@@ -95,7 +106,7 @@ public sealed partial class PermissionsViewModel : ObservableObject
         {
             foreach (var item in Items)
                 item.RefreshText();
-            OnPropertyChanged(nameof(Explanation));
+            OnPropertyChanged(string.Empty);
         });
         Refresh();
     }
@@ -111,7 +122,54 @@ public sealed partial class PermissionsViewModel : ObservableObject
 
     public bool CaptureGranted => Item(PermissionKind.Accessibility).IsGranted;
 
+    public bool CaptureIsPartial => Item(PermissionKind.Accessibility).State == PermissionState.SomeApps;
+
+    public Localizer L => Localizer.Instance;
+
+    public FlowDirection FlowDirection =>
+        Localizer.Instance.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+
     public event Action? CaptureBecameGranted;
+
+    public event Action? GuideNeeded;
+
+    public string GuideStep1 => GuideStep("Guide_Step1", () => [MacPrivacyPane.RecentlyRequested]);
+
+    public string GuideStep2 => GuideStep(
+        "Guide_Step2", () => [MacPrivacyPane.OverrideProtections, MacPrivacyPane.ChooseApps]);
+
+    public string GuideStep4 => GuideStep("Guide_Step4", () => [MacPrivacyPane.AllowOverride]);
+
+    public IReadOnlyList<GuideWarning> GuideWarnings =>
+        OperatingSystem.IsMacOS()
+            ? [.. MacPrivacyPane.Warnings.Select(w => new GuideWarning(w.Title, w.Used))]
+            : [];
+
+    private static string GuideStep(string key, Func<string[]> labels) =>
+        OperatingSystem.IsMacOS()
+            ? Localizer.Instance.Format(key, [.. labels().Select(KeepQuotes)])
+            : string.Empty;
+
+    // a left-to-right label would otherwise drag the quotes around it to the wrong side;
+    // Avalonia ignores the Unicode isolates, so these are plain right-to-left marks
+    private static string KeepQuotes(string label) =>
+        Localizer.Instance.IsRightToLeft ? $"\u200F{label}\u200F" : label;
+
+    private void OnCaptureAsked()
+    {
+        Refresh();
+        GuideIfNeeded();
+    }
+
+    internal void GuideIfNeeded()
+    {
+        // before macOS 27.3 it is a single switch, so there is nothing to guide through
+        if (SystemPermissions.MacHasPerAppAccess && !CaptureGranted)
+            GuideNeeded?.Invoke();
+    }
+
+    [RelayCommand]
+    private void OpenCaptureSettings() => _ = SystemPermissions.Request(PermissionKind.Accessibility);
 
     public void Refresh()
     {
@@ -125,6 +183,8 @@ public sealed partial class PermissionsViewModel : ObservableObject
             item.State = SystemPermissions.State(item.Kind);
         }
 
+        OnPropertyChanged(nameof(CaptureGranted));
+        OnPropertyChanged(nameof(CaptureIsPartial));
         if (wasMissing != AnyMissing)
             OnPropertyChanged(nameof(AnyMissing));
         if (OperatingSystem.IsLinux())

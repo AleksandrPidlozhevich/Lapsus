@@ -200,10 +200,10 @@
     <value>Impossibile aggiornare l'avvio al login: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>Impossibile avviare l’acquisizione della tastiera. Attiva Lapsus in Impostazioni di Sistema → Privacy e sicurezza → Accessibilità; l’acquisizione partirà da sola.</value>
+    <value>Impossibile avviare l’acquisizione della tastiera. Attiva Lapsus in Impostazioni di Sistema → Privacy e sicurezza → {0}; l’acquisizione partirà da sola.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus ha bisogno di questi permessi. Ogni pulsante mostra la finestra di macOS o apre l'elenco giusto in Impostazioni di Sistema → Privacy e sicurezza, dove attivi Lapsus. Lo stato qui si aggiorna da solo.</value>
+    <value>Lapsus ha bisogno di questi permessi. Ogni pulsante mostra la finestra di macOS o apre l'elenco giusto in Impostazioni di Sistema → Privacy e sicurezza, dove consenti Lapsus. Lo stato qui si aggiorna da solo.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>Corretto: {0} → {1}</value>
@@ -314,7 +314,7 @@
     <value>Il layout {0} non è installato su questo Mac (disponibili: {1}). Aggiungilo in Impostazioni di sistema → Tastiera → Sorgenti di input.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>Impossibile inviare i tasti all’app attiva ({0}). Controlla l’autorizzazione Accessibilità di Lapsus.</value>
+    <value>Impossibile inviare i tasti all’app attiva ({0}). Controlla l’autorizzazione “{1}” di Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>Scorciatoia: ignorata — il focus è passato a un'altra finestra o app ({0}). Digita di nuovo nel campo di destinazione.</value>
@@ -680,7 +680,7 @@
     <value>I campi password restano intatti: mentre ci scrivi, macOS nasconde i tasti alle altre app, Lapsus compreso.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>Consenti ogni permesso qui sotto. Il pulsante mostra la finestra di macOS o apre l'elenco giusto in Impostazioni di Sistema, dove attivi Lapsus. Lo stato diventa verde da solo.</value>
+    <value>Consenti ogni permesso qui sotto. Il pulsante mostra la finestra di macOS o apre l'elenco giusto in Impostazioni di Sistema, dove consenti Lapsus. Lo stato diventa verde da solo.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>Continua</value>
@@ -997,6 +997,51 @@
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>Accessibilità</value>
   </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>Controllo del dispositivo e accesso ai dati</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>Ignora protezioni di sistema e app</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>Solo alcune app</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>Consenti Lapsus in Impostazioni di Sistema</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>Fai clic su + sotto l’elenco e scegli Lapsus in “{0}”.</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>Fai clic su “{0}”, non sul pulsante evidenziato “{1}”.</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>Premi OK accanto a ogni avviso, altrimenti macOS non concede l’accesso.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>Fai clic su “{0}” e conferma con Touch ID o la password del Mac.</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>Questo elenco è un requisito di Apple: macOS lo mostra anche per altre app con questo accesso e non si può accettarne solo una parte.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus non apre le tue foto né la cronologia del browser e non vi modifica nulla. L’accesso serve per vedere il testo che digiti, anche nel browser, e correggerlo.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>Usato</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>Non usato</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus è consentito solo in alcune app, quindi non può funzionare. Selezionalo nell’elenco, rimuovilo con −, poi segui questi passaggi.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>Fatto! Lapsus ha l’accesso che gli serve.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>La barra dei menu può mostrare che Lapsus controlla altre app. È così che macOS ti avvisa che l’accesso è in uso.</value>
+  </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>Microfono</value>
   </data>
@@ -1100,7 +1145,7 @@
     <value>Il modello di traduzione non è ancora scaricato ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>Traduci: nessun modello di traduzione. Scaricane uno nelle impostazioni.</value>
+    <value>Traduci: attiva “Traduzione” nelle impostazioni e scarica un modello.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>Traduzione non riuscita: {0}</value>

@@ -27,6 +27,9 @@ public sealed class AppSettings
 
     public int ShowTranslationHotkeyVirtualKey { get; set; }
 
+    // null in settings saved before the switch existed: on for those who had downloaded a model
+    public bool? TranslationEnabled { get; set; }
+
     public string TranslationModelId { get; set; } = Translation.TranslationModelCatalog.DefaultId;
 
     public string TranslationTarget { get; set; } = "en";

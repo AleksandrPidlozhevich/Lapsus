@@ -72,11 +72,21 @@ public partial class TranslationViewModel : ViewModelBase
         _modelChanged = modelChanged;
         _releaseModel = releaseModel;
         BuildOptions();
+        _enabled = settings.TranslationEnabled ?? ModelInstalled;
         Localizer.Instance.LanguageChanged += (_, _) =>
         {
             BuildOptions();
             RefreshLabels();
         };
+    }
+
+    [ObservableProperty] private bool _enabled;
+
+    partial void OnEnabledChanged(bool value)
+    {
+        _settings.TranslationEnabled = value;
+        _store.Save(_settings);
+        _modelChanged();
     }
 
     public ObservableCollection<VoiceModelOption> ModelOptions { get; } = [];
@@ -228,7 +238,7 @@ public partial class TranslationViewModel : ViewModelBase
         ? Localizer.Instance.Format("Translation_ModelReady", Model.DisplayName)
         : Localizer.Instance.Format("Translation_ModelMissing", Model.SizeMb);
 
-    public string? InstalledModelPath => ModelInstalled ? _models.PathFor(Model) : null;
+    public string? ActiveModelPath => Enabled && ModelInstalled ? _models.PathFor(Model) : null;
 
     partial void OnSelectedModelChanged(VoiceModelOption? value)
     {

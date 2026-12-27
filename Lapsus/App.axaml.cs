@@ -50,6 +50,7 @@ public partial class App : Application
     private LicenseReminder? _licenseReminder;
 
     private Window? _onboardingWindow;
+    private Window? _permissionGuide;
     private bool _exiting;
     private bool _creatingWindow;
     private readonly AppUpdater _updater = new();
@@ -139,6 +140,7 @@ public partial class App : Application
             _settingsViewModel = new SettingsViewModel(
                 _backend, store, settings, supported, _dictionaryStore, _modelStore,
                 _brain.RebuildAsync, _exceptions, _excludedApps, _layoutBadge, _updater, licenseViewModel);
+            _settingsViewModel.Permissions.GuideNeeded += ShowPermissionGuide;
             _brain.Settings = _settingsViewModel;
             _brain.OtherModelLoaded = () => _dictationEngine?.HoldsModel == true || _translator?.IsLoaded == true;
 
@@ -376,7 +378,7 @@ public partial class App : Application
             return TranslationFlow.KnownShare(text, word => checker.IsKnownInLanguage(word, language));
         }
 
-        var translator = new LlamaTranslator(() => card?.InstalledModelPath, OptionsFor,
+        var translator = new LlamaTranslator(() => card?.ActiveModelPath, OptionsFor,
             () => settings.TranslationDevice != ComputeDevicePreference.Cpu,
             () => settings.TranslationUnloadAfter.Delay(ProcessFootprint.MemoryIsTight()));
         _translator = translator;
@@ -391,7 +393,7 @@ public partial class App : Application
         string? applied = null;
         void Apply()
         {
-            var path = card?.InstalledModelPath;
+            var path = card?.ActiveModelPath;
             _backend.Translator = path is null ? null : translator;
             if (applied is not null && path != applied)
                 _ = translator.UnloadAsync();
@@ -667,6 +669,16 @@ public partial class App : Application
         _onboardingWindow = window;
         window.Show();
         window.Activate();
+    }
+
+    private void ShowPermissionGuide()
+    {
+        if (_permissionGuide is not null || _settingsViewModel is null)
+            return;
+
+        _permissionGuide = new PermissionGuideWindow { DataContext = _settingsViewModel.Permissions };
+        _permissionGuide.Closed += (_, _) => _permissionGuide = null;
+        _permissionGuide.Show();
     }
 
     private void ShowLicensePage()

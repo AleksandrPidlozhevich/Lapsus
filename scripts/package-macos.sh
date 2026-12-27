@@ -11,6 +11,13 @@ BUNDLE_ID="com.lapsus.app"
 RID="${1:-osx-arm64}"
 VERSION="${2:-$(cat "$ROOT/VERSION")}"
 
+# Finder finds the disk image by its volume name, so with another one mounted it would style that one
+# and leave the new image bare.
+if [ -e "/Volumes/$APP_NAME" ]; then
+  echo "Eject /Volumes/$APP_NAME first: the new disk image needs that name." >&2
+  exit 1
+fi
+
 # vpk comes from dotnet-tools.json at the repository root, pinned to the Velopack version Lapsus.csproj
 # references: a vpk of another version packs an update feed that version of the app may not read.
 cd "$ROOT"
@@ -155,6 +162,13 @@ if [ -z "$DEVICE" ] || [ -z "$MOUNT_DIR" ]; then
   exit 1
 fi
 
+# Again, as one may have been opened during the build.
+if [ "$MOUNT_DIR" != "/Volumes/$APP_NAME" ]; then
+  hdiutil detach "$DEVICE" >/dev/null 2>&1 || true
+  echo "The new disk image mounted as $MOUNT_DIR: eject /Volumes/$APP_NAME and run again." >&2
+  exit 1
+fi
+
 # Mark the volume as having a custom icon if SetFile (Xcode CLT) is present.
 if command -v SetFile >/dev/null 2>&1; then
   SetFile -a C "$MOUNT_DIR" || true
@@ -184,6 +198,17 @@ tell application "Finder"
   end tell
 end tell
 APPLESCRIPT
+
+# Finder saves the layout a moment later, and slower on CI runners.
+for _ in $(seq 15); do
+  grep -qa backgroundImageAlias "$MOUNT_DIR/.DS_Store" 2>/dev/null && break
+  sleep 1
+done
+if ! grep -qa backgroundImageAlias "$MOUNT_DIR/.DS_Store" 2>/dev/null; then
+  hdiutil detach "$DEVICE" >/dev/null 2>&1 || true
+  echo "Finder did not save the window layout, so the disk image would open bare." >&2
+  exit 1
+fi
 
 # Ask macOS to auto-open the Finder window when the user double-clicks the .dmg.
 bless --folder "$MOUNT_DIR" --openfolder "$MOUNT_DIR" >/dev/null 2>&1 || true

@@ -1,3 +1,5 @@
+using Lapsus.Input;
+using Lapsus.Localization;
 using Lapsus.Settings;
 using Lapsus.ViewModels;
 
@@ -27,6 +29,22 @@ public sealed class OnboardingTests
         string expected, params string?[] layoutLanguages)
     {
         Assert.Equal(expected, OnboardingViewModel.SampleFor(layoutLanguages));
+    }
+
+    [Fact]
+    public void Access_to_only_some_apps_is_reported_as_missing_with_the_reason()
+    {
+        Assert.Equal(PermissionState.NotAsked, SystemPermissions.MacAccess(anyApp: false, allApps: false));
+        Assert.Equal(PermissionState.Granted, SystemPermissions.MacAccess(anyApp: true, allApps: true));
+
+        var item = new PermissionItem(PermissionKind.Accessibility, "Accessibility", () => { })
+        {
+            IsWanted = true,
+            State = SystemPermissions.MacAccess(anyApp: true, allApps: false)
+        };
+        Assert.True(item.IsMissing);
+        Assert.Equal(Localizer.Instance["Perm_SomeApps"], item.StatusText);
+        Assert.Equal(Localizer.Instance["Guide_Partial"], item.Why);
     }
 
     [Fact]

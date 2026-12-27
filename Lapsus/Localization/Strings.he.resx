@@ -200,10 +200,10 @@
     <value>לא הצלחנו לעדכן את ההפעלה עם הכניסה: {0}</value>
   </data>
   <data name="Status_AccessibilityRequired" xml:space="preserve">
-    <value>לא ניתן היה להפעיל את לכידת המקלדת. הפעילו את Lapsus בהגדרות המערכת ← פרטיות ואבטחה ← נגישות; הלכידה תתחיל מעצמה.</value>
+    <value>לא ניתן היה להפעיל את לכידת המקלדת. הפעילו את Lapsus בהגדרות המערכת ← פרטיות ואבטחה ← {0}; הלכידה תתחיל מעצמה.</value>
   </data>
   <data name="Perm_Explain" xml:space="preserve">
-    <value>Lapsus צריך את ההרשאות האלה. כל כפתור מציג את חלון macOS או פותח את הרשימה הנכונה בהגדרות המערכת ← פרטיות ואבטחה, שם מפעילים את Lapsus. המצב כאן מתעדכן מעצמו.</value>
+    <value>Lapsus צריך את ההרשאות האלה. כל כפתור מציג את חלון macOS או פותח את הרשימה הנכונה בהגדרות המערכת ← פרטיות ואבטחה, שם מאשרים את Lapsus. המצב כאן מתעדכן מעצמו.</value>
   </data>
   <data name="Status_Corrected" xml:space="preserve">
     <value>תוקן: {0} ‏←‏ {1}</value>
@@ -314,7 +314,7 @@
     <value>הפריסה {0} לא מותקנת ב‑Mac הזה (זמינות: {1}). הוסיפו אותה ב‑System Settings ‏←‏ Keyboard ‏←‏ Input Sources.</value>
   </data>
   <data name="Diag_InjectFailed" xml:space="preserve">
-    <value>לא ניתן היה לשלוח הקשות לאפליקציה הפעילה ({0}). בדקו את הרשאת הנגישות של Lapsus.</value>
+    <value>לא ניתן היה לשלוח הקשות לאפליקציה הפעילה ({0}). בדקו את ההרשאה „{1}” של Lapsus.</value>
   </data>
   <data name="Diag_FocusChanged" xml:space="preserve">
     <value>מקש חם: התעלמנו — המיקוד עבר לחלון או ליישום אחר ({0}). הקלידו שוב בשדה היעד.</value>
@@ -680,7 +680,7 @@
     <value>שדות סיסמה נשארים מחוץ לתחום: בזמן ההקלדה בהם macOS מסתיר את המקשים מאפליקציות אחרות, כולל Lapsus.</value>
   </data>
   <data name="Onb_Permissions" xml:space="preserve">
-    <value>אפשרו כל הרשאה למטה. הכפתור מציג את חלון macOS או פותח את הרשימה הנכונה בהגדרות המערכת, שם מפעילים את Lapsus. המצב יהפוך לירוק מעצמו.</value>
+    <value>אפשרו כל הרשאה למטה. הכפתור מציג את חלון macOS או פותח את הרשימה הנכונה בהגדרות המערכת, שם מאשרים את Lapsus. המצב יהפוך לירוק מעצמו.</value>
   </data>
   <data name="Onb_Continue" xml:space="preserve">
     <value>המשך</value>
@@ -997,6 +997,51 @@
   <data name="Perm_Accessibility" xml:space="preserve">
     <value>נגישות</value>
   </data>
+  <data name="Perm_DeviceControl" xml:space="preserve">
+    <value>שליטה במכשיר וגישה לנתונים</value>
+  </data>
+  <data name="Perm_ProtectionOverride" xml:space="preserve">
+    <value>עקיפת הגנות המערכת והיישומים</value>
+  </data>
+  <data name="Perm_SomeApps" xml:space="preserve">
+    <value>רק חלק מהיישומים</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>אשרו את Lapsus בהגדרות המערכת</value>
+  </data>
+  <data name="Guide_Step1" xml:space="preserve">
+    <value>לחצו על + מתחת לרשימה ובחרו את Lapsus תחת „{0}”.‏</value>
+  </data>
+  <data name="Guide_Step2" xml:space="preserve">
+    <value>לחצו על „{0}”, ולא על הכפתור המודגש „{1}”.‏</value>
+  </data>
+  <data name="Guide_Step3" xml:space="preserve">
+    <value>לחצו על אישור ליד כל אזהרה, אחרת macOS לא ייתן את הגישה.</value>
+  </data>
+  <data name="Guide_Step4" xml:space="preserve">
+    <value>לחצו על „{0}” ואשרו באמצעות Touch ID או סיסמת ה-Mac.‏</value>
+  </data>
+  <data name="Guide_Why" xml:space="preserve">
+    <value>הרשימה הזאת היא דרישה של Apple: ‏macOS מציג אותה גם ליישומים אחרים עם הגישה הזאת, ואי אפשר לאשר רק חלק ממנה.</value>
+  </data>
+  <data name="Guide_Privacy" xml:space="preserve">
+    <value>Lapsus לא פותח את התמונות או את היסטוריית הגלישה שלכם ולא משנה שם דבר. הגישה נחוצה כדי לראות את הטקסט שאתם מקלידים, גם בדפדפן, ולתקן אותו.</value>
+  </data>
+  <data name="Guide_Used" xml:space="preserve">
+    <value>בשימוש</value>
+  </data>
+  <data name="Guide_NotUsed" xml:space="preserve">
+    <value>לא בשימוש</value>
+  </data>
+  <data name="Guide_Partial" xml:space="preserve">
+    <value>Lapsus מאושר רק בחלק מהיישומים ולכן אינו יכול לעבוד. בחרו אותו ברשימה, הסירו אותו עם −, ואז בצעו את השלבים האלה.</value>
+  </data>
+  <data name="Guide_Done" xml:space="preserve">
+    <value>סיימתם! ל-Lapsus יש הגישה הדרושה.</value>
+  </data>
+  <data name="Guide_Indicator" xml:space="preserve">
+    <value>ייתכן ששורת התפריטים תראה ש-Lapsus שולט ביישומים אחרים. כך macOS מודיע לכם שהגישה נמצאת בשימוש.</value>
+  </data>
   <data name="Perm_Microphone" xml:space="preserve">
     <value>מיקרופון</value>
   </data>
@@ -1100,7 +1145,7 @@
     <value>מודל התרגום עדיין לא הורד ({0} MB).</value>
   </data>
   <data name="Diag_NoTranslationModel" xml:space="preserve">
-    <value>תרגום: עדיין אין מודל תרגום. הורידו אחד בהגדרות.</value>
+    <value>תרגום: הפעילו את „תרגום” בהגדרות והורידו מודל.</value>
   </data>
   <data name="Diag_TranslationFailed" xml:space="preserve">
     <value>התרגום נכשל: {0}</value>

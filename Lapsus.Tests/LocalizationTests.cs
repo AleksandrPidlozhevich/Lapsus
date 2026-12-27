@@ -62,7 +62,9 @@ public class LocalizationTests
     {
         var culture = CultureInfo.GetCultureInfo(code);
         var english = NeutralKeys
-            .Where(key => Resources.GetString(key, CultureInfo.InvariantCulture) is { } text
+            // macOS has no translation into some of our languages, so its section names stay English there
+            .Where(key => key is not ("Perm_DeviceControl" or "Perm_ProtectionOverride")
+                          && Resources.GetString(key, CultureInfo.InvariantCulture) is { } text
                           && text.Split(' ').Length > 3 && text == Resources.GetString(key, culture))
             .Order()
             .ToArray();
