@@ -722,7 +722,7 @@
     <value>Držte, dokud mluvíte, a pusťte — text se napíše; krátké stisknutí nahrává bez držení až do dalšího stisknutí. Esc zruší. Ostatní nastavení jsou na kartě „Hlas“.</value>
   </data>
   <data name="Voice_ModelHint" xml:space="preserve">
-    <value>Parakeet TDT v3 je rychlá volba bez grafické karty (asi 0,3 s na větu), ale zná jen 25 evropských jazyků a častěji píše anglické termíny vaší abecedou. large-v3-turbo zná všechny jazyky a s grafickou kartou je nejlepší; q5 je stejná turbo s menším stahováním. large-v3 je o něco přesnější, ale chce grafickou kartu. Whisper small je nejmenší stahování. Parakeet TDT v2 je stejně rychlá, ale jen pro angličtinu, a v ní přesnější. Turbo pro hebrejštinu od ivrit.ai je v hebrejštině přesnější, ale každou frázi čte jako hebrejštinu. Pro gruzínštinu a arménštinu NVIDIA FastConformer: Whisper je skoro nezná, tyto jsou rychlé a přesné, každý jen pro svůj jazyk.</value>
+    <value>large-v3-turbo zná všechny jazyky a s grafickou kartou je nejlepší; q5 je stejná turbo s menším stahováním. large-v3 je o něco přesnější, ale chce grafickou kartu. Whisper small je nejmenší stahování. Turbo pro hebrejštinu od ivrit.ai je v hebrejštině přesnější, ale každou frázi čte jako hebrejštinu. Ostatní grafickou kartu nepotřebují. Parakeet Ultra zná 24 evropských jazyků, ale častěji píše anglické termíny vaší abecedou. GigaAM v4 je rychlá a přesná, ale jen pro ruštinu a angličtinu. GigaAM Multilingual v2 je pro běloruštinu, gruzínštinu a arménštinu, které Whisper skoro nezná. Cohere Transcribe 2 Nano je nejpřesnější pro řečtinu a arabštinu a zná také korejštinu, japonštinu, čínštinu a vietnamštinu.</value>
   </data>
   <data name="Voice_LayoutModelReady" xml:space="preserve">
     <value>Rozložení {0}: {1}</value>

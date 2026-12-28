@@ -9,6 +9,12 @@ using Whisper.net.Wave;
 Console.OutputEncoding = Encoding.UTF8;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
+if (args is [Lapsus.Neural.LlamaWorker.Arg])
+{
+    Lapsus.Neural.LlamaWorker.Run();
+    return 0;
+}
+
 if (args.Length < 1)
 {
     Console.Error.WriteLine("usage: record <samplesDir> <phrases.txt> | run <model.bin> <samplesDir> [options] | app <model.bin> <vad.bin> <samplesDir> [--lang l] [--among a,b] [--gain g] [--pad s] [--cpu]");

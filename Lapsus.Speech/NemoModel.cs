@@ -28,13 +28,14 @@ internal abstract partial class NemoModel : IDisposable
     protected readonly string[] Vocab;
     protected readonly int Blank;
 
-    protected NemoModel(string dir, InferenceSession encoder, SessionOptions options, string vocab = "vocab.txt")
+    protected NemoModel(string dir, InferenceSession encoder, SessionOptions options, string vocab = "vocab.txt",
+        string blank = "<blk>")
     {
         Encoder = encoder;
         Vocab = ReadVocab(Path.Combine(dir, vocab));
-        Blank = Array.IndexOf(Vocab, "<blk>");
+        Blank = Array.IndexOf(Vocab, blank);
         if (Blank < 0)
-            throw new InvalidDataException("vocab.txt has no <blk> token.");
+            throw new InvalidDataException($"{vocab} has no {blank} token.");
 
         var bands = Encoder.InputMetadata["audio_signal"].Dimensions[1];
         var name = bands == 64 ? "gigaam_v4.onnx" : $"nemo{bands}.onnx";
@@ -49,8 +50,10 @@ internal abstract partial class NemoModel : IDisposable
     public static NemoModel Load(string dir, int threads)
     {
         using var options = CpuOptions(threads);
-        if (File.Exists(Model(dir, GigaAmModel.EncoderName)))
-            return new GigaAmModel(dir, new InferenceSession(Model(dir, GigaAmModel.EncoderName), options), options);
+        if (GigaAmModel.VersionIn(dir) is { } version)
+            return new GigaAmModel(dir, version, new InferenceSession(Model(dir, $"{version}_encoder"), options), options);
+        if (File.Exists(Model(dir, "decoder-model")))
+            return new CohereModel(dir, new InferenceSession(Model(dir, "encoder-model"), options), options);
         return File.Exists(Model(dir, "model"))
             ? new CtcModel(dir, new InferenceSession(Model(dir, "model"), options), options)
             : new TdtModel(dir, new InferenceSession(Model(dir, "encoder-model"), options), options);
@@ -82,10 +85,15 @@ internal abstract partial class NemoModel : IDisposable
             return null;
 
         var bias = glossary is { Count: > 0 } ? new GlossaryBias(_pieces ??= new GlossaryBias.Pieces(Vocab), glossary) : null;
-        var tokens = Decode(encoderOut, Output<long>(featureOut, "features_lens")[0], Foreign(language),
+        var tokens = Decode(encoderOut, Output<long>(featureOut, "features_lens")[0], KeepsToOneScript ? Foreign(language) : null,
             bias is { IsEmpty: false } ? bias : null, cancel);
-        return tokens is null ? null : Detokenize(tokens.Select(t => Vocab[t]));
+        return tokens is null ? null : Text(tokens.Select(t => Vocab[t]));
     }
+
+    // Off where the model itself keeps to the language: the penalty then only costs it the English terms.
+    protected virtual bool KeepsToOneScript => true;
+
+    protected virtual string Text(IEnumerable<string> pieces) => Detokenize(pieces);
 
     protected virtual IEnumerable<NamedOnnxValue> LanguageInput(string language) => [];
 
@@ -389,28 +397,39 @@ internal sealed class TdtModel : NemoModel
 
 internal sealed class GigaAmModel : NemoModel
 {
-    public const string EncoderName = "multilingual_v2_rnnt_encoder";
-    private const string Head = "multilingual_v2_rnnt_e2e";
+    private static readonly string[] Versions = ["multilingual_v2_rnnt", "v4_rnnt"];
+
     private const int StateSize = 320;
     private const int LanguageSlots = 32;
-    private const int TokensPerFrame = 3;
 
     private readonly InferenceSession _decoder;
     private readonly InferenceSession _joint;
     private readonly Dictionary<string, int> _slots;
+    private readonly int _tokensPerFrame;
+    private readonly bool _multilingual;
 
-    public GigaAmModel(string dir, InferenceSession encoder, SessionOptions options)
-        : base(dir, encoder, options, $"{Head}_vocab.txt")
+    protected override bool KeepsToOneScript => _multilingual;
+
+    public static string? VersionIn(string dir) =>
+        Array.Find(Versions, version => File.Exists(Model(dir, $"{version}_encoder")));
+
+    public GigaAmModel(string dir, string version, InferenceSession encoder, SessionOptions options)
+        : base(dir, encoder, options, $"{version}_e2e_vocab.txt")
     {
-        _decoder = new InferenceSession(Model(dir, $"{Head}_decoder"), options);
-        _joint = new InferenceSession(Model(dir, $"{Head}_joint"), options);
+        _decoder = new InferenceSession(Model(dir, $"{version}_e2e_decoder"), options);
+        _joint = new InferenceSession(Model(dir, $"{version}_e2e_joint"), options);
         using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "config.json")));
-        _slots = config.RootElement.GetProperty("language_slots").EnumerateObject()
-            .ToDictionary(s => s.Name, s => s.Value.GetInt32());
+        _tokensPerFrame = config.RootElement.GetProperty("max_tokens_per_step").GetInt32();
+        _slots = config.RootElement.TryGetProperty("language_slots", out var slots)
+            ? slots.EnumerateObject().ToDictionary(s => s.Name, s => s.Value.GetInt32())
+            : [];
+        _multilingual = _slots.Count > 0;
     }
 
     protected override IEnumerable<NamedOnnxValue> LanguageInput(string language)
     {
+        if (!_multilingual)
+            return [];
         var slots = new DenseTensor<float>([1, LanguageSlots]);
         slots[0, _slots.GetValueOrDefault(language, _slots["auto"])] = 1;
         return [NamedOnnxValue.CreateFromTensor("language_vector", slots)];
@@ -467,7 +486,7 @@ internal sealed class GigaAmModel : NemoModel
         {
             Predict(token);
             bias?.Accept(token);
-        }, TokensPerFrame);
+        }, _tokensPerFrame);
         return cancelled ? null : tokens;
     }
 
@@ -475,6 +494,117 @@ internal sealed class GigaAmModel : NemoModel
     {
         _decoder.Dispose();
         _joint.Dispose();
+        base.Dispose();
+    }
+}
+
+// Cohere Transcribe 2 Nano: a text decoder that attends to the whole encoded phrase and writes until it ends the text.
+internal sealed class CohereModel : NemoModel
+{
+    private const string End = "<|endoftext|>";
+
+    private static readonly string[] Inputs = ["input_ids", "encoder_embeddings", "encoder_mask", "decoder_mems"];
+    private static readonly string[] Outputs = ["logits", "decoder_hidden_states"];
+
+    private readonly InferenceSession _decoder;
+    private readonly RunOptions _run = new();
+    private readonly Dictionary<string, int> _languages;
+    private readonly int _maxTokens;
+    private readonly long[] _emptyMemory;
+    private long[] _prompt = [];
+
+    protected override bool KeepsToOneScript => false;
+
+    public CohereModel(string dir, InferenceSession encoder, SessionOptions options)
+        : base(dir, encoder, options, blank: End)
+    {
+        _decoder = new InferenceSession(Model(dir, "decoder-model"), options);
+        var memory = _decoder.InputMetadata["decoder_mems"].Dimensions;
+        _emptyMemory = [memory[0], 1, 0, memory[3]];
+        using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "config.json")));
+        _maxTokens = config.RootElement.GetProperty("max_sequence_length").GetInt32();
+        _languages = config.RootElement.GetProperty("language_slots").EnumerateObject()
+            .ToDictionary(s => s.Name, s => s.Value.GetInt32());
+    }
+
+    protected override IEnumerable<NamedOnnxValue> LanguageInput(string language)
+    {
+        long Id(string token) => Array.IndexOf(Vocab, token);
+        _prompt =
+        [
+            Id("▁"), Id("<|startofcontext|>"), Id("<|startoftranscript|>"), Id("<|pnc|>"), Id("<|verbatim|>"),
+            _languages.TryGetValue(language, out var id) ? id : Id("<|unklang|>"),
+        ];
+        return [];
+    }
+
+    protected override List<int>? Decode(
+        IReadOnlyCollection<DisposableNamedOnnxValue> encoderOut, long featureFrames, bool[]? foreign,
+        GlossaryBias? bias, CancellationToken cancel)
+    {
+        var embeddings = Output(encoderOut, "encoder_embeddings");
+        var frames = embeddings.Dimensions[1];
+        using var encoded = OrtValue.CreateTensorValueFromMemory(
+            OrtMemoryInfo.DefaultInstance, embeddings.Buffer, [1, frames, embeddings.Dimensions[2]]);
+        using var mask = OrtValue.CreateTensorValueFromMemory(
+            OrtMemoryInfo.DefaultInstance, Output<long>(encoderOut, "encoder_mask").Buffer, [1, frames]);
+
+        bias?.Reset();
+        var tokens = new List<int>();
+        // A phrase has fewer pieces than frames; past that the decoder is repeating itself.
+        var limit = Math.Min(_maxTokens - _prompt.Length, frames + 16);
+        var input = _prompt;
+        var memory = OrtValue.CreateAllocatedTensorValue(
+            OrtAllocator.DefaultInstance, TensorElementType.Float, _emptyMemory);
+        try
+        {
+            while (tokens.Count < limit)
+            {
+                if (cancel.IsCancellationRequested)
+                    return null;
+                using var ids = OrtValue.CreateTensorValueFromMemory(input, [1, input.Length]);
+                // Not disposed as a whole: its second value is the memory the next step reads.
+                var output = _decoder.Run(_run, Inputs, [ids, encoded, mask, memory], Outputs);
+                memory.Dispose();
+                memory = output[1];
+                using var scores = output[0];
+                var logits = scores.GetTensorMutableDataAsSpan<float>();
+                bias?.Apply(logits, foreign, ForeignPenalty);
+                var token = ArgMax(logits);
+                if (token == Blank)
+                    break;
+                bias?.Accept(token);
+                tokens.Add(token);
+                input = [token];
+            }
+            return tokens;
+        }
+        finally
+        {
+            memory.Dispose();
+        }
+    }
+
+    protected override string Text(IEnumerable<string> pieces) => JoinBytes(pieces);
+
+    // A character outside the vocabulary comes as its UTF-8 bytes, one <0x..> piece each.
+    internal static string JoinBytes(IEnumerable<string> pieces)
+    {
+        var bytes = new List<byte>();
+        foreach (var piece in pieces)
+        {
+            if (piece is ['<', '0', 'x', _, _, '>'])
+                bytes.Add(Convert.ToByte(piece[3..5], 16));
+            else if (!piece.StartsWith("<|", StringComparison.Ordinal) && piece is not ("<unk>" or "<pad>"))
+                bytes.AddRange(Encoding.UTF8.GetBytes(piece));
+        }
+        return Encoding.UTF8.GetString([.. bytes]).Replace('▁', ' ').Trim();
+    }
+
+    public override void Dispose()
+    {
+        _run.Dispose();
+        _decoder.Dispose();
         base.Dispose();
     }
 }

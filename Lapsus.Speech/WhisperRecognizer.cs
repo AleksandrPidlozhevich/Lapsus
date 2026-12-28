@@ -197,7 +197,11 @@ public sealed partial class WhisperRecognizer : ISpeechRecognizer
     // Runs one second of quiet speech-free audio through the decoder, uncut, so the GPU compiles its shaders
     // now and not on the first dictation (stage 1: 22 s the first time on a machine, then cached by the driver).
     public Task WarmUpAsync(CancellationToken cancellationToken = default) =>
-        TranscribeAsync(new float[SampleRate], new SpeechRequest("en"), cancellationToken);
+        TranscribeAsync(WarmUpAudio, WarmUpRequest, cancellationToken);
+
+    internal static readonly float[] WarmUpAudio = new float[SampleRate];
+
+    internal static readonly SpeechRequest WarmUpRequest = new("en");
 
     private async Task<SpeechResult> Decode(
         WhisperFactory factory, WhisperVadProcessor? vad, ReadOnlyMemory<float> pcm, SpeechRequest request,
@@ -349,19 +353,6 @@ public sealed partial class WhisperRecognizer : ISpeechRecognizer
                 RuntimeOptions.RuntimeLibraryOrder = [RuntimeLibrary.Vulkan, RuntimeLibrary.Cpu];
             _runtimeChosen = true;
         }
-    }
-
-    public void AbandonForShutdown()
-    {
-        CancellationTokenSource cts;
-        lock (_gate)
-        {
-            if (_disposed)
-                return;
-            _disposed = true;
-            cts = _runCts;
-        }
-        cts.Cancel();
     }
 
     public void Dispose()

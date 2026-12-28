@@ -4,6 +4,14 @@ namespace Lapsus.Tests;
 
 public sealed class NemoDecodingTests
 {
+    [Fact]
+    public void A_character_the_decoder_spells_in_bytes_is_put_together()
+    {
+        var text = CohereModel.JoinBytes(["▁a", "<0xED>", "<0x95>", "<0x9C>", ",", "▁b", "<|nospeech|>", "<unk>"]);
+
+        Assert.Equal("a한, b", text);
+    }
+
     private const int Blank = 9;
 
     [Fact]

@@ -142,7 +142,7 @@ public partial class App : Application
                 _brain.RebuildAsync, _exceptions, _excludedApps, _layoutBadge, _updater, licenseViewModel);
             _settingsViewModel.Permissions.GuideNeeded += ShowPermissionGuide;
             _brain.Settings = _settingsViewModel;
-            _brain.OtherModelLoaded = () => _dictationEngine?.HoldsModel == true || _translator?.IsLoaded == true;
+            _brain.OtherModelLoaded = () => _dictationEngine?.HoldsModel == true;
 
             SetupDictation(settings, store);
             SetupTranslation(settings, store);
@@ -339,7 +339,6 @@ public partial class App : Application
         }
     }
 
-    // never freed at exit: native threads may still be decoding
     private void SetupTranslation(AppSettings settings, SettingsStore store)
     {
         if (_backend is null || _settingsViewModel is null)
@@ -410,7 +409,6 @@ public partial class App : Application
         if (settings.TranslationUnloadAfter == SpeechUnloadAfter.Never)
             PreloadKeptModelsLater(settings);
 
-        translator.UnloadedIdle += ReleaseMemoryLater;
         translator.Translated += text => Dispatcher.UIThread.Post(() =>
         {
             _translations.Add(text);
@@ -534,6 +532,8 @@ public partial class App : Application
         catch
         {
         }
+
+        _translator?.Dispose();
 
         try
         {

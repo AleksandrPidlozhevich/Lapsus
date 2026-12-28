@@ -1,0 +1,9 @@
+{
+  "Model": "cohere-nano-int8",
+  "Device": "cpu",
+  "Language": "ar",
+  "Phrases": 25,
+  "Wer": 11.58,
+  "Cer": 1.83,
+  "MsPerPhrase": 1158
+}

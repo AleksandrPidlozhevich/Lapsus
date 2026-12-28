@@ -84,7 +84,11 @@ post-trained version of NVIDIA's Parakeet TDT 0.6B v3, in ONNX, int8 quantized
 Moondream, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the export changes only its format.
 [GigaAM Multilingual v2](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2) comes in Ilya Stupakov's ONNX export
 ([istupakov/gigaam-multilingual-v2-onnx](https://huggingface.co/istupakov/gigaam-multilingual-v2-onnx), int8
-quantized), MIT License, Copyright (c) 2026 Giga.
+quantized), MIT License, Copyright (c) 2026 Giga. GigaAM v4, for Russian and English, comes the same way
+([istupakov/gigaam-v4-onnx](https://huggingface.co/istupakov/gigaam-v4-onnx)), under the same licence.
+Cohere Transcribe 2 Nano comes in the same author's ONNX export
+([istupakov/cohere-transcribe-2.0-nano-onnx](https://huggingface.co/istupakov/cohere-transcribe-2.0-nano-onnx)); ©
+Cohere, Apache-2.0, and the export changes only its format and quantizes it to int8.
 The Hebrew model is ivrit.ai's [whisper-large-v3-turbo](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo)
 fine-tune (Apache-2.0), from its ggml conversion quantized to q8_0
 ([sivelsguy/whisper-large-v3-turbo-ivrit-q8_0-ggml](https://huggingface.co/sivelsguy/whisper-large-v3-turbo-ivrit-q8_0-ggml));

@@ -1,0 +1,9 @@
+{
+  "Model": "gigaam-v4-int8",
+  "Device": "cpu",
+  "Language": "ru",
+  "Phrases": 25,
+  "Wer": 4.35,
+  "Cer": 1.22,
+  "MsPerPhrase": 403
+}

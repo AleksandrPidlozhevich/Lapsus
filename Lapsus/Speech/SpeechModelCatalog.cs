@@ -31,6 +31,14 @@ public static class SpeechModelCatalog
     private const string GigaAmRevision = "39b9977f675ece233cb98c6a6aad03262bc47165";
     public const string GigaAmId = "gigaam-multilingual-v2-int8";
 
+    private const string GigaAmV4Repo = "istupakov/gigaam-v4-onnx";
+    private const string GigaAmV4Revision = "8dc5855a691fb7f77081a46bf74c33980647c137";
+    public const string GigaAmV4Id = "gigaam-v4-int8";
+
+    private const string CohereRepo = "istupakov/cohere-transcribe-2.0-nano-onnx";
+    private const string CohereRevision = "6ce832f4e483165db459b89e41fddb5fa764778f";
+    public const string CohereId = "cohere-nano-int8";
+
     private const string ParakeetRepo = "istupakov/parakeet-tdt-0.6b-v3-onnx";
     private const string ParakeetRevision = "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce";
 
@@ -73,6 +81,7 @@ public static class SpeechModelCatalog
     private static readonly Dictionary<string, string> ForMainLanguage = new(StringComparer.OrdinalIgnoreCase)
     {
         ["he"] = HebrewId, ["ka"] = GigaAmId, ["hy"] = GigaAmId, ["be"] = GigaAmId,
+        ["el"] = CohereId, ["ar"] = CohereId,
     };
 
     public static readonly SpeechFile Vad = new(
@@ -90,6 +99,13 @@ public static class SpeechModelCatalog
     {
         "az", "ba", "be", "de", "en", "es", "fr", "hy", "it", "ka", "kk", "ky", "nl", "pl", "pt", "ro", "ru",
         "tg", "tk", "tt", "uz",
+    };
+
+    private static readonly HashSet<string> GigaAmV4Languages = new(StringComparer.OrdinalIgnoreCase) { "ru", "en" };
+
+    private static readonly HashSet<string> CohereLanguages = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "ar", "de", "el", "en", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt", "vi", "zh",
     };
 
     public static readonly IReadOnlyList<SpeechModel> Available =
@@ -124,6 +140,34 @@ public static class SpeechModelCatalog
                     "4fcfd475591690a69ac45701efe44d12f435f7db12fef2200a80d88dc0699bdb"),
             ],
             RamMb: 1200, License: "MIT", Engine: SpeechEngine.Nemo, Languages: GigaAmLanguages),
+        new(GigaAmV4Id, "GigaAM v4 (ru, en)",
+            [
+                new SpeechFile(GigaAmV4Repo, GigaAmV4Revision, "v4_rnnt_encoder.int8.onnx", 249687548,
+                    "2709bd3955d33d3f966e2ede092f957bf629010f48fbc120e3773343d8c7f922"),
+                new SpeechFile(GigaAmV4Repo, GigaAmV4Revision, "v4_rnnt_e2e_decoder.int8.onnx", 2156695,
+                    "8a2c5bda3f593e74edca88a63fc1fc29925a78f37ca31ec4a1183ba6449d6612"),
+                new SpeechFile(GigaAmV4Repo, GigaAmV4Revision, "v4_rnnt_e2e_joint.int8.onnx", 704031,
+                    "b8a9206d22d64530a1ec8171f5a346da40da12f7af5d3a02d49c6fd0e4b19d03"),
+                // not in LFS, hashes taken from the files at that commit
+                new SpeechFile(GigaAmV4Repo, GigaAmV4Revision, "v4_rnnt_e2e_vocab.txt", 9982,
+                    "4af4f59269ff664ea6a55838b12fa0cb5e07bd5e019202b4d38b3fbc9275e923"),
+                new SpeechFile(GigaAmV4Repo, GigaAmV4Revision, "config.json", 259,
+                    "90a6eaf3b2c8de5b64cd42cebd7b7816a0cec6d75cc175b6647b84b1a0649b7d"),
+            ],
+            RamMb: 450, License: "MIT", Engine: SpeechEngine.Nemo, Languages: GigaAmV4Languages),
+        new(CohereId, "Cohere Transcribe 2 Nano",
+            [
+                new SpeechFile(CohereRepo, CohereRevision, "encoder-model.int8.onnx", 395566171,
+                    "6dbf416a67c1fd426b4b14af46351da7ab04d6068db56160cd56c5e515dd9534"),
+                new SpeechFile(CohereRepo, CohereRevision, "decoder-model.int8.onnx", 93081543,
+                    "294c0e8cbedd6e4a1dca5b35fb9a01e76ece91e398ca434f2ac2cbeef1a88598"),
+                // not in LFS, hashes taken from the files at that commit
+                new SpeechFile(CohereRepo, CohereRevision, "vocab.txt", 207432,
+                    "21ab6cd6f8e45f78021764f2e904e66434ff3a82508463a7f0a218eada320899"),
+                new SpeechFile(CohereRepo, CohereRevision, "config.json", 503,
+                    "eb91ef4310ed2d7d7e3ec712c4c36c8cd5ac4abe832db1d67e0c8b2f3529402e"),
+            ],
+            RamMb: 900, License: "Apache-2.0", Engine: SpeechEngine.Nemo, Languages: CohereLanguages),
         new(ParakeetV3Id, "Parakeet TDT v3",
             [
                 new SpeechFile(ParakeetRepo, ParakeetRevision, "encoder-model.int8.onnx", 652183999,
@@ -234,12 +278,13 @@ public static class SpeechModelCatalog
 
     public static SpeechModel Recommended(bool hasGpu, IReadOnlyCollection<string> languages)
     {
-        if (languages.FirstOrDefault() is { } main && ForMainLanguage.TryGetValue(main, out var own))
+        var main = languages.FirstOrDefault();
+        if (main is not null && ForMainLanguage.TryGetValue(main, out var own))
             return Find(own)!;
         if (hasGpu || languages.Count == 0)
             return Default;
-        if (Available.FirstOrDefault(m => m.WithoutGpu && m.Hears(languages.First())) is { } fast)
-            return fast;
-        return new[] { Find(ParakeetId)!, Find(GigaAmId)! }.FirstOrDefault(m => languages.All(m.Hears)) ?? Default;
+        // Parakeet is the better one in English, GigaAM v4 in Russian.
+        string[] fast = [.. main == "ru" ? [GigaAmV4Id] : Array.Empty<string>(), ParakeetId, GigaAmId, CohereId];
+        return fast.Select(id => Find(id)!).FirstOrDefault(m => languages.All(m.Hears)) ?? Default;
     }
 }

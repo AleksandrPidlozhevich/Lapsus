@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Fonts;
+using Lapsus.Neural;
+using Lapsus.Speech;
 using Lapsus.Startup;
 using System;
 using System.Runtime.Versioning;
@@ -14,6 +16,18 @@ internal sealed class Program
     public static int Main(string[] args)
     {
         CrashLog.Install();
+
+        // before Velopack, which may apply an update at start
+        if (args is [LlamaWorker.Arg or WhisperWorker.Arg])
+        {
+            if (OperatingSystem.IsWindows())
+                VcRuntime.Load();
+            if (args[0] == WhisperWorker.Arg)
+                WhisperWorker.Run();
+            else
+                LlamaWorker.Run();
+            return 0;
+        }
 
         // before the mutex: Velopack re-invokes this exe with hook args
         var velopack = VelopackApp.Build();

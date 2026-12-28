@@ -722,7 +722,7 @@
     <value>Držite dok govorite i pustite — tekst će biti otkucan; kratak pritisak snima bez ruku do sledećeg pritiska. Esc — otkaži. Ostala podešavanja su na kartici „Glas“.</value>
   </data>
   <data name="Voice_ModelHint" xml:space="preserve">
-    <value>Parakeet TDT v3 je brz izbor bez grafičke kartice (oko 0,3 s po rečenici), ali zna samo 25 evropskih jezika, a srpski nije među njima. large-v3-turbo zna sve jezike i najbolji je izbor sa grafičkom karticom; q5 je isti turbo sa manjim preuzimanjem. large-v3 je malo tačniji, ali traži grafičku karticu. Whisper small je najmanje preuzimanje. Parakeet TDT v2 je jednako brz, ali samo za engleski, i u njemu tačniji. Turbo za hebrejski od ivrit.ai je tačniji na hebrejskom, ali svaku rečenicu čita kao hebrejski. Za gruzijski i jermenski, NVIDIA FastConformer: Whisper ih skoro ne zna, a ovi su brzi i tačni, svaki samo za svoj jezik.</value>
+    <value>large-v3-turbo zna sve jezike i najbolji je izbor sa grafičkom karticom; q5 je isti turbo sa manjim preuzimanjem. large-v3 je malo tačniji, ali traži grafičku karticu. Whisper small je najmanje preuzimanje. Turbo za hebrejski od ivrit.ai je tačniji na hebrejskom, ali svaku rečenicu čita kao hebrejski. Ostalima grafička kartica nije potrebna. Parakeet Ultra zna 24 evropska jezika, a srpski nije među njima. GigaAM v4 je brz i tačan, ali samo za ruski i engleski. GigaAM Multilingual v2 je za beloruski, gruzijski i jermenski, koje Whisper skoro ne zna. Cohere Transcribe 2 Nano je najtačniji za grčki i arapski, a zna i korejski, japanski, kineski i vijetnamski.</value>
   </data>
   <data name="Voice_LayoutModelReady" xml:space="preserve">
     <value>Raspored {0}: {1}</value>

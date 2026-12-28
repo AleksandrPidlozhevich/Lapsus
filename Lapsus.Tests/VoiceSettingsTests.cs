@@ -35,9 +35,14 @@ public sealed class VoiceSettingsTests : IDisposable
     [InlineData(false, "en,he", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "be,ru", SpeechModelCatalog.GigaAmId)]
     [InlineData(true, "be,ru", SpeechModelCatalog.GigaAmId)]
-    [InlineData(false, "ar,en", SpeechModelCatalog.ArabicId)]
-    [InlineData(true, "ar,en", SpeechModelCatalog.DefaultId)]
-    [InlineData(false, "en,ar", SpeechModelCatalog.DefaultId)]
+    [InlineData(false, "ar,en", SpeechModelCatalog.CohereId)]
+    [InlineData(true, "ar,en", SpeechModelCatalog.CohereId)]
+    [InlineData(false, "en,ar", SpeechModelCatalog.CohereId)]
+    [InlineData(true, "en,ar", SpeechModelCatalog.DefaultId)]
+    [InlineData(false, "ko,en", SpeechModelCatalog.CohereId)]
+    [InlineData(false, "ru,en", SpeechModelCatalog.GigaAmV4Id)]
+    [InlineData(false, "en,ru", SpeechModelCatalog.ParakeetId)]
+    [InlineData(true, "ru,en", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "", SpeechModelCatalog.DefaultId)]
     [InlineData(false, "en", SpeechModelCatalog.ParakeetId)]
     [InlineData(true, "en", SpeechModelCatalog.DefaultId)]
@@ -47,7 +52,7 @@ public sealed class VoiceSettingsTests : IDisposable
     [InlineData(true, "hy,ru", SpeechModelCatalog.GigaAmId)]
     [InlineData(false, "ru,ka", SpeechModelCatalog.GigaAmId)]
     [InlineData(false, "uk,ka", SpeechModelCatalog.DefaultId)]
-    [InlineData(false, "el,en", SpeechModelCatalog.DefaultId)]
+    [InlineData(false, "el,en", SpeechModelCatalog.CohereId)]
     public void Parakeet_is_suggested_only_without_a_GPU_and_for_languages_it_hears(bool gpu, string languages, string expected)
     {
         var model = SpeechModelCatalog.Recommended(gpu, languages.Split(',', StringSplitOptions.RemoveEmptyEntries));
@@ -66,6 +71,9 @@ public sealed class VoiceSettingsTests : IDisposable
     [InlineData("whisper-large-v3-turbo-q8", "ru", SpeechModelCatalog.GeorgianId, "whisper-large-v3-turbo-q8")]
     [InlineData(SpeechModelCatalog.ParakeetId, "he", "whisper-large-v3-turbo-q8", "whisper-large-v3-turbo-q8")]
     [InlineData(SpeechModelCatalog.ParakeetId, "be", SpeechModelCatalog.BelarusianId, SpeechModelCatalog.BelarusianId)]
+    [InlineData("whisper-large-v3-turbo-q8", "ar", SpeechModelCatalog.ArabicId, SpeechModelCatalog.ArabicId)]
+    [InlineData("whisper-large-v3-turbo-q8", "ar", "fastconformer-ar,cohere-nano-int8", SpeechModelCatalog.CohereId)]
+    [InlineData(SpeechModelCatalog.GigaAmV4Id, "uk", SpeechModelCatalog.ParakeetId, SpeechModelCatalog.ParakeetId)]
     public void A_dictation_runs_on_the_downloaded_model_for_its_layout(
         string chosen, string language, string installed, string expected)
     {

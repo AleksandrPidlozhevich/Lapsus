@@ -19,7 +19,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     private static readonly TimeSpan IdleCheck = TimeSpan.FromSeconds(10);
     private static readonly int MaxLoaded = Capacity(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes);
 
-    private readonly WhisperRecognizer _recognizer = new();
+    private readonly WhisperClient _recognizer = new();
     private readonly SpeechModelStore _store;
     private readonly Func<AppSettings> _settings;
     private readonly Func<IReadOnlyList<DictionarySource>> _dictionaries;
@@ -56,12 +56,13 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     public bool IsLoaded => _settings().DictationServer.UseServer
                             || (_current is { } slot && (slot.Nemo?.IsLoaded ?? _recognizer.IsLoaded));
 
+    // Whisper's memory belongs to its own process
     public bool HoldsModel
     {
         get
         {
             lock (_gate)
-                return _slots.Count > 0;
+                return _slots.Exists(s => s.Nemo is not null);
         }
     }
 
@@ -173,8 +174,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 }
                 else
                 {
-                    _recognizer.Load(path, vad, preferGpu);
-                    await _recognizer.WarmUpAsync().ConfigureAwait(false);
+                    await _recognizer.LoadAsync(path, vad, preferGpu).ConfigureAwait(false);
                 }
                 Loaded?.Invoke();
             });
@@ -383,7 +383,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     {
         _disposed = true;
         _idleTimer.Dispose();
-        _recognizer.AbandonForShutdown();
+        _recognizer.Unload();
         // Nemo decodes may still be running; leaking on exit beats disposing under them
         lock (_gate)
         {
@@ -396,7 +396,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     {
         _disposed = true;
         _idleTimer.Dispose();
-        _recognizer.Dispose();
+        _recognizer.Unload();
         List<Slot> slots;
         lock (_gate)
         {
