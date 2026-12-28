@@ -597,9 +597,41 @@ public partial class App : Application
     private void ToggleWindow()
     {
         if (_window is { IsVisible: true, WindowState: not WindowState.Minimized })
-            _window.Hide();
+            HideWindow();
         else
             ShowWindow();
+    }
+
+    private static readonly TimeSpan KeepHiddenWindow = TimeSpan.FromMinutes(10);
+
+    private DispatcherTimer? _dropWindow;
+
+    private void HideWindow()
+    {
+        _window?.Hide();
+        if (_dropWindow is null)
+        {
+            _dropWindow = new DispatcherTimer { Interval = KeepHiddenWindow };
+            _dropWindow.Tick += (_, _) => DropWindow();
+        }
+        _dropWindow.Stop();
+        _dropWindow.Start();
+    }
+
+    // Hidden, it reopens at once; after a while its ~30 MB matter more.
+    private void DropWindow()
+    {
+        _dropWindow?.Stop();
+        if (_window is not { IsVisible: false } window)
+            return;
+
+        _window = null;
+        window.Close();
+        window.DataContext = null;
+        // A program that once read the window's elements would keep all of it in memory.
+        if (OperatingSystem.IsWindows())
+            NativeMethods.UiaDisconnectAllProviders();
+        ReleaseMemoryLater();
     }
 
     private void ShowWindow()
@@ -607,6 +639,7 @@ public partial class App : Application
         if (_creatingWindow)
             return;
 
+        _dropWindow?.Stop();
         if (_window is null)
         {
             _creatingWindow = true;
@@ -616,10 +649,10 @@ public partial class App : Application
                 ApplyThemedIcon();
                 _window.Closing += (_, e) =>
                 {
-                    if (_exiting)
+                    if (_exiting || _window is null)
                         return;
                     e.Cancel = true;
-                    _window!.Hide();
+                    HideWindow();
                 };
             }
             finally

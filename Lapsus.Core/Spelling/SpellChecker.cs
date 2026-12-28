@@ -1,5 +1,4 @@
 using Lapsus.Core.Layout;
-using WeCantSpell.Hunspell;
 using SymSpellEngine = SymSpell;
 
 namespace Lapsus.Core.Spelling;
@@ -15,8 +14,8 @@ public sealed partial class SpellChecker
 
     public const int DefaultSuggestionIndexSize = 100_000;
 
-    private readonly Dictionary<string, WordList> _lexiconByLanguage = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<Script, List<WordList>> _lexiconsByScript = new();
+    private readonly Dictionary<string, WordForms> _lexiconByLanguage = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<Script, List<WordForms>> _lexiconsByScript = new();
 
     private readonly Dictionary<string, LoadedDictionary> _byLanguage = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<Script, List<LoadedDictionary>> _byScript = new();

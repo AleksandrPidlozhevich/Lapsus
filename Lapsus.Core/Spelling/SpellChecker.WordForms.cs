@@ -1,7 +1,6 @@
 using Lapsus.Core.Layout;
 using System.Collections.Concurrent;
 using System.Diagnostics;
-using WeCantSpell.Hunspell;
 
 namespace Lapsus.Core.Spelling;
 
@@ -14,7 +13,7 @@ public sealed partial class SpellChecker
         if (Scripts.IsAbjad(script) || word.Length < (_minLexiconLetters ?? MinLexiconLetters(script)))
             return null;
 
-        IReadOnlyList<WordList> lexicons = languageCode is null
+        IReadOnlyList<WordForms> lexicons = languageCode is null
             ? _lexiconsByScript.GetValueOrDefault(script) ?? []
             : _lexiconByLanguage.TryGetValue(languageCode, out var own) ? [own] : [];
         var lower = word.ToLowerInvariant();
@@ -31,12 +30,12 @@ public sealed partial class SpellChecker
     [ThreadStatic]
     internal static TimeSpan? FormTimeLeft;
 
-    private string? NearestForm(string lower, IReadOnlyList<WordList> lexicons, KeyboardMap? map)
+    private string? NearestForm(string lower, IReadOnlyList<WordForms> lexicons, KeyboardMap? map)
     {
         var started = Stopwatch.GetTimestamp();
         var limit = FormTimeLeft;
         var found = lexicons
-            .SelectMany(lexicon => OneEditAway(lower, TryLetters(lexicon) is { Length: > 0 } tried ? tried : KeyLetters(map))
+            .SelectMany(lexicon => OneEditAway(lower, lexicon.TryLetters.Length > 0 ? lexicon.TryLetters : KeyLetters(map))
                 .Select(term => (Lexicon: lexicon, Term: term)))
             .OrderBy(c => map is null ? 0.0 : Correction.TypoCost.Between(lower, c.Term, map))
             .FirstOrDefault(c => InTime() && c.Lexicon.Check(c.Term)).Term;
@@ -45,12 +44,6 @@ public sealed partial class SpellChecker
 
         bool InTime() => Stopwatch.GetElapsedTime(started) >= limit ? throw new TimeoutException() : true;
     }
-
-    private readonly ConcurrentDictionary<WordList, string> _tryLetters =
-        new(ReferenceEqualityComparer.Instance);
-
-    private string TryLetters(WordList lexicon) => _tryLetters.GetOrAdd(lexicon, l =>
-        new string(l.Affix.TryString.Where(char.IsLetter).Select(char.ToLowerInvariant).Distinct().ToArray()));
 
     private static string KeyLetters(KeyboardMap? map) => map is null ? string.Empty
         : new string(Enumerable.Range(0, map.SlotCount).Select(map.CharAtSlot).Where(char.IsLetter).Distinct().ToArray());

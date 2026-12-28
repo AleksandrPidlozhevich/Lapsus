@@ -1,6 +1,5 @@
 using Lapsus.Core.Layout;
 using System.Globalization;
-using WeCantSpell.Hunspell;
 using SymSpellEngine = SymSpell;
 
 namespace Lapsus.Core.Spelling;
@@ -20,7 +19,7 @@ internal static class DictionaryFiles
 
     private static readonly object CacheLock = new();
 
-    private static readonly Dictionary<string, (long Stamp, WordList Words)> LexiconCache =
+    private static readonly Dictionary<string, (long Stamp, WordForms Words)> LexiconCache =
         new(StringComparer.OrdinalIgnoreCase);
 
     public static bool CanRead(string path)
@@ -35,7 +34,7 @@ internal static class DictionaryFiles
         }
     }
 
-    public static WordList? TryLoadLexicon(string wordFormsPath)
+    public static WordForms? TryLoadLexicon(string wordFormsPath)
     {
         var affixPath = Path.ChangeExtension(wordFormsPath, ".aff");
         try
@@ -49,7 +48,7 @@ internal static class DictionaryFiles
                     return cached.Words;
 
             // Built outside the lock so languages load side by side.
-            var words = WordList.CreateFromFiles(wordFormsPath, affixPath);
+            var words = WordForms.Load(wordFormsPath, affixPath);
             lock (CacheLock)
                 LexiconCache[wordFormsPath] = (stamp, words);
             return words;

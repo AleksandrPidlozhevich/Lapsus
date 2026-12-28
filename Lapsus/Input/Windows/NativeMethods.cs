@@ -467,6 +467,9 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool K32EmptyWorkingSet(IntPtr hProcess);
 
+    [DllImport("UIAutomationCore.dll")]
+    internal static extern int UiaDisconnectAllProviders();
+
     internal const uint WM_QUIT = 0x0012;
 
     [StructLayout(LayoutKind.Sequential)]

@@ -70,6 +70,8 @@ public partial class SettingsWindow : Window
             if (Application.Current is { } application)
                 application.ActualThemeVariantChanged -= OnThemeChanged;
             Localizer.Instance.LanguageChanged -= OnLanguageChanged;
+            if (ViewModel is { } viewModel)
+                viewModel.SettingsSaved -= OnSettingsSaved;
         };
 
         Deactivated += (_, _) => ViewModel?.CancelHotkeyRecording();
@@ -85,8 +87,9 @@ public partial class SettingsWindow : Window
         ViewModel?.OnWindowReopened();
         if (ViewModel is { } viewModel)
         {
+            // Opened comes again each time the hidden window is shown.
+            viewModel.SettingsSaved -= OnSettingsSaved;
             viewModel.SettingsSaved += OnSettingsSaved;
-            Closed += (_, _) => viewModel.SettingsSaved -= OnSettingsSaved;
         }
     }
 

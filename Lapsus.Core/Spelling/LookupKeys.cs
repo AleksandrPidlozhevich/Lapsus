@@ -1,5 +1,4 @@
 using Lapsus.Core.Layout;
-using WeCantSpell.Hunspell;
 
 namespace Lapsus.Core.Spelling;
 
@@ -74,7 +73,7 @@ internal static class LookupKeys
         return false;
     }
 
-    public static bool InLexicon(WordList lexicon, string word)
+    public static bool InLexicon(WordForms lexicon, string word)
     {
         return lexicon.Check(word) ||
                (word.Contains('ʼ') && lexicon.Check(word.Replace('ʼ', '\''))) ||
