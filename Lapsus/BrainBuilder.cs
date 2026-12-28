@@ -25,7 +25,7 @@ internal sealed class BrainBuilder(
 
     private readonly SemaphoreSlim _gate = new(1, 1);
 
-    private OnnxGenAiLlm? _llm = new();
+    private readonly CorrectionClient _llm = new();
 
     private (string Path, ComputeDevicePreference Device)? _loadedModel;
 
@@ -51,15 +51,13 @@ internal sealed class BrainBuilder(
 
     public SettingsViewModel? Settings { get; set; }
 
-    public Func<bool>? OtherModelLoaded { get; set; }
-
     public ILocalLlm? ModelInUse()
     {
         if (_remote is { IsLoaded: true } remote)
             return remote;
 
-        _llm?.KeepAwake();
-        return _llm is { IsLoaded: true } llm ? llm : null;
+        _llm.KeepAwake();
+        return _llm.IsLoaded ? _llm : null;
     }
 
     public async Task RebuildAsync()
@@ -128,8 +126,7 @@ internal sealed class BrainBuilder(
                     || LayoutBadge.MsSinceInput() < LayoutBadge.ActiveAfterInput.TotalMilliseconds)
                     return;
                 _compact.Stop();
-                // a loaded model would be pushed out of memory too
-                var release = _releaseWorkingSet && _llm is not { IsLoaded: true } && OtherModelLoaded?.Invoke() != true;
+                var release = _releaseWorkingSet;
                 _releaseWorkingSet = false;
                 _ = Task.Run(() =>
                 {
@@ -147,13 +144,13 @@ internal sealed class BrainBuilder(
     private void OnModelWanted()
     {
         Interlocked.Exchange(ref _lastUse, DateTime.UtcNow.Ticks);
-        if (_llm is { IsLoaded: false })
+        if (!_llm.IsLoaded)
             Dispatcher.UIThread.Post(() => _ = WakeAsync());
     }
 
     private void SleepIfIdle()
     {
-        if (_dictionaryStandsIn && _llm is { IsLoaded: true } && IdleTooLong())
+        if (_dictionaryStandsIn && _llm.IsLoaded && IdleTooLong())
             _ = SleepAsync(onlyIfIdle: true);
     }
 
@@ -166,9 +163,9 @@ internal sealed class BrainBuilder(
         await _gate.WaitAsync().ConfigureAwait(true);
         try
         {
-            if (_llm is { IsLoaded: true } llm && (!onlyIfIdle || IdleTooLong()))
+            if (_llm.IsLoaded && (!onlyIfIdle || IdleTooLong()))
             {
-                await Task.Run(llm.Unload).ConfigureAwait(true);
+                await Task.Run(_llm.Unload).ConfigureAwait(true);
                 if (onlyIfIdle)
                     CompactWhenNotTyping(releaseWorkingSet: true);
             }
@@ -189,14 +186,13 @@ internal sealed class BrainBuilder(
         await _gate.WaitAsync().ConfigureAwait(true);
         try
         {
-            if (_shutDown || _loadedModel is not { } model || _llm is not { IsLoaded: false } llm
+            if (_shutDown || _loadedModel is not { } model || _llm.IsLoaded
                 || Environment.TickCount64 < _wakeAgainAt)
                 return;
 
-            await Task.Run(() => llm.Load(model.Path, _plan)).ConfigureAwait(true);
+            await Task.Run(() => _llm.LoadAsync(model.Path, _plan)).ConfigureAwait(true);
             Interlocked.Exchange(ref _lastUse, DateTime.UtcNow.Ticks);
-            _ = llm.WarmUpAsync();
-            Settings?.Models.ReportReady(_modelName, llm.ExecutionProvider);
+            Settings?.Models.ReportReady(_modelName, _llm.ExecutionProvider);
         }
         catch (Exception ex)
         {
@@ -209,26 +205,22 @@ internal sealed class BrainBuilder(
         }
     }
 
-    // abandoned, not freed: native threads may still be decoding at exit
-    public void AbandonForShutdown()
+    public void ShutDown()
     {
         _shutDown = true;
-        var llm = _llm;
-        _llm = null;
-        llm?.AbandonForShutdown();
+        _llm.Dispose();
     }
 
     private void UnloadNeural()
     {
         _remote = null;
         _loadedModel = null;
-        if (_llm is { } llm)
-            _ = Task.Run(llm.Unload);
+        _ = Task.Run(_llm.Unload);
     }
 
     private async Task<IPhraseCorrector> BuildNeuralAsync(AppSettings settings, ModelsViewModel models)
     {
-        var llm = _llm!;
+        var llm = _llm;
         if (settings.NeuralServer.UseServer)
         {
             _loadedModel = null;
@@ -266,7 +258,7 @@ internal sealed class BrainBuilder(
                 models.ReportLoading(display);
                 _loadedModel = null;
 
-                await Task.Run(() => llm.Load(path, plan)).ConfigureAwait(true);
+                await Task.Run(() => llm.LoadAsync(path, plan)).ConfigureAwait(true);
                 _loadedModel = wanted;
                 _plan = plan;
                 _modelName = display;
@@ -277,8 +269,6 @@ internal sealed class BrainBuilder(
                     _idle = new DispatcherTimer(TimeSpan.FromMinutes(1), DispatcherPriority.Background,
                         (_, _) => SleepIfIdle());
                 }
-
-                _ = llm.WarmUpAsync();
             }
 
             var adviser = await BuildAdviserAsync();

@@ -21,8 +21,6 @@ internal static class NeuralRun
         var llm = new OnnxGenAiLlm();
         llm.Load(modelDirectory, plan);
 
-        llm.WarmUpAsync().GetAwaiter().GetResult();
-
         return new LoadedModel(llm, Path.GetFileName(Path.TrimEndingDirectorySeparator(modelDirectory)), llm.ExecutionProvider);
     }
 

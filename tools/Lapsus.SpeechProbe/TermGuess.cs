@@ -16,7 +16,6 @@ internal static class TermGuessRun
             GenAiPack.InferDevice("", declared), declared);
         using var llm = new OnnxGenAiLlm();
         llm.Load(modelDir, plan);
-        llm.WarmUpAsync().GetAwaiter().GetResult();
         var ranker = new DictationTermRanker(llm);
         Console.WriteLine($"{Path.GetFileName(modelDir)} on {llm.ExecutionProvider}");
 

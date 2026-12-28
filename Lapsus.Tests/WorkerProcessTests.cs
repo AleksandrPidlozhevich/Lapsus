@@ -1,3 +1,4 @@
+using Lapsus.Core.Models;
 using Lapsus.Core.Speech;
 using Lapsus.Core.Text;
 using Lapsus.Neural;
@@ -39,18 +40,34 @@ public sealed class WorkerProcessTests
         Assert.Contains("немає-моделі.gguf", error.Message);
     }
 
-    [Fact]
-    public async Task A_speech_model_that_does_not_load_says_why()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task A_speech_model_that_does_not_load_says_why(bool onnx)
     {
-        var whisper = new WhisperClient(Exe);
+        var speech = new SpeechClient(Exe);
 
-        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => whisper.LoadAsync(Missing, null, false));
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => onnx ? speech.LoadOnnxAsync(Missing) : speech.LoadWhisperAsync(Missing, null, false));
 
         Assert.Contains("немає-моделі.gguf", error.Message);
-        Assert.False(whisper.IsLoaded);
-        whisper.Unload();
+        Assert.False(speech.IsLoaded);
+        speech.Unload();
         await Assert.ThrowsAsync<InvalidOperationException>(
-            () => whisper.TranscribeAsync(new float[16000], new SpeechRequest("uk")));
+            () => speech.TranscribeAsync(new float[16000], new SpeechRequest("uk")));
+    }
+
+    [Fact]
+    public async Task A_correction_model_that_does_not_load_says_why_and_leaves_scoring_to_the_dictionary()
+    {
+        using var llm = new CorrectionClient(Exe);
+
+        // the runtime's own words: it need not name the folder
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => llm.LoadAsync(Missing, [ExecutionAttempt.Cpu]));
+
+        Assert.NotEqual("the AI process stopped", error.Message);
+        Assert.False(llm.IsLoaded);
+        Assert.Null(await llm.ScoreAsync("\n", ["ok"], false));
     }
 
     [Fact]
@@ -71,7 +88,8 @@ public sealed class WorkerProcessTests
 
     [Theory]
     [InlineData(LlamaWorker.Arg)]
-    [InlineData(WhisperWorker.Arg)]
+    [InlineData(SpeechWorker.Arg)]
+    [InlineData(CorrectionWorker.Arg)]
     public async Task The_worker_ends_when_its_parent_closes_the_pipe(string arg)
     {
         using var worker = WorkerClient.Start(arg, Exe);

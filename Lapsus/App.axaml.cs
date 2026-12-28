@@ -142,7 +142,6 @@ public partial class App : Application
                 _brain.RebuildAsync, _exceptions, _excludedApps, _layoutBadge, _updater, licenseViewModel);
             _settingsViewModel.Permissions.GuideNeeded += ShowPermissionGuide;
             _brain.Settings = _settingsViewModel;
-            _brain.OtherModelLoaded = () => _dictationEngine?.HoldsModel == true;
 
             SetupDictation(settings, store);
             SetupTranslation(settings, store);
@@ -526,8 +525,7 @@ public partial class App : Application
         {
             _dictation?.Dispose();
             _dictationIndicator?.Dispose();
-            // abandoned, not freed: native threads may still be decoding
-            _dictationEngine?.AbandonForShutdown();
+            _dictationEngine?.Dispose();
         }
         catch
         {
@@ -545,8 +543,7 @@ public partial class App : Application
 
         try
         {
-            // no Dispose: ORT threads may still be inside
-            _brain?.AbandonForShutdown();
+            _brain?.ShutDown();
         }
         catch
         {

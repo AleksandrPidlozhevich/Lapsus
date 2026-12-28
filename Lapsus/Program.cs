@@ -18,12 +18,14 @@ internal sealed class Program
         CrashLog.Install();
 
         // before Velopack, which may apply an update at start
-        if (args is [LlamaWorker.Arg or WhisperWorker.Arg])
+        if (args is [LlamaWorker.Arg or SpeechWorker.Arg or CorrectionWorker.Arg])
         {
             if (OperatingSystem.IsWindows())
                 VcRuntime.Load();
-            if (args[0] == WhisperWorker.Arg)
-                WhisperWorker.Run();
+            if (args[0] == SpeechWorker.Arg)
+                SpeechWorker.Run();
+            else if (args[0] == CorrectionWorker.Arg)
+                CorrectionWorker.Run();
             else
                 LlamaWorker.Run();
             return 0;

@@ -19,7 +19,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     private static readonly TimeSpan IdleCheck = TimeSpan.FromSeconds(10);
     private static readonly int MaxLoaded = Capacity(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes);
 
-    private readonly WhisperClient _recognizer = new();
     private readonly SpeechModelStore _store;
     private readonly Func<AppSettings> _settings;
     private readonly Func<IReadOnlyList<DictionarySource>> _dictionaries;
@@ -54,28 +53,16 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
         : null;
 
     public bool IsLoaded => _settings().DictationServer.UseServer
-                            || (_current is { } slot && (slot.Nemo?.IsLoaded ?? _recognizer.IsLoaded));
-
-    // Whisper's memory belongs to its own process
-    public bool HoldsModel
-    {
-        get
-        {
-            lock (_gate)
-                return _slots.Exists(s => s.Nemo is not null);
-        }
-    }
+                            || _current is { Client.IsLoaded: true };
 
     public bool CanStream => !_settings().DictationServer.UseServer
-                             && _current is { } slot
-                             && (slot.Nemo?.IsLoaded ?? (_recognizer.IsLoaded && _recognizer.FullWindowIsCheap));
+                             && _current is { Client: { IsLoaded: true, FullWindowIsCheap: true } };
 
     public string DeviceLabel => _current switch
     {
         _ when _settings().DictationServer.UseServer => _settings().DictationServer.Target()?.Root.Authority ?? "",
+        { } slot => slot.Client.DeviceLabel,
         null => "",
-        { Nemo: { } nemo } => nemo.IsLoaded ? nemo.DeviceLabel : "",
-        _ => _recognizer.DeviceLabel,
     };
 
     public event Action? Loaded;
@@ -83,11 +70,12 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     public event Action? UnloadedIdle;
 
     // a class, not a record: slots are compared by identity
-    private sealed class Slot(SpeechModel model, bool preferGpu, NemoRecognizer? nemo)
+    private sealed class Slot(SpeechModel model, bool preferGpu)
     {
         public SpeechModel Model { get; } = model;
         public bool PreferGpu { get; } = preferGpu;
-        public NemoRecognizer? Nemo { get; } = nemo;
+        public bool IsWhisper => Model.Engine == SpeechEngine.Whisper;
+        public SpeechClient Client { get; } = new();
         public Task Load { get; set; } = Task.CompletedTask;
 
         public long LastUse = DateTime.UtcNow.Ticks;
@@ -137,10 +125,10 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             }
 
             var whisper = model.Engine == SpeechEngine.Whisper;
-            // _busy > 1 means a Transcribe is running; don't swap the shared Whisper instance under it
+            // _busy > 1 means a Transcribe is running; don't load a second Whisper on the GPU beside it
             var protectInFlight = Volatile.Read(ref _busy) > 1;
             if (protectInFlight && whisper
-                && _slots.LastOrDefault(s => s.Nemo is null && s.Load is { IsFaulted: false, IsCanceled: false })
+                && _slots.LastOrDefault(s => s.IsWhisper && s.Load is { IsFaulted: false, IsCanceled: false })
                     is { } whispering)
             {
                 Interlocked.Exchange(ref whispering.LastUse, DateTime.UtcNow.Ticks);
@@ -150,7 +138,7 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             var evicted = new List<Slot>();
             if (!protectInFlight)
             {
-                evicted = _slots.Where(s => s.Model.Id == model.Id || (whisper && s.Nemo is null)).ToList();
+                evicted = _slots.Where(s => s.Model.Id == model.Id || (whisper && s.IsWhisper)).ToList();
                 _slots.RemoveAll(evicted.Contains);
                 while (_slots.Count >= MaxLoaded)
                 {
@@ -159,23 +147,16 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 }
             }
 
-            var slot = new Slot(model, preferGpu, whisper ? null : new NemoRecognizer());
+            var slot = new Slot(model, preferGpu);
             var path = _store.PathFor(model);
             var folder = _store.FolderFor(model);
             var vad = _store.VadPath;
             slot.Load = Task.Run(async () =>
             {
                 await Release(evicted).ConfigureAwait(false);
-                if (slot.Nemo is { } nemo)
-                {
-                    // always CPU, DirectML was twice as slow
-                    nemo.Load(folder);
-                    await nemo.WarmUpAsync().ConfigureAwait(false);
-                }
-                else
-                {
-                    await _recognizer.LoadAsync(path, vad, preferGpu).ConfigureAwait(false);
-                }
+                // ONNX is always CPU, DirectML was twice as slow
+                await (whisper ? slot.Client.LoadWhisperAsync(path, vad, preferGpu) : slot.Client.LoadOnnxAsync(folder))
+                    .ConfigureAwait(false);
                 Loaded?.Invoke();
             });
             _slots.Add(slot);
@@ -184,24 +165,12 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     }
 
     // waits for each load to settle so an unload never races it
-    private async Task Release(IEnumerable<Slot> slots)
+    private static async Task Release(IEnumerable<Slot> slots)
     {
         foreach (var slot in slots)
         {
             await slot.Load.ContinueWith(_ => { }, TaskScheduler.Default).ConfigureAwait(false);
-            if (slot.Nemo is { } nemo)
-            {
-                nemo.Unload();
-                nemo.Dispose();
-            }
-            else
-            {
-                bool replaced;
-                lock (_gate)
-                    replaced = _slots.Any(s => s.Nemo is null);
-                if (!replaced)
-                    _recognizer.Unload();
-            }
+            slot.Client.Unload();
         }
     }
 
@@ -279,14 +248,11 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
                 var language = model.Languages is { Count: 1 } only ? only.First()
                     : DictationLanguagePicker.Normalize(settings.DictationLanguage ?? request.Language);
 
-                var nemo = slot.Nemo;
-                result = await (nemo is not null
-                    ? nemo.TranscribeAsync(pcm, new SpeechRequest(language, Glossary: [.. glossary.Select(g => g.Split('|')[0])]), cancellationToken)
-                    : _recognizer.TranscribeAsync(
-                        pcm,
-                        new SpeechRequest(language, SpeechPromptBuilder.Build(language, glossary.Select(g => g.Split('|')[0]),
-                            request.PreviousText), [language]),
-                        cancellationToken)).ConfigureAwait(false);
+                var terms = glossary.Select(g => g.Split('|')[0]).ToArray();
+                var speech = slot.IsWhisper
+                    ? new SpeechRequest(language, SpeechPromptBuilder.Build(language, terms, request.PreviousText), [language])
+                    : new SpeechRequest(language, Glossary: terms);
+                result = await slot.Client.TranscribeAsync(pcm, speech, cancellationToken).ConfigureAwait(false);
             }
             first = result;
             decoded = clock.ElapsedMilliseconds;
@@ -379,24 +345,10 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
     private static SpeechModel Model(AppSettings settings) =>
         SpeechModelCatalog.Find(settings.SpeechModelId) ?? SpeechModelCatalog.Default;
 
-    public void AbandonForShutdown()
-    {
-        _disposed = true;
-        _idleTimer.Dispose();
-        _recognizer.Unload();
-        // Nemo decodes may still be running; leaking on exit beats disposing under them
-        lock (_gate)
-        {
-            _slots.Clear();
-            _current = null;
-        }
-    }
-
     public void Dispose()
     {
         _disposed = true;
         _idleTimer.Dispose();
-        _recognizer.Unload();
         List<Slot> slots;
         lock (_gate)
         {
@@ -405,6 +357,6 @@ internal sealed class DictationEngine : IDictationEngine, IDisposable
             _current = null;
         }
         foreach (var slot in slots)
-            slot.Nemo?.Dispose();
+            slot.Client.Unload();
     }
 }
